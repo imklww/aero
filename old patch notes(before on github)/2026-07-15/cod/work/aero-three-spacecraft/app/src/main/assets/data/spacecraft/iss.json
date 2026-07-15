@@ -1,0 +1,14 @@
+{
+  "id": "iss",
+  "title": "International Space Station",
+  "model": {
+    "src": "./models/ISS/ISS.glb"
+  },
+  "source": {
+    "title": "International Space Station - ISS",
+    "creator": "Osvaldo Mendes",
+    "url": "https://skfb.ly/6VQvn",
+    "license": "CC BY 4.0"
+  },
+  "parts": {}
+}

@@ -1,0 +1,4 @@
+Tiangong Space Station
+Runtime asset: TG_opt.glb
+Source file retained with the project: tiangong-space-station-last-frame-35mb.blend
+No external attribution or licence document was supplied with this model.
