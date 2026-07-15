@@ -1,0 +1,664 @@
+{
+  "profile": "enhanced_1440",
+  "total_bytes": 9828402,
+  "mapping": {
+    "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn-d796f4fb2a.webp",
+    "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_emissive-a18109afa8.webp",
+    "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt-0de5366957.webp",
+    "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_normal-7db10084b1.webp",
+    "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo-ba82d75392.webp",
+    "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_emissive-482403e5ba.webp",
+    "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot-5c9fb130b6.webp",
+    "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_normal-1989677a92.webp",
+    "/Users/komac./Downloads/13614/textures/flag.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/flag-a225775fa7.webp",
+    "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity-3f59ff390c.webp",
+    "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_emissive-1a4240b8f5.webp",
+    "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness-8bcd5f6761.webp",
+    "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_normal-81187eb4e2.webp",
+    "/Users/komac./Downloads/13614/textures/logo.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/logo-d0486349b5.webp",
+    "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit-ca88f638c4.webp",
+    "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_emissive-020b0ba0ec.webp",
+    "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne-f9c8e434bd.webp",
+    "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_normal-a9ea5c3ed0.webp",
+    "/Users/komac./Downloads/13614/textures/MountedSolarPanels_basecolor-MountedSolarPanels_opacity.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_basecolor-MountedSolarPanels_opacity-8afbe2553c.webp",
+    "/Users/komac./Downloads/13614/textures/MountedSolarPanels_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_emissive-882415bfa8.webp",
+    "/Users/komac./Downloads/13614/textures/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha-09026c4d7d.webp",
+    "/Users/komac./Downloads/13614/textures/MountedSolarPanels_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_normal-8c6af4716c.webp",
+    "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_BaseColor.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_BaseColor-e9e633bce3.webp",
+    "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa-7b27a8dba2.webp",
+    "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Normal-1ffa7bab93.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_-e733acea06.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_emissive-8c9422f002.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r-ce88285b04.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_normal-cce78ab6de.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor-b19e51699a.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_emissive-0518137a04.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora-c8680049ac.webp",
+    "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_normal-92c867c78d.webp",
+    "/Users/komac./Downloads/13614/textures/TechyStoragePanels_basecolor-TechyStoragePanels_opacity.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_basecolor-TechyStoragePanels_opacity-12fbb2e0d7.webp",
+    "/Users/komac./Downloads/13614/textures/TechyStoragePanels_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_emissive-6760e1587d.webp",
+    "/Users/komac./Downloads/13614/textures/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha-0370a6cbef.webp",
+    "/Users/komac./Downloads/13614/textures/TechyStoragePanels_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_normal-945351203c.webp",
+    "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_emissive.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_emissive-a2263f4fd7.webp",
+    "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann-1e90331ef7.webp",
+    "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_normal.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_normal-76701979f6.webp",
+    "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_opacity.png": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_opacity-6746672aeb.webp"
+  },
+  "images": [
+    {
+      "source": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn-d796f4fb2a.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 69858
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_emissive-a18109afa8.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt-0de5366957.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 101726
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_normal-7db10084b1.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 34274
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo-ba82d75392.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 233232
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_emissive-482403e5ba.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 601046
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot-5c9fb130b6.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 96412
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_normal-1989677a92.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 3770
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/flag.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/flag-a225775fa7.webp",
+      "kind": "color",
+      "original_size": [
+        1024,
+        512
+      ],
+      "output_size": [
+        1024,
+        512
+      ],
+      "quality": 95,
+      "bytes": 9300
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity-3f59ff390c.webp",
+      "kind": "color_alpha",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 1099928
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_emissive-1a4240b8f5.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness-8bcd5f6761.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 5574
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_normal-81187eb4e2.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 897564
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/logo.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/logo-d0486349b5.webp",
+      "kind": "color",
+      "original_size": [
+        1024,
+        512
+      ],
+      "output_size": [
+        1024,
+        512
+      ],
+      "quality": 95,
+      "bytes": 25586
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit-ca88f638c4.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 505628
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_emissive-020b0ba0ec.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne-f9c8e434bd.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 1075722
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_normal-a9ea5c3ed0.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 1128578
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_basecolor-MountedSolarPanels_opacity.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_basecolor-MountedSolarPanels_opacity-8afbe2553c.webp",
+      "kind": "color_alpha",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 400264
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_emissive-882415bfa8.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha-09026c4d7d.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 131762
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_normal-8c6af4716c.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 22332
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_BaseColor.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_BaseColor-e9e633bce3.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 334152
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa-7b27a8dba2.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 32086
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Normal-1ffa7bab93.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 661052
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_-e733acea06.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 75518
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_emissive-8c9422f002.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 46254
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r-ce88285b04.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 178264
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_normal-cce78ab6de.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 90618
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor-b19e51699a.webp",
+      "kind": "color",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 365582
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_emissive-0518137a04.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora-c8680049ac.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 400132
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_normal-92c867c78d.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 141994
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_basecolor-TechyStoragePanels_opacity.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_basecolor-TechyStoragePanels_opacity-12fbb2e0d7.webp",
+      "kind": "color_alpha",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 125836
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_emissive-6760e1587d.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha-0370a6cbef.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 117318
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_normal-945351203c.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 39596
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_emissive.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_emissive-a2263f4fd7.webp",
+      "kind": "emissive",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann-1e90331ef7.webp",
+      "kind": "data",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 640906
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_normal.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_normal-76701979f6.webp",
+      "kind": "normal",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        1440,
+        1440
+      ],
+      "quality": 96,
+      "bytes": 76410
+    },
+    {
+      "source": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_opacity.png",
+      "output": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_opacity-6746672aeb.webp",
+      "kind": "color_alpha",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "output_size": [
+        2048,
+        2048
+      ],
+      "quality": 95,
+      "bytes": 7516
+    }
+  ]
+}

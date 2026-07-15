@@ -1,0 +1,788 @@
+:root {
+  --app-bg: #030918;
+  --panel-bg: rgba(17, 24, 39, 0.92);
+  --panel-border: rgba(255, 255, 255, 0.14);
+  --text-main: #fff;
+  --text-muted: rgba(255, 255, 255, 0.76);
+  --panel-width: min(460px, 34vw);
+  --panel-padding: 28px;
+  --media-radius: 16px;
+  --hotspot-primary: #60a5fa;
+  --hotspot-lab: #a78bfa;
+  --hotspot-cargo: #f59e0b;
+  --hotspot-crew: #34d399;
+  --hotspot-solar: #facc15;
+  --hotspot-warning: #fb7185;
+  --earth-layout-scale: 1;
+  --earth-reference-width: 1280px;
+  --earth-reference-height: 720px;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: var(--app-bg);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app {
+  position: fixed;
+  /* v0.11: Explicit edges work on older Android System WebView versions. */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 20%, rgba(30, 64, 175, 0.18), transparent 34%),
+    radial-gradient(circle at 82% 72%, rgba(14, 116, 144, 0.12), transparent 36%),
+    linear-gradient(145deg, #050d22 0%, var(--app-bg) 48%, #07142f 100%);
+}
+
+.earth-background-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: var(--earth-reference-width);
+  height: var(--earth-reference-height);
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0.88;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(var(--earth-layout-scale));
+  transform-origin: center center;
+  transition: opacity 700ms ease, filter 700ms ease;
+}
+
+.space-background-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 52% 44%,
+      transparent 12%,
+      rgba(3, 12, 35, 0.3) 52%,
+      rgba(2, 8, 24, 0.72) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(29, 78, 216, 0.14),
+      rgba(3, 12, 35, 0.05) 48%,
+      rgba(14, 116, 144, 0.12)
+    );
+}
+
+.home-screen {
+  --orbit-center-x: 50%;
+  --orbit-center-y: 50%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  opacity: 1;
+  transition: opacity 500ms ease, transform 650ms ease;
+  pointer-events: none;
+}
+
+.home-spacecraft-hotspot {
+  --home-dot-color: var(--hotspot-primary);
+  --home-pulse-color: rgba(96, 165, 250, 0.28);
+  --home-glow-color: rgba(96, 165, 250, 0.88);
+  position: absolute;
+  /* v0.17: Anchor the hotspot dot—not its hidden label—to the visible Earth centre. */
+  left: var(--orbit-center-x);
+  top: var(--orbit-center-y);
+  display: block;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.home-spacecraft-hotspot__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--home-pulse-color);
+  transform: translate(-50%, -50%);
+  animation: home-pulse 1.8s ease-in-out infinite;
+}
+
+.home-spacecraft-hotspot__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border: 4px solid rgba(255, 255, 255, 0.96);
+  border-radius: 50%;
+  background: var(--home-dot-color);
+  box-shadow: 0 0 26px var(--home-glow-color);
+  transform: translate(-50%, -50%);
+}
+
+.home-spacecraft-hotspot__label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  padding: 9px 13px;
+  border: 1px solid rgba(147, 197, 253, 0.46);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-6px, -50%) scale(0.96);
+  transform-origin: left center;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease,
+    visibility 0s linear 260ms;
+}
+
+.home-spacecraft-hotspot__altitude {
+  color: rgba(191, 219, 254, 0.82);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.home-spacecraft-hotspot:hover .home-spacecraft-hotspot__label,
+.home-spacecraft-hotspot:focus .home-spacecraft-hotspot__label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%) scale(1);
+  transition-delay: 0s;
+}
+
+@keyframes home-pulse {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.75); }
+  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.18); }
+}
+
+.viewer-section {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+  background:
+    radial-gradient(circle at 50% 46%, rgba(30, 64, 175, 0.13), transparent 42%),
+    linear-gradient(145deg, rgba(3, 9, 24, 0.64), rgba(5, 18, 48, 0.72));
+  transition: opacity 700ms ease, transform 900ms ease;
+}
+
+model-viewer {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+.viewer-toolbar {
+  position: absolute;
+  /* v0.8: Home joins the safe-area toolbar without forcing an ultra-wide layout. */
+  top: 18px;
+  left: 18px;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100% - 36px);
+  transition: opacity 240ms ease;
+}
+
+.viewer-spacecraft-title {
+  align-self: center;
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.ui-button {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.94);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ui-button--accent {
+  color: #fff;
+  border-color: rgba(96, 165, 250, 0.52);
+  background: rgba(37, 99, 235, 0.92);
+}
+
+/* v0.7: Loading feedback for the large Tiangong GLB. */
+.model-loading {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(2, 6, 23, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.model-loading__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgba(147, 197, 253, 0.4);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(12px);
+  font-size: clamp(17px, 1.45vw, 22px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.36);
+}
+
+#model-loading-text {
+  animation: model-loading-text-blink 1.15s ease-in-out infinite;
+}
+
+.model-loading__spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.26);
+  border-top-color: var(--hotspot-primary);
+  border-radius: 50%;
+  animation: model-loading-spin 800ms linear infinite;
+}
+
+@keyframes model-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes model-loading-text-blink {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(147, 197, 253, 0.42);
+  }
+  50% {
+    opacity: 0.42;
+    text-shadow: none;
+  }
+}
+
+.app[data-screen="detail"][data-model="loading"] .model-loading {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.app[data-model="loading"] .viewer-toolbar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.info-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  width: var(--panel-width);
+  padding: var(--panel-padding);
+  overflow-y: auto;
+  touch-action: pan-y;
+  border-left: 1px solid var(--panel-border);
+  background: var(--panel-bg);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(100% + 20px));
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* v0.7: The toggle remains outside the sliding panel, so it can reopen it. */
+.panel-toggle-button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  z-index: 7;
+  width: 42px;
+  height: 56px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px 0 0 14px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(12px);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: right 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.panel-toggle-button[hidden] { display: none; }
+
+.app[data-panel-available="true"] .panel-toggle-button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.app[data-panel="open"] .panel-toggle-button {
+  right: var(--panel-width);
+}
+
+.info-panel h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.15; }
+.info-panel h3 { margin: 24px 0 8px; font-size: 18px; }
+.info-panel p { margin: 0 0 14px; color: var(--text-muted); line-height: 1.6; }
+.panel-kicker { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; }
+.panel-cn { margin-top: -4px; font-size: 18px; color: rgba(255, 255, 255, 0.68); }
+.panel-section { margin-top: 22px; }
+.panel-media { width: 100%; margin-top: 18px; }
+.panel-media-title { margin: 24px 0 10px; font-size: 16px; font-weight: 750; }
+.panel-image,
+.panel-video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--media-radius);
+  background: #020617;
+}
+.panel-image.contain,
+.panel-video.contain { object-fit: contain; }
+
+/* v0.9: Contextual Back controls preserve the Q&A/details navigation path. */
+.qa-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px;
+  border: 0;
+  padding: 7px 0;
+  color: #bfdbfe;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.qa-back-button:hover {
+  color: #fff;
+}
+
+.qa-difficulty-grid,
+.qa-option-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.qa-difficulty-button,
+.qa-option-button {
+  width: 100%;
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  border-radius: 14px;
+  padding: 13px 15px;
+  color: #fff;
+  background: rgba(30, 41, 59, 0.86);
+  font: inherit;
+  font-weight: 750;
+  text-align: left;
+  cursor: pointer;
+}
+
+.qa-difficulty-button:hover,
+.qa-option-button:hover {
+  border-color: rgba(147, 197, 253, 0.78);
+  background: rgba(51, 65, 85, 0.96);
+}
+
+.qa-difficulty-button strong,
+.qa-difficulty-button span {
+  display: block;
+}
+
+.qa-difficulty-button span {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.qa-part-label {
+  color: #93c5fd;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.qa-result-message {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.74);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.app[data-screen="detail"] .home-screen {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.app[data-screen="detail"] .earth-background-video {
+  opacity: 0.18;
+  filter: blur(2px) brightness(0.65);
+}
+
+.app[data-screen="detail"] .viewer-section {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.app[data-screen="detail"][data-model="loading"] .viewer-section {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+
+.app[data-screen="detail"][data-panel="open"] .info-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.hotspot {
+  --hotspot-color: var(--hotspot-primary);
+  --hotspot-size: 26px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--hotspot-size);
+  height: var(--hotspot-size);
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.hotspot::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  left: -8px;
+  border-radius: inherit;
+  background: rgba(96, 165, 250, 0.28);
+  background: color-mix(in srgb, var(--hotspot-color) 28%, transparent);
+  animation: hotspot-pulse 1.8s ease-in-out infinite;
+}
+
+.hotspot__dot {
+  position: relative;
+  z-index: 1;
+  width: var(--hotspot-size);
+  height: var(--hotspot-size);
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  background: var(--hotspot-color);
+}
+
+.hotspot__label {
+  position: relative;
+  z-index: 1;
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hotspot--dot .hotspot__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hotspot--badge .hotspot__dot { border-radius: 8px; }
+.hotspot--sm { --hotspot-size: 18px; }
+.hotspot--md { --hotspot-size: 26px; }
+.hotspot--lg { --hotspot-size: 34px; }
+.hotspot--primary { --hotspot-color: var(--hotspot-primary); }
+.hotspot--lab { --hotspot-color: var(--hotspot-lab); }
+.hotspot--cargo { --hotspot-color: var(--hotspot-cargo); }
+.hotspot--crew { --hotspot-color: var(--hotspot-crew); }
+.hotspot--solar { --hotspot-color: var(--hotspot-solar); }
+.hotspot--warning { --hotspot-color: var(--hotspot-warning); }
+.hotspot.active .hotspot__dot { outline: 3px solid #fff; outline-offset: 3px; }
+.hotspot.use-visibility:not([visible]) { opacity: 0; pointer-events: none; }
+
+@keyframes hotspot-pulse {
+  0%, 100% { opacity: 0.42; transform: scale(0.82); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@media (max-width: 899px) {
+  :root { --panel-padding: 20px; }
+  .info-panel {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 44vh;
+    border-left: 0;
+    border-top: 1px solid var(--panel-border);
+    transform: translateY(calc(100% + 20px));
+  }
+  .app[data-screen="detail"][data-panel="open"] .info-panel {
+    transform: translateY(0);
+  }
+
+  .panel-toggle-button {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    border-radius: 14px;
+    transform: none;
+    transition: bottom 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  }
+
+  .app[data-panel="open"] .panel-toggle-button {
+    right: 14px;
+    bottom: calc(44vh + 12px);
+  }
+}
+
+#debug-window {
+  position: fixed;
+  left: 12px;
+  top: auto;
+  bottom: 12px;
+  z-index: 999999;
+
+  width: min(560px, calc(100vw - 24px));
+  max-height: 46vh;
+
+  color: #d1fae5;
+  background: rgba(2, 6, 23, 0.92);
+  border: 1px solid rgba(96, 165, 250, 0.7);
+  border-radius: 12px;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+
+body.debug-visible #debug-window {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+#debug-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 8px 10px;
+  color: white;
+  background: rgba(30, 41, 59, 0.95);
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+#debug-window.debug-dragging #debug-header {
+  cursor: grabbing;
+}
+
+#debug-header button {
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 8px;
+  color: white;
+  background: rgba(96, 165, 250, 0.32);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#debug-output {
+  max-height: 38vh;
+  margin: 0;
+  padding: 10px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+body.debug-collapsed #debug-output {
+  display: none;
+}
+
+.home-spacecraft-hotspot {
+  /*
+   * Fixed display lanes measured from the Earth centre. Pixel radii deliberately
+   * avoid viewport units so resizing the window cannot pull a hotspot inward or
+   * push it outward relative to the Earth.
+   */
+  --orbit-radius: 259px;
+  --orbit-duration: 60s;
+  --orbit-hover-duration: 120s;
+  --orbit-delay: 0s;
+
+  animation: home-spacecraft-orbit var(--orbit-duration) linear infinite;
+  animation-delay: var(--orbit-delay);
+  will-change: transform;
+}
+
+.app.orbit-speed-fallback .home-spacecraft-hotspot:hover {
+  animation-duration: var(--orbit-hover-duration);
+}
+
+.home-spacecraft-hotspot--tiangong {
+  --orbit-altitude-km: 396;
+  --orbit-radius: 259px;
+  --orbit-delay: 0s;
+}
+
+.home-spacecraft-hotspot--iss {
+  --orbit-altitude-km: 420;
+  --orbit-radius: 295px;
+  --home-dot-color: #2dd4bf;
+  --home-pulse-color: rgba(45, 212, 191, 0.28);
+  --home-glow-color: rgba(45, 212, 191, 0.82);
+  --orbit-delay: -20s;
+}
+
+.home-spacecraft-hotspot--jwst {
+  --orbit-altitude-km: 1500000;
+  --orbit-radius: 310px;
+  --home-dot-color: #f59e0b;
+  --home-pulse-color: rgba(245, 158, 11, 0.28);
+  --home-glow-color: rgba(245, 158, 11, 0.82);
+  --orbit-delay: -40s;
+}
+
+@keyframes home-spacecraft-orbit {
+  0% {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg)
+      translateX(var(--orbit-radius))
+      rotate(0deg);
+  }
+
+  100% {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg)
+      translateX(var(--orbit-radius))
+      rotate(-360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-spacecraft-hotspot {
+    animation: none;
+  }
+
+  .home-spacecraft-hotspot--tiangong {
+    transform: translate(-50%, -50%) translateX(var(--orbit-radius));
+  }
+
+  .home-spacecraft-hotspot--iss {
+    transform:
+      translate(-50%, -50%)
+      rotate(120deg)
+      translateX(var(--orbit-radius))
+      rotate(-120deg);
+  }
+
+  .home-spacecraft-hotspot--jwst {
+    transform:
+      translate(-50%, -50%)
+      rotate(240deg)
+      translateX(var(--orbit-radius))
+      rotate(-240deg);
+  }
+
+  #model-loading-text {
+    animation: none;
+  }
+}

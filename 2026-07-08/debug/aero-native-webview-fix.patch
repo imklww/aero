@@ -1,0 +1,21 @@
+*** Begin Patch
+*** Update File: /Users/komac./AndroidStudioProjects/Aero/app/src/main/java/com/example/aero/viewer/ModelViewerScreen.kt
+@@
+-        settings.cacheMode = WebSettings.LOAD_DEFAULT
++        settings.cacheMode = WebSettings.LOAD_NO_CACHE
+@@
+         isFocusable = true
+         isFocusableInTouchMode = true
+         requestFocus()
++        clearCache(true)
+@@
+                 mapOf(
+                     "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+-                    "Cache-Control" to "no-cache",
+-
+-                    "Content-Type" to mimeType
++                    "Cache-Control" to "no-cache"
+                 ),
+                 inputStream
+             ).apply {
+*** End Patch

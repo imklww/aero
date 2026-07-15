@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+  Aero web UI v0.11
+  Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+  v0.11 adds legacy Android WebView layout fallbacks for digital boards that
+  show the Earth video but collapse the home hotspot layer.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Aero — Tiangong Explorer</title>
+
+  <link rel="stylesheet" href="./assets/css/aero.css?v=11" />
+
+  <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+  <script type="module" src="./assets/js/aero.js?v=11"></script>
+</head>
+
+<body>
+  <main
+    class="app"
+    data-screen="home"
+    data-panel="closed"
+    data-panel-available="false"
+    data-model="idle">
+    <video
+      id="earth-background-video"
+      class="earth-background-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true">
+      <source src="./videos/backgrounds/earth-orbit-loop.mp4" type="video/mp4" />
+    </video>
+
+    <div class="space-background-overlay" aria-hidden="true"></div>
+
+    <section id="home-screen" class="home-screen" aria-label="Aero home screen">
+      <button
+        id="home-tiangong-hotspot"
+        class="home-spacecraft-hotspot"
+        type="button"
+        data-pause-background-video
+        aria-label="Load Tiangong Space Station">
+        <span class="home-spacecraft-hotspot__pulse"></span>
+        <span class="home-spacecraft-hotspot__dot"></span>
+        <span class="home-spacecraft-hotspot__label">Tiangong Space Station</span>
+      </button>
+    </section>
+    <section class="viewer-section" aria-label="3D spacecraft viewer">
+      <!-- v0.7: Make the large GLB load explicit instead of leaving an Earth-only screen. -->
+      <div id="model-loading" class="model-loading" role="status" aria-live="polite">
+        <div class="model-loading__content">
+          <span class="model-loading__spinner" aria-hidden="true"></span>
+          <span id="model-loading-text">Preparing Tiangong…</span>
+        </div>
+      </div>
+
+      <model-viewer
+        id="viewer"
+        loading="eager"
+        interaction-prompt="none"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="4000"
+        rotation-per-second="0.5deg"
+        interpolation-decay="120"
+        exposure="1.2"
+        shadow-intensity="0"
+        environment-image="neutral">
+
+
+      </model-viewer>
+
+      <div class="viewer-toolbar" aria-label="Viewer controls">
+        <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
+        <button id="home-button" class="ui-button" type="button" data-pause-background-video>
+          Home
+        </button>
+        <button id="qa-button" class="ui-button ui-button--accent" type="button" data-pause-background-video>
+          Q&amp;A
+        </button>
+        <button id="reset-camera-button" class="ui-button" type="button" data-pause-background-video>
+          Reset View
+        </button>
+      </div>
+    </section>
+
+    <button
+      id="panel-toggle-button"
+      class="panel-toggle-button"
+      type="button"
+      aria-controls="info-panel"
+      aria-expanded="false"
+      aria-label="Expand information panel"
+      data-pause-background-video
+      hidden>
+      <span id="panel-toggle-icon" aria-hidden="true">‹</span>
+    </button>
+
+    <aside
+      id="info-panel"
+      class="info-panel"
+      aria-live="polite"
+      data-pause-background-video></aside>
+  </main>
+</body>
+</html>

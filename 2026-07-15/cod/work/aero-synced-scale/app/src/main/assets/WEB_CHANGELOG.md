@@ -1,0 +1,137 @@
+# Aero Web Viewer Change Log
+
+This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+
+## v0.19 — Synchronized bounded scaling and hover slowdown
+
+- Sized the Earth video from a centred 1280 × 720 reference plane.
+- Applied one shared cover scale to the video and orbit radii, bounded between 0.72× and 1.5×.
+- Slowed only the hovered hotspot to 50% playback speed without restarting its orbit when the Web Animations API is available.
+- Added a 120-second CSS duration fallback for older WebViews.
+
+## v0.18 — Fixed home orbit lanes
+
+- Replaced viewport-relative vmin orbit radii with fixed pixel distances.
+- Kept the common origin attached to the centred Earth while preventing window resizing from changing each hotspot's distance from that origin.
+- Preserved the latest 720 px reference layout as fixed 259 px, 295 px, and 310 px lanes.
+
+## v0.17 — Earth-centred altitude lanes and hover labels
+
+- Anchored every home orbit to the visual centre of the Earth background.
+- Added screen-compressed altitude lanes using July 2026 TLE snapshots for Tiangong (~396 km) and ISS (~420 km), plus JWST's nominal Sun–Earth L2 distance (~1.5 million km).
+- Removed labels from the default view and fade in only the hovered or keyboard-focused hotspot label.
+
+## v0.16 — Restored space background and loading emphasis
+
+- Restored a more visible deep-blue space gradient behind the Earth and all model views.
+- Kept the treatment CSS-only to avoid an additional image, texture upload, or network request.
+- Increased loading text from 14 px to a responsive 17–22 px range.
+- Added a soft loading-text blink and disabled it when reduced motion is requested.
+
+## v0.15 — Three-spacecraft catalog and strict model lifecycle
+
+- Added orbiting home selectors and model-only detail views for the ISS and James Webb Space Telescope.
+- Kept all three selectors synchronized 120 degrees apart so hover/focus cannot make their labels converge.
+- Generalized the Tiangong-only loader to read all spacecraft from `catalog.json` while preserving Tiangong hotspots and Q&A.
+- Left ISS and JWST model hotspots intentionally empty for a later content pass.
+- Made the debug window hidden by default and toggled its complete visibility with the `B` key.
+- Avoided hidden debug-window DOM rewrites and reduced repeated background-video logging.
+- Added an explicit model teardown on Home and before every model assignment.
+- Disabled model-viewer's internal model cache so an unloaded spacecraft is eligible for immediate disposal.
+- Kept unused alternate/source model files out of APK packaging without deleting them from the project.
+
+## v0.14 — Movable debug window
+
+- Moved the debug window's default position from the top-left to the bottom-left so it no longer covers viewer navigation.
+- Made the debug header draggable with mouse or touch input.
+- Constrained dragging to the visible viewport and re-clamped the window after viewport resizing.
+- Kept the Clear and Hide buttons clickable without starting a drag.
+
+## v0.13 — Circular home hotspot orbit
+
+- Changed the Tiangong home hotspot from an elliptical path to a true circular orbit around Earth.
+- Slowed each complete orbit to 60 seconds.
+- Counter-rotated the hotspot so its label remains upright throughout the orbit.
+- Kept hover/focus pausing and reduced-motion behavior.
+
+## v0.12 — Offline WebView 83 3D compatibility
+
+- Moved Android WebView detection ahead of the model-viewer loader so the detected version is available when selecting a bundle.
+- Replaced placeholder server URLs with local, offline viewer bundles.
+- Added the legacy model-viewer 1.12.1 UMD build for Chrome/WebView 83–109 while preserving the current module build for WebView 110 and newer.
+- Added a visible incompatibility panel when a viewer cannot register, instead of leaving Tiangong frozen at 0%.
+- Verified the full 83 MB model on an Android 11, WebView 83, 2-vCPU, 1.5 GB RAM software-GPU VM: 33.7-second load, approximately 159 MB PSS after load, no application crash.
+
+## v0.11 — Legacy board WebView layout fallback
+
+- Replaced critical `inset` shorthand positioning with explicit top/right/bottom/left edges.
+- Added explicit width/height to the app and home-screen layers.
+- Added toolbar position fallbacks before safe-area `max()` values.
+- Added a solid hotspot pulse fallback before `color-mix()`.
+- Explicitly enabled remote WebView inspection for debug APKs on older boards.
+- Targets boards where the video renders but an older WebView collapses the hotspot layer.
+
+## v0.10 — Centered home selector
+
+- Positioned the complete Tiangong dot-and-label selector at `50% / 50%`.
+- Removed the separate mobile offset so desktop, tablet, mobile, and ultra-wide layouts use the same center point.
+
+## v0.9 — Q&A back navigation and non-destructive Reset
+
+- Added Back to spacecraft details from the Q&A difficulty screen.
+- Added Back to difficulty selection from question and answer-result screens.
+- Restored the last selected part panel and camera when leaving Q&A.
+- Added a spacecraft overview fallback when Q&A was opened before selecting a part.
+- Changed Reset View to collapse the available panel without deleting its content or expand control.
+- Kept Home as the only action that fully clears panel/model state.
+
+## v0.8 — Wheel/trackpad zoom and Home navigation
+
+- Added bounded wheel zoom in the browser using model-viewer's real-time camera orbit.
+- Added an Android `ACTION_SCROLL` bridge for emulator trackpads and mouse wheels.
+- Kept wheel sensitivity and distance bounds in `tiangong-camera.json`.
+- Added a Home button to the spacecraft toolbar.
+- Home closes the panel, clears Q&A/part selection, removes hotspots, unloads the GLB, and resumes the Earth video.
+- Preserved information-panel scrolling by only zooming when the pointer is over `<model-viewer>`.
+
+## v0.7 — Central camera data, collapsible panel, and Q&A
+
+- Disabled model-viewer's animated interaction prompt with `interaction-prompt="none"` to remove the initial shaking/tip animation.
+- Moved the default camera, limits, and every part camera preset into `tiangong-camera.json`.
+- Added a collapsible/expandable details panel with a persistent arrow control.
+- Added swipe-right panel closing; small screens also accept swipe-down.
+- Added the first Q&A button and Easy, Medium, and Hard difficulty selection.
+- Added nine initial questions in `tiangong-questions.json`.
+- Linked every question to a valid part ID and camera preset.
+- Added camera focus when a question appears.
+- Kept answer handling intentionally simple: it only shows a result message.
+
+## v0.6 — Responsive loading and video pausing
+
+- Added viewport-safe home-selector positioning.
+- Added visible Tiangong GLB loading progress.
+- Added CSS/JavaScript cache-version query strings.
+- Paused the Earth background video while marked controls are hovered or keyboard-focused.
+- Kept the Earth video paused after Tiangong is selected.
+- Added no Kotlin changes.
+
+## v0.5 — Home-to-detail interaction
+
+- Used the looping Earth video as the home screen.
+- Kept the Tiangong GLB unloaded until the home hotspot is selected.
+- Kept the information panel closed until a spacecraft-part hotspot is selected.
+- Added model fade/zoom transition and sliding detail panel.
+
+## v0.4 — Data-driven museum viewer
+
+- Moved spacecraft-part content and hotspot configuration into JSON.
+- Added dot, label, and badge hotspot patterns with color and size variants.
+- Added image/video media support in the details panel.
+- Added camera focus and reset behavior.
+
+## Known issues
+
+- Pinch zoom in Android WebView is unreliable/not working.
+- Wheel/trackpad zoom is implemented in v0.8 and requires device/emulator verification.
+- The current Tiangong GLB is approximately 83 MB and should be optimized.
+- Back-facing hotspot hiding remains disabled until accurate surface normals are configured.

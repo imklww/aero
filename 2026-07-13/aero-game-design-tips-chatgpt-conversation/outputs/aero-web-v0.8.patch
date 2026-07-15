@@ -1,0 +1,365 @@
+--- a/app/src/main/assets/index.html
++++ b/app/src/main/assets/index.html
+@@ -1,9 +1,9 @@
+ <!DOCTYPE html>
+ <!--
+-  Aero web UI v0.7
++  Aero web UI v0.8
+   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+-  v0.7 centralizes camera presets, removes the model-viewer shake prompt,
+-  adds collapsible panels, and introduces the first part-linked Q&A flow.
++  v0.8 adds bounded wheel/trackpad zoom and a Home control that unloads
++  the active spacecraft before returning to the Earth-video selection screen.
+ -->
+ <html lang="en">
+ <head>
+@@ -14,10 +14,10 @@
+   />
+   <title>Aero — Tiangong Explorer</title>
+ 
+-  <link rel="stylesheet" href="./assets/css/aero.css?v=7" />
++  <link rel="stylesheet" href="./assets/css/aero.css?v=8" />
+ 
+   <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+-  <script type="module" src="./assets/js/aero.js?v=7"></script>
++  <script type="module" src="./assets/js/aero.js?v=8"></script>
+ </head>
+ 
+ <body>
+@@ -79,6 +79,10 @@
+       </model-viewer>
+ 
+       <div class="viewer-toolbar" aria-label="Viewer controls">
++        <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
++        <button id="home-button" class="ui-button" type="button" data-pause-background-video>
++          Home
++        </button>
+         <button id="qa-button" class="ui-button ui-button--accent" type="button" data-pause-background-video>
+           Q&amp;A
+         </button>
+--- a/app/src/main/assets/assets/css/aero.css
++++ b/app/src/main/assets/assets/css/aero.css
+@@ -143,12 +143,14 @@
+ 
+ .viewer-toolbar {
+   position: absolute;
+-  /* v0.7: Top-left avoids Android navigation/edge-to-edge overlap. */
++  /* v0.8: Home joins the safe-area toolbar without forcing an ultra-wide layout. */
+   top: max(18px, env(safe-area-inset-top));
+   left: max(18px, env(safe-area-inset-left));
+   z-index: 6;
+   display: flex;
++  flex-wrap: wrap;
+   gap: 10px;
++  max-width: calc(100% - 36px);
+   transition: opacity 240ms ease;
+ }
+ 
+--- a/app/src/main/assets/assets/js/aero.js
++++ b/app/src/main/assets/assets/js/aero.js
+@@ -1,5 +1,5 @@
+ /**
+- * Aero web viewer v0.7.
++ * Aero web viewer v0.8.
+  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
+  */
+ const DATA_URL = './data/spacecraft/tiangong.json';
+@@ -15,6 +15,7 @@
+ const infoPanel = document.getElementById('info-panel');
+ const panelToggleButton = document.getElementById('panel-toggle-button');
+ const panelToggleIcon = document.getElementById('panel-toggle-icon');
++const homeButton = document.getElementById('home-button');
+ const qaButton = document.getElementById('qa-button');
+ const resetCameraButton = document.getElementById('reset-camera-button');
+ const modelLoadingText = document.getElementById('model-loading-text');
+@@ -87,6 +88,83 @@
+ 
+ function resumeAutoRotate() {
+   viewer.setAttribute('auto-rotate', '');
++}
++
++function getDistanceLimit(cameraOrbitValue, fallback) {
++  const distanceToken = cameraOrbitValue?.trim().split(/\s+/).at(-1);
++  const parsed = Number.parseFloat(distanceToken);
++  return Number.isFinite(parsed) ? parsed : fallback;
++}
++
++// v0.8: One zoom function serves browser wheel events and Android generic motion.
++// Positive delta zooms out; negative delta zooms in. Bounds/sensitivity live in
++// tiangong-camera.json with the rest of the camera configuration.
++function zoomCameraByWheel(deltaY) {
++  if (
++    app.dataset.screen !== 'detail' ||
++    app.dataset.model !== 'loaded' ||
++    !Number.isFinite(deltaY)
++  ) {
++    return false;
++  }
++
++  const wheelZoom = cameraConfig?.wheel_zoom || {};
++  const minRadius = getDistanceLimit(
++    cameraConfig?.limits?.min_camera_orbit,
++    wheelZoom.min_radius || 0.5
++  );
++  const maxRadius = getDistanceLimit(
++    cameraConfig?.limits?.max_camera_orbit,
++    wheelZoom.max_radius || 10
++  );
++  const sensitivity = wheelZoom.sensitivity || 0.0018;
++  const maxDelta = wheelZoom.max_delta || 120;
++  const normalizedDelta = Math.max(-maxDelta, Math.min(maxDelta, deltaY));
++  const orbit = viewer.getCameraOrbit?.();
++
++  if (!orbit || !Number.isFinite(orbit.radius)) return false;
++
++  const nextRadius = Math.max(
++    minRadius,
++    Math.min(maxRadius, orbit.radius * Math.exp(normalizedDelta * sensitivity))
++  );
++
++  clearRotateResumeTimer();
++  pauseAutoRotate();
++  viewer.setAttribute(
++    'camera-orbit',
++    `${orbit.theta}rad ${orbit.phi}rad ${nextRadius}m`
++  );
++
++  return true;
++}
++
++function setupWheelZoom() {
++  viewer.addEventListener(
++    'wheel',
++    (event) => {
++      if (!zoomCameraByWheel(event.deltaY)) return;
++      event.preventDefault();
++      event.stopPropagation();
++    },
++    { passive: false }
++  );
++
++  // Kotlin calls this for Android emulator mouse wheels/two-finger trackpad scroll.
++  // Coordinates keep panel scrolling separate from viewer zooming.
++  window.aeroHandleNativeWheel = (deltaY, physicalX, physicalY) => {
++    const pixelRatio = window.devicePixelRatio || 1;
++    const scaledTarget = document.elementFromPoint(
++      physicalX / pixelRatio,
++      physicalY / pixelRatio
++    );
++    const target = scaledTarget?.closest?.('model-viewer')
++      ? scaledTarget
++      : document.elementFromPoint(physicalX, physicalY);
++
++    if (!target?.closest?.('model-viewer')) return false;
++    return zoomCameraByWheel(deltaY);
++  };
+ }
+ 
+ // v0.7: All camera values come from tiangong-camera.json.
+@@ -412,6 +490,26 @@
+   clearPanel();
+   setCamera(cameraConfig.default_camera);
+   resumeAutoRotate();
++}
++
++// v0.8: Home is a real teardown, not only a visual screen change. Removing src
++// lets model-viewer release the large GLB; selecting Tiangong loads it again.
++function returnToHome() {
++  clearRotateResumeTimer();
++  pauseAutoRotate();
++  clearActiveHotspots();
++  clearHotspots();
++  clearPanel();
++
++  currentQuestion = null;
++  spacecraftLoaded = false;
++  lastProgressPercent = -1;
++  app.dataset.screen = 'home';
++  app.dataset.model = 'idle';
++
++  viewer.removeAttribute('src');
++  if (modelLoadingText) modelLoadingText.textContent = 'Preparing Tiangong…';
++  resumeBackgroundVideoOnHome();
+ }
+ 
+ function openTiangongFromHome() {
+@@ -515,11 +613,13 @@
+   ]);
+ 
+   homeTiangongHotspot.addEventListener('click', openTiangongFromHome);
++  homeButton.addEventListener('click', returnToHome);
+   qaButton.addEventListener('click', openQuizDifficulty);
+   resetCameraButton.addEventListener('click', resetCamera);
+   setupPanelInteractions();
+   setupHotspotDevTools();
+   setupBackgroundVideoPauseControls();
++  setupWheelZoom();
+   resumeBackgroundVideoOnHome();
+ }
+ 
+--- a/app/src/main/assets/data/spacecraft/tiangong-camera.json
++++ b/app/src/main/assets/data/spacecraft/tiangong-camera.json
+@@ -1,6 +1,6 @@
+ {
+   "spacecraft_id": "tiangong",
+-  "version": 1,
++  "version": 2,
+   "default_camera": {
+     "camera_orbit": "0deg 70deg 7.5m",
+     "camera_target": "0m 0m 0m",
+@@ -12,6 +12,12 @@
+     "min_field_of_view": "15deg",
+     "max_field_of_view": "60deg"
+   },
++  "wheel_zoom": {
++    "sensitivity": 0.0018,
++    "max_delta": 120,
++    "min_radius": 0.5,
++    "max_radius": 10
++  },
+   "parts": {
+     "core_module": {
+       "camera_orbit": "0deg 70deg 4m",
+--- a/app/src/main/assets/WEB_CHANGELOG.md
++++ b/app/src/main/assets/WEB_CHANGELOG.md
+@@ -2,6 +2,15 @@
+ 
+ This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+ 
++## v0.8 — Wheel/trackpad zoom and Home navigation
++
++- Added bounded wheel zoom in the browser using model-viewer's real-time camera orbit.
++- Added an Android `ACTION_SCROLL` bridge for emulator trackpads and mouse wheels.
++- Kept wheel sensitivity and distance bounds in `tiangong-camera.json`.
++- Added a Home button to the spacecraft toolbar.
++- Home closes the panel, clears Q&A/part selection, removes hotspots, unloads the GLB, and resumes the Earth video.
++- Preserved information-panel scrolling by only zooming when the pointer is over `<model-viewer>`.
++
+ ## v0.7 — Central camera data, collapsible panel, and Q&A
+ 
+ - Disabled model-viewer's animated interaction prompt with `interaction-prompt="none"` to remove the initial shaking/tip animation.
+@@ -40,6 +49,6 @@
+ ## Known issues
+ 
+ - Pinch zoom in Android WebView is unreliable/not working.
+-- Emulator trackpad/wheel zoom is not working.
++- Wheel/trackpad zoom is implemented in v0.8 and requires device/emulator verification.
+ - The current Tiangong GLB is approximately 83 MB and should be optimized.
+ - Back-facing hotspot hiding remains disabled until accurate surface normals are configured.
+--- a/app/src/main/java/com/example/aero/viewer/ModelViewerScreen.kt
++++ b/app/src/main/java/com/example/aero/viewer/ModelViewerScreen.kt
+@@ -3,6 +3,9 @@
+ import android.annotation.SuppressLint
+ import android.content.Context
+ import android.util.Log
++import android.view.InputDevice
++import android.view.MotionEvent
++import android.view.View
+ import android.webkit.ConsoleMessage
+ import android.webkit.WebChromeClient
+ import android.webkit.WebResourceError
+@@ -20,9 +23,7 @@
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.viewinterop.AndroidView
+-import android.view.View
+ 
+-
+ private const val LOCAL_WEB_ORIGIN = "https://aero.local"
+ private const val LOCAL_WEB_ENTRY = "$LOCAL_WEB_ORIGIN/index.html"
+ private const val TAG = "TiangongWebView"
+@@ -30,9 +31,7 @@
+ @Composable
+ fun ModelViewerScreen() {
+     val context = LocalContext.current
+-    val webView = remember {
+-        createTiangongWebView(context)
+-    }
++    val webView = remember { createTiangongWebView(context) }
+ 
+     DisposableEffect(webView) {
+         onDispose {
+@@ -49,9 +48,39 @@
+     )
+ }
+ 
++/**
++ * v0.8: Android delivers emulator trackpad and mouse-wheel input as
++ * ACTION_SCROLL generic motion, which is not consistently exposed as a DOM
++ * wheel event by WebView. Forward it to the web viewer's shared zoom function.
++ */
++private class AeroWebView(context: Context) : WebView(context) {
++    override fun onGenericMotionEvent(event: MotionEvent): Boolean {
++        val isPointerScroll = event.actionMasked == MotionEvent.ACTION_SCROLL &&
++            (event.isFromSource(InputDevice.SOURCE_CLASS_POINTER) ||
++                event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE))
++
++        if (isPointerScroll) {
++            val verticalScroll = event.getAxisValue(MotionEvent.AXIS_VSCROLL)
++
++            if (verticalScroll != 0f) {
++                // Android VSCROLL is positive for wheel-up; DOM deltaY uses the reverse.
++                val deltaY = -verticalScroll * 60f
++                evaluateJavascript(
++                    "if(window.aeroHandleNativeWheel){" +
++                        "window.aeroHandleNativeWheel($deltaY,${event.x},${event.y});}",
++                    null
++                )
++            }
++        }
++
++        // Preserve normal WebView behavior, including scrolling inside the info panel.
++        return super.onGenericMotionEvent(event)
++    }
++}
++
+ @SuppressLint("SetJavaScriptEnabled")
+ private fun createTiangongWebView(context: Context): WebView {
+-    return WebView(context).apply {
++    return AeroWebView(context).apply {
+         setBackgroundColor(android.graphics.Color.rgb(11, 16, 32))
+ 
+         settings.javaScriptEnabled = true
+@@ -82,14 +111,12 @@
+         clearCache(true)
+ 
+         webChromeClient = object : WebChromeClient() {
+-
+             override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
+                 Log.d(
+                     TAG,
+                     "${consoleMessage.messageLevel()}: ${consoleMessage.message()} " +
+                         "(${consoleMessage.sourceId()}:${consoleMessage.lineNumber()})"
+                 )
+-
+                 return true
+             }
+         }
+@@ -129,9 +156,7 @@
+                 "OK",
+                 mapOf(
+                     "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+-                    "Cache-Control" to "no-cache",
+-
+-
++                    "Cache-Control" to "no-cache"
+                 ),
+                 inputStream
+             ).apply {
+@@ -150,7 +175,7 @@
+         Log.e(
+             TAG,
+             "WebView request failed: ${request.url} code=${error.errorCode} " +
+-            "description=${error.description}"
++                "description=${error.description}"
+         )
+     }
+ }
+@@ -171,6 +196,7 @@
+         else -> "application/octet-stream"
+     }
+ }
++
+ private fun String.encoding(): String? {
+     return when (substringAfterLast('.', missingDelimiterValue = "")) {
+         "css", "html", "js", "json", "svg" -> Charsets.UTF_8.name()

@@ -1,0 +1,170 @@
+--- a/app/src/main/assets/WEB_CHANGELOG.md
++++ b/app/src/main/assets/WEB_CHANGELOG.md
+@@ -2,6 +2,15 @@
+ 
+ This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+ 
++## v0.11 — Legacy board WebView layout fallback
++
++- Replaced critical `inset` shorthand positioning with explicit top/right/bottom/left edges.
++- Added explicit width/height to the app and home-screen layers.
++- Added toolbar position fallbacks before safe-area `max()` values.
++- Added a solid hotspot pulse fallback before `color-mix()`.
++- Explicitly enabled remote WebView inspection for debug APKs on older boards.
++- Targets boards where the video renders but an older WebView collapses the hotspot layer.
++
+ ## v0.10 — Centered home selector
+ 
+ - Positioned the complete Tiangong dot-and-label selector at `50% / 50%`.
+--- a/app/src/main/assets/assets/css/aero.css
++++ b/app/src/main/assets/assets/css/aero.css
+@@ -32,14 +32,23 @@ body {
+ 
+ .app {
+   position: fixed;
+-  inset: 0;
++  /* v0.11: Explicit edges work on older Android System WebView versions. */
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
++  width: 100%;
++  height: 100%;
+   overflow: hidden;
+   background: var(--app-bg);
+ }
+ 
+ .earth-background-video {
+   position: fixed;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
+   z-index: 0;
+   width: 100%;
+   height: 100%;
+@@ -51,7 +60,10 @@ body {
+ 
+ .space-background-overlay {
+   position: fixed;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
+   z-index: 1;
+   pointer-events: none;
+   background: radial-gradient(circle at 52% 44%, transparent 10%, rgba(2, 6, 23, 0.72));
+@@ -59,7 +71,12 @@ body {
+ 
+ .home-screen {
+   position: absolute;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
++  width: 100%;
++  height: 100%;
+   z-index: 3;
+   opacity: 1;
+   transition: opacity 500ms ease, transform 650ms ease;
+@@ -123,7 +140,10 @@ body {
+ 
+ .viewer-section {
+   position: absolute;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
+   z-index: 2;
+   opacity: 0;
+   pointer-events: none;
+@@ -144,6 +164,8 @@ model-viewer {
+ .viewer-toolbar {
+   position: absolute;
+   /* v0.8: Home joins the safe-area toolbar without forcing an ultra-wide layout. */
++  top: 18px;
++  left: 18px;
+   top: max(18px, env(safe-area-inset-top));
+   left: max(18px, env(safe-area-inset-left));
+   z-index: 6;
+@@ -173,7 +195,10 @@ model-viewer {
+ /* v0.7: Loading feedback for the large Tiangong GLB. */
+ .model-loading {
+   position: absolute;
+-  inset: 0;
++  top: 0;
++  right: 0;
++  bottom: 0;
++  left: 0;
+   z-index: 5;
+   display: grid;
+   place-items: center;
+@@ -419,8 +444,12 @@ model-viewer {
+ .hotspot::before {
+   content: "";
+   position: absolute;
+-  inset: -8px;
++  top: -8px;
++  right: -8px;
++  bottom: -8px;
++  left: -8px;
+   border-radius: inherit;
++  background: rgba(96, 165, 250, 0.28);
+   background: color-mix(in srgb, var(--hotspot-color) 28%, transparent);
+   animation: hotspot-pulse 1.8s ease-in-out infinite;
+ }
+--- a/app/src/main/assets/index.html
++++ b/app/src/main/assets/index.html
+@@ -1,9 +1,9 @@
+ <!DOCTYPE html>
+ <!--
+-  Aero web UI v0.10
++  Aero web UI v0.11
+   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+-  v0.10 centers the Tiangong selector on the Earth-video home screen at every
+-  viewport size.
++  v0.11 adds legacy Android WebView layout fallbacks for digital boards that
++  show the Earth video but collapse the home hotspot layer.
+ -->
+ <html lang="en">
+ <head>
+@@ -14,10 +14,10 @@
+   />
+   <title>Aero — Tiangong Explorer</title>
+ 
+-  <link rel="stylesheet" href="./assets/css/aero.css?v=10" />
++  <link rel="stylesheet" href="./assets/css/aero.css?v=11" />
+ 
+   <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+-  <script type="module" src="./assets/js/aero.js?v=10"></script>
++  <script type="module" src="./assets/js/aero.js?v=11"></script>
+ </head>
+ 
+ <body>
+--- a/app/src/main/java/com/example/aero/viewer/ModelViewerScreen.kt
++++ b/app/src/main/java/com/example/aero/viewer/ModelViewerScreen.kt
+@@ -2,6 +2,7 @@ package com.example.aero.viewer
+ 
+ import android.annotation.SuppressLint
+ import android.content.Context
++import android.content.pm.ApplicationInfo
+ import android.util.Log
+ import android.view.InputDevice
+ import android.view.MotionEvent
+@@ -80,6 +81,12 @@ private class AeroWebView(context: Context) : WebView(context) {
+ 
+ @SuppressLint("SetJavaScriptEnabled")
+ private fun createTiangongWebView(context: Context): WebView {
++    // v0.11: Make debug APKs inspectable on boards whose older WebView does not
++    // automatically enable chrome://inspect for debuggable applications.
++    if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
++        WebView.setWebContentsDebuggingEnabled(true)
++    }
++
+     return AeroWebView(context).apply {
+         setBackgroundColor(android.graphics.Color.rgb(11, 16, 32))
+ 

@@ -1,0 +1,68 @@
+--- a/app/src/main/assets/index.html
++++ b/app/src/main/assets/index.html
+@@ -1,9 +1,9 @@
+ <!DOCTYPE html>
+ <!--
+-  Aero web UI v0.9
++  Aero web UI v0.10
+   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+-  v0.9 adds contextual Q&A back navigation and makes Reset collapse—rather
+-  than delete—the currently available information panel.
++  v0.10 centers the Tiangong selector on the Earth-video home screen at every
++  viewport size.
+ -->
+ <html lang="en">
+ <head>
+@@ -14,10 +14,10 @@
+   />
+   <title>Aero — Tiangong Explorer</title>
+ 
+-  <link rel="stylesheet" href="./assets/css/aero.css?v=9" />
++  <link rel="stylesheet" href="./assets/css/aero.css?v=10" />
+ 
+   <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+-  <script type="module" src="./assets/js/aero.js?v=9"></script>
++  <script type="module" src="./assets/js/aero.js?v=10"></script>
+ </head>
+ 
+ <body>
+--- a/app/src/main/assets/assets/css/aero.css
++++ b/app/src/main/assets/assets/css/aero.css
+@@ -68,9 +68,9 @@
+ 
+ .home-spacecraft-hotspot {
+   position: absolute;
+-  /* v0.7: Keep the selector visible at normal, mobile, and ultra-wide ratios. */
+-  left: clamp(120px, 58vw, calc(100% - 240px));
+-  top: clamp(84px, 42vh, calc(100% - 84px));
++  /* v0.10: Center the entire dot-and-label selector in every aspect ratio. */
++  left: 50%;
++  top: 50%;
+   display: inline-flex;
+   align-items: center;
+   gap: 10px;
+@@ -476,10 +476,6 @@
+ 
+ @media (max-width: 899px) {
+   :root { --panel-padding: 20px; }
+-  .home-spacecraft-hotspot {
+-    left: clamp(112px, 54vw, calc(100% - 112px));
+-    top: clamp(84px, 48vh, calc(100% - 84px));
+-  }
+   .info-panel {
+     top: auto;
+     left: 0;
+--- a/app/src/main/assets/WEB_CHANGELOG.md
++++ b/app/src/main/assets/WEB_CHANGELOG.md
+@@ -2,6 +2,11 @@
+ 
+ This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+ 
++## v0.10 — Centered home selector
++
++- Positioned the complete Tiangong dot-and-label selector at `50% / 50%`.
++- Removed the separate mobile offset so desktop, tablet, mobile, and ultra-wide layouts use the same center point.
++
+ ## v0.9 — Q&A back navigation and non-destructive Reset
+ 
+ - Added Back to spacecraft details from the Q&A difficulty screen.

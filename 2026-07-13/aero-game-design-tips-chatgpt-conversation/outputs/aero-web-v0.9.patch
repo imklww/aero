@@ -1,0 +1,250 @@
+--- a/app/src/main/assets/index.html
++++ b/app/src/main/assets/index.html
+@@ -1,9 +1,9 @@
+ <!DOCTYPE html>
+ <!--
+-  Aero web UI v0.8
++  Aero web UI v0.9
+   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+-  v0.8 adds bounded wheel/trackpad zoom and a Home control that unloads
+-  the active spacecraft before returning to the Earth-video selection screen.
++  v0.9 adds contextual Q&A back navigation and makes Reset collapse—rather
++  than delete—the currently available information panel.
+ -->
+ <html lang="en">
+ <head>
+@@ -14,10 +14,10 @@
+   />
+   <title>Aero — Tiangong Explorer</title>
+ 
+-  <link rel="stylesheet" href="./assets/css/aero.css?v=8" />
++  <link rel="stylesheet" href="./assets/css/aero.css?v=9" />
+ 
+   <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+-  <script type="module" src="./assets/js/aero.js?v=8"></script>
++  <script type="module" src="./assets/js/aero.js?v=9"></script>
+ </head>
+ 
+ <body>
+@@ -69,7 +69,7 @@
+         camera-controls
+         auto-rotate
+         auto-rotate-delay="4000"
+-        rotation-per-second="5deg"
++        rotation-per-second="0.5deg"
+         interpolation-decay="120"
+         exposure="1.2"
+         shadow-intensity="0"
+--- a/app/src/main/assets/assets/css/aero.css
++++ b/app/src/main/assets/assets/css/aero.css
+@@ -295,7 +295,26 @@
+ .panel-image.contain,
+ .panel-video.contain { object-fit: contain; }
+ 
+-/* v0.7: First data-driven Q&A presentation. */
++/* v0.9: Contextual Back controls preserve the Q&A/details navigation path. */
++.qa-back-button {
++  display: inline-flex;
++  align-items: center;
++  gap: 7px;
++  margin: 0 0 18px;
++  border: 0;
++  padding: 7px 0;
++  color: #bfdbfe;
++  background: transparent;
++  font: inherit;
++  font-size: 14px;
++  font-weight: 800;
++  cursor: pointer;
++}
++
++.qa-back-button:hover {
++  color: #fff;
++}
++
+ .qa-difficulty-grid,
+ .qa-option-list {
+   display: grid;
+@@ -304,8 +323,7 @@
+ }
+ 
+ .qa-difficulty-button,
+-.qa-option-button,
+-.qa-secondary-button {
++.qa-option-button {
+   width: 100%;
+   border: 1px solid rgba(147, 197, 253, 0.34);
+   border-radius: 14px;
+@@ -319,8 +337,7 @@
+ }
+ 
+ .qa-difficulty-button:hover,
+-.qa-option-button:hover,
+-.qa-secondary-button:hover {
++.qa-option-button:hover {
+   border-color: rgba(147, 197, 253, 0.78);
+   background: rgba(51, 65, 85, 0.96);
+ }
+--- a/app/src/main/assets/assets/js/aero.js
++++ b/app/src/main/assets/assets/js/aero.js
+@@ -1,5 +1,5 @@
+ /**
+- * Aero web viewer v0.8.
++ * Aero web viewer v0.9.
+  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
+  */
+ const DATA_URL = './data/spacecraft/tiangong.json';
+@@ -24,6 +24,7 @@
+ let cameraConfig = null;
+ let questionBank = null;
+ let currentQuestion = null;
++let lastSelectedPartId = null;
+ let spacecraftLoaded = false;
+ let rotateResumeTimer = null;
+ let lastProgressPercent = -1;
+@@ -333,6 +334,7 @@
+   }
+ 
+   currentQuestion = null;
++  lastSelectedPartId = partId;
+   setActiveHotspot(partId);
+   focusCameraOnPart(partId);
+ 
+@@ -357,6 +359,31 @@
+   `);
+ }
+ 
++// v0.9: Q&A can return to the last real part panel. If Q&A was opened before
++// a part was selected, provide a small spacecraft overview instead of a blank panel.
++function returnFromQuizToSpacecraftDetails() {
++  currentQuestion = null;
++
++  if (lastSelectedPartId && spacecraft?.parts?.[lastSelectedPartId]) {
++    showPartInfo(lastSelectedPartId);
++    return;
++  }
++
++  clearActiveHotspots();
++  setCamera(cameraConfig?.default_camera);
++  showPanel(`
++    <article class="panel-content">
++      <header class="panel-header">
++        <p class="panel-kicker">Spacecraft</p>
++        <h2>${spacecraft.title}</h2>
++      </header>
++      <section class="panel-section">
++        <p>Select a hotspot on the model to inspect a module or visiting spacecraft.</p>
++      </section>
++    </article>
++  `);
++}
++
+ // v0.7: Q&A begins with difficulty choice, then focuses the linked part camera.
+ function openQuizDifficulty() {
+   currentQuestion = null;
+@@ -364,6 +391,9 @@
+ 
+   showPanel(`
+     <section class="qa-screen">
++      <button class="qa-back-button" type="button" data-qa-back="details">
++        <span aria-hidden="true">←</span> Spacecraft details
++      </button>
+       <p class="panel-kicker">Tiangong Q&amp;A</p>
+       <h2>Choose difficulty</h2>
+       <p>Select a level. Each question will focus the related spacecraft part.</p>
+@@ -405,13 +435,13 @@
+ 
+   showPanel(`
+     <section class="qa-screen">
++      <button class="qa-back-button" type="button" data-qa-back="difficulty">
++        <span aria-hidden="true">←</span> Difficulty selection
++      </button>
+       <p class="panel-kicker">${difficulty} question</p>
+       <p class="qa-part-label">Camera focus: ${part.title}</p>
+       <h2>${currentQuestion.question}</h2>
+       <div class="qa-option-list">${options}</div>
+-      <button class="qa-secondary-button" type="button" data-quiz-menu>
+-        Change difficulty
+-      </button>
+     </section>
+   `);
+ }
+@@ -427,11 +457,11 @@
+   // Requested first version: show only a result message, without scores or progression.
+   showPanel(`
+     <section class="qa-screen qa-result-screen">
++      <button class="qa-back-button" type="button" data-qa-back="difficulty">
++        <span aria-hidden="true">←</span> Difficulty selection
++      </button>
+       <p class="panel-kicker">Answer result</p>
+       <div class="qa-result-message">${message}</div>
+-      <button class="qa-secondary-button" type="button" data-quiz-menu>
+-        Choose another difficulty
+-      </button>
+     </section>
+   `);
+ }
+@@ -442,6 +472,16 @@
+   });
+ 
+   infoPanel.addEventListener('click', (event) => {
++    const backButton = event.target.closest('[data-qa-back]');
++    if (backButton) {
++      if (backButton.dataset.qaBack === 'details') {
++        returnFromQuizToSpacecraftDetails();
++      } else {
++        openQuizDifficulty();
++      }
++      return;
++    }
++
+     const difficultyButton = event.target.closest('[data-difficulty]');
+     if (difficultyButton) {
+       startQuizQuestion(difficultyButton.dataset.difficulty);
+@@ -454,9 +494,6 @@
+       return;
+     }
+ 
+-    if (event.target.closest('[data-quiz-menu]')) {
+-      openQuizDifficulty();
+-    }
+   });
+ 
+   infoPanel.addEventListener('pointerdown', (event) => {
+@@ -487,7 +524,9 @@
+ 
+   clearRotateResumeTimer();
+   clearActiveHotspots();
+-  clearPanel();
++  // v0.9: Reset changes the camera and collapses any existing panel. Its
++  // content and expand arrow remain available so visitors can reopen it.
++  setPanelOpen(false);
+   setCamera(cameraConfig.default_camera);
+   resumeAutoRotate();
+ }
+@@ -502,6 +541,7 @@
+   clearPanel();
+ 
+   currentQuestion = null;
++  lastSelectedPartId = null;
+   spacecraftLoaded = false;
+   lastProgressPercent = -1;
+   app.dataset.screen = 'home';
+--- a/app/src/main/assets/WEB_CHANGELOG.md
++++ b/app/src/main/assets/WEB_CHANGELOG.md
+@@ -2,6 +2,15 @@
+ 
+ This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+ 
++## v0.9 — Q&A back navigation and non-destructive Reset
++
++- Added Back to spacecraft details from the Q&A difficulty screen.
++- Added Back to difficulty selection from question and answer-result screens.
++- Restored the last selected part panel and camera when leaving Q&A.
++- Added a spacecraft overview fallback when Q&A was opened before selecting a part.
++- Changed Reset View to collapse the available panel without deleting its content or expand control.
++- Kept Home as the only action that fully clears panel/model state.
++
+ ## v0.8 — Wheel/trackpad zoom and Home navigation
+ 
+ - Added bounded wheel zoom in the browser using model-viewer's real-time camera orbit.

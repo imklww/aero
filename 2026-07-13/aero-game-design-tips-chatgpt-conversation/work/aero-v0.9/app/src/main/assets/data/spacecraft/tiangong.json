@@ -1,0 +1,110 @@
+{
+  "id": "tiangong",
+  "title": "Tiangong Space Station",
+  "model": {
+    "src": "./models/tiangong-1.glb"
+  },
+  "parts": {
+    "core_module": {
+      "title": "Tianhe Core Module",
+      "title_cn": "天和核心舱",
+      "short": "The central control and living module of Tiangong.",
+      "description": "Tianhe is the core module of the Chinese Space Station. It provides the main control systems, crew living space, power management, communication, navigation, and docking interfaces for other spacecraft and modules.",
+      "history": "Tianhe forms the foundation of Tiangong. Other modules and visiting spacecraft connect to it to complete the station configuration.",
+      "hotspot": {
+        "label": "Tian He Core Module",
+        "position": "0m 0.2m -0.75m",
+        "normal": "0m 1m 0m",
+        "type": "dot",
+        "variant": "primary",
+        "size": "lg"
+      },
+      "media": {
+        "images": [
+          {
+            "src": "./images/tianhe-module-interior.jpeg",
+            "title": "Tianhe Core Module Interior",
+            "fit": "cover"
+          }
+        ],
+        "videos": []
+      }
+    },
+    "wentian_lab_module": {
+      "title": "Wentian Lab Module",
+      "title_cn": "问天实验舱",
+      "short": "A laboratory module for scientific experiments and station support.",
+      "description": "Wentian is one of Tiangong's laboratory modules. It supports space science experiments, provides additional working space, and also includes backup systems that improve the station's reliability.",
+      "history": "Wentian expanded Tiangong from a single core module into a larger modular space station, increasing its research and operational capacity.",
+      "hotspot": {
+        "label": "Wen Tian Lab",
+        "position": "-2m 0m 0m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "lab",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "mengtian_lab_module": {
+      "title": "Mengtian Lab Module",
+      "title_cn": "梦天实验舱",
+      "short": "A laboratory module focused on scientific research and experiment payloads.",
+      "description": "Mengtian provides additional experiment facilities for research in microgravity, materials science, fluid physics, space technology, and other scientific fields.",
+      "history": "Mengtian completed the main T-shaped configuration of the Chinese Space Station together with Tianhe and Wentian.",
+      "hotspot": {
+        "label": "Meng Tian Lab",
+        "position": "2m 0m 0m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "lab",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "tianzhou_cargo_spacecraft": {
+      "title": "Tianzhou Cargo Spacecraft",
+      "title_cn": "天舟货运飞船",
+      "short": "A cargo spacecraft used to resupply the space station.",
+      "description": "Tianzhou delivers supplies, equipment, propellant, experiment materials, food, water, and other cargo to Tiangong. It supports long-duration station operation by regularly replenishing resources.",
+      "history": "Tianzhou cargo missions are essential for maintaining Tiangong's continuous operation and supporting crewed missions.",
+      "hotspot": {
+        "label": "Tian Zhou Spacecraft",
+        "position": "0m 0m -3m",
+        "normal": "0m 1m 0m",
+        "type": "dot",
+        "variant": "cargo",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "shenzhou_crewed_spacecraft": {
+      "title": "Shenzhou Crewed Spacecraft",
+      "title_cn": "神舟载人飞船",
+      "short": "A crewed spacecraft for transporting astronauts.",
+      "description": "Shenzhou carries astronauts to and from Tiangong. It includes systems for crew transport, orbital flight, docking, re-entry, and landing.",
+      "history": "Shenzhou spacecraft are central to China's human spaceflight program and provide the crew transportation link between Earth and Tiangong.",
+      "hotspot": {
+        "label": "Shen Zhou Spacecraft",
+        "position": "0m 0m 2m",
+        "normal": "0m 1m 0m",
+        "type": "dot",
+        "variant": "crew",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    }
+  }
+}

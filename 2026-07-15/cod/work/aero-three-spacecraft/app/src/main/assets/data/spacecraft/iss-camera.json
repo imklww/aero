@@ -1,0 +1,20 @@
+{
+  "spacecraft_id": "iss",
+  "version": 1,
+  "default_camera": {
+    "camera_orbit": "0deg 75deg auto",
+    "camera_target": "auto auto auto",
+    "field_of_view": "45deg"
+  },
+  "limits": {
+    "min_field_of_view": "18deg",
+    "max_field_of_view": "60deg"
+  },
+  "wheel_zoom": {
+    "sensitivity": 0.0018,
+    "max_delta": 120,
+    "min_radius": 0.5,
+    "max_radius": 100
+  },
+  "parts": {}
+}

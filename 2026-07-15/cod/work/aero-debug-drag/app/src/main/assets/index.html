@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!--
+  Aero web UI v0.11
+  Conversation-driven changes are recorded in WEB_CHANGELOG.md.
+  v0.11 adds legacy Android WebView layout fallbacks for digital boards that
+  show the Earth video but collapse the home hotspot layer.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>Aero — Tiangong Explorer</title>
+
+  <link rel="stylesheet" href="./assets/css/aero.css?v=14" />
+
+  <script>
+    (function () {
+      var match = navigator.userAgent.match(/(?:Chrome|CriOS)\/(\d+)/);
+      var chromeMajor = match ? Number(match[1]) : 0;
+      var script = document.createElement('script');
+
+      window.AERO_ENV = {
+        chromeMajor: chromeMajor,
+        userAgent: navigator.userAgent
+      };
+      console.log('AERO_CHROME_MAJOR', chromeMajor);
+
+      if (chromeMajor >= 110) {
+        script.type = 'module';
+        script.src = './assets/vendor/model-viewer.bundle.js';
+        window.AERO_MODEL_VIEWER_BUILD = 'current';
+        console.log('MODEL_VIEWER_BUILD current');
+      } else if (chromeMajor >= 83) {
+        script.src = './assets/vendor/model-viewer-legacy-1.12.1.min.js';
+        window.AERO_MODEL_VIEWER_BUILD = 'legacy-1.12.1';
+        console.log('MODEL_VIEWER_BUILD legacy-1.12.1');
+      } else {
+        window.AERO_DISABLE_3D = true;
+        console.warn('MODEL_VIEWER_DISABLED old WebView');
+        return;
+      }
+
+      script.onerror = function () {
+        window.AERO_DISABLE_3D = true;
+        console.error('MODEL_VIEWER_SCRIPT_LOAD_FAILED', script.src);
+      };
+
+      document.head.appendChild(script);
+    })();
+  </script>
+
+  <script type="module" src="./assets/js/aero.js?v=11"></script>
+</head>
+
+<body>
+<div id="debug-window">
+  <div id="debug-header">
+    <strong>Aero Debug</strong>
+    <div>
+      <button id="debug-clear" type="button">Clear</button>
+      <button id="debug-collapse" type="button">Hide</button>
+    </div>
+  </div>
+  <pre id="debug-output"></pre>
+</div>
+
+<script>
+  (function () {
+    var output = document.getElementById('debug-output');
+    var debugWindow = document.getElementById('debug-window');
+    var debugHeader = document.getElementById('debug-header');
+    var clearButton = document.getElementById('debug-clear');
+    var collapseButton = document.getElementById('debug-collapse');
+    var maxLines = 300;
+    var lines = [];
+    var dragState = null;
+
+    function clampDebugWindow(left, top) {
+      var maxLeft = Math.max(0, window.innerWidth - debugWindow.offsetWidth);
+      var maxTop = Math.max(0, window.innerHeight - debugWindow.offsetHeight);
+
+      return {
+        left: Math.max(0, Math.min(maxLeft, left)),
+        top: Math.max(0, Math.min(maxTop, top))
+      };
+    }
+
+    function setDebugWindowPosition(left, top) {
+      var position = clampDebugWindow(left, top);
+      debugWindow.style.left = position.left + 'px';
+      debugWindow.style.top = position.top + 'px';
+      debugWindow.style.bottom = 'auto';
+    }
+
+    function startDebugDrag(clientX, clientY) {
+      var bounds = debugWindow.getBoundingClientRect();
+      dragState = {
+        startX: clientX,
+        startY: clientY,
+        left: bounds.left,
+        top: bounds.top
+      };
+      debugWindow.classList.add('debug-dragging');
+    }
+
+    function moveDebugDrag(clientX, clientY) {
+      if (!dragState) return;
+
+      setDebugWindowPosition(
+        dragState.left + clientX - dragState.startX,
+        dragState.top + clientY - dragState.startY
+      );
+    }
+
+    function stopDebugDrag() {
+      dragState = null;
+      debugWindow.classList.remove('debug-dragging');
+    }
+
+    debugHeader.addEventListener('mousedown', function (event) {
+      if (event.button !== 0 || event.target.closest('button')) return;
+      startDebugDrag(event.clientX, event.clientY);
+      event.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function (event) {
+      if (!dragState) return;
+      moveDebugDrag(event.clientX, event.clientY);
+      event.preventDefault();
+    });
+
+    document.addEventListener('mouseup', stopDebugDrag);
+
+    debugHeader.addEventListener('touchstart', function (event) {
+      if (event.target.closest('button') || event.touches.length !== 1) return;
+      var touch = event.touches[0];
+      startDebugDrag(touch.clientX, touch.clientY);
+      event.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('touchmove', function (event) {
+      if (!dragState || event.touches.length !== 1) return;
+      var touch = event.touches[0];
+      moveDebugDrag(touch.clientX, touch.clientY);
+      event.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('touchend', stopDebugDrag);
+    document.addEventListener('touchcancel', stopDebugDrag);
+
+    window.addEventListener('resize', function () {
+      var bounds = debugWindow.getBoundingClientRect();
+      setDebugWindowPosition(bounds.left, bounds.top);
+    });
+
+    function formatValue(value) {
+      if (value instanceof Error) {
+        return value.name + ': ' + value.message;
+      }
+
+      if (typeof value === 'object') {
+        try {
+          return JSON.stringify(value);
+        } catch (error) {
+          return String(value);
+        }
+      }
+
+      return String(value);
+    }
+
+    function writeDebug(level, args) {
+      var time = new Date().toLocaleTimeString();
+      var message = Array.prototype.slice.call(args).map(formatValue).join(' ');
+      var line = '[' + time + '] ' + level + ': ' + message;
+
+      lines.push(line);
+
+      if (lines.length > maxLines) {
+        lines.shift();
+      }
+
+      output.textContent = lines.join('\n');
+      output.scrollTop = output.scrollHeight;
+    }
+
+    window.debugLog = function () {
+      writeDebug('DEBUG', arguments);
+    };
+
+    var originalLog = console.log.bind(console);
+    var originalWarn = console.warn.bind(console);
+    var originalError = console.error.bind(console);
+
+    console.log = function () {
+      originalLog.apply(console, arguments);
+      writeDebug('LOG', arguments);
+    };
+
+    console.warn = function () {
+      originalWarn.apply(console, arguments);
+      writeDebug('WARN', arguments);
+    };
+
+    console.error = function () {
+      originalError.apply(console, arguments);
+      writeDebug('ERROR', arguments);
+    };
+
+    window.addEventListener('error', function (event) {
+      writeDebug('WINDOW_ERROR', [
+        event.message,
+        event.filename,
+        'line=' + event.lineno,
+        'column=' + event.colno
+      ]);
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      writeDebug('UNHANDLED_REJECTION', [event.reason]);
+    });
+
+    clearButton.addEventListener('click', function () {
+      lines = [];
+      output.textContent = '';
+    });
+
+    collapseButton.addEventListener('click', function () {
+      document.body.classList.toggle('debug-collapsed');
+      collapseButton.textContent = document.body.classList.contains('debug-collapsed')
+        ? 'Show'
+        : 'Hide';
+    });
+
+    console.log('DEBUG_WINDOW_READY');
+    console.log('JS_RUNNING', true);
+    console.log('USER_AGENT', navigator.userAgent);
+    console.log('FETCH_SUPPORT', 'fetch' in window);
+    console.log('PROMISE_SUPPORT', 'Promise' in window);
+    console.log('CUSTOM_ELEMENTS_SUPPORT', 'customElements' in window);
+    console.log('TOUCH_POINTS', navigator.maxTouchPoints || 0);
+
+    var canvas = document.createElement('canvas');
+    var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+    console.log('WEBGL_CONTEXT_OK', !!gl);
+
+    if (gl) {
+      console.log('WEBGL_VENDOR', gl.getParameter(gl.VENDOR));
+      console.log('WEBGL_RENDERER', gl.getParameter(gl.RENDERER));
+    }
+  })();
+</script>
+
+<script type="module">
+  console.log('MODULE_SCRIPT_OK', true);
+</script>
+
+<script nomodule>
+  console.error('MODULE_SCRIPT_OK', false);
+</script>
+  <main
+    class="app"
+    data-screen="home"
+    data-panel="closed"
+    data-panel-available="false"
+    data-model="idle">
+    <video
+      id="earth-background-video"
+      class="earth-background-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-hidden="true">
+      <source src="./videos/backgrounds/earth-orbit-loop.mp4" type="video/mp4" />
+    </video>
+
+    <div class="space-background-overlay" aria-hidden="true"></div>
+
+    <section id="home-screen" class="home-screen" aria-label="Aero home screen">
+      <button
+        id="home-tiangong-hotspot"
+        class="home-spacecraft-hotspot"
+        type="button"
+        data-pause-background-video
+        aria-label="Load Tiangong Space Station">
+        <span class="home-spacecraft-hotspot__pulse"></span>
+        <span class="home-spacecraft-hotspot__dot"></span>
+        <span class="home-spacecraft-hotspot__label">Tiangong Space Station</span>
+      </button>
+    </section>
+    <section class="viewer-section" aria-label="3D spacecraft viewer">
+      <!-- v0.7: Make the large GLB load explicit instead of leaving an Earth-only screen. -->
+      <div id="model-loading" class="model-loading" role="status" aria-live="polite">
+        <div class="model-loading__content">
+          <span class="model-loading__spinner" aria-hidden="true"></span>
+          <span id="model-loading-text">Preparing Tiangong…</span>
+        </div>
+      </div>
+
+      <model-viewer
+        id="viewer"
+        loading="eager"
+        interaction-prompt="none"
+        camera-controls
+        auto-rotate
+        auto-rotate-delay="4000"
+        rotation-per-second="0.5deg"
+        interpolation-decay="120"
+        exposure="1"
+        shadow-intensity="0"
+        environment-image="neutral">
+
+
+      </model-viewer>
+
+      <div class="viewer-toolbar" aria-label="Viewer controls">
+        <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
+        <button id="home-button" class="ui-button" type="button" data-pause-background-video>
+          Home
+        </button>
+        <button id="qa-button" class="ui-button ui-button--accent" type="button" data-pause-background-video>
+          Q&amp;A
+        </button>
+        <button id="reset-camera-button" class="ui-button" type="button" data-pause-background-video>
+          Reset View
+        </button>
+      </div>
+    </section>
+
+    <button
+      id="panel-toggle-button"
+      class="panel-toggle-button"
+      type="button"
+      aria-controls="info-panel"
+      aria-expanded="false"
+      aria-label="Expand information panel"
+      data-pause-background-video
+      hidden>
+      <span id="panel-toggle-icon" aria-hidden="true">‹</span>
+    </button>
+
+    <aside
+      id="info-panel"
+      class="info-panel"
+      aria-live="polite"
+      data-pause-background-video></aside>
+  </main>
+</body>
+</html>

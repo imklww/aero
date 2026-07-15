@@ -1,0 +1,31 @@
+{
+  "title": "Aero Explorer",
+  "subtitle": "Explore spacecraft in orbit",
+  "spacecraft": [
+    {
+      "id": "tiangong",
+      "title": "Tiangong Space Station",
+      "subtitle": "Chinese modular space station",
+      "data": "./data/spacecraft/tiangong.json",
+      "camera": "./data/spacecraft/tiangong-camera.json",
+      "questions": "./data/spacecraft/tiangong-questions.json",
+      "status": "Available"
+    },
+    {
+      "id": "iss",
+      "title": "International Space Station",
+      "subtitle": "International orbital research laboratory",
+      "data": "./data/spacecraft/iss.json",
+      "camera": "./data/spacecraft/iss-camera.json",
+      "status": "Available"
+    },
+    {
+      "id": "jwst",
+      "title": "James Webb Space Telescope",
+      "subtitle": "Infrared space observatory",
+      "data": "./data/spacecraft/jwst.json",
+      "camera": "./data/spacecraft/jwst-camera.json",
+      "status": "Available"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "spacecraft_id": "tiangong",
+  "version": 1,
+  "difficulties": {
+    "easy": [
+      {
+        "id": "easy-core-1",
+        "part_id": "core_module",
+        "question": "Which module is Tiangong's main control and crew-living section?",
+        "options": ["Tianhe Core Module", "Tianzhou Cargo Spacecraft", "Mengtian Lab Module"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianhe is the station's central control and living module.",
+        "incorrect_message": "Not quite — the correct answer is the Tianhe Core Module."
+      },
+      {
+        "id": "easy-cargo-1",
+        "part_id": "tianzhou_cargo_spacecraft",
+        "question": "Which spacecraft delivers food, water, equipment, and propellant to Tiangong?",
+        "options": ["Shenzhou", "Tianzhou", "Wentian"],
+        "correct_option": 1,
+        "correct_message": "Correct — Tianzhou performs cargo and resupply missions.",
+        "incorrect_message": "Not quite — Tianzhou is Tiangong's cargo and resupply spacecraft."
+      },
+      {
+        "id": "easy-crew-1",
+        "part_id": "shenzhou_crewed_spacecraft",
+        "question": "Which spacecraft carries astronauts to and from Tiangong?",
+        "options": ["Mengtian", "Tianzhou", "Shenzhou"],
+        "correct_option": 2,
+        "correct_message": "Correct — Shenzhou transports astronauts.",
+        "incorrect_message": "Not quite — Shenzhou is the crew transportation spacecraft."
+      }
+    ],
+    "medium": [
+      {
+        "id": "medium-wentian-1",
+        "part_id": "wentian_lab_module",
+        "question": "Which laboratory module also adds backup systems that improve station reliability?",
+        "options": ["Wentian", "Tianzhou", "Shenzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Wentian combines laboratory space with backup station systems.",
+        "incorrect_message": "Not quite — Wentian provides laboratory space and important backup systems."
+      },
+      {
+        "id": "medium-mengtian-1",
+        "part_id": "mengtian_lab_module",
+        "question": "Which module helped complete Tiangong's main T-shaped configuration?",
+        "options": ["Tianhe", "Mengtian", "Tianzhou"],
+        "correct_option": 1,
+        "correct_message": "Correct — Mengtian completed the main T-shaped station configuration.",
+        "incorrect_message": "Not quite — Mengtian completed the main T-shaped configuration."
+      },
+      {
+        "id": "medium-core-1",
+        "part_id": "core_module",
+        "question": "Where are Tiangong's main control, navigation, and docking interfaces centered?",
+        "options": ["Tianhe Core Module", "Shenzhou spacecraft", "Mengtian Lab Module"],
+        "correct_option": 0,
+        "correct_message": "Correct — these central systems are based in Tianhe.",
+        "incorrect_message": "Not quite — Tianhe contains Tiangong's central control and interface systems."
+      }
+    ],
+    "hard": [
+      {
+        "id": "hard-cargo-1",
+        "part_id": "tianzhou_cargo_spacecraft",
+        "question": "A mission must deliver experiment samples and replenish station propellant. Which vehicle is required?",
+        "options": ["Tianzhou", "Shenzhou", "Wentian"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianzhou carries cargo and can replenish propellant.",
+        "incorrect_message": "Not quite — this mission requires the Tianzhou cargo spacecraft."
+      },
+      {
+        "id": "hard-mengtian-1",
+        "part_id": "mengtian_lab_module",
+        "question": "Which module is most closely associated with microgravity, materials, and fluid-physics experiment facilities?",
+        "options": ["Shenzhou", "Mengtian", "Tianzhou"],
+        "correct_option": 1,
+        "correct_message": "Correct — Mengtian supports these advanced experiment areas.",
+        "incorrect_message": "Not quite — Mengtian supports these experiment facilities."
+      },
+      {
+        "id": "hard-wentian-1",
+        "part_id": "wentian_lab_module",
+        "question": "If redundancy of essential station systems is the priority, which laboratory module should the camera inspect?",
+        "options": ["Wentian", "Mengtian", "Shenzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Wentian includes backup systems that improve reliability.",
+        "incorrect_message": "Not quite — Wentian is the module associated with those backup systems."
+      }
+    ]
+  }
+}

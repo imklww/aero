@@ -1,0 +1,1 @@
+/Users/komac./AndroidStudioProjects/Aero/app/src/main/assets/assets/vendor/model-viewer.bundle.js

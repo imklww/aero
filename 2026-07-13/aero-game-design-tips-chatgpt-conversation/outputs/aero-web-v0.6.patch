@@ -1,0 +1,319 @@
+--- a/app/src/main/assets/index.html
++++ b/app/src/main/assets/index.html
+@@ -1,4 +1,9 @@
+ <!DOCTYPE html>
++<!--
++  Aero web UI v0.6
++  Conversation-driven changes are recorded in WEB_CHANGELOG.md.
++  v0.6 adds responsive selection, visible model-load progress, and background-video pausing.
++-->
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+@@ -8,15 +13,16 @@
+   />
+   <title>Aero — Tiangong Explorer</title>
+ 
+-  <link rel="stylesheet" href="./assets/css/aero.css" />
++  <link rel="stylesheet" href="./assets/css/aero.css?v=6" />
+ 
+   <script type="module" src="./assets/vendor/model-viewer.bundle.js"></script>
+-  <script type="module" src="./assets/js/aero.js"></script>
++  <script type="module" src="./assets/js/aero.js?v=6"></script>
+ </head>
+ 
+ <body>
+   <main class="app" data-screen="home" data-panel="closed" data-model="idle">
+     <video
++            id="earth-background-video"
+             class="earth-background-video"
+             autoplay
+             muted
+@@ -34,6 +40,7 @@
+         id="home-tiangong-hotspot"
+         class="home-spacecraft-hotspot"
+         type="button"
++        data-pause-background-video
+         aria-label="Load Tiangong Space Station">
+         <span class="home-spacecraft-hotspot__pulse"></span>
+         <span class="home-spacecraft-hotspot__dot"></span>
+@@ -41,6 +48,14 @@
+       </button>
+     </section>
+     <section class="viewer-section" aria-label="3D spacecraft viewer">
++      <!-- v0.6: Makes the large GLB load explicit instead of leaving an Earth-only screen. -->
++      <div id="model-loading" class="model-loading" role="status" aria-live="polite">
++        <div class="model-loading__content">
++          <span class="model-loading__spinner" aria-hidden="true"></span>
++          <span id="model-loading-text">Preparing Tiangong…</span>
++        </div>
++      </div>
++
+       <model-viewer
+         id="viewer"
+         loading="eager"
+@@ -57,13 +72,13 @@
+       </model-viewer>
+ 
+       <div class="viewer-toolbar" aria-label="Viewer controls">
+-        <button id="reset-camera-button" class="ui-button" type="button">
++        <button id="reset-camera-button" class="ui-button" type="button" data-pause-background-video>
+           Reset View
+         </button>
+       </div>
+     </section>
+ 
+-    <aside id="info-panel" class="info-panel" aria-live="polite"></aside>
++    <aside id="info-panel" class="info-panel" aria-live="polite" data-pause-background-video></aside>
+   </main>
+ </body>
+ </html>
+--- a/app/src/main/assets/assets/css/aero.css
++++ b/app/src/main/assets/assets/css/aero.css
+@@ -68,8 +68,9 @@
+ 
+ .home-spacecraft-hotspot {
+   position: absolute;
+-  left: 58%;
+-  top: 42%;
++  /* v0.6: Keep the home selector inside the viewport at ordinary and ultra-wide ratios. */
++  left: clamp(120px, 58vw, calc(100% - 240px));
++  top: clamp(84px, 42vh, calc(100% - 84px));
+   display: inline-flex;
+   align-items: center;
+   gap: 10px;
+@@ -145,6 +146,60 @@
+   right: 20px;
+   bottom: 20px;
+   z-index: 6;
++  transition: opacity 240ms ease;
++}
++
++/* v0.6: Loading feedback for the large Tiangong GLB. */
++.model-loading {
++  position: absolute;
++  inset: 0;
++  z-index: 5;
++  display: grid;
++  place-items: center;
++  color: #fff;
++  background: rgba(2, 6, 23, 0.28);
++  opacity: 0;
++  visibility: hidden;
++  pointer-events: none;
++  transition: opacity 220ms ease, visibility 0s linear 220ms;
++}
++
++.model-loading__content {
++  display: inline-flex;
++  align-items: center;
++  gap: 12px;
++  padding: 12px 18px;
++  border: 1px solid rgba(147, 197, 253, 0.4);
++  border-radius: 999px;
++  background: rgba(15, 23, 42, 0.82);
++  backdrop-filter: blur(12px);
++  font-size: 14px;
++  font-weight: 800;
++  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.36);
++}
++
++.model-loading__spinner {
++  width: 18px;
++  height: 18px;
++  border: 3px solid rgba(255, 255, 255, 0.26);
++  border-top-color: var(--hotspot-primary);
++  border-radius: 50%;
++  animation: model-loading-spin 800ms linear infinite;
++}
++
++@keyframes model-loading-spin {
++  to { transform: rotate(360deg); }
++}
++
++.app[data-screen="detail"][data-model="loading"] .model-loading {
++  opacity: 1;
++  visibility: visible;
++  transition-delay: 0s;
++}
++
++.app[data-model="loading"] .viewer-toolbar {
++  opacity: 0;
++  pointer-events: none;
+ }
+ 
+ .ui-button {
+@@ -302,7 +357,10 @@
+ 
+ @media (max-width: 899px) {
+   :root { --panel-padding: 20px; }
+-  .home-spacecraft-hotspot { left: 54%; top: 48%; }
++  .home-spacecraft-hotspot {
++    left: clamp(112px, 54vw, calc(100% - 112px));
++    top: clamp(84px, 48vh, calc(100% - 84px));
++  }
+   .info-panel {
+     top: auto;
+     left: 0;
+--- a/app/src/main/assets/assets/js/aero.js
++++ b/app/src/main/assets/assets/js/aero.js
+@@ -1,3 +1,7 @@
++/**
++ * Aero web viewer v0.6.
++ * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
++ */
+ const DATA_URL = './data/spacecraft/tiangong.json';
+ const FOCUS_HOLD_DELAY = 8500;
+ 
+@@ -6,10 +10,58 @@
+ const homeTiangongHotspot = document.getElementById('home-tiangong-hotspot');
+ const infoPanel = document.getElementById('info-panel');
+ const resetCameraButton = document.getElementById('reset-camera-button');
++const earthBackgroundVideo = document.getElementById('earth-background-video');
++const modelLoadingText = document.getElementById('model-loading-text');
+ 
+ let spacecraft = null;
+ let spacecraftLoaded = false;
+ let rotateResumeTimer = null;
++let lastProgressPercent = -1;
++
++// v0.6: Pause the decorative Earth loop while interactive UI is hovered/focused.
++function pauseBackgroundVideo() {
++  earthBackgroundVideo?.pause();
++}
++
++function resumeBackgroundVideoOnHome() {
++  if (app.dataset.screen !== 'home' || !earthBackgroundVideo) return;
++  earthBackgroundVideo.play().catch(() => {
++    // Autoplay can be blocked by a browser policy; the page remains usable.
++  });
++}
++
++function setupBackgroundVideoPauseControls() {
++  document.addEventListener('pointerover', (event) => {
++    if (event.target.closest?.('[data-pause-background-video]')) {
++      pauseBackgroundVideo();
++    }
++  });
++
++  document.addEventListener('pointerout', (event) => {
++    const pauseTarget = event.target.closest?.('[data-pause-background-video]');
++    if (!pauseTarget) return;
++
++    if (event.relatedTarget instanceof Element && pauseTarget.contains(event.relatedTarget)) {
++      return;
++    }
++
++    resumeBackgroundVideoOnHome();
++  });
++
++  document.addEventListener('focusin', (event) => {
++    if (event.target.closest?.('[data-pause-background-video]')) {
++      pauseBackgroundVideo();
++    }
++  });
++
++  document.addEventListener('focusout', () => {
++    window.setTimeout(() => {
++      if (!document.activeElement?.closest?.('[data-pause-background-video]')) {
++        resumeBackgroundVideoOnHome();
++      }
++    }, 0);
++  });
++}
+ 
+ function clearRotateResumeTimer() {
+   if (rotateResumeTimer !== null) {
+@@ -84,6 +136,7 @@
+     ].join(' ');
+ 
+     button.dataset.partId = partId;
++    button.dataset.pauseBackgroundVideo = '';
+     button.dataset.position = config.position;
+     button.dataset.normal = config.normal || '0m 1m 0m';
+ 
+@@ -207,6 +260,12 @@
+   app.dataset.panel = 'closed';
+   app.dataset.model = spacecraftLoaded ? 'loaded' : 'loading';
+   infoPanel.innerHTML = '';
++  pauseBackgroundVideo();
++
++  if (!spacecraftLoaded && modelLoadingText) {
++    lastProgressPercent = -1;
++    modelLoadingText.textContent = 'Loading Tiangong… 0%';
++  }
+ 
+   if (!spacecraftLoaded) {
+     clearHotspots();
+@@ -258,6 +317,7 @@
+ 
+ viewer.addEventListener('load', () => {
+   app.dataset.model = 'loaded';
++  if (modelLoadingText) modelLoadingText.textContent = 'Tiangong ready';
+   window.setTimeout(() => {
+     setCamera(spacecraft?.model?.default_camera);
+     resumeAutoRotate();
+@@ -267,6 +327,17 @@
+ viewer.addEventListener('error', (event) => {
+   console.error('MODEL_VIEWER_ERROR', event);
+   app.dataset.model = 'error';
++  if (modelLoadingText) modelLoadingText.textContent = 'Tiangong could not be loaded';
++});
++
++viewer.addEventListener('progress', (event) => {
++  if (app.dataset.model !== 'loading' || !modelLoadingText) return;
++
++  const percent = Math.round((event.detail?.totalProgress || 0) * 100);
++  if (percent === lastProgressPercent) return;
++
++  lastProgressPercent = percent;
++  modelLoadingText.textContent = `Loading Tiangong… ${percent}%`;
+ });
+ 
+ async function init() {
+@@ -277,6 +348,8 @@
+   homeTiangongHotspot.addEventListener('click', openTiangongFromHome);
+   resetCameraButton.addEventListener('click', resetCamera);
+   setupHotspotDevTools();
++  setupBackgroundVideoPauseControls();
++  resumeBackgroundVideoOnHome();
+ }
+ 
+ init().catch((error) => {
+--- /dev/null
++++ b/app/src/main/assets/WEB_CHANGELOG.md
+@@ -0,0 +1,34 @@
++# Aero Web Viewer Change Log
++
++This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
++
++## v0.6 — Responsive loading and video pausing
++
++- Confirmed the home selector and Tiangong viewer at 1280×800, 800×600, and 390×844.
++- Added viewport-safe selector positioning for normal, mobile, and ultra-wide ratios.
++- Added visible Tiangong GLB loading progress so the approximately 10-second load is not mistaken for an Earth-only screen.
++- Added CSS/JavaScript cache-version query strings.
++- Paused the Earth background video while pause-enabled controls are hovered or keyboard-focused.
++- Kept the Earth video paused after Tiangong is selected to reduce competing animation/GPU work.
++- Added no Kotlin changes.
++
++## v0.5 — Home-to-detail interaction
++
++- Used the looping Earth video as the home screen.
++- Kept the Tiangong GLB unloaded until the home hotspot is selected.
++- Kept the information panel closed until a spacecraft-part hotspot is selected.
++- Added model fade/zoom transition and sliding detail panel.
++
++## v0.4 — Data-driven museum viewer
++
++- Moved spacecraft-part content and hotspot configuration into JSON.
++- Added dot, label, and badge hotspot patterns with color and size variants.
++- Added image/video media support in the details panel.
++- Added camera focus and reset behavior.
++
++## Known issues
++
++- Pinch zoom in Android WebView is unreliable/not working.
++- Emulator trackpad/wheel zoom is not working.
++- The current Tiangong GLB is approximately 83 MB and should be optimized for faster loading.
++- Back-facing hotspot hiding remains disabled until accurate surface normals are configured.

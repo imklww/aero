@@ -1,0 +1,46 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Android / Gradle generated files
+.gradle/
+.kotlin/
+**/build/
+**/android-build-home/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# JavaScript dependencies and caches
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+
+# Test, coverage, and temporary output
+coverage/
+.cache/
+.tmp/
+tmp/
+*.log
+*.pid
+

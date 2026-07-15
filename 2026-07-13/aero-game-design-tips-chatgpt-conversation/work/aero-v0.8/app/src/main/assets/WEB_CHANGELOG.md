@@ -1,0 +1,54 @@
+# Aero Web Viewer Change Log
+
+This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+
+## v0.8 — Wheel/trackpad zoom and Home navigation
+
+- Added bounded wheel zoom in the browser using model-viewer's real-time camera orbit.
+- Added an Android `ACTION_SCROLL` bridge for emulator trackpads and mouse wheels.
+- Kept wheel sensitivity and distance bounds in `tiangong-camera.json`.
+- Added a Home button to the spacecraft toolbar.
+- Home closes the panel, clears Q&A/part selection, removes hotspots, unloads the GLB, and resumes the Earth video.
+- Preserved information-panel scrolling by only zooming when the pointer is over `<model-viewer>`.
+
+## v0.7 — Central camera data, collapsible panel, and Q&A
+
+- Disabled model-viewer's animated interaction prompt with `interaction-prompt="none"` to remove the initial shaking/tip animation.
+- Moved the default camera, limits, and every part camera preset into `tiangong-camera.json`.
+- Added a collapsible/expandable details panel with a persistent arrow control.
+- Added swipe-right panel closing; small screens also accept swipe-down.
+- Added the first Q&A button and Easy, Medium, and Hard difficulty selection.
+- Added nine initial questions in `tiangong-questions.json`.
+- Linked every question to a valid part ID and camera preset.
+- Added camera focus when a question appears.
+- Kept answer handling intentionally simple: it only shows a result message.
+
+## v0.6 — Responsive loading and video pausing
+
+- Added viewport-safe home-selector positioning.
+- Added visible Tiangong GLB loading progress.
+- Added CSS/JavaScript cache-version query strings.
+- Paused the Earth background video while marked controls are hovered or keyboard-focused.
+- Kept the Earth video paused after Tiangong is selected.
+- Added no Kotlin changes.
+
+## v0.5 — Home-to-detail interaction
+
+- Used the looping Earth video as the home screen.
+- Kept the Tiangong GLB unloaded until the home hotspot is selected.
+- Kept the information panel closed until a spacecraft-part hotspot is selected.
+- Added model fade/zoom transition and sliding detail panel.
+
+## v0.4 — Data-driven museum viewer
+
+- Moved spacecraft-part content and hotspot configuration into JSON.
+- Added dot, label, and badge hotspot patterns with color and size variants.
+- Added image/video media support in the details panel.
+- Added camera focus and reset behavior.
+
+## Known issues
+
+- Pinch zoom in Android WebView is unreliable/not working.
+- Wheel/trackpad zoom is implemented in v0.8 and requires device/emulator verification.
+- The current Tiangong GLB is approximately 83 MB and should be optimized.
+- Back-facing hotspot hiding remains disabled until accurate surface normals are configured.

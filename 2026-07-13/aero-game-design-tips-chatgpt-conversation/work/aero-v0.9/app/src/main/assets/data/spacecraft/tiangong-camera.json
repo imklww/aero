@@ -1,0 +1,48 @@
+{
+  "spacecraft_id": "tiangong",
+  "version": 2,
+  "default_camera": {
+    "camera_orbit": "0deg 70deg 7.5m",
+    "camera_target": "0m 0m 0m",
+    "field_of_view": "50deg"
+  },
+  "limits": {
+    "min_camera_orbit": "auto auto 0.5m",
+    "max_camera_orbit": "auto auto 10m",
+    "min_field_of_view": "15deg",
+    "max_field_of_view": "60deg"
+  },
+  "wheel_zoom": {
+    "sensitivity": 0.0018,
+    "max_delta": 120,
+    "min_radius": 0.5,
+    "max_radius": 10
+  },
+  "parts": {
+    "core_module": {
+      "camera_orbit": "0deg 70deg 4m",
+      "camera_target": "0m 0.2m 0m",
+      "field_of_view": "32deg"
+    },
+    "wentian_lab_module": {
+      "camera_orbit": "300deg 65deg 5m",
+      "camera_target": "-2m 0.2m 0m",
+      "field_of_view": "28deg"
+    },
+    "mengtian_lab_module": {
+      "camera_orbit": "80deg 70deg 5m",
+      "camera_target": "2m 0.1m 0m",
+      "field_of_view": "28deg"
+    },
+    "tianzhou_cargo_spacecraft": {
+      "camera_orbit": "40deg 70deg 5m",
+      "camera_target": "0m 0.2m -3m",
+      "field_of_view": "30deg"
+    },
+    "shenzhou_crewed_spacecraft": {
+      "camera_orbit": "210deg 70deg 5m",
+      "camera_target": "0m 0.2m 2m",
+      "field_of_view": "30deg"
+    }
+  }
+}

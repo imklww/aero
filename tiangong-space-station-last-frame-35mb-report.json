@@ -1,0 +1,425 @@
+{
+  "output_path": "/Users/komac./Documents/Codex/tiangong-space-station-last-frame-35mb.blend",
+  "output_bytes": 34745262,
+  "profile": "enhanced_1440",
+  "frozen_frame": 250,
+  "before": {
+    "objects": 2340,
+    "meshes": 1217,
+    "materials": 21,
+    "actions": 13,
+    "vertices": 471231,
+    "polygons": 909882
+  },
+  "after": {
+    "objects": 2340,
+    "meshes": 1217,
+    "materials": 21,
+    "actions": 0,
+    "vertices": 471231,
+    "polygons": 909882,
+    "texture_payload_bytes": 9828402
+  },
+  "animated_objects_frozen": [
+    "mengtian main axis_265",
+    "shenzhou main axis_318",
+    "shenzhou solar plate left 01_326",
+    "shenzhou solar plate left 02_324",
+    "shenzhou solar plate left 03_322",
+    "shenzhou solar plate left 04_320",
+    "shenzhou solar plate right 01_334",
+    "shenzhou solar plate right 02_332",
+    "shenzhou solar plate right 03_330",
+    "shenzhou solar plate right 04_328",
+    "shenzhou2 main axis_387",
+    "tianzhou main axis_869",
+    "wentian main axis_1129"
+  ],
+  "removed_actions": [
+    "Animation_mengtian main axis_265",
+    "Animation_shenzhou main axis_318",
+    "Animation_shenzhou solar plate left 01_326",
+    "Animation_shenzhou solar plate left 02_324",
+    "Animation_shenzhou solar plate left 03_322",
+    "Animation_shenzhou solar plate left 04_320",
+    "Animation_shenzhou solar plate right 01_334",
+    "Animation_shenzhou solar plate right 02_332",
+    "Animation_shenzhou solar plate right 03_330",
+    "Animation_shenzhou solar plate right 04_328",
+    "Animation_shenzhou2 main axis_387",
+    "Animation_tianzhou main axis_869",
+    "Animation_wentian main axis_1129"
+  ],
+  "max_world_matrix_delta_after_freeze": 2.693661372177303e-06,
+  "replaced_images": [
+    {
+      "image": "AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn.pn",
+      "original": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_basecolor_png-AdvancedFloorIn-d796f4fb2a.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "AdvancedFloorInterlockingWhite_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_emissive-a18109afa8.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt.pn",
+      "original": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_metallic_png-AdvancedFloorInt-0de5366957.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "AdvancedFloorInterlockingWhite_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/AdvancedFloorInterlockingWhite_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/AdvancedFloorInterlockingWhite_normal-7db10084b1.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo.pn",
+      "original": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_basecolor_png-CVComputerScreenHotspo-ba82d75392.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "CVComputerScreenHotspot_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_emissive-482403e5ba.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot.pn",
+      "original": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_metallic_png-CVComputerScreenHotspot-5c9fb130b6.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "CVComputerScreenHotspot_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/CVComputerScreenHotspot_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/CVComputerScreenHotspot_normal-1989677a92.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "flag.png",
+      "original": "/Users/komac./Downloads/13614/textures/flag.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/flag-a225775fa7.webp",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "image": "GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity.png",
+      "original": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_basecolor-GoldTricotFoilFabric_opacity-3f59ff390c.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "GoldTricotFoilFabric_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_emissive-1a4240b8f5.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness.pn",
+      "original": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_metallic-GoldTricotFoilFabric_roughness-8bcd5f6761.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "GoldTricotFoilFabric_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/GoldTricotFoilFabric_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/GoldTricotFoilFabric_normal-81187eb4e2.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "logo.png",
+      "original": "/Users/komac./Downloads/13614/textures/logo.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/logo-d0486349b5.webp",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    {
+      "image": "ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit.pn",
+      "original": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_basecolor-ModernSpaceSuitFabric_opacit-ca88f638c4.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "ModernSpaceSuitFabric_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_emissive-020b0ba0ec.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne.pn",
+      "original": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_metallic-ModernSpaceSuitFabric_roughne-f9c8e434bd.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "ModernSpaceSuitFabric_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/ModernSpaceSuitFabric_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/ModernSpaceSuitFabric_normal-a9ea5c3ed0.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "MountedSolarPanels_basecolor-MountedSolarPanels_opacity.png",
+      "original": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_basecolor-MountedSolarPanels_opacity.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_basecolor-MountedSolarPanels_opacity-8afbe2553c.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "MountedSolarPanels_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_emissive-882415bfa8.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha.pn",
+      "original": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_metallic-MountedSolarPanels_roughness@cha-09026c4d7d.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "MountedSolarPanels_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/MountedSolarPanels_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/MountedSolarPanels_normal-8c6af4716c.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "Poliigon_MetalPaintedMatte_7037_BaseColor.png",
+      "original": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_BaseColor.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_BaseColor-e9e633bce3.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa.pn",
+      "original": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Metallic_2K-Poliigon_MetalPa-7b27a8dba2.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "Poliigon_MetalPaintedMatte_7037_Normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/Poliigon_MetalPaintedMatte_7037_Normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/Poliigon_MetalPaintedMatte_7037_Normal-1ffa7bab93.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_.pn",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_basecolor-SciFiPanelsControlBoards_-e733acea06.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "SciFiPanelsControlBoards_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_emissive-8c9422f002.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r.pn",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_metallic-SciFiPanelsControlBoards_r-ce88285b04.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "SciFiPanelsControlBoards_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsControlBoards_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsControlBoards_normal-cce78ab6de.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor.pn",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_basecolor-SciFiPanelsSingleStor-b19e51699a.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "SciFiPanelsSingleStorageUnit_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_emissive-0518137a04.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora.pn",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_metallic-SciFiPanelsSingleStora-c8680049ac.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "SciFiPanelsSingleStorageUnit_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/SciFiPanelsSingleStorageUnit_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/SciFiPanelsSingleStorageUnit_normal-92c867c78d.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "TechyStoragePanels_basecolor-TechyStoragePanels_opacity.png",
+      "original": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_basecolor-TechyStoragePanels_opacity.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_basecolor-TechyStoragePanels_opacity-12fbb2e0d7.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "TechyStoragePanels_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_emissive-6760e1587d.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha.pn",
+      "original": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_metallic-TechyStoragePanels_roughness@cha-0370a6cbef.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "TechyStoragePanels_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/TechyStoragePanels_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/TechyStoragePanels_normal-945351203c.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "WeldedSteelPanels_emissive.png",
+      "original": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_emissive.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_emissive-a2263f4fd7.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "image": "WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann.pn",
+      "original": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_metallic-WeldedSteelPanels_roughness@chann-1e90331ef7.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "WeldedSteelPanels_normal.png",
+      "original": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_normal.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_normal-76701979f6.webp",
+      "size": [
+        1440,
+        1440
+      ]
+    },
+    {
+      "image": "WeldedSteelPanels_opacity.png",
+      "original": "/Users/komac./Downloads/13614/textures/WeldedSteelPanels_opacity.png",
+      "optimized": "/Users/komac./Documents/Codex/tiangong_optimized_textures/enhanced_1440/WeldedSteelPanels_opacity-6746672aeb.webp",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  ]
+}
