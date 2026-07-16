@@ -1,9 +1,10 @@
 /**
- * Aero web viewer v0.21.
+ * Aero web viewer v0.27.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
 const CATALOG_URL = './data/catalog.json';
+const TIMELINE_URL = './data/timeline.json';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -21,6 +22,22 @@ const viewer = document.getElementById('viewer');
 const app = document.querySelector('.app');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
+const homePageDownButton = document.getElementById('home-page-down');
+const homePageUpButton = document.getElementById('home-page-up');
+const timelineSlider = document.getElementById('timeline-slider');
+const timelineTicks = document.getElementById('timeline-ticks');
+const timelineEventYear = document.getElementById('timeline-event-year');
+const timelineEventType = document.getElementById('timeline-event-type');
+const timelineEventTitle = document.getElementById('timeline-event-title');
+const timelineEventFlag = document.getElementById('timeline-event-flag');
+const timelineEventFlagImage = document.getElementById('timeline-event-flag-image');
+const timelineEventDescription = document.getElementById('timeline-event-description');
+const timelineEventNameMeaning = document.getElementById('timeline-event-name-meaning');
+const timelineEventPurpose = document.getElementById('timeline-event-purpose');
+const timelineEventMeaning = document.getElementById('timeline-event-meaning');
+const timelineEventMeaningTitle = document.getElementById('timeline-event-meaning-title');
+const timelineEventCard = document.querySelector('.timeline-event-card');
+const timelineCountryTooltip = document.getElementById('timeline-country-tooltip');
 const infoPanel = document.getElementById('info-panel');
 const panelToggleButton = document.getElementById('panel-toggle-button');
 const panelToggleIcon = document.getElementById('panel-toggle-icon');
@@ -33,11 +50,13 @@ const creditButton = document.getElementById('credit-button');
 const creditCloseButton = document.getElementById('credit-close-button');
 const creditPanel = document.getElementById('credit-panel');
 const creditContent = document.getElementById('credit-content');
+const creditPanelTitle = document.getElementById('credit-panel-title');
 const creditPanelHeader = creditPanel?.querySelector('.credit-panel__header');
 
 console.log('APP_ELEMENT_EXISTS', !!document.querySelector('.app'));
 console.log('VIEWER_EXISTS', !!document.getElementById('viewer'));
 console.log('HOME_HOTSPOT_COUNT', homeSpacecraftHotspots.length);
+console.log('HOME_PAGE_ARROWS_EXIST', !!homePageDownButton, !!homePageUpButton);
 console.log('INFO_PANEL_EXISTS', !!document.getElementById('info-panel'));
 
 earthBackgroundVideo?.addEventListener('canplay', () => {
@@ -219,15 +238,12 @@ function setupOrbitHoverSpeedControls() {
 }
 
 function getCreditText() {
-  const records = activeSpacecraftId
-    ? [spacecraftRecords.get(activeSpacecraftId)].filter(Boolean)
-    : Array.from(spacecraftRecords.values());
-  const documents = records
-    .map((record) => record.credit?.trim())
-    .filter(Boolean);
+  const documentText = activeSpacecraftId
+    ? spacecraftRecords.get(activeSpacecraftId)?.credit?.trim()
+    : '';
 
-  return documents.length
-    ? documents.join('\n\n────────────────────────\n\n')
+  return documentText
+    ? documentText
     : 'No credit document is available for this spacecraft.';
 }
 
@@ -250,6 +266,11 @@ function sizeCreditPanelToContent() {
 }
 
 function renderCreditPanel() {
+  if (creditPanelTitle) {
+    creditPanelTitle.textContent = spacecraft?.title
+      ? `${spacecraft.title} Credit`
+      : 'Credit';
+  }
   if (creditContent) creditContent.textContent = getCreditText();
   sizeCreditPanelToContent();
   window.requestAnimationFrame(sizeCreditPanelToContent);
@@ -788,15 +809,277 @@ function returnToHome() {
   cameraConfig = null;
   questionBank = null;
   app.dataset.screen = 'home';
+  app.dataset.homePage = '0';
   app.dataset.model = 'idle';
   app.dataset.spacecraft = '';
   qaButton.hidden = true;
+  setCreditPanelOpen(false);
+  if (creditButton) creditButton.hidden = true;
   viewerSpacecraftTitle.textContent = '';
   viewer.setAttribute('aria-label', '3D spacecraft model');
-  if (app.dataset.creditPanel === 'open') renderCreditPanel();
 
   if (modelLoadingText) modelLoadingText.textContent = 'Preparing spacecraft…';
   resumeBackgroundVideoOnHome();
+}
+
+function setHomePage(pageIndex) {
+  const safePageIndex = Math.max(0, Math.min(1, pageIndex));
+  app.dataset.homePage = String(safePageIndex);
+  console.log('HOME_PAGE_CHANGED', safePageIndex);
+}
+
+function setupTimeline(timelineData) {
+  const events = Array.isArray(timelineData?.events) ? timelineData.events : [];
+  if (!events.length || !timelineSlider || !timelineTicks) return;
+
+  const rangeMaximum = 1000;
+  let timelineDragging = false;
+  let activeEventIndex = -1;
+  let snapAnimationFrame = null;
+  let coverTimer = null;
+  let revealTimer = null;
+
+  function chapterValue(eventIndex) {
+    return events.length === 1
+      ? 0
+      : (eventIndex / (events.length - 1)) * rangeMaximum;
+  }
+
+  function eventIndexFromValue(value) {
+    if (events.length === 1) return 0;
+    return Math.max(
+      0,
+      Math.min(
+        events.length - 1,
+        Math.round((value / rangeMaximum) * (events.length - 1))
+      )
+    );
+  }
+
+  function setTimelinePosition(value) {
+    const safeValue = Math.max(0, Math.min(rangeMaximum, value));
+    timelineSlider.value = String(Math.round(safeValue));
+    timelineSlider.style.setProperty(
+      '--timeline-progress',
+      `${(safeValue / rangeMaximum) * 100}%`
+    );
+  }
+
+  function applyEventContent(event) {
+    timelineEventYear.textContent = event.year;
+    timelineEventType.textContent = event.genre || event.type;
+    timelineEventTitle.textContent = event.name || event.short_title || event.title;
+    timelineEventDescription.textContent = event.description;
+    timelineEventNameMeaning.textContent = event.name_meaning || event.name;
+    timelineEventPurpose.textContent = event.purpose || event.description;
+    timelineEventMeaning.textContent = event.meaning || event.description;
+    timelineEventMeaningTitle.textContent = `What it meant in ${event.year}`;
+
+    if (event.flag && timelineEventFlag && timelineEventFlagImage) {
+      timelineEventFlag.hidden = false;
+      timelineEventFlag.dataset.country = event.origin;
+      timelineEventFlag.title = event.origin;
+      timelineEventFlag.setAttribute('aria-label', event.origin);
+      timelineEventFlagImage.src = event.flag;
+    } else if (timelineEventFlag) {
+      timelineEventFlag.hidden = true;
+    }
+  }
+
+  function showCountryTooltip() {
+    if (!timelineEventFlag || !timelineCountryTooltip || timelineEventFlag.hidden) return;
+
+    const country = timelineEventFlag.dataset.country || timelineEventFlag.title;
+    if (!country) return;
+
+    timelineCountryTooltip.textContent = country;
+    timelineCountryTooltip.hidden = false;
+
+    const flagBounds = timelineEventFlag.getBoundingClientRect();
+    const tooltipBounds = timelineCountryTooltip.getBoundingClientRect();
+    const horizontalMargin = 12;
+    const idealLeft = flagBounds.left + flagBounds.width / 2 - tooltipBounds.width / 2;
+    const left = Math.max(
+      horizontalMargin,
+      Math.min(window.innerWidth - tooltipBounds.width - horizontalMargin, idealLeft)
+    );
+    const above = flagBounds.top - tooltipBounds.height - 10;
+    const top = above >= horizontalMargin
+      ? above
+      : Math.min(window.innerHeight - tooltipBounds.height - horizontalMargin, flagBounds.bottom + 10);
+
+    timelineCountryTooltip.style.left = `${Math.round(left)}px`;
+    timelineCountryTooltip.style.top = `${Math.round(top)}px`;
+  }
+
+  function hideCountryTooltip() {
+    if (timelineCountryTooltip) timelineCountryTooltip.hidden = true;
+  }
+
+  timelineEventFlag?.addEventListener('mouseenter', showCountryTooltip);
+  timelineEventFlag?.addEventListener('mouseleave', hideCountryTooltip);
+  timelineEventFlag?.addEventListener('focus', showCountryTooltip);
+  timelineEventFlag?.addEventListener('blur', hideCountryTooltip);
+
+  function clearEventTransition() {
+    window.clearTimeout(coverTimer);
+    window.clearTimeout(revealTimer);
+    timelineEventCard?.classList.remove(
+      'is-covering',
+      'is-revealing',
+      'is-forward',
+      'is-reverse'
+    );
+  }
+
+  function selectEvent(eventIndex, animate = true) {
+    const safeIndex = Math.max(0, Math.min(events.length - 1, eventIndex));
+    const event = events[safeIndex];
+    const previousEventIndex = activeEventIndex;
+
+    timelineSlider.setAttribute('aria-valuetext', `${event.year}: ${event.title}`);
+    timelineTicks.querySelectorAll('.timeline-tick').forEach((tick) => {
+      const active = Number(tick.dataset.timelineIndex) === safeIndex;
+      tick.classList.toggle('is-active', active);
+      tick.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+
+    if (safeIndex === activeEventIndex) return;
+    const direction = previousEventIndex >= 0 && safeIndex < previousEventIndex
+      ? 'reverse'
+      : 'forward';
+    activeEventIndex = safeIndex;
+    clearEventTransition();
+
+    if (!animate || !timelineEventCard) {
+      applyEventContent(event);
+    } else {
+      // The chapter cover follows the user's drag direction. Forward movement
+      // sweeps left-to-right; reverse movement mirrors the wipe and text entry.
+      void timelineEventCard.offsetWidth;
+      timelineEventCard.classList.add('is-covering', `is-${direction}`);
+      coverTimer = window.setTimeout(() => {
+        applyEventContent(event);
+        timelineEventCard.classList.add('is-revealing');
+      }, 155);
+      revealTimer = window.setTimeout(clearEventTransition, 460);
+    }
+
+    console.log(
+      'TIMELINE_EVENT_CHANGED',
+      safeIndex,
+      event.year,
+      event.title,
+      direction
+    );
+  }
+
+  function updateFromValue(value, animate = true) {
+    setTimelinePosition(value);
+    selectEvent(eventIndexFromValue(value), animate);
+  }
+
+  function stopSnapAnimation() {
+    if (snapAnimationFrame !== null) {
+      window.cancelAnimationFrame(snapAnimationFrame);
+      snapAnimationFrame = null;
+    }
+  }
+
+  function snapToChapter(eventIndex) {
+    stopSnapAnimation();
+    const startValue = Number(timelineSlider.value);
+    const targetValue = chapterValue(eventIndex);
+    const startTime = window.performance.now();
+    const duration = 220;
+
+    timelineSlider.classList.add('is-snapping');
+
+    function animateSnap(now) {
+      const elapsed = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      setTimelinePosition(startValue + (targetValue - startValue) * eased);
+
+      if (elapsed < 1) {
+        snapAnimationFrame = window.requestAnimationFrame(animateSnap);
+      } else {
+        snapAnimationFrame = null;
+        timelineSlider.classList.remove('is-snapping');
+        setTimelinePosition(targetValue);
+        selectEvent(eventIndex, false);
+        console.log('TIMELINE_CHAPTER_SNAPPED', eventIndex);
+      }
+    }
+
+    snapAnimationFrame = window.requestAnimationFrame(animateSnap);
+  }
+
+  function selectFromClientX(clientX) {
+    const bounds = timelineSlider.getBoundingClientRect();
+    if (!bounds.width) return;
+
+    const ratio = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
+    updateFromValue(ratio * rangeMaximum);
+  }
+
+  timelineSlider.max = String(rangeMaximum);
+  timelineSlider.step = '1';
+  timelineTicks.style.setProperty('--timeline-count', String(events.length));
+  timelineTicks.innerHTML = '';
+
+  events.forEach((event, index) => {
+    const tick = document.createElement('button');
+    tick.type = 'button';
+    tick.className = 'timeline-tick';
+    tick.dataset.timelineIndex = String(index);
+    tick.setAttribute('aria-label', `${event.year}: ${event.title}`);
+    tick.innerHTML = `<span>${event.year}</span><small>${event.short_title}</small>`;
+    tick.addEventListener('click', () => {
+      selectEvent(index);
+      snapToChapter(index);
+    });
+    timelineTicks.appendChild(tick);
+  });
+
+  timelineSlider.addEventListener('input', () => {
+    updateFromValue(Number(timelineSlider.value));
+  });
+
+  timelineSlider.addEventListener('change', () => {
+    snapToChapter(eventIndexFromValue(Number(timelineSlider.value)));
+  });
+
+  // v0.23: Use explicit pointer tracking in addition to the range input's
+  // native behavior. This avoids transformed-layer drag quirks in old WebView.
+  timelineSlider.addEventListener('pointerdown', (event) => {
+    stopSnapAnimation();
+    timelineDragging = true;
+    selectFromClientX(event.clientX);
+    timelineSlider.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  });
+
+  timelineSlider.addEventListener('pointermove', (event) => {
+    if (!timelineDragging) return;
+    selectFromClientX(event.clientX);
+    event.preventDefault();
+  });
+
+  function stopTimelineDrag(event) {
+    if (!timelineDragging) return;
+    timelineDragging = false;
+    if (timelineSlider.hasPointerCapture?.(event.pointerId)) {
+      timelineSlider.releasePointerCapture(event.pointerId);
+    }
+    snapToChapter(eventIndexFromValue(Number(timelineSlider.value)));
+  }
+
+  timelineSlider.addEventListener('pointerup', stopTimelineDrag);
+  timelineSlider.addEventListener('pointercancel', stopTimelineDrag);
+
+  setTimelinePosition(0);
+  selectEvent(0, false);
+  console.log('TIMELINE_READY', events.length);
 }
 
 function openSpacecraftFromHome(spacecraftId) {
@@ -839,6 +1122,7 @@ function openSpacecraftFromHome(spacecraftId) {
   spacecraft = record.spacecraft;
   cameraConfig = record.cameraConfig;
   questionBank = record.questionBank;
+  if (creditButton) creditButton.hidden = false;
   if (app.dataset.creditPanel === 'open') renderCreditPanel();
 
   app.dataset.screen = 'detail';
@@ -861,6 +1145,57 @@ function openSpacecraftFromHome(spacecraftId) {
     viewer.querySelectorAll('.hotspot').length
   );
   applyModelSettings();
+  window.setTimeout(() => auditDetailControlHitTargets('model-selected'), 120);
+}
+
+function describeHitTarget(element) {
+  if (!(element instanceof Element)) return 'none';
+  const id = element.id ? `#${element.id}` : '';
+  const className = typeof element.className === 'string'
+    ? element.className.trim().split(/\s+/).filter(Boolean).slice(0, 3).join('.')
+    : '';
+  return `${element.tagName.toLowerCase()}${id}${className ? `.${className}` : ''}`;
+}
+
+function auditDetailControlHitTargets(phase) {
+  if (app.dataset.screen !== 'detail') return;
+
+  const controls = [homeButton, qaButton, resetCameraButton, panelToggleButton]
+    .concat(Array.from(viewer.querySelectorAll('.hotspot')))
+    .filter((control) => control && !control.hidden);
+
+  const audit = controls.map((control) => {
+    const bounds = control.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) {
+      return { control: describeHitTarget(control), hit: 'not-rendered', pass: false };
+    }
+
+    const x = Math.max(0, Math.min(window.innerWidth - 1, bounds.left + bounds.width / 2));
+    const y = Math.max(0, Math.min(window.innerHeight - 1, bounds.top + bounds.height / 2));
+    const hitTarget = document.elementFromPoint(x, y);
+    const pass = hitTarget === control || control.contains(hitTarget) ||
+      Boolean(hitTarget?.closest?.(`[data-part-id="${control.dataset.partId || ''}"]`));
+
+    return {
+      control: describeHitTarget(control),
+      hit: describeHitTarget(hitTarget),
+      pass
+    };
+  });
+
+  console.log('DETAIL_CONTROL_HIT_AUDIT', phase, audit);
+}
+
+function setupInteractionDiagnostics() {
+  document.addEventListener('pointerdown', (event) => {
+    if (app.dataset.screen !== 'detail') return;
+    console.log(
+      'DETAIL_POINTER_DOWN',
+      Math.round(event.clientX),
+      Math.round(event.clientY),
+      describeHitTarget(event.target)
+    );
+  }, true);
 }
 
 function setupHotspotDevTools() {
@@ -911,6 +1246,7 @@ viewer.addEventListener('load', () => {
   window.setTimeout(() => {
     setCamera(cameraConfig?.default_camera);
     resumeAutoRotate();
+    auditDetailControlHitTargets('model-loaded');
   }, 250);
 });
 
@@ -947,7 +1283,10 @@ async function fetchText(url) {
 async function init() {
   setupEarthOrbitScale();
   setupOrbitHoverSpeedControls();
-  const catalog = await fetchJson(CATALOG_URL);
+  const [catalog, timelineData] = await Promise.all([
+    fetchJson(CATALOG_URL),
+    fetchJson(TIMELINE_URL)
+  ]);
 
   await Promise.all(catalog.spacecraft.map(async (entry) => {
     const [spacecraftData, selectedCameraConfig, selectedQuestionBank, selectedCredit] = await Promise.all([
@@ -972,14 +1311,20 @@ async function init() {
     });
   });
 
+  homePageDownButton?.addEventListener('click', () => setHomePage(1));
+  homePageUpButton?.addEventListener('click', () => setHomePage(0));
+  setupTimeline(timelineData);
+
   homeButton.addEventListener('click', returnToHome);
   qaButton.addEventListener('click', openQuizDifficulty);
   qaButton.hidden = true;
   resetCameraButton.addEventListener('click', resetCamera);
   setupPanelInteractions();
   setupHotspotDevTools();
+  setupInteractionDiagnostics();
   setupBackgroundVideoPauseControls();
   setupCreditPanel();
+  if (creditButton) creditButton.hidden = true;
   setupWheelZoom();
   resumeBackgroundVideoOnHome();
 }

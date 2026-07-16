@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" role="img" aria-label="China flag">
+  <rect width="30" height="20" fill="#de2910"/>
+  <g fill="#ffde00">
+    <path d="M5 2.1l.72 2.22h2.34L6.17 5.69l.72 2.22L5 6.54 3.11 7.91l.72-2.22-1.89-1.37h2.34z"/>
+    <circle cx="10" cy="2.8" r=".7"/><circle cx="12" cy="4.8" r=".7"/>
+    <circle cx="12" cy="7.4" r=".7"/><circle cx="10" cy="9.4" r=".7"/>
+  </g>
+</svg>

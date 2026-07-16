@@ -151,3 +151,55 @@ This file records conversation-requested changes. Future changes should add a sh
 - Wheel/trackpad zoom is implemented in v0.8 and requires device/emulator verification.
 - The current Tiangong GLB is approximately 83 MB and should be optimized.
 - Back-facing hotspot hiding remains disabled until accurate surface normals are configured.
+
+## 2026-07-16
+
+### v0.22 — Two-page home slide
+
+- Wrapped the existing Earth/orbit spacecraft selectors in the first home page without changing their model-loading behavior.
+- Added down/up arrow controls for a WebView-safe vertical slide transition.
+- Added a temporary dark-red second page for content and layout testing.
+- Reset the home page to the spacecraft selector whenever the user returns from a model.
+- Moved the page navigation above the home-screen layer so it cannot be clipped by the slide container.
+- Replaced font arrow glyphs with CSS-drawn chevrons and enlarged the control for legacy boards.
+
+### v0.23 — Draggable aerospace timeline
+
+- Replaced the page-two placeholder with a Chinese aerospace milestone exhibit.
+- Added a bottom-mounted, volume-bar-style native range control for reliable mouse and touch dragging on legacy Android WebView.
+- Added selectable milestone ticks and a live event card covering major satellite, human-spaceflight, lunar, Mars and space-station achievements.
+- Stored timeline content in a separate JSON file so events can be revised without changing layout code.
+- Added explicit pointer capture and position mapping so dragging remains reliable inside the transformed slide on older WebView builds.
+
+### v0.24 — Global magnetic timeline and model-scoped credits
+
+- Credit information now comes only from the actively inspected spacecraft.
+- Hidden the credit control on home and timeline pages, and added the active spacecraft name to the credit panel title.
+- Expanded the timeline from China-only milestones to a worldwide set spanning Soviet, American, Chinese, European and international programmes.
+- Changed the slider to continuous movement with a short magnetic snap to the nearest milestone after release.
+- Added a left-to-right cover wipe followed by a fade/slide reveal whenever the selected milestone changes.
+
+### v0.25 — Directional timeline and compact edge arrows
+
+- Mirrored the timeline cover wipe and incoming text movement when the user drags backward through history.
+- Replaced the large filled page controls with smaller transparent circular controls that rest half-hidden at the screen edge.
+- Added contrasting page-specific arrow colors, subtle jumping chevrons, and full-circle hover/focus expansion.
+
+### v0.26 — Full-width historical context panel
+
+- Aligned the milestone information panel to the same left and right edges as the timeline bar and introduced shared spacing variables.
+- Split the panel into a darker page-theme title strip and a differentiated content area.
+- Reworked the title line as spacecraft name, fixed-ratio flag, year and spacecraft genre while preserving the pill-tag styling.
+- Added hover/focus country labels to flag icons.
+- Added milestone-specific purpose and historical-meaning explanations to all global timeline entries.
+- Corrected the compact page-arrow chevrons so they sit at the visual centre of both collapsed and expanded circles.
+
+### v0.27 — Timeline typography, etymology and interaction hardening
+
+- Removed the “Drag · release to snap” instruction while retaining magnetic chapter snapping.
+- Kept milestone names beneath years and brought their sizes within 15% of the year label.
+- Harmonized the title-row name, year and genre typography around the year size.
+- Added a name-meaning explanation to every timeline milestone.
+- Moved country tooltips into a fixed page-level overlay so they are not clipped by the animated card.
+- Removed the invisible home screen from layout in detail mode to avoid legacy WebView hit-test blocking.
+- Kept Home, Q&A and Reset interactive during model loading and added detail-control hit-test diagnostics to the debug log.

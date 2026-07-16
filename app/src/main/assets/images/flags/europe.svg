@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" role="img" aria-label="European flag">
+  <rect width="30" height="20" fill="#003399"/>
+  <g fill="#ffcc00">
+    <circle cx="15" cy="3.4" r=".7"/><circle cx="18.3" cy="4.3" r=".7"/><circle cx="20.7" cy="6.7" r=".7"/>
+    <circle cx="21.6" cy="10" r=".7"/><circle cx="20.7" cy="13.3" r=".7"/><circle cx="18.3" cy="15.7" r=".7"/>
+    <circle cx="15" cy="16.6" r=".7"/><circle cx="11.7" cy="15.7" r=".7"/><circle cx="9.3" cy="13.3" r=".7"/>
+    <circle cx="8.4" cy="10" r=".7"/><circle cx="9.3" cy="6.7" r=".7"/><circle cx="11.7" cy="4.3" r=".7"/>
+  </g>
+</svg>

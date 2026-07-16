@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.11
+  Aero web UI v0.27
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,7 @@
   />
   <title>Aero — Tiangong Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=27" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=34" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=27"></script>
+  <script type="module" src="./assets/js/aero.js?v=34"></script>
 </head>
 
 <body>
@@ -314,7 +314,8 @@
     data-panel="closed"
     data-panel-available="false"
     data-credit-panel="closed"
-    data-model="idle">
+    data-model="idle"
+    data-home-page="0">
     <video
       id="earth-background-video"
       class="earth-background-video"
@@ -330,55 +331,160 @@
     <div class="space-background-overlay" aria-hidden="true"></div>
 
     <section id="home-screen" class="home-screen" aria-label="Aero home screen">
-      <button
-        id="home-tiangong-hotspot"
-        class="home-spacecraft-hotspot home-spacecraft-hotspot--tiangong"
-        type="button"
-        data-spacecraft-id="tiangong"
-        data-orbit-altitude-km="396"
-        data-orbit-epoch="2026-07"
-        data-pause-background-video
-        aria-label="Load Tiangong Space Station">
-        <span class="home-spacecraft-hotspot__pulse"></span>
-        <span class="home-spacecraft-hotspot__dot"></span>
-        <span class="home-spacecraft-hotspot__label">
-          <span class="home-spacecraft-hotspot__name">Tiangong Space Station</span>
-          <span class="home-spacecraft-hotspot__altitude">~396 km altitude</span>
-        </span>
-      </button>
-      <button
-        id="home-iss-hotspot"
-        class="home-spacecraft-hotspot home-spacecraft-hotspot--iss"
-        type="button"
-        data-spacecraft-id="iss"
-        data-orbit-altitude-km="420"
-        data-orbit-epoch="2026-07"
-        data-pause-background-video
-        aria-label="Load International Space Station">
-        <span class="home-spacecraft-hotspot__pulse"></span>
-        <span class="home-spacecraft-hotspot__dot"></span>
-        <span class="home-spacecraft-hotspot__label">
-          <span class="home-spacecraft-hotspot__name">International Space Station</span>
-          <span class="home-spacecraft-hotspot__altitude">~420 km altitude</span>
-        </span>
-      </button>
-      <button
-        id="home-jwst-hotspot"
-        class="home-spacecraft-hotspot home-spacecraft-hotspot--jwst"
-        type="button"
-        data-spacecraft-id="jwst"
-        data-orbit-altitude-km="1500000"
-        data-orbit-epoch="nominal-l2"
-        data-pause-background-video
-        aria-label="Load James Webb Space Telescope">
-        <span class="home-spacecraft-hotspot__pulse"></span>
-        <span class="home-spacecraft-hotspot__dot"></span>
-        <span class="home-spacecraft-hotspot__label">
-          <span class="home-spacecraft-hotspot__name">James Webb Space Telescope</span>
-          <span class="home-spacecraft-hotspot__altitude">Sun–Earth L2 · ~1.5 million km</span>
-        </span>
-      </button>
+      <div id="home-pages" class="home-pages">
+        <section class="home-page home-page--orbit" aria-label="Spacecraft selection">
+          <button
+            id="home-tiangong-hotspot"
+            class="home-spacecraft-hotspot home-spacecraft-hotspot--tiangong"
+            type="button"
+            data-spacecraft-id="tiangong"
+            data-orbit-altitude-km="396"
+            data-orbit-epoch="2026-07"
+            data-pause-background-video
+            aria-label="Load Tiangong Space Station">
+            <span class="home-spacecraft-hotspot__pulse"></span>
+            <span class="home-spacecraft-hotspot__dot"></span>
+            <span class="home-spacecraft-hotspot__label">
+              <span class="home-spacecraft-hotspot__name">Tiangong Space Station</span>
+              <span class="home-spacecraft-hotspot__altitude">~396 km altitude</span>
+            </span>
+          </button>
+          <button
+            id="home-iss-hotspot"
+            class="home-spacecraft-hotspot home-spacecraft-hotspot--iss"
+            type="button"
+            data-spacecraft-id="iss"
+            data-orbit-altitude-km="420"
+            data-orbit-epoch="2026-07"
+            data-pause-background-video
+            aria-label="Load International Space Station">
+            <span class="home-spacecraft-hotspot__pulse"></span>
+            <span class="home-spacecraft-hotspot__dot"></span>
+            <span class="home-spacecraft-hotspot__label">
+              <span class="home-spacecraft-hotspot__name">International Space Station</span>
+              <span class="home-spacecraft-hotspot__altitude">~420 km altitude</span>
+            </span>
+          </button>
+          <button
+            id="home-jwst-hotspot"
+            class="home-spacecraft-hotspot home-spacecraft-hotspot--jwst"
+            type="button"
+            data-spacecraft-id="jwst"
+            data-orbit-altitude-km="1500000"
+            data-orbit-epoch="nominal-l2"
+            data-pause-background-video
+            aria-label="Load James Webb Space Telescope">
+            <span class="home-spacecraft-hotspot__pulse"></span>
+            <span class="home-spacecraft-hotspot__dot"></span>
+            <span class="home-spacecraft-hotspot__label">
+              <span class="home-spacecraft-hotspot__name">James Webb Space Telescope</span>
+              <span class="home-spacecraft-hotspot__altitude">Sun–Earth L2 · ~1.5 million km</span>
+            </span>
+          </button>
+        </section>
+
+        <section class="home-page home-page--secondary" aria-label="Additional Aero content">
+          <div class="timeline-exhibit">
+            <article class="timeline-event-card" aria-live="polite">
+              <div class="timeline-event-card__content">
+                <header class="timeline-event-card__title-bar">
+                  <div class="timeline-event-card__heading">
+                    <h1 id="timeline-event-title">Sputnik 1</h1>
+                    <span
+                      id="timeline-event-flag"
+                      class="timeline-event-card__flag"
+                      data-country="Soviet Union"
+                      role="img"
+                      aria-label="Soviet Union"
+                      title="Soviet Union"
+                      tabindex="0">
+                      <img
+                        id="timeline-event-flag-image"
+                        src="./images/flags/soviet.svg"
+                        alt=""
+                        aria-hidden="true" />
+                    </span>
+                    <span id="timeline-event-year" class="timeline-event-card__year">1957</span>
+                    <span id="timeline-event-type" class="timeline-event-card__type">Satellite</span>
+                  </div>
+                </header>
+
+                <section class="timeline-event-card__body">
+                  <p id="timeline-event-description" class="timeline-event-card__summary">
+                    The first artificial satellite entered orbit and opened the Space Age.
+                  </p>
+
+                  <div class="timeline-event-card__insights">
+                    <section>
+                      <h2>Name meaning</h2>
+                      <p id="timeline-event-name-meaning">
+                        “Sputnik” is Russian for a travelling companion or satellite.
+                      </p>
+                    </section>
+                    <section>
+                      <h2>Purpose</h2>
+                      <p id="timeline-event-purpose">
+                        Demonstrate that an artificial object could be launched into Earth orbit.
+                      </p>
+                    </section>
+                    <section>
+                      <h2 id="timeline-event-meaning-title">What it meant in 1957</h2>
+                      <p id="timeline-event-meaning">
+                        It proved the Soviet Union could build a launch vehicle and place an object into orbit with controlled precision.
+                      </p>
+                    </section>
+                  </div>
+                </section>
+              </div>
+            </article>
+
+            <div class="timeline-volume" aria-label="World aerospace history timeline">
+              <div class="timeline-volume__header">
+                <span>World Aerospace Timeline</span>
+              </div>
+
+              <input
+                id="timeline-slider"
+                class="timeline-slider"
+                type="range"
+                min="0"
+                max="0"
+                step="1"
+                value="0"
+                aria-label="Select an aerospace milestone" />
+
+              <div id="timeline-ticks" class="timeline-ticks" aria-label="Timeline milestones"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
     </section>
+
+    <div
+      id="timeline-country-tooltip"
+      class="timeline-country-tooltip"
+      role="tooltip"
+      hidden></div>
+
+    <nav class="home-page-navigation" aria-label="Home page navigation">
+      <button
+        id="home-page-down"
+        class="home-page-arrow home-page-arrow--down"
+        type="button"
+        aria-label="Show next page">
+        <span class="home-page-arrow__icon" aria-hidden="true"></span>
+      </button>
+
+      <button
+        id="home-page-up"
+        class="home-page-arrow home-page-arrow--up"
+        type="button"
+        aria-label="Return to spacecraft page">
+        <span class="home-page-arrow__icon" aria-hidden="true"></span>
+      </button>
+    </nav>
+
     <section class="viewer-section" aria-label="3D spacecraft viewer">
       <!-- v0.7: Make the large GLB load explicit instead of leaving an Earth-only screen. -->
       <div id="model-loading" class="model-loading" role="status" aria-live="polite">
@@ -458,7 +564,8 @@
       aria-expanded="false"
       aria-label="Open credit information"
       title="Credit"
-      data-pause-background-video>
+      data-pause-background-video
+      hidden>
       <span aria-hidden="true">i</span>
     </button>
   </main>
