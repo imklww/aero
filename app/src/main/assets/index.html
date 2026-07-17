@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.27
+  Aero web UI v0.37
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,7 @@
   />
   <title>Aero — Tiangong Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=34" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=43" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=34"></script>
+  <script type="module" src="./assets/js/aero.js?v=43"></script>
 </head>
 
 <body>
@@ -315,6 +315,7 @@
     data-panel-available="false"
     data-credit-panel="closed"
     data-model="idle"
+    data-resolution-preset="hd"
     data-home-page="0">
     <video
       id="earth-background-video"
@@ -333,6 +334,10 @@
     <section id="home-screen" class="home-screen" aria-label="Aero home screen">
       <div id="home-pages" class="home-pages">
         <section class="home-page home-page--orbit" aria-label="Spacecraft selection">
+          <canvas
+            id="home-hotspot-trails"
+            class="home-hotspot-trails"
+            aria-hidden="true"></canvas>
           <button
             id="home-tiangong-hotspot"
             class="home-spacecraft-hotspot home-spacecraft-hotspot--tiangong"
@@ -365,76 +370,87 @@
               <span class="home-spacecraft-hotspot__altitude">~420 km altitude</span>
             </span>
           </button>
-          <button
-            id="home-jwst-hotspot"
-            class="home-spacecraft-hotspot home-spacecraft-hotspot--jwst"
-            type="button"
-            data-spacecraft-id="jwst"
-            data-orbit-altitude-km="1500000"
-            data-orbit-epoch="nominal-l2"
-            data-pause-background-video
-            aria-label="Load James Webb Space Telescope">
-            <span class="home-spacecraft-hotspot__pulse"></span>
-            <span class="home-spacecraft-hotspot__dot"></span>
-            <span class="home-spacecraft-hotspot__label">
-              <span class="home-spacecraft-hotspot__name">James Webb Space Telescope</span>
-              <span class="home-spacecraft-hotspot__altitude">Sun–Earth L2 · ~1.5 million km</span>
-            </span>
-          </button>
         </section>
 
         <section class="home-page home-page--secondary" aria-label="Additional Aero content">
           <div class="timeline-exhibit">
             <article class="timeline-event-card" aria-live="polite">
               <div class="timeline-event-card__content">
-                <header class="timeline-event-card__title-bar">
-                  <div class="timeline-event-card__heading">
-                    <h1 id="timeline-event-title">Sputnik 1</h1>
-                    <span
-                      id="timeline-event-flag"
-                      class="timeline-event-card__flag"
-                      data-country="Soviet Union"
-                      role="img"
-                      aria-label="Soviet Union"
-                      title="Soviet Union"
-                      tabindex="0">
-                      <img
-                        id="timeline-event-flag-image"
-                        src="./images/flags/soviet.svg"
-                        alt=""
-                        aria-hidden="true" />
-                    </span>
-                    <span id="timeline-event-year" class="timeline-event-card__year">1957</span>
-                    <span id="timeline-event-type" class="timeline-event-card__type">Satellite</span>
-                  </div>
-                </header>
+                <div class="timeline-event-card__information">
+                  <header class="timeline-event-card__title-bar">
+                    <div class="timeline-event-card__heading">
+                      <h1 id="timeline-event-title">Sputnik 1</h1>
+                      <span
+                        id="timeline-event-flag"
+                        class="timeline-event-card__flag"
+                        data-country="Soviet Union"
+                        role="img"
+                        aria-label="Soviet Union"
+                        title="Soviet Union"
+                        tabindex="0">
+                        <img
+                          id="timeline-event-flag-image"
+                          src="./images/flags/soviet.svg"
+                          alt=""
+                          aria-hidden="true" />
+                      </span>
+                      <span id="timeline-event-year" class="timeline-event-card__year">1957</span>
+                      <span id="timeline-event-type" class="timeline-event-card__type">Satellite</span>
+                    </div>
+                  </header>
 
-                <section class="timeline-event-card__body">
-                  <p id="timeline-event-description" class="timeline-event-card__summary">
-                    The first artificial satellite entered orbit and opened the Space Age.
-                  </p>
+                  <section class="timeline-event-card__body">
+                    <p id="timeline-event-description" class="timeline-event-card__summary">
+                      The first artificial satellite entered orbit and opened the Space Age.
+                    </p>
 
-                  <div class="timeline-event-card__insights">
-                    <section>
-                      <h2>Name meaning</h2>
-                      <p id="timeline-event-name-meaning">
-                        “Sputnik” is Russian for a travelling companion or satellite.
-                      </p>
-                    </section>
-                    <section>
-                      <h2>Purpose</h2>
-                      <p id="timeline-event-purpose">
-                        Demonstrate that an artificial object could be launched into Earth orbit.
-                      </p>
-                    </section>
-                    <section>
-                      <h2 id="timeline-event-meaning-title">What it meant in 1957</h2>
-                      <p id="timeline-event-meaning">
-                        It proved the Soviet Union could build a launch vehicle and place an object into orbit with controlled precision.
-                      </p>
-                    </section>
+                    <div class="timeline-event-card__insights" data-visible-sections="3">
+                      <section id="timeline-event-name-meaning-section">
+                        <h2>Name meaning</h2>
+                        <p id="timeline-event-name-meaning">
+                          “Sputnik” is Russian for a travelling companion or satellite.
+                        </p>
+                      </section>
+                      <section id="timeline-event-effect-section">
+                        <h2>Effect today</h2>
+                        <p id="timeline-event-effect">
+                          Satellites now underpin navigation, communications, weather forecasting and Earth observation.
+                        </p>
+                      </section>
+                      <section>
+                        <h2 id="timeline-event-meaning-title">What it meant in 1957</h2>
+                        <p id="timeline-event-meaning">
+                          It proved the Soviet Union could build a launch vehicle and place an object into orbit with controlled precision.
+                        </p>
+                      </section>
+                    </div>
+                  </section>
+                </div>
+
+                <figure class="spacecraft-photo-viewer">
+                  <div
+                    id="spacecraft-photo-viewport"
+                    class="spacecraft-photo-viewer__viewport"
+                    tabindex="0"
+                    role="group"
+                    aria-label="Photograph of Sputnik 1. Drag to inspect; scroll or pinch to zoom.">
+                    <img
+                      id="spacecraft-photo"
+                      class="spacecraft-photo-viewer__image"
+                      src="./images/timeline/1957-sputnik.jpg"
+                      alt="Sputnik 1 displayed as a polished spherical satellite with four long antennas"
+                      draggable="false" />
+                    <div class="spacecraft-photo-viewer__hint" aria-hidden="true">
+                      Drag to inspect · Scroll or pinch to zoom
+                    </div>
+                    <div class="spacecraft-photo-viewer__controls" aria-label="Image zoom controls">
+                      <button id="spacecraft-photo-zoom-out" type="button" aria-label="Zoom out">−</button>
+                      <button id="spacecraft-photo-reset" type="button" aria-label="Reset image view">1×</button>
+                      <button id="spacecraft-photo-zoom-in" type="button" aria-label="Zoom in">+</button>
+                    </div>
                   </div>
-                </section>
+                  <figcaption id="spacecraft-photo-caption">U.S. Air Force photo · Public domain</figcaption>
+                </figure>
               </div>
             </article>
 

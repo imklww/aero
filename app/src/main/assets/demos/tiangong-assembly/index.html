@@ -1,0 +1,1803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Tiangong Assembly Lab</title>
+  <style>
+    :root {
+      --ink: #eff8ff;
+      --muted: #9bb2c7;
+      --panel: rgba(9, 25, 42, 0.92);
+      --panel-soft: rgba(13, 35, 57, 0.82);
+      --line: rgba(142, 198, 233, 0.2);
+      --cyan: #59d8ff;
+      --cyan-bright: #b8f0ff;
+      --orange: #ffae57;
+      --green: #73e0aa;
+      --red: #ff7e78;
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-width: 320px;
+      height: 100%;
+      margin: 0;
+      color: var(--ink);
+      background: #050b14;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .game {
+      position: relative;
+      display: grid;
+      grid-template-rows: 78px minmax(0, 1fr);
+      width: 100%;
+      height: 100%;
+      min-height: 620px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 72% 18%, rgba(24, 102, 145, 0.2), transparent 30%),
+        radial-gradient(circle at 42% 74%, rgba(18, 80, 126, 0.13), transparent 34%),
+        linear-gradient(145deg, #07111f 0%, #040912 64%, #07101c 100%);
+    }
+
+    .game::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      opacity: 0.34;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(89, 216, 255, 0.65) 0 1px, transparent 1.5px);
+      background-position: 15px 19px, 68px 76px;
+      background-size: 97px 89px, 131px 123px;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-width: 0;
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 14, 25, 0.82);
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand__eyebrow {
+      margin-bottom: 3px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .brand__eyebrow span {
+      display: inline-block;
+      margin-left: 7px;
+      border: 1px solid rgba(89, 216, 255, 0.42);
+      border-radius: 999px;
+      padding: 2px 6px;
+      color: var(--cyan-bright);
+      background: rgba(36, 111, 143, 0.28);
+      letter-spacing: 0.1em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      overflow: hidden;
+      font-size: clamp(21px, 2.3vw, 31px);
+      line-height: 1.05;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .telemetry {
+      display: flex;
+      flex: 0 0 auto;
+    }
+
+    .telemetry__item + .telemetry__item {
+      margin-left: 9px;
+    }
+
+    .telemetry__item {
+      min-width: 82px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(16, 42, 64, 0.64);
+      text-align: center;
+    }
+
+    .telemetry__label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .telemetry__value {
+      display: block;
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 850;
+    }
+
+    .layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 232px minmax(470px, 1fr) 278px;
+      gap: 14px;
+      min-height: 0;
+      padding: 14px;
+    }
+
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.26);
+    }
+
+    .hangar,
+    .mission {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel__header {
+      flex: 0 0 auto;
+      padding: 17px 17px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel__kicker {
+      margin: 0 0 4px;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .panel__header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .panel__header p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .parts {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
+      margin: 0;
+      padding: 13px;
+      overflow-y: auto;
+      list-style: none;
+    }
+
+    .parts li + li {
+      margin-top: 9px;
+    }
+
+    .part-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      align-items: center;
+      width: 100%;
+      min-height: 74px;
+      border: 1px solid rgba(142, 198, 233, 0.22);
+      border-radius: 14px;
+      padding: 8px 10px;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(21, 52, 78, 0.84), rgba(9, 27, 46, 0.92));
+      cursor: grab;
+      touch-action: none;
+      transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+    }
+
+    .part-card:hover,
+    .part-card.is-selected {
+      border-color: var(--cyan);
+      background: linear-gradient(145deg, rgba(27, 79, 109, 0.94), rgba(10, 37, 58, 0.96));
+      transform: translateY(-1px);
+    }
+
+    .part-card.is-selected::after {
+      content: "SELECTED";
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      color: var(--cyan-bright);
+      font-size: 7px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .part-card.is-used {
+      border-color: rgba(115, 224, 170, 0.35);
+      color: rgba(239, 248, 255, 0.5);
+      background: rgba(9, 28, 42, 0.52);
+      cursor: default;
+      transform: none;
+    }
+
+    .part-card.is-used::after {
+      content: "LOCKED";
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      color: var(--green);
+      font-size: 7px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+
+    .part-card__copy {
+      min-width: 0;
+      text-align: left;
+    }
+
+    .part-card__copy strong,
+    .part-card__copy small {
+      display: block;
+    }
+
+    .part-card__copy strong {
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
+
+    .part-card__copy small {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .part-icon {
+      position: relative;
+      display: block;
+      width: 52px;
+      height: 46px;
+      margin: auto;
+      filter: drop-shadow(7px 8px 5px rgba(0, 0, 0, 0.48));
+      transform: rotate(-7deg) skewY(3deg);
+      transform-origin: center;
+    }
+
+    .part-icon::before,
+    .part-icon::after {
+      content: "";
+      position: absolute;
+      display: block;
+    }
+
+    .part-icon::before {
+      top: 15px;
+      left: 14px;
+      width: 24px;
+      height: 16px;
+      border: 2px solid #eaf7ff;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #879aa8, #eef7fb 48%, #6c8290);
+      box-shadow: 0 0 12px rgba(89, 216, 255, 0.32);
+    }
+
+    .part-icon::after {
+      top: 19px;
+      left: 1px;
+      width: 50px;
+      height: 9px;
+      border: 1px solid #4ca4d7;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 6px, rgba(114, 197, 244, 0.42) 6px 7px),
+        #153d64;
+    }
+
+    .part-icon--tianhe {
+      transform: rotate(83deg) skewY(3deg);
+    }
+
+    .part-icon--shenzhou::before {
+      top: 11px;
+      left: 16px;
+      width: 20px;
+      height: 24px;
+      border-radius: 50% 50% 8px 8px;
+    }
+
+    .part-icon--tianzhou::before {
+      top: 9px;
+      left: 14px;
+      height: 28px;
+      border-radius: 6px;
+    }
+
+    .workspace {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      perspective: 1100px;
+      perspective-origin: 50% 44%;
+      background:
+        linear-gradient(rgba(86, 147, 187, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(86, 147, 187, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 50% 45%, rgba(31, 105, 145, 0.28), transparent 43%),
+        rgba(4, 14, 26, 0.76);
+      background-size: 36px 36px, 36px 36px, auto, auto;
+    }
+
+    .workspace::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 88%;
+      height: 58%;
+      border: 1px solid rgba(102, 200, 244, 0.13);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(47, 125, 163, 0.08), transparent 62%);
+      box-shadow: inset 0 0 60px rgba(89, 216, 255, 0.04);
+      transform: translate(-50%, -42%) rotateX(66deg) rotateZ(-9deg);
+      pointer-events: none;
+    }
+
+    .workspace__label {
+      position: absolute;
+      top: 17px;
+      left: 19px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .workspace__label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .workspace__controls {
+      position: absolute;
+      top: 17px;
+      right: 18px;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+    }
+
+    .workspace__mode,
+    .workspace__guide {
+      border: 1px solid rgba(142, 198, 233, 0.2);
+      border-radius: 999px;
+      padding: 6px 9px;
+      color: #8ba8bd;
+      background: rgba(4, 18, 31, 0.74);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .workspace__guide {
+      margin-left: 7px;
+      color: var(--cyan-bright);
+      cursor: pointer;
+    }
+
+    .workspace__guide[aria-pressed="false"] {
+      color: #8096a7;
+      background: rgba(4, 15, 26, 0.76);
+    }
+
+    .approach-preview {
+      position: absolute;
+      top: 54px;
+      left: 18px;
+      z-index: 9;
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      align-items: center;
+      width: 210px;
+      min-height: 66px;
+      border: 1px solid rgba(89, 216, 255, 0.28);
+      border-radius: 13px;
+      padding: 7px 10px;
+      background: rgba(5, 23, 38, 0.88);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.27);
+      pointer-events: none;
+    }
+
+    .approach-preview[hidden] {
+      display: none;
+    }
+
+    .approach-preview .part-icon {
+      transform: rotate(-9deg) skewY(4deg) scale(0.88);
+    }
+
+    .approach-preview .part-icon--tianhe {
+      transform: rotate(81deg) skewY(4deg) scale(0.88);
+    }
+
+    .approach-preview__copy strong,
+    .approach-preview__copy small {
+      display: block;
+    }
+
+    .approach-preview__copy strong {
+      margin-bottom: 3px;
+      overflow: hidden;
+      font-size: 11px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .approach-preview__copy small {
+      color: var(--cyan);
+      font-size: 8px;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .earth {
+      position: absolute;
+      right: -12%;
+      bottom: -45%;
+      width: 62%;
+      height: 0;
+      padding-top: 62%;
+      border: 1px solid rgba(124, 216, 255, 0.54);
+      border-radius: 50%;
+      opacity: 0.32;
+      background:
+        radial-gradient(circle at 34% 27%, rgba(170, 230, 255, 0.9), transparent 7%),
+        radial-gradient(circle at 40% 36%, rgba(61, 145, 170, 0.72), transparent 13%),
+        radial-gradient(circle at 64% 31%, rgba(73, 161, 170, 0.62), transparent 14%),
+        radial-gradient(circle at 50% 50%, #1878a8, #0b3d74 62%, #04182d 72%);
+      box-shadow: 0 0 70px rgba(86, 200, 255, 0.24);
+      transform: translate3d(4%, 3%, -120px) scale(1.12);
+    }
+
+    .assembly-board {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(94%, 760px);
+      height: min(82%, 460px);
+      min-height: 350px;
+      transform: translate(-50%, -50%) rotateX(48deg) rotateZ(-8deg);
+      transform-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+
+    .assembly-board::before {
+      content: "";
+      position: absolute;
+      top: 7%;
+      right: 7%;
+      bottom: 7%;
+      left: 7%;
+      z-index: 0;
+      border: 1px solid rgba(112, 197, 235, 0.1);
+      border-radius: 48%;
+      background: radial-gradient(circle, rgba(50, 131, 168, 0.07), transparent 65%);
+      box-shadow: 14px 20px 40px rgba(0, 0, 0, 0.2);
+      transform: translateZ(-20px);
+      pointer-events: none;
+    }
+
+    .connector {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      border-color: rgba(89, 216, 255, 0.34);
+      border-style: dashed;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+
+    .connector--wentian,
+    .connector--mengtian {
+      top: 49.5%;
+      width: 18%;
+      height: 0;
+      border-width: 1px 0 0;
+    }
+
+    .connector--wentian {
+      left: 30%;
+    }
+
+    .connector--mengtian {
+      left: 52%;
+    }
+
+    .connector--shenzhou,
+    .connector--tianzhou {
+      left: 50%;
+      width: 0;
+      height: 17%;
+      border-width: 0 0 0 1px;
+    }
+
+    .connector--shenzhou {
+      top: 16%;
+    }
+
+    .connector--tianzhou {
+      top: 67%;
+    }
+
+    .assembly-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 2;
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(155, 232, 255, 0.7);
+      border-radius: 50%;
+      background: #102c43;
+      box-shadow: 0 0 18px rgba(89, 216, 255, 0.42);
+      transform: translate3d(-50%, -50%, 8px);
+      pointer-events: none;
+    }
+
+    .workspace.is-guide-off .connector,
+    .workspace.is-guide-off .assembly-node {
+      opacity: 0;
+    }
+
+    .workspace.is-guide-off .socket:not(.is-placed):not(.is-hinted) .socket__name {
+      opacity: 0;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 78%;
+      height: 64%;
+      border: 1px solid rgba(89, 216, 255, 0.14);
+      border-radius: 50%;
+      transform: translate3d(-50%, -50%, -12px) rotate(-12deg);
+      pointer-events: none;
+    }
+
+    .socket {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed rgba(120, 191, 229, 0.42);
+      padding: 5px;
+      color: rgba(205, 237, 255, 0.66);
+      background: rgba(13, 41, 62, 0.48);
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease,
+        transform 160ms ease;
+    }
+
+    .socket::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: -10px;
+      bottom: -12px;
+      left: 8px;
+      z-index: -1;
+      border-radius: inherit;
+      opacity: 0;
+      background: #061b2c;
+      box-shadow: 8px 10px 18px rgba(0, 0, 0, 0.34);
+      transform: translateZ(-18px);
+      transition: opacity 180ms ease;
+      pointer-events: none;
+    }
+
+    .socket.is-placed::before {
+      content: "";
+      position: absolute;
+      top: 17%;
+      right: 17%;
+      bottom: 17%;
+      left: 17%;
+      z-index: 1;
+      border: 1px solid rgba(237, 250, 255, 0.42);
+      border-radius: 5px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 7px, rgba(10, 48, 70, 0.22) 7px 8px),
+        rgba(224, 238, 243, 0.18);
+      box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.24);
+      transform: translateZ(6px);
+      pointer-events: none;
+    }
+
+    .socket:hover,
+    .socket.is-hinted,
+    .socket.is-target {
+      border-color: var(--cyan);
+      color: var(--cyan-bright);
+      background: rgba(31, 107, 140, 0.38);
+      box-shadow: 0 0 28px rgba(89, 216, 255, 0.2);
+    }
+
+    .socket.is-target:not(.is-placed) {
+      animation: target-pulse 1.35s ease-in-out infinite;
+    }
+
+    .socket.is-locked:not(.is-placed) {
+      opacity: 0.48;
+    }
+
+    .socket.is-placed {
+      border-style: solid;
+      border-color: rgba(142, 226, 255, 0.72);
+      color: #fff;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 13px, rgba(109, 195, 235, 0.18) 13px 14px),
+        linear-gradient(135deg, #214f6d, #a8bbc6 45%, #365e72 67%, #183a52);
+      box-shadow: 0 0 24px rgba(89, 216, 255, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+      cursor: default;
+      transform: translateZ(18px);
+      animation: module-lock 360ms ease-out;
+    }
+
+    .socket.is-placed::after {
+      opacity: 1;
+    }
+
+    .socket__name {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      overflow: hidden;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-overflow: ellipsis;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .socket.is-placed .socket__name {
+      padding: 3px 5px;
+      border-radius: 5px;
+      background: rgba(5, 16, 28, 0.72);
+      box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.28);
+      transform: translateZ(8px);
+    }
+
+    .socket--tianhe {
+      top: 25%;
+      left: 44%;
+      width: 12%;
+      height: 50%;
+      border-radius: 18px;
+    }
+
+    .socket--wentian,
+    .socket--mengtian {
+      top: 42%;
+      width: 32%;
+      height: 16%;
+      border-radius: 12px;
+    }
+
+    .socket--wentian {
+      left: 12%;
+    }
+
+    .socket--mengtian {
+      left: 56%;
+    }
+
+    .socket--shenzhou,
+    .socket--tianzhou {
+      left: 45.5%;
+      width: 9%;
+      height: 22%;
+      border-radius: 50% 50% 10px 10px;
+    }
+
+    .socket--shenzhou {
+      top: 3%;
+    }
+
+    .socket--tianzhou {
+      top: 75%;
+      border-radius: 10px;
+    }
+
+    .socket.is-placed.socket--wentian,
+    .socket.is-placed.socket--mengtian {
+      background:
+        repeating-linear-gradient(90deg, transparent 0 12px, rgba(88, 186, 235, 0.34) 12px 13px),
+        linear-gradient(180deg, #123e69 0 30%, #9baeb9 31% 68%, #123e69 69%);
+      box-shadow:
+        8px 12px 0 rgba(4, 18, 31, 0.82),
+        0 0 24px rgba(89, 216, 255, 0.25),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .socket.is-placed.socket--shenzhou {
+      background: linear-gradient(90deg, #889da9, #f1f7f9 52%, #566d7b);
+    }
+
+    .socket.is-placed.socket--tianzhou {
+      background: linear-gradient(90deg, #526b7b, #c6d4d9 48%, #3a5363);
+    }
+
+    @keyframes module-lock {
+      0% { opacity: 0.18; transform: translate3d(0, -38px, 120px) scale(1.16); }
+      68% { opacity: 1; transform: translate3d(0, 3px, 14px) scale(0.97); }
+      100% { transform: translate3d(0, 0, 18px) scale(1); }
+    }
+
+    @keyframes target-pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(89, 216, 255, 0.12); }
+      50% { box-shadow: 0 0 34px rgba(89, 216, 255, 0.42); }
+    }
+
+    .status-line {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      left: 18px;
+      z-index: 8;
+      min-height: 42px;
+      border: 1px solid rgba(89, 216, 255, 0.2);
+      border-radius: 11px;
+      padding: 11px 14px;
+      color: #d8f4ff;
+      background: rgba(5, 19, 32, 0.86);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .status-line[data-tone="success"] {
+      border-color: rgba(115, 224, 170, 0.42);
+      color: #baf6d6;
+    }
+
+    .status-line[data-tone="error"] {
+      border-color: rgba(255, 126, 120, 0.48);
+      color: #ffc5c2;
+    }
+
+    .mission__content {
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .mission__content > * + * {
+      margin-top: 14px;
+    }
+
+    .progress {
+      display: grid;
+      gap: 7px;
+    }
+
+    .progress__copy {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .progress__track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(102, 159, 193, 0.17);
+    }
+
+    .progress__fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #3ea7df, #77e9ff);
+      box-shadow: 0 0 16px rgba(89, 216, 255, 0.48);
+      transition: width 260ms ease;
+    }
+
+    .briefing {
+      border: 1px solid rgba(142, 198, 233, 0.18);
+      border-radius: 14px;
+      padding: 13px;
+      background: var(--panel-soft);
+    }
+
+    .briefing__label {
+      margin: 0 0 6px;
+      color: var(--orange);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .briefing h3 {
+      margin: 0 0 7px;
+      font-size: 16px;
+    }
+
+    .briefing p {
+      margin: 0;
+      color: #b9cddd;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      padding: 7px 8px 7px 30px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(13, 35, 55, 0.62);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 10px;
+      width: 10px;
+      height: 10px;
+      border: 1px solid rgba(142, 198, 233, 0.42);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+
+    .checklist li.is-done {
+      color: #c4f5da;
+      background: rgba(33, 91, 71, 0.3);
+    }
+
+    .checklist li.is-done::before {
+      border-color: var(--green);
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(115, 224, 170, 0.5);
+    }
+
+    .mission__note {
+      margin: 0;
+      color: #7891a5;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .reference-note {
+      border-left: 3px solid var(--orange);
+      border-radius: 7px;
+      padding: 9px 10px;
+      background: rgba(79, 49, 20, 0.24);
+    }
+
+    .reference-note strong,
+    .reference-note span {
+      display: block;
+    }
+
+    .reference-note strong {
+      margin-bottom: 4px;
+      color: #ffd09d;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .reference-note span {
+      color: #aebfcd;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .action-button {
+      min-height: 40px;
+      border: 1px solid rgba(142, 198, 233, 0.3);
+      border-radius: 10px;
+      color: var(--ink);
+      background: rgba(18, 49, 73, 0.86);
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+
+    .action-button:hover {
+      border-color: var(--cyan);
+      background: rgba(28, 79, 105, 0.92);
+    }
+
+    .action-button--primary {
+      border-color: rgba(89, 216, 255, 0.52);
+      color: #06121e;
+      background: linear-gradient(135deg, #5edcff, #a8efff);
+    }
+
+    .completion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      z-index: 30;
+      width: min(420px, calc(100% - 34px));
+      border: 1px solid rgba(115, 224, 170, 0.46);
+      border-radius: 22px;
+      padding: 25px;
+      color: var(--ink);
+      background: rgba(6, 25, 34, 0.97);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.58), 0 0 50px rgba(115, 224, 170, 0.12);
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    .completion[hidden] {
+      display: none;
+    }
+
+    .completion__mark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 13px;
+      border: 1px solid rgba(115, 224, 170, 0.52);
+      border-radius: 50%;
+      place-items: center;
+      color: #071b16;
+      background: var(--green);
+      font-size: 30px;
+      font-weight: 950;
+      box-shadow: 0 0 28px rgba(115, 224, 170, 0.34);
+    }
+
+    .completion h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .completion p {
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .completion__score {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--cyan-bright);
+      font-size: 32px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drag-proxy {
+      position: fixed;
+      z-index: 100;
+      display: grid;
+      width: 90px;
+      height: 70px;
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      place-items: center;
+      pointer-events: none;
+      background: rgba(12, 42, 62, 0.94);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48), 0 0 24px rgba(89, 216, 255, 0.25);
+      transform: translate(-50%, -50%) rotate(-8deg) skewY(3deg);
+    }
+
+    @media (max-width: 1040px) {
+      .layout {
+        grid-template-columns: 210px minmax(440px, 1fr);
+      }
+
+      .mission {
+        position: absolute;
+        top: 92px;
+        right: 26px;
+        z-index: 20;
+        width: 260px;
+        max-height: calc(100% - 118px);
+        background: rgba(9, 25, 42, 0.97);
+      }
+
+      .workspace {
+        padding-right: 220px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        height: auto;
+      }
+
+      .game {
+        display: block;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        padding: 14px;
+      }
+
+      .telemetry__item {
+        min-width: 62px;
+        padding: 7px;
+      }
+
+      .telemetry__item:nth-child(2) {
+        display: none;
+      }
+
+      .layout {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      .hangar,
+      .mission,
+      .workspace {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-height: none;
+      }
+
+      .workspace {
+        order: 1;
+        height: 500px;
+        padding-right: 0;
+      }
+
+      .hangar {
+        order: 2;
+      }
+
+      .mission {
+        order: 3;
+      }
+
+      .parts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        overflow: visible;
+      }
+
+      .parts li + li {
+        margin-top: 0;
+      }
+
+      .part-card {
+        grid-template-columns: 52px minmax(0, 1fr);
+      }
+
+      .assembly-board {
+        width: 96%;
+      }
+
+      .workspace__mode {
+        display: none;
+      }
+
+      .approach-preview {
+        top: 52px;
+        width: 190px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="game" aria-labelledby="game-title">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__eyebrow">Aero training prototype <span>2.5D</span></div>
+        <h1 id="game-title">Tiangong Assembly Lab</h1>
+      </div>
+
+      <div class="telemetry" aria-label="Game statistics">
+        <div class="telemetry__item">
+          <span class="telemetry__label">Progress</span>
+          <span id="top-progress" class="telemetry__value">0 / 5</span>
+        </div>
+        <div class="telemetry__item">
+          <span class="telemetry__label">Mistakes</span>
+          <span id="mistake-count" class="telemetry__value">0</span>
+        </div>
+        <div class="telemetry__item">
+          <span class="telemetry__label">Mission time</span>
+          <span id="mission-time" class="telemetry__value">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel hangar" aria-labelledby="hangar-title">
+        <header class="panel__header">
+          <p class="panel__kicker">Component hangar</p>
+          <h2 id="hangar-title">Select a module</h2>
+          <p>Tap a module, then its matching socket—or drag it directly into position.</p>
+        </header>
+
+        <ul class="parts">
+          <li>
+            <button class="part-card" type="button" data-part="tianhe">
+              <span class="part-icon part-icon--tianhe" aria-hidden="true"></span>
+              <span class="part-card__copy">
+                <strong>Tianhe</strong>
+                <small>Core and control module</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part-card" type="button" data-part="wentian">
+              <span class="part-icon" aria-hidden="true"></span>
+              <span class="part-card__copy">
+                <strong>Wentian</strong>
+                <small>Laboratory module A</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part-card" type="button" data-part="mengtian">
+              <span class="part-icon" aria-hidden="true"></span>
+              <span class="part-card__copy">
+                <strong>Mengtian</strong>
+                <small>Laboratory module B</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part-card" type="button" data-part="tianzhou">
+              <span class="part-icon part-icon--tianzhou" aria-hidden="true"></span>
+              <span class="part-card__copy">
+                <strong>Tianzhou</strong>
+                <small>Cargo and resupply craft</small>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="part-card" type="button" data-part="shenzhou">
+              <span class="part-icon part-icon--shenzhou" aria-hidden="true"></span>
+              <span class="part-card__copy">
+                <strong>Shenzhou</strong>
+                <small>Crew transport spacecraft</small>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <section class="panel workspace" aria-label="Orbital assembly workspace">
+        <div class="workspace__label">Docking guidance online</div>
+        <div class="workspace__controls">
+          <div class="workspace__mode">Fixed orbital perspective</div>
+          <button id="guide-button" class="workspace__guide" type="button" aria-pressed="true">Guide: on</button>
+        </div>
+        <div id="approach-preview" class="approach-preview" hidden>
+          <span id="approach-icon" class="part-icon" aria-hidden="true"></span>
+          <span class="approach-preview__copy">
+            <strong id="approach-name">Selected module</strong>
+            <small>Approach vector ready</small>
+          </span>
+        </div>
+        <div class="earth" aria-hidden="true"></div>
+
+        <div class="assembly-board">
+          <div class="orbit-ring" aria-hidden="true"></div>
+          <span class="connector connector--wentian" aria-hidden="true"></span>
+          <span class="connector connector--mengtian" aria-hidden="true"></span>
+          <span class="connector connector--shenzhou" aria-hidden="true"></span>
+          <span class="connector connector--tianzhou" aria-hidden="true"></span>
+          <span class="assembly-node" aria-hidden="true"></span>
+
+          <button class="socket socket--tianhe" type="button" data-socket="tianhe">
+            <span class="socket__name">Tianhe core</span>
+          </button>
+          <button class="socket socket--wentian is-locked" type="button" data-socket="wentian">
+            <span class="socket__name">Wentian port</span>
+          </button>
+          <button class="socket socket--mengtian is-locked" type="button" data-socket="mengtian">
+            <span class="socket__name">Mengtian port</span>
+          </button>
+          <button class="socket socket--shenzhou is-locked" type="button" data-socket="shenzhou">
+            <span class="socket__name">Crew port</span>
+          </button>
+          <button class="socket socket--tianzhou is-locked" type="button" data-socket="tianzhou">
+            <span class="socket__name">Cargo port</span>
+          </button>
+        </div>
+
+        <div id="status-line" class="status-line" role="status" aria-live="polite">
+          Begin with Tianhe—the core module that controls the complete station.
+        </div>
+      </section>
+
+      <aside class="panel mission" aria-labelledby="mission-title">
+        <header class="panel__header">
+          <p class="panel__kicker">Assembly brief 01</p>
+          <h2 id="mission-title">Build Tiangong</h2>
+          <p>Place the core first, then complete the T-shaped research station.</p>
+        </header>
+
+        <div class="mission__content">
+          <div class="progress" aria-label="Assembly progress">
+            <div class="progress__copy">
+              <span>Station completion</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress__track">
+              <div id="progress-fill" class="progress__fill"></div>
+            </div>
+          </div>
+
+          <section class="briefing" aria-live="polite">
+            <p class="briefing__label">Current component</p>
+            <h3 id="info-title">Tianhe Core Module</h3>
+            <p id="info-text">Tianhe provides command, navigation, life support, power management and the central docking hub.</p>
+          </section>
+
+          <ul class="checklist" aria-label="Module checklist">
+            <li data-check="tianhe">Tianhe core module</li>
+            <li data-check="wentian">Wentian laboratory</li>
+            <li data-check="mengtian">Mengtian laboratory</li>
+            <li data-check="tianzhou">Tianzhou cargo craft</li>
+            <li data-check="shenzhou">Shenzhou crew craft</li>
+          </ul>
+
+          <p class="mission__note">
+            Lightweight 2.5D demo: layered perspective, depth and snap motion without a physics engine, network connection or large 3D model.
+          </p>
+
+          <div class="reference-note">
+            <strong>Reference mode: unified schematic</strong>
+            <span>A disassembled photo collage is not required for docking. Individual module photos can be added later as optional learning references.</span>
+          </div>
+
+          <div class="actions">
+            <button id="hint-button" class="action-button action-button--primary" type="button">Show hint</button>
+            <button id="reset-button" class="action-button" type="button">Reset</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="completion" class="completion" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
+      <div class="completion__mark" aria-hidden="true">✓</div>
+      <h2 id="completion-title">Station assembled</h2>
+      <p id="completion-copy">All five components are locked and Tiangong is ready for orbital operations.</p>
+      <strong id="completion-score" class="completion__score">1,000 pts</strong>
+      <button id="play-again-button" class="action-button action-button--primary" type="button">Assemble again</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PARTS = {
+        tianhe: {
+          name: "Tianhe Core Module",
+          text: "Tianhe provides command, navigation, life support, power management and the central docking hub.",
+          hint: "Place Tianhe in the tall central socket first. Every other component depends on it."
+        },
+        wentian: {
+          name: "Wentian Laboratory",
+          text: "Wentian adds research facilities, crew workspace and backup control functions on one side of the station.",
+          hint: "Wentian locks into the laboratory port on the left side of the central core."
+        },
+        mengtian: {
+          name: "Mengtian Laboratory",
+          text: "Mengtian supports microgravity experiments and completes the opposite arm of the station's T shape.",
+          hint: "Mengtian belongs in the laboratory port on the right side of Tianhe."
+        },
+        tianzhou: {
+          name: "Tianzhou Cargo Spacecraft",
+          text: "Tianzhou delivers food, equipment and propellant, sustaining the station between crew rotations.",
+          hint: "Tianzhou uses the rectangular cargo socket below the core in this training layout."
+        },
+        shenzhou: {
+          name: "Shenzhou Crewed Spacecraft",
+          text: "Shenzhou transports astronauts and remains available as their return vehicle while docked.",
+          hint: "Shenzhou uses the rounded crew socket above the core in this training layout."
+        }
+      };
+
+      var selectedPart = null;
+      var placed = {};
+      var placedCount = 0;
+      var mistakes = 0;
+      var startedAt = Date.now();
+      var completedAt = null;
+      var dragState = null;
+      var suppressClickUntil = 0;
+      var guideEnabled = true;
+
+      var partButtons = document.querySelectorAll(".part-card");
+      var sockets = document.querySelectorAll(".socket");
+      var workspace = document.querySelector(".workspace");
+      var statusLine = document.getElementById("status-line");
+      var infoTitle = document.getElementById("info-title");
+      var infoText = document.getElementById("info-text");
+      var topProgress = document.getElementById("top-progress");
+      var mistakeCount = document.getElementById("mistake-count");
+      var missionTime = document.getElementById("mission-time");
+      var progressPercent = document.getElementById("progress-percent");
+      var progressFill = document.getElementById("progress-fill");
+      var completion = document.getElementById("completion");
+      var completionCopy = document.getElementById("completion-copy");
+      var completionScore = document.getElementById("completion-score");
+      var playAgainButton = document.getElementById("play-again-button");
+      var hintButton = document.getElementById("hint-button");
+      var resetButton = document.getElementById("reset-button");
+      var guideButton = document.getElementById("guide-button");
+      var approachPreview = document.getElementById("approach-preview");
+      var approachIcon = document.getElementById("approach-icon");
+      var approachName = document.getElementById("approach-name");
+
+      function getPartButton(partId) {
+        return document.querySelector('.part-card[data-part="' + partId + '"]');
+      }
+
+      function getSocket(partId) {
+        return document.querySelector('.socket[data-socket="' + partId + '"]');
+      }
+
+      function setStatus(message, tone) {
+        statusLine.textContent = message;
+        statusLine.setAttribute("data-tone", tone || "neutral");
+      }
+
+      function showPartInfo(partId) {
+        var part = PARTS[partId];
+        if (!part) return;
+        infoTitle.textContent = part.name;
+        infoText.textContent = part.text;
+      }
+
+      function showApproachPreview(partId) {
+        var part = PARTS[partId];
+        if (!part) return;
+        approachName.textContent = part.name;
+        approachIcon.className = "part-icon";
+        if (partId === "tianhe" || partId === "tianzhou" || partId === "shenzhou") {
+          approachIcon.classList.add("part-icon--" + partId);
+        }
+        approachPreview.hidden = false;
+      }
+
+      function setGuideEnabled(enabled, announce) {
+        guideEnabled = enabled;
+        workspace.classList.toggle("is-guide-off", !guideEnabled);
+        guideButton.setAttribute("aria-pressed", String(guideEnabled));
+        guideButton.textContent = guideEnabled ? "Guide: on" : "Guide: expert";
+
+        var index;
+        for (index = 0; index < sockets.length; index += 1) {
+          sockets[index].classList.remove("is-target");
+        }
+        if (guideEnabled && selectedPart && !placed[selectedPart]) {
+          getSocket(selectedPart).classList.add("is-target");
+        }
+        if (announce) {
+          setStatus(
+            guideEnabled
+              ? "Guided mode shows connection paths, labels and the selected docking target."
+              : "Expert mode hides docking paths and unplaced port labels. Use Show hint if needed.",
+            "neutral"
+          );
+        }
+      }
+
+      function updateTimer() {
+        var end = completedAt || Date.now();
+        var elapsed = Math.max(0, Math.floor((end - startedAt) / 1000));
+        var minutes = Math.floor(elapsed / 60);
+        var seconds = elapsed % 60;
+        missionTime.textContent =
+          String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+      }
+
+      function updateProgress() {
+        var percent = placedCount * 20;
+        topProgress.textContent = placedCount + " / 5";
+        mistakeCount.textContent = String(mistakes);
+        progressPercent.textContent = percent + "%";
+        progressFill.style.width = percent + "%";
+      }
+
+      function clearSelection() {
+        selectedPart = null;
+        var index;
+        for (index = 0; index < partButtons.length; index += 1) {
+          partButtons[index].classList.remove("is-selected");
+          partButtons[index].setAttribute("aria-pressed", "false");
+        }
+        for (index = 0; index < sockets.length; index += 1) {
+          sockets[index].classList.remove("is-target");
+        }
+        approachPreview.hidden = true;
+      }
+
+      function selectPart(partId) {
+        if (placed[partId]) return;
+        clearSelection();
+        selectedPart = partId;
+        var button = getPartButton(partId);
+        if (button) {
+          button.classList.add("is-selected");
+          button.setAttribute("aria-pressed", "true");
+        }
+        showPartInfo(partId);
+        showApproachPreview(partId);
+        if (guideEnabled) getSocket(partId).classList.add("is-target");
+        if (partId !== "tianhe" && !placed.tianhe) {
+          setStatus("Tianhe must be installed before " + PARTS[partId].name + ".", "error");
+        } else {
+          setStatus(PARTS[partId].hint, "neutral");
+        }
+      }
+
+      function registerMistake(message) {
+        mistakes += 1;
+        updateProgress();
+        setStatus(message, "error");
+      }
+
+      function unlockSecondarySockets() {
+        var index;
+        for (index = 0; index < sockets.length; index += 1) {
+          if (sockets[index].getAttribute("data-socket") !== "tianhe") {
+            sockets[index].classList.remove("is-locked");
+          }
+        }
+      }
+
+      function completeMission() {
+        completedAt = Date.now();
+        updateTimer();
+        var elapsed = Math.floor((completedAt - startedAt) / 1000);
+        var score = Math.max(100, 1000 - mistakes * 75 - elapsed * 2);
+        completionCopy.textContent =
+          "All five components locked in " + missionTime.textContent +
+          " with " + mistakes + (mistakes === 1 ? " mistake." : " mistakes.");
+        completionScore.textContent = score.toLocaleString() + " pts";
+        completion.hidden = false;
+        playAgainButton.focus();
+      }
+
+      function placePart(partId) {
+        var socket = getSocket(partId);
+        var button = getPartButton(partId);
+        placed[partId] = true;
+        placedCount += 1;
+
+        socket.classList.add("is-placed");
+        socket.classList.remove("is-hinted", "is-locked", "is-target");
+        socket.setAttribute("aria-label", PARTS[partId].name + " installed");
+
+        button.classList.add("is-used");
+        button.classList.remove("is-selected", "is-hinted");
+        button.disabled = true;
+
+        var checklistItem = document.querySelector('[data-check="' + partId + '"]');
+        if (checklistItem) checklistItem.classList.add("is-done");
+
+        clearSelection();
+        showPartInfo(partId);
+        updateProgress();
+
+        if (partId === "tianhe") {
+          unlockSecondarySockets();
+          setStatus("Tianhe locked. Laboratory and visiting-spacecraft ports are now available.", "success");
+        } else {
+          setStatus(PARTS[partId].name + " locked into the correct docking position.", "success");
+        }
+
+        if (placedCount === 5) completeMission();
+      }
+
+      function attemptPlacement(partId, socket) {
+        if (!partId || !socket || placed[partId]) return;
+        var socketId = socket.getAttribute("data-socket");
+
+        if (partId !== "tianhe" && !placed.tianhe) {
+          registerMistake("Install Tianhe first. It supplies the docking hub for every other component.");
+          return;
+        }
+
+        if (socketId !== partId) {
+          registerMistake(PARTS[partId].name + " does not match this port. Check the highlighted shape and label.");
+          return;
+        }
+
+        placePart(partId);
+      }
+
+      function nearestSocketAt(clientX, clientY) {
+        var element = document.elementFromPoint(clientX, clientY);
+        var directSocket = element && element.closest ? element.closest(".socket") : null;
+        if (directSocket) return directSocket;
+
+        var nearest = null;
+        var nearestDistance = 86;
+        var index;
+        for (index = 0; index < sockets.length; index += 1) {
+          var bounds = sockets[index].getBoundingClientRect();
+          var centerX = bounds.left + bounds.width / 2;
+          var centerY = bounds.top + bounds.height / 2;
+          var distance = Math.sqrt(
+            Math.pow(clientX - centerX, 2) + Math.pow(clientY - centerY, 2)
+          );
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = sockets[index];
+          }
+        }
+        return nearest;
+      }
+
+      function createDragProxy(partId, clientX, clientY) {
+        var proxy = document.createElement("div");
+        proxy.className = "drag-proxy";
+        var icon = getPartButton(partId).querySelector(".part-icon").cloneNode(true);
+        proxy.appendChild(icon);
+        document.body.appendChild(proxy);
+        proxy.style.left = clientX + "px";
+        proxy.style.top = clientY + "px";
+        return proxy;
+      }
+
+      function stopDrag(event) {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        var activeDrag = dragState;
+        dragState = null;
+
+        if (activeDrag.proxy && activeDrag.proxy.parentNode) {
+          activeDrag.proxy.parentNode.removeChild(activeDrag.proxy);
+        }
+
+        if (activeDrag.moved) {
+          suppressClickUntil = Date.now() + 250;
+          var destination = nearestSocketAt(event.clientX, event.clientY);
+          if (destination) {
+            attemptPlacement(activeDrag.partId, destination);
+          } else {
+            setStatus("No docking socket detected. Move the component closer to a labeled port.", "error");
+          }
+        }
+      }
+
+      function resetGame() {
+        selectedPart = null;
+        placed = {};
+        placedCount = 0;
+        mistakes = 0;
+        startedAt = Date.now();
+        completedAt = null;
+        completion.hidden = true;
+
+        var index;
+        for (index = 0; index < partButtons.length; index += 1) {
+          partButtons[index].disabled = false;
+          partButtons[index].classList.remove("is-selected", "is-used", "is-hinted");
+          partButtons[index].setAttribute("aria-pressed", "false");
+        }
+        for (index = 0; index < sockets.length; index += 1) {
+          var socketId = sockets[index].getAttribute("data-socket");
+          sockets[index].classList.remove("is-placed", "is-hinted");
+          sockets[index].classList.remove("is-target");
+          sockets[index].classList.toggle("is-locked", socketId !== "tianhe");
+          sockets[index].setAttribute("aria-label", "Install " + PARTS[socketId].name);
+        }
+
+        var checklist = document.querySelectorAll("[data-check]");
+        for (index = 0; index < checklist.length; index += 1) {
+          checklist[index].classList.remove("is-done");
+        }
+
+        showPartInfo("tianhe");
+        approachPreview.hidden = true;
+        setStatus("Begin with Tianhe—the core module that controls the complete station.", "neutral");
+        updateProgress();
+        updateTimer();
+      }
+
+      function showHint() {
+        var order = ["tianhe", "wentian", "mengtian", "tianzhou", "shenzhou"];
+        var nextPart = null;
+        var index;
+        for (index = 0; index < order.length; index += 1) {
+          if (!placed[order[index]]) {
+            nextPart = order[index];
+            break;
+          }
+        }
+        if (!nextPart) return;
+
+        selectPart(nextPart);
+        var button = getPartButton(nextPart);
+        var socket = getSocket(nextPart);
+        button.classList.add("is-hinted");
+        socket.classList.add("is-hinted");
+        setStatus(PARTS[nextPart].hint, "neutral");
+
+        window.setTimeout(function () {
+          button.classList.remove("is-hinted");
+          socket.classList.remove("is-hinted");
+        }, 1800);
+      }
+
+      var index;
+      for (index = 0; index < partButtons.length; index += 1) {
+        partButtons[index].setAttribute("aria-pressed", "false");
+
+        partButtons[index].addEventListener("click", function (event) {
+          if (Date.now() < suppressClickUntil) return;
+          selectPart(event.currentTarget.getAttribute("data-part"));
+        });
+
+        partButtons[index].addEventListener("pointerdown", function (event) {
+          if (event.currentTarget.disabled) return;
+          var partId = event.currentTarget.getAttribute("data-part");
+          selectPart(partId);
+          dragState = {
+            partId: partId,
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            moved: false,
+            proxy: null
+          };
+          if (event.currentTarget.setPointerCapture) {
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }
+        });
+      }
+
+      for (index = 0; index < sockets.length; index += 1) {
+        sockets[index].addEventListener("click", function (event) {
+          if (!selectedPart) {
+            setStatus("Select a component from the hangar before choosing a docking socket.", "error");
+            return;
+          }
+          attemptPlacement(selectedPart, event.currentTarget);
+        });
+      }
+
+      window.addEventListener("pointermove", function (event) {
+        if (!dragState || event.pointerId !== dragState.pointerId) return;
+        var distance = Math.sqrt(
+          Math.pow(event.clientX - dragState.startX, 2) +
+          Math.pow(event.clientY - dragState.startY, 2)
+        );
+        if (!dragState.moved && distance > 8) {
+          dragState.moved = true;
+          dragState.proxy = createDragProxy(dragState.partId, event.clientX, event.clientY);
+        }
+        if (dragState.proxy) {
+          dragState.proxy.style.left = event.clientX + "px";
+          dragState.proxy.style.top = event.clientY + "px";
+        }
+      });
+
+      window.addEventListener("pointerup", stopDrag);
+      window.addEventListener("pointercancel", stopDrag);
+      hintButton.addEventListener("click", showHint);
+      resetButton.addEventListener("click", resetGame);
+      playAgainButton.addEventListener("click", resetGame);
+      guideButton.addEventListener("click", function () {
+        setGuideEnabled(!guideEnabled, true);
+      });
+      window.setInterval(updateTimer, 1000);
+
+      setGuideEnabled(true, false);
+      resetGame();
+    }());
+  </script>
+</body>
+</html>

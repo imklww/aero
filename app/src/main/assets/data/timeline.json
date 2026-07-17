@@ -9,9 +9,14 @@
       "name_meaning": "“Sputnik” is Russian for a travelling companion or satellite.",
       "title": "Sputnik 1 Opens the Space Age",
       "short_title": "Sputnik 1",
-      "description": "The world's first artificial satellite entered Earth orbit, beginning the Space Age and transforming science, engineering and international competition.",
-      "purpose": "Demonstrate orbital launch capability, transmit a radio beacon and provide data useful for studying the upper atmosphere.",
-      "meaning": "It proved the Soviet Union could build a powerful launch vehicle and place an object into orbit with controlled precision."
+      "description": "The world's first artificial satellite entered Earth orbit, beginning the Space Age and transforming science, engineering and international competition. It demonstrated orbital launch capability, transmitted a radio beacon and provided data for studying the upper atmosphere.",
+      "effect_today": "Satellites now underpin navigation, communications, weather forecasting and Earth observation around the world.",
+      "meaning": "It proved the Soviet Union could build a powerful launch vehicle and place an object into orbit with controlled precision.",
+      "image": {
+        "src": "./images/timeline/1957-sputnik.jpg",
+        "alt": "Sputnik 1 displayed as a polished spherical satellite with four long antennas",
+        "credit": "U.S. Air Force photo · Public domain"
+      }
     },
     {
       "year": "1961",
@@ -22,9 +27,14 @@
       "name_meaning": "“Vostok” means “East” in Russian.",
       "title": "Vostok 1 Carries the First Human into Space",
       "short_title": "Vostok 1",
-      "description": "Yuri Gagarin completed one orbit of Earth, becoming the first human to travel into space.",
-      "purpose": "Test whether a human could survive launch, orbital flight and atmospheric return in a compact spacecraft.",
-      "meaning": "Human spaceflight had moved from theory to reality, giving the Soviet programme another highly visible lead."
+      "description": "Yuri Gagarin completed one orbit of Earth, becoming the first human to travel into space. The flight tested whether a human could survive launch, orbital flight and atmospheric return in a compact spacecraft.",
+      "effect_today": "Every crewed spacecraft still builds on the life-support, tracking and re-entry lessons first proven by missions such as Vostok 1.",
+      "meaning": "Human spaceflight had moved from theory to reality, giving the Soviet programme another highly visible lead.",
+      "image": {
+        "src": "./images/timeline/1961-vostok.jpg",
+        "alt": "Vostok descent capsule displayed in a museum",
+        "credit": "SiefkinDR · CC BY-SA 3.0"
+      }
     },
     {
       "year": "1969",
@@ -35,9 +45,14 @@
       "name_meaning": "The Apollo programme was named for Apollo, the classical god associated with light and knowledge.",
       "title": "Apollo 11 Lands on the Moon",
       "short_title": "Apollo 11",
-      "description": "Neil Armstrong and Buzz Aldrin became the first people to walk on another world while Michael Collins remained in lunar orbit.",
-      "purpose": "Land astronauts on the Moon, collect scientific samples and return the crew safely to Earth.",
-      "meaning": "It demonstrated precise deep-space navigation, lunar landing, life support and safe return as one integrated system."
+      "description": "Neil Armstrong and Buzz Aldrin became the first people to walk on another world while Michael Collins remained in lunar orbit. The mission landed astronauts on the Moon, collected scientific samples and returned the crew safely to Earth.",
+      "effect_today": "Apollo's samples and engineering records still support lunar science and guide the new generation of crewed Moon missions.",
+      "meaning": "It demonstrated precise deep-space navigation, lunar landing, life support and safe return as one integrated system.",
+      "image": {
+        "src": "./images/timeline/1969-apollo-11.jpg",
+        "alt": "Apollo 11 lunar module Eagle standing on the Moon",
+        "credit": "NASA photo by Neil Armstrong · Public domain"
+      }
     },
     {
       "year": "1970",
@@ -48,9 +63,13 @@
       "name_meaning": "“Dongfanghong” means “The East is Red”; the satellite broadcast the melody of that name.",
       "title": "Dongfanghong-1",
       "short_title": "DFH-1",
-      "description": "China successfully launched its first artificial satellite, becoming the fifth country able to independently place a satellite into orbit.",
-      "purpose": "Validate China's launch vehicle, satellite engineering, tracking network and space-based radio transmission.",
-      "meaning": "China had established an independent path to orbit and the foundation for a national space programme."
+      "description": "China successfully launched its first artificial satellite, becoming the fifth country able to independently place a satellite into orbit. It validated China's launch vehicle, satellite engineering, tracking network and space-based radio transmission.",
+      "meaning": "China had established an independent path to orbit and the foundation for a national space programme.",
+      "image": {
+        "src": "./images/timeline/1970-dongfanghong-1.jpg",
+        "alt": "Dongfanghong-1 satellite displayed indoors",
+        "credit": "Brücke-Osteuropa · CC0"
+      }
     },
     {
       "year": "1977",
@@ -58,12 +77,16 @@
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "Voyager 1",
-      "name_meaning": "A voyager is a traveller undertaking a long journey—fitting for a probe sent toward the outer planets.",
       "title": "Voyager 1 Begins Its Outer-planet Journey",
       "short_title": "Voyager 1",
-      "description": "Voyager 1 launched toward Jupiter and Saturn, later discovering new moons and rings before becoming the first spacecraft to enter interstellar space.",
-      "purpose": "Conduct close observations of Jupiter and Saturn, then continue measuring the outer heliosphere and interstellar environment.",
-      "meaning": "Long-lived autonomous probes could return discoveries from the outer planets and operate far beyond their original mission."
+      "description": "Voyager 1 launched toward Jupiter and Saturn, later discovering new moons and rings before becoming the first spacecraft to enter interstellar space. It observed both giant planets and continues measuring the outer heliosphere and interstellar environment.",
+      "effect_today": "Voyager 1 remains a unique source of measurements beyond the heliopause and a benchmark for extremely long-lived deep-space operations.",
+      "meaning": "Long-lived autonomous probes could return discoveries from the outer planets and operate far beyond their original mission.",
+      "image": {
+        "src": "./images/timeline/1977-voyager-1.jpg",
+        "alt": "Voyager proof-test spacecraft in a NASA cleanroom before launch",
+        "credit": "NASA/JPL photo · Public domain"
+      }
     },
     {
       "year": "1981",
@@ -74,9 +97,14 @@
       "name_meaning": "“Columbia” is a historic poetic name for the United States and a name associated with exploration.",
       "title": "Space Shuttle Columbia's First Flight",
       "short_title": "Columbia",
-      "description": "STS-1 demonstrated a crewed orbital spacecraft designed to launch vertically and return to Earth for reuse.",
-      "purpose": "Prove that a winged crewed orbiter could reach orbit, re-enter and land on a runway for later reuse.",
-      "meaning": "A spacecraft could combine rocket launch with aircraft-like recovery, changing expectations for orbital transport."
+      "description": "STS-1 demonstrated a crewed orbital spacecraft designed to launch vertically and return to Earth for reuse. Columbia proved that a winged orbiter could reach orbit, re-enter and land on a runway for a later flight.",
+      "effect_today": "Shuttle missions enabled Hubble servicing and much of ISS assembly, while their reusable-spacecraft experience informs newer launch systems.",
+      "meaning": "A spacecraft could combine rocket launch with aircraft-like recovery, changing expectations for orbital transport.",
+      "image": {
+        "src": "./images/timeline/1981-columbia.jpg",
+        "alt": "Space Shuttle Columbia lifting off on the STS-1 mission",
+        "credit": "NASA/KSC photo · Public domain"
+      }
     },
     {
       "year": "1990",
@@ -87,9 +115,14 @@
       "name_meaning": "The observatory honors astronomer Edwin Hubble, whose work helped establish the scale and expansion of the universe.",
       "title": "Hubble Space Telescope Launches",
       "short_title": "Hubble",
-      "description": "Hubble began a long-running programme of space-based observations that reshaped knowledge of galaxies, stars, planets and the expansion of the universe.",
-      "purpose": "Observe the universe above Earth's atmosphere with high-resolution ultraviolet, visible and near-infrared instruments.",
-      "meaning": "A serviceable observatory in orbit could deliver decades of discoveries and transform public views of the universe."
+      "description": "Hubble began a long-running programme of space-based observations that reshaped knowledge of galaxies, stars, planets and the expansion of the universe. Above Earth's atmosphere, it observes in ultraviolet, visible and near-infrared wavelengths at high resolution.",
+      "effect_today": "Hubble remains scientifically productive, and astronomers combine its observations with newer observatories for broader views of the universe.",
+      "meaning": "A serviceable observatory in orbit could deliver decades of discoveries and transform public views of the universe.",
+      "image": {
+        "src": "./images/timeline/1990-hubble.jpg",
+        "alt": "Hubble Space Telescope photographed in orbit during a servicing mission",
+        "credit": "NASA photo · Public domain"
+      }
     },
     {
       "year": "1998",
@@ -100,9 +133,14 @@
       "name_meaning": "ISS is the abbreviation of International Space Station, describing both its partnership and its purpose.",
       "title": "International Space Station Assembly Begins",
       "short_title": "ISS",
-      "description": "The launch of the Zarya module began construction of an orbital laboratory assembled and operated through international partnership.",
-      "purpose": "Build a permanently crewed laboratory for microgravity science, technology testing and long-duration human research.",
-      "meaning": "Large structures could be assembled in orbit and sustained through long-term cooperation between former competitors."
+      "description": "The launch of the Zarya module began construction of an orbital laboratory assembled and operated through international partnership. The station supports microgravity science, technology testing and long-duration human research.",
+      "effect_today": "The ISS remains a continuously crewed laboratory and a testbed for long-duration missions, commercial stations and life beyond low Earth orbit.",
+      "meaning": "Large structures could be assembled in orbit and sustained through long-term cooperation between former competitors.",
+      "image": {
+        "src": "./images/timeline/1998-iss.jpg",
+        "alt": "International Space Station photographed above Earth from Space Shuttle Discovery",
+        "credit": "NASA photo · STS102-357-031"
+      }
     },
     {
       "year": "2003",
@@ -113,9 +151,13 @@
       "name_meaning": "“Shenzhou” is commonly translated as “Divine Vessel” or “Divine Ship.”",
       "title": "Shenzhou 5",
       "short_title": "Shenzhou 5",
-      "description": "Yang Liwei became China's first astronaut in space, establishing the country's independent human-spaceflight capability.",
-      "purpose": "Validate China's complete crewed-flight chain from launch and orbital control to re-entry and recovery.",
-      "meaning": "China became the third country to independently send a person into orbit and return them safely."
+      "description": "Yang Liwei became China's first astronaut in space, establishing the country's independent human-spaceflight capability. The mission validated the complete flight chain from launch and orbital control to re-entry and recovery.",
+      "meaning": "China became the third country to independently send a person into orbit and return them safely.",
+      "image": {
+        "src": "./images/timeline/2003-shenzhou-5.jpg",
+        "alt": "Shenzhou 5 return capsule displayed at the National Museum of China",
+        "credit": "Shujianyang · CC BY-SA 4.0"
+      }
     },
     {
       "year": "2004",
@@ -126,9 +168,14 @@
       "name_meaning": "The names represent two human qualities that encourage exploration: spirit and opportunity.",
       "title": "Spirit and Opportunity Explore Mars",
       "short_title": "Mars Rovers",
-      "description": "NASA's twin rovers began exploring Mars; Opportunity found evidence that liquid water had once existed at its landing site.",
-      "purpose": "Study Martian rocks and soils for evidence of past environments where liquid water may have existed.",
-      "meaning": "Mobile robots could perform long field campaigns on Mars and reveal that parts of the planet were once wet."
+      "description": "NASA's twin rovers began exploring Mars; Opportunity found evidence that liquid water had once existed at its landing site. Both were designed to study Martian rocks and soils for signs of past watery environments.",
+      "effect_today": "Their long-distance surface operations and field-geology methods shaped the planning and software used by later Mars rovers.",
+      "meaning": "Mobile robots could perform long field campaigns on Mars and reveal that parts of the planet were once wet.",
+      "image": {
+        "src": "./images/timeline/2004-mars-rovers.jpg",
+        "alt": "The twin Spirit and Opportunity Mars rovers photographed together during testing",
+        "credit": "NASA photo · Public domain"
+      }
     },
     {
       "year": "2014",
@@ -139,9 +186,13 @@
       "name_meaning": "Rosetta refers to the Rosetta Stone; Philae to the Nile island whose obelisk helped scholars decipher the stone.",
       "title": "Rosetta and Philae Reach Comet 67P",
       "short_title": "Rosetta",
-      "description": "Rosetta became the first mission to rendezvous with and orbit a comet, then deployed Philae for the first landing on a comet's surface.",
-      "purpose": "Escort a comet near the Sun and directly examine its nucleus, composition and changing activity.",
-      "meaning": "Spacecraft could match the motion of a small irregular world, orbit it and attempt a controlled surface landing."
+      "description": "Rosetta became the first mission to rendezvous with and orbit a comet, then deployed Philae for the first landing on a comet's surface. The pair examined the nucleus, composition and changing activity of comet 67P near the Sun.",
+      "meaning": "Spacecraft could match the motion of a small irregular world, orbit it and attempt a controlled surface landing.",
+      "image": {
+        "src": "./images/timeline/2014-rosetta.jpg",
+        "alt": "Rosetta spacecraft and Philae lander exhibit photographed at the Max Planck Institute",
+        "credit": "Kryp · CC0"
+      }
     },
     {
       "year": "2015",
@@ -149,12 +200,15 @@
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "New Horizons",
-      "name_meaning": "“New Horizons” expresses the mission's aim to extend exploration into previously unseen regions.",
       "title": "New Horizons Flies Past Pluto",
       "short_title": "New Horizons",
-      "description": "The first close exploration of Pluto revealed glaciers, mountains, atmospheric haze and signs of surprisingly recent geological activity.",
-      "purpose": "Make the first close reconnaissance of Pluto and continue into the Kuiper Belt.",
-      "meaning": "Distant dwarf planets were revealed as complex, active worlds rather than simple frozen remnants."
+      "description": "The first close exploration of Pluto revealed glaciers, mountains, atmospheric haze and signs of surprisingly recent geological activity. New Horizons then continued its reconnaissance deeper into the Kuiper Belt.",
+      "meaning": "Distant dwarf planets were revealed as complex, active worlds rather than simple frozen remnants.",
+      "image": {
+        "src": "./images/timeline/2015-new-horizons.jpg",
+        "alt": "New Horizons spacecraft photographed during cleanroom preparation",
+        "credit": "NASA photo · Public domain"
+      }
     },
     {
       "year": "2019",
@@ -165,9 +219,14 @@
       "name_meaning": "Chang'e is the Moon goddess of Chinese mythology; the number identifies this mission in the programme.",
       "title": "Chang'e 4 Lands on the Moon's Far Side",
       "short_title": "Chang'e 4",
-      "description": "Chang'e 4 completed humanity's first soft landing on the far side of the Moon and began surface exploration with the Yutu-2 rover.",
-      "purpose": "Study far-side lunar geology and the local environment using a lander, rover and relay satellite.",
-      "meaning": "A relay-supported mission could navigate, land and operate where direct communication with Earth is impossible."
+      "description": "Chang'e 4 completed humanity's first soft landing on the far side of the Moon and began studying local geology and the environment with the Yutu-2 rover and a relay satellite.",
+      "effect_today": "Yutu-2 continues to extend the first long-duration surface record from the Moon's far side and informs future relay-supported lunar exploration.",
+      "meaning": "A relay-supported mission could navigate, land and operate where direct communication with Earth is impossible.",
+      "image": {
+        "src": "./images/timeline/2019-change-4.jpg",
+        "alt": "Chang'e 4 lander photographed on the lunar far side by the Yutu-2 rover",
+        "credit": "Jianjun Liu and collaborators · CC BY-SA 4.0"
+      }
     },
     {
       "year": "2020",
@@ -178,9 +237,14 @@
       "name_meaning": "Chang'e is the Moon goddess of Chinese mythology; the number identifies this sample-return mission.",
       "title": "Chang'e 5 Returns Lunar Samples",
       "short_title": "Chang'e 5",
-      "description": "The mission returned 1,731 grams of lunar material to Earth, completing China's orbit-land-return lunar programme.",
-      "purpose": "Collect young lunar material and return it through automated ascent, rendezvous and Earth re-entry.",
-      "meaning": "China demonstrated the complex robotic chain needed to retrieve material from another world."
+      "description": "The mission collected young lunar material and returned 1,731 grams to Earth through automated ascent, rendezvous and re-entry, completing China's orbit-land-return lunar programme.",
+      "effect_today": "Its samples are refining the age and volcanic history of the Moon while its autonomous rendezvous techniques support later sample-return plans.",
+      "meaning": "China demonstrated the complex robotic chain needed to retrieve material from another world.",
+      "image": {
+        "src": "./images/timeline/2020-change-5.jpg",
+        "alt": "Chang'e 5 return capsule descending beneath its main parachute",
+        "credit": "纳瓦拉的亨利 · CC BY-SA 4.0"
+      }
     },
     {
       "year": "2021",
@@ -191,9 +255,13 @@
       "name_meaning": "Zhurong is an ancient Chinese figure associated with fire, matching Mars' traditional link with the fire element.",
       "title": "Zhurong Lands on Mars",
       "short_title": "Zhurong",
-      "description": "The Tianwen-1 lander delivered China's first Mars rover to the surface, extending the country's exploration beyond the Earth-Moon system.",
-      "purpose": "Investigate Martian surface materials, weather, geology and possible evidence of subsurface water ice.",
-      "meaning": "China achieved Mars orbit, landing and surface operation within its first independent planetary mission."
+      "description": "The Tianwen-1 lander delivered China's first Mars rover to the surface to investigate materials, weather, geology and possible evidence of subsurface water ice.",
+      "meaning": "China achieved Mars orbit, landing and surface operation within its first independent planetary mission.",
+      "image": {
+        "src": "./images/timeline/2021-zhurong.jpg",
+        "alt": "Zhurong rover and Tianwen-1 lander in a composite self-portrait on Mars",
+        "credit": "China News Service · CC BY 4.0"
+      }
     },
     {
       "year": "2021",
@@ -204,9 +272,14 @@
       "name_meaning": "The observatory honors James E. Webb, NASA's second administrator.",
       "title": "James Webb Space Telescope Launches",
       "short_title": "JWST",
-      "description": "The infrared observatory launched toward the Sun-Earth L2 region to study the early universe, stars, galaxies and planetary systems.",
-      "purpose": "Use infrared observations to study the first galaxies, star and planet formation, and exoplanet atmospheres.",
-      "meaning": "A large segmented observatory could unfold in space and operate far from Earth as a precisely aligned telescope."
+      "description": "The infrared observatory launched toward the Sun-Earth L2 region to study the first galaxies, star and planet formation, and exoplanet atmospheres.",
+      "effect_today": "Webb's infrared observations are now revealing early galaxies, stellar nurseries and exoplanet atmospheres with unprecedented detail.",
+      "meaning": "A large segmented observatory could unfold in space and operate far from Earth as a precisely aligned telescope.",
+      "image": {
+        "src": "./images/timeline/2021-jwst.jpg",
+        "alt": "James Webb Space Telescope primary mirror photographed during ground assembly",
+        "credit": "NASA/MSFC photo · Public domain"
+      }
     },
     {
       "year": "2022",
@@ -217,9 +290,14 @@
       "name_meaning": "“Tiangong” means “Heavenly Palace.”",
       "title": "Tiangong's T-shaped Configuration",
       "short_title": "Tiangong",
-      "description": "The Wentian and Mengtian laboratory modules joined Tianhe, establishing the completed T-shaped Tiangong space-station configuration.",
-      "purpose": "Operate a modular, permanently crewed orbital laboratory for science, technology and long-duration missions.",
-      "meaning": "China had assembled and begun operating an independent multi-module space station in low Earth orbit."
+      "description": "The Wentian and Mengtian laboratory modules joined Tianhe, establishing the completed T-shaped configuration of a modular, permanently crewed orbital laboratory.",
+      "effect_today": "Tiangong now supports regular crews, microgravity research and long-duration human-spaceflight operations in low Earth orbit.",
+      "meaning": "China had assembled and begun operating an independent multi-module space station in low Earth orbit.",
+      "image": {
+        "src": "./images/timeline/2022-tiangong.jpg",
+        "alt": "Rear view of the completed Tiangong Space Station in orbit above Earth",
+        "credit": "China Manned Space Engineering Office · CC BY 4.0"
+      }
     }
   ]
 }

@@ -20,15 +20,6 @@
       "camera": "./data/spacecraft/iss-camera.json",
       "credit": "./models/ISS/ISS",
       "status": "Available"
-    },
-    {
-      "id": "jwst",
-      "title": "James Webb Space Telescope",
-      "subtitle": "Infrared space observatory",
-      "data": "./data/spacecraft/jwst.json",
-      "camera": "./data/spacecraft/jwst-camera.json",
-      "credit": "./models/JWST/JWST",
-      "status": "Available"
     }
   ]
 }

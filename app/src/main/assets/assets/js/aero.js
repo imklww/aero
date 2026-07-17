@@ -1,5 +1,5 @@
 /**
- * Aero web viewer v0.27.
+ * Aero web viewer v0.37.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -14,8 +14,7 @@ const EARTH_LAYOUT_MAX_SCALE = 1.5;
 const ORBIT_VIEWPORT_PADDING = 28;
 const ORBIT_REFERENCE_RADII = {
   tiangong: 259,
-  iss: 295,
-  jwst: 310
+  iss: 295
 };
 
 const viewer = document.getElementById('viewer');
@@ -24,6 +23,7 @@ const earthBackgroundVideo = document.getElementById('earth-background-video');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
 const homePageDownButton = document.getElementById('home-page-down');
 const homePageUpButton = document.getElementById('home-page-up');
+const homeHotspotTrailCanvas = document.getElementById('home-hotspot-trails');
 const timelineSlider = document.getElementById('timeline-slider');
 const timelineTicks = document.getElementById('timeline-ticks');
 const timelineEventYear = document.getElementById('timeline-event-year');
@@ -31,13 +31,25 @@ const timelineEventType = document.getElementById('timeline-event-type');
 const timelineEventTitle = document.getElementById('timeline-event-title');
 const timelineEventFlag = document.getElementById('timeline-event-flag');
 const timelineEventFlagImage = document.getElementById('timeline-event-flag-image');
+const timelineEventBody = document.querySelector('.timeline-event-card__body');
 const timelineEventDescription = document.getElementById('timeline-event-description');
+const timelineEventInsights = document.querySelector('.timeline-event-card__insights');
+const timelineEventNameMeaningSection = document.getElementById(
+  'timeline-event-name-meaning-section'
+);
 const timelineEventNameMeaning = document.getElementById('timeline-event-name-meaning');
-const timelineEventPurpose = document.getElementById('timeline-event-purpose');
+const timelineEventEffectSection = document.getElementById('timeline-event-effect-section');
+const timelineEventEffect = document.getElementById('timeline-event-effect');
 const timelineEventMeaning = document.getElementById('timeline-event-meaning');
 const timelineEventMeaningTitle = document.getElementById('timeline-event-meaning-title');
 const timelineEventCard = document.querySelector('.timeline-event-card');
 const timelineCountryTooltip = document.getElementById('timeline-country-tooltip');
+const spacecraftPhotoViewport = document.getElementById('spacecraft-photo-viewport');
+const spacecraftPhoto = document.getElementById('spacecraft-photo');
+const spacecraftPhotoCaption = document.getElementById('spacecraft-photo-caption');
+const spacecraftPhotoZoomOut = document.getElementById('spacecraft-photo-zoom-out');
+const spacecraftPhotoReset = document.getElementById('spacecraft-photo-reset');
+const spacecraftPhotoZoomIn = document.getElementById('spacecraft-photo-zoom-in');
 const infoPanel = document.getElementById('info-panel');
 const panelToggleButton = document.getElementById('panel-toggle-button');
 const panelToggleIcon = document.getElementById('panel-toggle-icon');
@@ -52,6 +64,7 @@ const creditPanel = document.getElementById('credit-panel');
 const creditContent = document.getElementById('credit-content');
 const creditPanelTitle = document.getElementById('credit-panel-title');
 const creditPanelHeader = creditPanel?.querySelector('.credit-panel__header');
+let resetSpacecraftPhotoView = () => {};
 
 console.log('APP_ELEMENT_EXISTS', !!document.querySelector('.app'));
 console.log('VIEWER_EXISTS', !!document.getElementById('viewer'));
@@ -129,10 +142,26 @@ function setupBackgroundVideoPauseControls() {
   });
 }
 
+// v0.37: Assign standard display presets so page two can scale cleanly through 4K.
+function updateResolutionPreset(viewportWidth, viewportHeight) {
+  let preset = 'hd';
+
+  if (viewportWidth >= 3400 && viewportHeight >= 1800) {
+    preset = '4k';
+  } else if (viewportWidth >= 2300 && viewportHeight >= 1250) {
+    preset = 'qhd';
+  } else if (viewportWidth >= 1700 && viewportHeight >= 900) {
+    preset = 'fhd';
+  }
+
+  app.dataset.resolutionPreset = preset;
+}
+
 // v0.19: Use the same bounded cover scale for the video and every orbit lane.
 function updateEarthOrbitScale() {
   const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
   const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  updateResolutionPreset(viewportWidth, viewportHeight);
   const coverScale = Math.max(
     viewportWidth / EARTH_LAYOUT_REFERENCE_WIDTH,
     viewportHeight / EARTH_LAYOUT_REFERENCE_HEIGHT
@@ -141,7 +170,7 @@ function updateEarthOrbitScale() {
     EARTH_LAYOUT_MAX_SCALE,
     Math.max(EARTH_LAYOUT_MIN_SCALE, coverScale)
   );
-  const largestReferenceRadius = ORBIT_REFERENCE_RADII.jwst;
+  const largestReferenceRadius = Math.max(...Object.values(ORBIT_REFERENCE_RADII));
   const availableViewportRadius = Math.max(
     1,
     Math.min(viewportWidth, viewportHeight) / 2 - ORBIT_VIEWPORT_PADDING
@@ -235,6 +264,136 @@ function setupOrbitHoverSpeedControls() {
       setHotspotOrbitPlaybackRate(hotspot, 1);
     });
   });
+}
+
+// v0.34: Draw fading paths from each hotspot's measured screen position so the
+// trail stays behind the moving spacecraft even when its orbit speed changes.
+function setupHomeHotspotTrails() {
+  if (!homeHotspotTrailCanvas || !homeSpacecraftHotspots.length) return;
+
+  const context = homeHotspotTrailCanvas.getContext('2d');
+  if (!context) return;
+
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  const trailLifetime = 3400;
+  const sampleInterval = 38;
+  const frameInterval = 30;
+  const histories = new Map();
+  const colors = {
+    tiangong: [255, 255, 255],
+    iss: [255, 255, 255]
+  };
+  let lastSampleTime = 0;
+  let lastFrameTime = 0;
+  let wasActive = false;
+
+  homeSpacecraftHotspots.forEach((hotspot) => {
+    histories.set(hotspot, []);
+  });
+
+  function clearTrails() {
+    histories.forEach((history) => {
+      history.length = 0;
+    });
+    context.clearRect(0, 0, homeHotspotTrailCanvas.width, homeHotspotTrailCanvas.height);
+  }
+
+  function sizeCanvas(bounds) {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const width = Math.max(1, Math.round(bounds.width * pixelRatio));
+    const height = Math.max(1, Math.round(bounds.height * pixelRatio));
+
+    if (homeHotspotTrailCanvas.width === width && homeHotspotTrailCanvas.height === height) {
+      return;
+    }
+
+    homeHotspotTrailCanvas.width = width;
+    homeHotspotTrailCanvas.height = height;
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    histories.forEach((history) => {
+      history.length = 0;
+    });
+  }
+
+  function sampleHotspots(time, canvasBounds) {
+    homeSpacecraftHotspots.forEach((hotspot) => {
+      const hotspotBounds = hotspot.getBoundingClientRect();
+      const point = {
+        x: hotspotBounds.left + hotspotBounds.width / 2 - canvasBounds.left,
+        y: hotspotBounds.top + hotspotBounds.height / 2 - canvasBounds.top,
+        time
+      };
+      const history = histories.get(hotspot);
+      const previous = history[history.length - 1];
+
+      if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) > 90) {
+        history.length = 0;
+      }
+      history.push(point);
+    });
+  }
+
+  function drawTrails(time, canvasBounds) {
+    context.clearRect(0, 0, canvasBounds.width, canvasBounds.height);
+    context.lineCap = 'round';
+    context.lineJoin = 'round';
+
+    histories.forEach((history, hotspot) => {
+      while (history.length && time - history[0].time > trailLifetime) {
+        history.shift();
+      }
+
+      const color = colors[hotspot.dataset.spacecraftId] || colors.tiangong;
+      for (let index = 1; index < history.length; index += 1) {
+        const previous = history[index - 1];
+        const point = history[index];
+        const life = Math.max(0, 1 - (time - point.time) / trailLifetime);
+        if (life <= 0) continue;
+
+        context.beginPath();
+        context.moveTo(previous.x, previous.y);
+        context.lineTo(point.x, point.y);
+        context.lineWidth = 0.7 + life * 3.2;
+        context.strokeStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${life * 0.8})`;
+        context.shadowBlur = 2 + life * 8;
+        context.shadowColor = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${life * 0.62})`;
+        context.stroke();
+      }
+    });
+
+    context.shadowBlur = 0;
+  }
+
+  function render(time) {
+    window.requestAnimationFrame(render);
+    if (time - lastFrameTime < frameInterval) return;
+    lastFrameTime = time;
+
+    const isActive =
+      app.dataset.screen === 'home' &&
+      app.dataset.homePage === '0' &&
+      !document.hidden &&
+      !reduceMotion?.matches;
+
+    if (!isActive) {
+      if (wasActive) clearTrails();
+      wasActive = false;
+      return;
+    }
+
+    const canvasBounds = homeHotspotTrailCanvas.getBoundingClientRect();
+    if (canvasBounds.width <= 0 || canvasBounds.height <= 0) return;
+
+    wasActive = true;
+    sizeCanvas(canvasBounds);
+    if (time - lastSampleTime >= sampleInterval) {
+      sampleHotspots(time, canvasBounds);
+      lastSampleTime = time;
+    }
+    drawTrails(time, canvasBounds);
+  }
+
+  window.requestAnimationFrame(render);
 }
 
 function getCreditText() {
@@ -828,6 +987,171 @@ function setHomePage(pageIndex) {
   console.log('HOME_PAGE_CHANGED', safePageIndex);
 }
 
+function setupSpacecraftPhotoViewer() {
+  if (!spacecraftPhotoViewport || !spacecraftPhoto) return;
+
+  const minimumScale = 1;
+  const maximumScale = 4;
+  const pointers = new Map();
+  let scale = minimumScale;
+  let offsetX = 0;
+  let offsetY = 0;
+  let dragOrigin = null;
+  let pinchOrigin = null;
+
+  function clampOffsets() {
+    const bounds = spacecraftPhotoViewport.getBoundingClientRect();
+    const maximumX = Math.max(0, bounds.width * (scale - 1) / 2);
+    const maximumY = Math.max(0, bounds.height * (scale - 1) / 2);
+    offsetX = Math.max(-maximumX, Math.min(maximumX, offsetX));
+    offsetY = Math.max(-maximumY, Math.min(maximumY, offsetY));
+  }
+
+  function renderPhotoView() {
+    clampOffsets();
+    spacecraftPhoto.style.transform =
+      `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
+    if (spacecraftPhotoReset) spacecraftPhotoReset.textContent = `${scale.toFixed(1)}×`;
+  }
+
+  function markInteracted() {
+    spacecraftPhotoViewport.classList.add('is-interacted');
+  }
+
+  function setScale(nextScale, focalX, focalY) {
+    const previousScale = scale;
+    scale = Math.max(minimumScale, Math.min(maximumScale, nextScale));
+
+    if (previousScale !== scale && Number.isFinite(focalX) && Number.isFinite(focalY)) {
+      const bounds = spacecraftPhotoViewport.getBoundingClientRect();
+      const localX = focalX - bounds.left - bounds.width / 2;
+      const localY = focalY - bounds.top - bounds.height / 2;
+      const scaleRatio = scale / previousScale;
+      offsetX = localX - (localX - offsetX) * scaleRatio;
+      offsetY = localY - (localY - offsetY) * scaleRatio;
+    }
+
+    renderPhotoView();
+  }
+
+  function resetPhotoView() {
+    scale = minimumScale;
+    offsetX = 0;
+    offsetY = 0;
+    spacecraftPhotoViewport.classList.remove('is-interacted', 'is-dragging');
+    renderPhotoView();
+  }
+
+  resetSpacecraftPhotoView = resetPhotoView;
+
+  function pointerDistance() {
+    const activePointers = Array.from(pointers.values());
+    if (activePointers.length < 2) return 0;
+    return Math.hypot(
+      activePointers[1].x - activePointers[0].x,
+      activePointers[1].y - activePointers[0].y
+    );
+  }
+
+  function pointerMidpoint() {
+    const activePointers = Array.from(pointers.values());
+    return {
+      x: (activePointers[0].x + activePointers[1].x) / 2,
+      y: (activePointers[0].y + activePointers[1].y) / 2
+    };
+  }
+
+  spacecraftPhotoViewport.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    markInteracted();
+    const multiplier = event.deltaY < 0 ? 1.18 : 1 / 1.18;
+    setScale(scale * multiplier, event.clientX, event.clientY);
+  }, { passive: false });
+
+  spacecraftPhotoViewport.addEventListener('pointerdown', (event) => {
+    if (event.target.closest?.('button')) return;
+    markInteracted();
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    spacecraftPhotoViewport.setPointerCapture?.(event.pointerId);
+    spacecraftPhotoViewport.classList.add('is-dragging');
+
+    if (pointers.size === 1) {
+      dragOrigin = { x: event.clientX, y: event.clientY, offsetX, offsetY };
+    } else if (pointers.size === 2) {
+      pinchOrigin = { distance: pointerDistance(), scale };
+      dragOrigin = null;
+    }
+  });
+
+  spacecraftPhotoViewport.addEventListener('pointermove', (event) => {
+    if (!pointers.has(event.pointerId)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointers.size === 2 && pinchOrigin) {
+      const midpoint = pointerMidpoint();
+      const distance = pointerDistance();
+      if (pinchOrigin.distance > 0) {
+        setScale(pinchOrigin.scale * distance / pinchOrigin.distance, midpoint.x, midpoint.y);
+      }
+    } else if (pointers.size === 1 && dragOrigin && scale > minimumScale) {
+      offsetX = dragOrigin.offsetX + event.clientX - dragOrigin.x;
+      offsetY = dragOrigin.offsetY + event.clientY - dragOrigin.y;
+      renderPhotoView();
+    }
+  });
+
+  function releasePhotoPointer(event) {
+    pointers.delete(event.pointerId);
+    if (spacecraftPhotoViewport.hasPointerCapture?.(event.pointerId)) {
+      spacecraftPhotoViewport.releasePointerCapture(event.pointerId);
+    }
+
+    pinchOrigin = null;
+    if (pointers.size === 1) {
+      const remaining = Array.from(pointers.values())[0];
+      dragOrigin = { x: remaining.x, y: remaining.y, offsetX, offsetY };
+    } else {
+      dragOrigin = null;
+      spacecraftPhotoViewport.classList.remove('is-dragging');
+    }
+  }
+
+  spacecraftPhotoViewport.addEventListener('pointerup', releasePhotoPointer);
+  spacecraftPhotoViewport.addEventListener('pointercancel', releasePhotoPointer);
+  spacecraftPhotoViewport.addEventListener('keydown', (event) => {
+    const movement = 24;
+    if (event.key === '+' || event.key === '=') setScale(scale * 1.2);
+    else if (event.key === '-') setScale(scale / 1.2);
+    else if (event.key === '0' || event.key === 'Escape') resetPhotoView();
+    else if (event.key === 'ArrowLeft') offsetX -= movement;
+    else if (event.key === 'ArrowRight') offsetX += movement;
+    else if (event.key === 'ArrowUp') offsetY -= movement;
+    else if (event.key === 'ArrowDown') offsetY += movement;
+    else return;
+
+    event.preventDefault();
+    markInteracted();
+    renderPhotoView();
+  });
+
+  spacecraftPhotoZoomOut?.addEventListener('click', () => {
+    markInteracted();
+    setScale(scale / 1.25);
+  });
+  spacecraftPhotoZoomIn?.addEventListener('click', () => {
+    markInteracted();
+    setScale(scale * 1.25);
+  });
+  spacecraftPhotoReset?.addEventListener('click', () => {
+    markInteracted();
+    resetPhotoView();
+  });
+  window.addEventListener('resize', renderPhotoView);
+
+  resetPhotoView();
+  console.log('SPACECRAFT_PHOTO_VIEWER_READY');
+}
+
 function setupTimeline(timelineData) {
   const events = Array.isArray(timelineData?.events) ? timelineData.events : [];
   if (!events.length || !timelineSlider || !timelineTicks) return;
@@ -866,14 +1190,45 @@ function setupTimeline(timelineData) {
   }
 
   function applyEventContent(event) {
+    const nameMeaning = event.name_meaning?.trim() || '';
+    const effectToday = event.effect_today?.trim() || '';
+    const hasNameMeaning = Boolean(nameMeaning);
+    const hasEffectToday = Boolean(effectToday);
+
     timelineEventYear.textContent = event.year;
     timelineEventType.textContent = event.genre || event.type;
     timelineEventTitle.textContent = event.name || event.short_title || event.title;
     timelineEventDescription.textContent = event.description;
-    timelineEventNameMeaning.textContent = event.name_meaning || event.name;
-    timelineEventPurpose.textContent = event.purpose || event.description;
+    timelineEventNameMeaning.textContent = nameMeaning;
+    if (timelineEventNameMeaningSection) {
+      timelineEventNameMeaningSection.hidden = !hasNameMeaning;
+    }
+    if (timelineEventEffectSection) {
+      timelineEventEffectSection.hidden = !hasEffectToday;
+    }
+    if (timelineEventEffect) timelineEventEffect.textContent = effectToday;
+    if (timelineEventInsights) {
+      timelineEventInsights.dataset.visibleSections = String(
+        1 + Number(hasNameMeaning) + Number(hasEffectToday)
+      );
+    }
     timelineEventMeaning.textContent = event.meaning || event.description;
     timelineEventMeaningTitle.textContent = `What it meant in ${event.year}`;
+    if (timelineEventBody) timelineEventBody.scrollTop = 0;
+
+    if (event.image?.src && spacecraftPhoto) {
+      const photoAlt = event.image.alt || `${event.name || event.title} spacecraft photograph`;
+      spacecraftPhoto.src = event.image.src;
+      spacecraftPhoto.alt = photoAlt;
+      if (spacecraftPhotoCaption) {
+        spacecraftPhotoCaption.textContent = event.image.credit || 'Spacecraft photograph';
+      }
+      spacecraftPhotoViewport?.setAttribute(
+        'aria-label',
+        `${photoAlt}. Drag to inspect; scroll or pinch to zoom.`
+      );
+      resetSpacecraftPhotoView();
+    }
 
     if (event.flag && timelineEventFlag && timelineEventFlagImage) {
       timelineEventFlag.hidden = false;
@@ -1014,12 +1369,43 @@ function setupTimeline(timelineData) {
     snapAnimationFrame = window.requestAnimationFrame(animateSnap);
   }
 
-  function selectFromClientX(clientX) {
-    const bounds = timelineSlider.getBoundingClientRect();
-    if (!bounds.width) return;
+  // v0.29: Use the range thumb's real travel path for pointer input and year
+  // markers. A range thumb travels between its half-width insets, not between
+  // the input's outer edges, so using the full box creates visible drift.
+  function getTimelineTrackMetrics() {
+    const sliderBounds = timelineSlider.getBoundingClientRect();
+    const sliderStyle = window.getComputedStyle(timelineSlider);
+    const thumbSize = Number.parseFloat(
+      sliderStyle.getPropertyValue('--timeline-thumb-size')
+    ) || 36;
+    const borderLeft = Number.parseFloat(sliderStyle.borderLeftWidth) || 0;
+    const borderRight = Number.parseFloat(sliderStyle.borderRightWidth) || 0;
+    const trackWidth = Math.max(
+      0,
+      sliderBounds.width - borderLeft - borderRight - thumbSize
+    );
+    const trackStart = sliderBounds.left + borderLeft + thumbSize / 2;
 
-    const ratio = Math.max(0, Math.min(1, (clientX - bounds.left) / bounds.width));
+    return { trackStart, trackWidth };
+  }
+
+  function selectFromClientX(clientX) {
+    const { trackStart, trackWidth } = getTimelineTrackMetrics();
+    if (!trackWidth) return;
+
+    const ratio = Math.max(0, Math.min(1, (clientX - trackStart) / trackWidth));
     updateFromValue(ratio * rangeMaximum);
+  }
+
+  function positionTimelineTicks() {
+    const ticksBounds = timelineTicks.getBoundingClientRect();
+    const { trackStart, trackWidth } = getTimelineTrackMetrics();
+
+    timelineTicks.querySelectorAll('.timeline-tick').forEach((tick) => {
+      const eventIndex = Number(tick.dataset.timelineIndex);
+      const ratio = events.length === 1 ? 0 : eventIndex / (events.length - 1);
+      tick.style.left = `${trackStart - ticksBounds.left + trackWidth * ratio}px`;
+    });
   }
 
   timelineSlider.max = String(rangeMaximum);
@@ -1033,13 +1419,16 @@ function setupTimeline(timelineData) {
     tick.className = 'timeline-tick';
     tick.dataset.timelineIndex = String(index);
     tick.setAttribute('aria-label', `${event.year}: ${event.title}`);
-    tick.innerHTML = `<span>${event.year}</span><small>${event.short_title}</small>`;
+    tick.innerHTML = `<span>${event.year}</span>`;
     tick.addEventListener('click', () => {
       selectEvent(index);
       snapToChapter(index);
     });
     timelineTicks.appendChild(tick);
   });
+
+  positionTimelineTicks();
+  window.addEventListener('resize', positionTimelineTicks, { passive: true });
 
   timelineSlider.addEventListener('input', () => {
     updateFromValue(Number(timelineSlider.value));
@@ -1283,6 +1672,7 @@ async function fetchText(url) {
 async function init() {
   setupEarthOrbitScale();
   setupOrbitHoverSpeedControls();
+  setupHomeHotspotTrails();
   const [catalog, timelineData] = await Promise.all([
     fetchJson(CATALOG_URL),
     fetchJson(TIMELINE_URL)
@@ -1314,6 +1704,7 @@ async function init() {
   homePageDownButton?.addEventListener('click', () => setHomePage(1));
   homePageUpButton?.addEventListener('click', () => setHomePage(0));
   setupTimeline(timelineData);
+  setupSpacecraftPhotoViewer();
 
   homeButton.addEventListener('click', returnToHome);
   qaButton.addEventListener('click', openQuizDifficulty);

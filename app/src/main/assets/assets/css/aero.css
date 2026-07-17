@@ -130,6 +130,19 @@ body {
   pointer-events: auto;
 }
 
+.home-hotspot-trails {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .home-page--secondary {
   --timeline-page-color: #3b080d;
   --timeline-title-color: #260307;
@@ -155,12 +168,257 @@ body {
   --timeline-bottom: 30px;
   --timeline-bar-height: 136px;
   --timeline-panel-gap: 24px;
+  --timeline-reserved-height: 230px;
+  --timeline-card-height: 360px;
+  --timeline-card-radius: 26px;
+  --timeline-title-font-size: 26px;
+  --timeline-title-padding-y: 24px;
+  --timeline-title-padding-x: 32px;
+  --timeline-heading-gap: 16px;
+  --timeline-type-max-width: 285px;
+  --timeline-type-padding-y: 8px;
+  --timeline-type-padding-x: 14px;
+  --timeline-body-padding-top: 24px;
+  --timeline-body-padding-x: 32px;
+  --timeline-body-padding-bottom: 26px;
+  --timeline-scrollbar-size: 8px;
+  --timeline-summary-font-size: 17px;
+  --timeline-insight-gap: 22px;
+  --timeline-insight-margin-top: 20px;
+  --timeline-insight-heading-font-size: 12px;
+  --timeline-insight-heading-margin: 7px;
+  --timeline-insight-font-size: 15px;
+  --timeline-photo-hint-edge: 14px;
+  --timeline-photo-hint-bottom: 43px;
+  --timeline-photo-hint-padding-y: 8px;
+  --timeline-photo-hint-padding-x: 10px;
+  --timeline-photo-hint-radius: 9px;
+  --timeline-photo-hint-font-size: 11px;
+  --timeline-photo-control-edge: 12px;
+  --timeline-photo-control-gap: 5px;
+  --timeline-photo-control-size: 34px;
+  --timeline-photo-control-radius: 9px;
+  --timeline-photo-control-padding-x: 8px;
+  --timeline-photo-control-font-size: 16px;
+  --timeline-caption-edge: 12px;
+  --timeline-caption-bottom: 10px;
+  --timeline-caption-font-size: 10px;
+  --timeline-volume-padding-top: 18px;
+  --timeline-volume-padding-x: 24px;
+  --timeline-volume-padding-bottom: 16px;
+  --timeline-volume-radius: 22px;
+  --timeline-volume-header-margin: 13px;
+  --timeline-volume-header-font-size: 13px;
+  --timeline-slider-height: 18px;
+  --timeline-thumb-size: 36px;
+  --timeline-thumb-border: 6px;
+  --timeline-thumb-focus-ring: 6px;
+  --timeline-ticks-height: 34px;
+  --timeline-ticks-margin-top: 13px;
+  --timeline-tick-padding-y: 5px;
+  --timeline-tick-padding-x: 2px;
+  --timeline-tick-font-size: 13px;
+  --timeline-tick-mark-top: -16px;
+  --timeline-tick-mark-width: 2px;
+  --timeline-tick-mark-height: 8px;
+  --timeline-tick-active-width: 4px;
+  --timeline-tick-active-height: 12px;
+  --timeline-tick-active-glow: 12px;
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
   pointer-events: auto;
+}
+
+.app[data-resolution-preset="fhd"] .timeline-exhibit {
+  --timeline-edge: 60px;
+  --timeline-bottom: 45px;
+  --timeline-bar-height: 204px;
+  --timeline-panel-gap: 36px;
+  --timeline-reserved-height: 345px;
+  --timeline-card-height: 540px;
+  --timeline-card-radius: 39px;
+  --timeline-title-font-size: 39px;
+  --timeline-title-padding-y: 36px;
+  --timeline-title-padding-x: 48px;
+  --timeline-heading-gap: 24px;
+  --timeline-type-max-width: 428px;
+  --timeline-type-padding-y: 12px;
+  --timeline-type-padding-x: 21px;
+  --timeline-body-padding-top: 36px;
+  --timeline-body-padding-x: 48px;
+  --timeline-body-padding-bottom: 39px;
+  --timeline-scrollbar-size: 12px;
+  --timeline-summary-font-size: 26px;
+  --timeline-insight-gap: 33px;
+  --timeline-insight-margin-top: 30px;
+  --timeline-insight-heading-font-size: 18px;
+  --timeline-insight-heading-margin: 11px;
+  --timeline-insight-font-size: 23px;
+  --timeline-photo-hint-edge: 21px;
+  --timeline-photo-hint-bottom: 65px;
+  --timeline-photo-hint-padding-y: 12px;
+  --timeline-photo-hint-padding-x: 15px;
+  --timeline-photo-hint-radius: 14px;
+  --timeline-photo-hint-font-size: 17px;
+  --timeline-photo-control-edge: 18px;
+  --timeline-photo-control-gap: 8px;
+  --timeline-photo-control-size: 51px;
+  --timeline-photo-control-radius: 14px;
+  --timeline-photo-control-padding-x: 12px;
+  --timeline-photo-control-font-size: 24px;
+  --timeline-caption-edge: 18px;
+  --timeline-caption-bottom: 15px;
+  --timeline-caption-font-size: 15px;
+  --timeline-volume-padding-top: 27px;
+  --timeline-volume-padding-x: 36px;
+  --timeline-volume-padding-bottom: 24px;
+  --timeline-volume-radius: 33px;
+  --timeline-volume-header-margin: 20px;
+  --timeline-volume-header-font-size: 20px;
+  --timeline-slider-height: 27px;
+  --timeline-thumb-size: 54px;
+  --timeline-thumb-border: 9px;
+  --timeline-thumb-focus-ring: 9px;
+  --timeline-ticks-height: 51px;
+  --timeline-ticks-margin-top: 20px;
+  --timeline-tick-padding-y: 8px;
+  --timeline-tick-padding-x: 3px;
+  --timeline-tick-font-size: 20px;
+  --timeline-tick-mark-top: -24px;
+  --timeline-tick-mark-width: 3px;
+  --timeline-tick-mark-height: 12px;
+  --timeline-tick-active-width: 6px;
+  --timeline-tick-active-height: 18px;
+  --timeline-tick-active-glow: 18px;
+}
+
+.app[data-resolution-preset="qhd"] .timeline-exhibit {
+  --timeline-edge: 80px;
+  --timeline-bottom: 60px;
+  --timeline-bar-height: 272px;
+  --timeline-panel-gap: 48px;
+  --timeline-reserved-height: 460px;
+  --timeline-card-height: 720px;
+  --timeline-card-radius: 52px;
+  --timeline-title-font-size: 52px;
+  --timeline-title-padding-y: 48px;
+  --timeline-title-padding-x: 64px;
+  --timeline-heading-gap: 32px;
+  --timeline-type-max-width: 570px;
+  --timeline-type-padding-y: 16px;
+  --timeline-type-padding-x: 28px;
+  --timeline-body-padding-top: 48px;
+  --timeline-body-padding-x: 64px;
+  --timeline-body-padding-bottom: 52px;
+  --timeline-scrollbar-size: 16px;
+  --timeline-summary-font-size: 34px;
+  --timeline-insight-gap: 44px;
+  --timeline-insight-margin-top: 40px;
+  --timeline-insight-heading-font-size: 24px;
+  --timeline-insight-heading-margin: 14px;
+  --timeline-insight-font-size: 30px;
+  --timeline-photo-hint-edge: 28px;
+  --timeline-photo-hint-bottom: 86px;
+  --timeline-photo-hint-padding-y: 16px;
+  --timeline-photo-hint-padding-x: 20px;
+  --timeline-photo-hint-radius: 18px;
+  --timeline-photo-hint-font-size: 22px;
+  --timeline-photo-control-edge: 24px;
+  --timeline-photo-control-gap: 10px;
+  --timeline-photo-control-size: 68px;
+  --timeline-photo-control-radius: 18px;
+  --timeline-photo-control-padding-x: 16px;
+  --timeline-photo-control-font-size: 32px;
+  --timeline-caption-edge: 24px;
+  --timeline-caption-bottom: 20px;
+  --timeline-caption-font-size: 20px;
+  --timeline-volume-padding-top: 36px;
+  --timeline-volume-padding-x: 48px;
+  --timeline-volume-padding-bottom: 32px;
+  --timeline-volume-radius: 44px;
+  --timeline-volume-header-margin: 26px;
+  --timeline-volume-header-font-size: 26px;
+  --timeline-slider-height: 36px;
+  --timeline-thumb-size: 72px;
+  --timeline-thumb-border: 12px;
+  --timeline-thumb-focus-ring: 12px;
+  --timeline-ticks-height: 68px;
+  --timeline-ticks-margin-top: 26px;
+  --timeline-tick-padding-y: 10px;
+  --timeline-tick-padding-x: 4px;
+  --timeline-tick-font-size: 26px;
+  --timeline-tick-mark-top: -32px;
+  --timeline-tick-mark-width: 4px;
+  --timeline-tick-mark-height: 16px;
+  --timeline-tick-active-width: 8px;
+  --timeline-tick-active-height: 24px;
+  --timeline-tick-active-glow: 24px;
+}
+
+.app[data-resolution-preset="4k"] .timeline-exhibit {
+  --timeline-edge: 120px;
+  --timeline-bottom: 90px;
+  --timeline-bar-height: 408px;
+  --timeline-panel-gap: 72px;
+  --timeline-reserved-height: 690px;
+  --timeline-card-height: 1080px;
+  --timeline-card-radius: 78px;
+  --timeline-title-font-size: 78px;
+  --timeline-title-padding-y: 72px;
+  --timeline-title-padding-x: 96px;
+  --timeline-heading-gap: 48px;
+  --timeline-type-max-width: 855px;
+  --timeline-type-padding-y: 24px;
+  --timeline-type-padding-x: 42px;
+  --timeline-body-padding-top: 72px;
+  --timeline-body-padding-x: 96px;
+  --timeline-body-padding-bottom: 78px;
+  --timeline-scrollbar-size: 24px;
+  --timeline-summary-font-size: 51px;
+  --timeline-insight-gap: 66px;
+  --timeline-insight-margin-top: 60px;
+  --timeline-insight-heading-font-size: 36px;
+  --timeline-insight-heading-margin: 21px;
+  --timeline-insight-font-size: 45px;
+  --timeline-photo-hint-edge: 42px;
+  --timeline-photo-hint-bottom: 129px;
+  --timeline-photo-hint-padding-y: 24px;
+  --timeline-photo-hint-padding-x: 30px;
+  --timeline-photo-hint-radius: 27px;
+  --timeline-photo-hint-font-size: 33px;
+  --timeline-photo-control-edge: 36px;
+  --timeline-photo-control-gap: 15px;
+  --timeline-photo-control-size: 102px;
+  --timeline-photo-control-radius: 27px;
+  --timeline-photo-control-padding-x: 24px;
+  --timeline-photo-control-font-size: 48px;
+  --timeline-caption-edge: 36px;
+  --timeline-caption-bottom: 30px;
+  --timeline-caption-font-size: 30px;
+  --timeline-volume-padding-top: 54px;
+  --timeline-volume-padding-x: 72px;
+  --timeline-volume-padding-bottom: 48px;
+  --timeline-volume-radius: 66px;
+  --timeline-volume-header-margin: 39px;
+  --timeline-volume-header-font-size: 39px;
+  --timeline-slider-height: 54px;
+  --timeline-thumb-size: 108px;
+  --timeline-thumb-border: 18px;
+  --timeline-thumb-focus-ring: 18px;
+  --timeline-ticks-height: 102px;
+  --timeline-ticks-margin-top: 39px;
+  --timeline-tick-padding-y: 15px;
+  --timeline-tick-padding-x: 6px;
+  --timeline-tick-font-size: 39px;
+  --timeline-tick-mark-top: -48px;
+  --timeline-tick-mark-width: 6px;
+  --timeline-tick-mark-height: 24px;
+  --timeline-tick-active-width: 12px;
+  --timeline-tick-active-height: 36px;
+  --timeline-tick-active-glow: 36px;
 }
 
 .timeline-event-card {
@@ -174,10 +432,10 @@ body {
   );
   left: var(--timeline-edge);
   width: auto;
-  height: min(360px, calc(100% - 230px));
+  height: min(var(--timeline-card-height), calc(100% - var(--timeline-reserved-height)));
   padding: 0;
   border: 1px solid rgba(255, 210, 210, 0.28);
-  border-radius: 26px;
+  border-radius: var(--timeline-card-radius);
   background: var(--timeline-content-color);
   box-shadow: 0 26px 80px rgba(0, 0, 0, 0.32);
   overflow: hidden;
@@ -200,11 +458,18 @@ body {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   height: 100%;
   opacity: 1;
   transform: translateX(0);
   transition: opacity 150ms ease, transform 210ms ease;
+}
+
+.timeline-event-card__information {
+  display: flex;
+  flex: 1 1 64%;
+  min-width: 0;
+  flex-direction: column;
 }
 
 .timeline-event-card.is-covering::after {
@@ -243,9 +508,8 @@ body {
 }
 
 .timeline-event-card__title-bar {
-  --timeline-title-font-size: 26px;
   flex: 0 0 auto;
-  padding: 24px 32px;
+  padding: var(--timeline-title-padding-y) var(--timeline-title-padding-x);
   background: var(--timeline-title-color);
 }
 
@@ -256,7 +520,7 @@ body {
 }
 
 .timeline-event-card__heading > * + * {
-  margin-left: 16px;
+  margin-left: var(--timeline-heading-gap);
 }
 
 .timeline-event-card h1 {
@@ -322,46 +586,84 @@ body {
 }
 
 .timeline-event-card__type {
-  padding: 6px 10px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  max-width: var(--timeline-type-max-width);
+  padding: var(--timeline-type-padding-y) var(--timeline-type-padding-x);
   border: 1px solid rgba(255, 190, 190, 0.32);
   border-radius: 999px;
   color: #ffe2e2;
   background: rgba(128, 20, 29, 0.76);
-  font-size: calc(var(--timeline-title-font-size) * 0.88);
+  font-size: var(--timeline-title-font-size);
   font-weight: 800;
   letter-spacing: 0.08em;
+  line-height: 1.18;
+  text-align: center;
   text-transform: uppercase;
+  white-space: normal;
 }
 
 .timeline-event-card__body {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 24px 32px 26px;
+  padding:
+    var(--timeline-body-padding-top)
+    var(--timeline-body-padding-x)
+    var(--timeline-body-padding-bottom);
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--timeline-content-color);
+  overscroll-behavior: contain;
+  scrollbar-color: var(--timeline-soft-accent-color) rgba(255, 255, 255, 0.1);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.timeline-event-card__body::-webkit-scrollbar {
+  width: var(--timeline-scrollbar-size);
+}
+
+.timeline-event-card__body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-event-card__body::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--timeline-soft-accent-color);
+  background-clip: padding-box;
 }
 
 .timeline-event-card__summary {
   margin: 0;
   color: rgba(255, 235, 235, 0.82);
-  font-size: 17px;
+  font-size: var(--timeline-summary-font-size);
   line-height: 1.45;
 }
 
 .timeline-event-card__insights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 20px;
+  gap: var(--timeline-insight-gap);
+  margin-top: var(--timeline-insight-margin-top);
 }
 
 .timeline-event-card__insights section {
   min-width: 0;
 }
 
+.timeline-event-card__insights[data-visible-sections="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.timeline-event-card__insights[data-visible-sections="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .timeline-event-card__insights h2 {
-  margin: 0 0 7px;
+  margin: 0 0 var(--timeline-insight-heading-margin);
   color: var(--timeline-soft-accent-color);
-  font-size: 12px;
+  font-size: var(--timeline-insight-heading-font-size);
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -370,8 +672,114 @@ body {
 .timeline-event-card__insights p {
   margin: 0;
   color: rgba(255, 238, 238, 0.88);
-  font-size: 15px;
+  font-size: var(--timeline-insight-font-size);
   line-height: 1.42;
+}
+
+.spacecraft-photo-viewer {
+  position: relative;
+  flex: 0 0 36%;
+  width: 36%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  border-left: 1px solid rgba(255, 210, 210, 0.24);
+  overflow: hidden;
+  background: #090506;
+}
+
+.spacecraft-photo-viewer__viewport {
+  position: absolute;
+  /* Explicit edges keep the photo visible in the app's older WebView host. */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.spacecraft-photo-viewer__viewport:active,
+.spacecraft-photo-viewer__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.spacecraft-photo-viewer__viewport:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--timeline-accent-color);
+}
+
+.spacecraft-photo-viewer__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.spacecraft-photo-viewer__hint {
+  position: absolute;
+  right: var(--timeline-photo-hint-edge);
+  bottom: var(--timeline-photo-hint-bottom);
+  left: var(--timeline-photo-hint-edge);
+  padding: var(--timeline-photo-hint-padding-y) var(--timeline-photo-hint-padding-x);
+  border-radius: var(--timeline-photo-hint-radius);
+  color: rgba(255, 255, 255, 0.86);
+  background: rgba(8, 5, 6, 0.72);
+  font-size: var(--timeline-photo-hint-font-size);
+  font-weight: 750;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.spacecraft-photo-viewer__viewport.is-interacted .spacecraft-photo-viewer__hint {
+  opacity: 0;
+}
+
+.spacecraft-photo-viewer__controls {
+  position: absolute;
+  top: var(--timeline-photo-control-edge);
+  right: var(--timeline-photo-control-edge);
+  display: flex;
+  gap: var(--timeline-photo-control-gap);
+}
+
+.spacecraft-photo-viewer__controls button {
+  min-width: var(--timeline-photo-control-size);
+  height: var(--timeline-photo-control-size);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--timeline-photo-control-radius);
+  padding: 0 var(--timeline-photo-control-padding-x);
+  color: #fff;
+  background: rgba(12, 7, 9, 0.82);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  font-size: var(--timeline-photo-control-font-size);
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.spacecraft-photo-viewer__controls button:hover,
+.spacecraft-photo-viewer__controls button:focus-visible {
+  border-color: var(--timeline-soft-accent-color);
+  background: rgba(59, 8, 13, 0.94);
+}
+
+.spacecraft-photo-viewer figcaption {
+  position: absolute;
+  right: var(--timeline-caption-edge);
+  bottom: var(--timeline-caption-bottom);
+  color: rgba(255, 255, 255, 0.66);
+  font-size: var(--timeline-caption-font-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
 }
 
 .timeline-volume {
@@ -380,9 +788,12 @@ body {
   bottom: var(--timeline-bottom);
   left: var(--timeline-edge);
   height: var(--timeline-bar-height);
-  padding: 18px 24px 16px;
+  padding:
+    var(--timeline-volume-padding-top)
+    var(--timeline-volume-padding-x)
+    var(--timeline-volume-padding-bottom);
   border: 1px solid rgba(255, 210, 210, 0.28);
-  border-radius: 22px;
+  border-radius: var(--timeline-volume-radius);
   background: var(--timeline-bar-color);
   box-shadow: 0 18px 52px rgba(0, 0, 0, 0.38);
 }
@@ -390,9 +801,9 @@ body {
 .timeline-volume__header {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 13px;
+  margin-bottom: var(--timeline-volume-header-margin);
   color: rgba(255, 232, 232, 0.8);
-  font-size: 13px;
+  font-size: var(--timeline-volume-header-font-size);
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -402,7 +813,7 @@ body {
   --timeline-progress: 0%;
   display: block;
   width: 100%;
-  height: 18px;
+  height: var(--timeline-slider-height);
   margin: 0;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 999px;
@@ -431,9 +842,9 @@ body {
 }
 
 .timeline-slider::-webkit-slider-thumb {
-  width: 36px;
-  height: 36px;
-  border: 6px solid var(--timeline-accent-color);
+  width: var(--timeline-thumb-size);
+  height: var(--timeline-thumb-size);
+  border: var(--timeline-thumb-border) solid var(--timeline-accent-color);
   border-radius: 50%;
   background: #fff;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
@@ -443,41 +854,43 @@ body {
 
 .timeline-slider:focus::-webkit-slider-thumb {
   box-shadow:
-    0 0 0 6px rgba(255, 104, 104, 0.25),
+    0 0 0 var(--timeline-thumb-focus-ring) rgba(255, 104, 104, 0.25),
     0 6px 20px rgba(0, 0, 0, 0.42);
 }
 
 .timeline-ticks {
-  display: grid;
-  grid-template-columns: repeat(var(--timeline-count), minmax(0, 1fr));
-  gap: 4px;
-  margin-top: 13px;
+  position: relative;
+  width: 100%;
+  height: var(--timeline-ticks-height);
+  margin-top: var(--timeline-ticks-margin-top);
 }
 
 .timeline-tick {
-  position: relative;
+  position: absolute;
+  top: 0;
+  width: var(--timeline-thumb-size);
   min-width: 0;
   border: 0;
-  padding: 5px 2px;
+  padding: var(--timeline-tick-padding-y) var(--timeline-tick-padding-x);
   color: rgba(255, 225, 225, 0.62);
   background: transparent;
   cursor: pointer;
+  transform: translateX(-50%);
 }
 
 .timeline-tick::before {
   content: '';
   position: absolute;
-  top: -16px;
+  top: var(--timeline-tick-mark-top);
   left: 50%;
-  width: 2px;
-  height: 8px;
+  width: var(--timeline-tick-mark-width);
+  height: var(--timeline-tick-mark-height);
   border-radius: 999px;
   background: rgba(255, 225, 225, 0.42);
   transform: translateX(-50%);
 }
 
-.timeline-tick span,
-.timeline-tick small {
+.timeline-tick span {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -485,13 +898,8 @@ body {
 }
 
 .timeline-tick span {
-  font-size: 13px;
+  font-size: var(--timeline-tick-font-size);
   font-weight: 900;
-}
-
-.timeline-tick small {
-  margin-top: 3px;
-  font-size: 12px;
 }
 
 .timeline-tick.is-active {
@@ -503,10 +911,62 @@ body {
 }
 
 .timeline-tick.is-active::before {
-  width: 4px;
-  height: 12px;
+  width: var(--timeline-tick-active-width);
+  height: var(--timeline-tick-active-height);
   background: var(--timeline-accent-color);
-  box-shadow: 0 0 12px var(--timeline-accent-color);
+  box-shadow: 0 0 var(--timeline-tick-active-glow) var(--timeline-accent-color);
+}
+
+@media (max-width: 980px) {
+  .timeline-event-card__information {
+    flex-basis: 66%;
+  }
+
+  .spacecraft-photo-viewer {
+    flex-basis: 34%;
+    width: 34%;
+  }
+
+  .timeline-event-card__insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline-event-card__insights[data-visible-sections="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .timeline-exhibit {
+    --timeline-edge: 16px;
+  }
+
+  .timeline-event-card__information {
+    flex-basis: 58%;
+  }
+
+  .spacecraft-photo-viewer {
+    flex-basis: 42%;
+    width: 42%;
+  }
+
+  .timeline-event-card__title-bar,
+  .timeline-event-card__body {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .timeline-event-card__insights {
+    display: none;
+  }
+
+  .timeline-event-card__type {
+    display: none;
+  }
+
+  .spacecraft-photo-viewer__hint {
+    display: none;
+  }
 }
 
 .app[data-home-page="1"] .home-pages {
@@ -669,6 +1129,7 @@ body {
   --home-pulse-color: rgba(96, 165, 250, 0.28);
   --home-glow-color: rgba(96, 165, 250, 0.88);
   position: absolute;
+  z-index: 1;
   /* v0.17: Anchor the hotspot dot—not its hidden label—to the visible Earth centre. */
   left: var(--orbit-center-x);
   top: var(--orbit-center-y);
@@ -1407,16 +1868,7 @@ body.debug-collapsed #debug-output {
   --home-dot-color: #2dd4bf;
   --home-pulse-color: rgba(45, 212, 191, 0.28);
   --home-glow-color: rgba(45, 212, 191, 0.82);
-  --orbit-delay: -20s;
-}
-
-.home-spacecraft-hotspot--jwst {
-  --orbit-altitude-km: 1500000;
-  --orbit-radius: 310px;
-  --home-dot-color: #f59e0b;
-  --home-pulse-color: rgba(245, 158, 11, 0.28);
-  --home-glow-color: rgba(245, 158, 11, 0.82);
-  --orbit-delay: -40s;
+  --orbit-delay: -30s;
 }
 
 @keyframes home-spacecraft-orbit {
@@ -1453,17 +1905,9 @@ body.debug-collapsed #debug-output {
   .home-spacecraft-hotspot--iss {
     transform:
       translate(-50%, -50%)
-      rotate(120deg)
+      rotate(180deg)
       translateX(var(--orbit-radius))
-      rotate(-120deg);
-  }
-
-  .home-spacecraft-hotspot--jwst {
-    transform:
-      translate(-50%, -50%)
-      rotate(240deg)
-      translateX(var(--orbit-radius))
-      rotate(-240deg);
+      rotate(-180deg);
   }
 
   #model-loading-text {
