@@ -2,62 +2,31 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-20
+
+### v0.42 — Integrated assembly activity and refined home orbits
+
+- Replaced the Q&amp;A toolbar label with a controller icon that opens a shared activity entrance containing Assemble and Q&amp;A choices.
+- Kept the existing difficulty selection behind the Q&amp;A choice and added an Activities back path.
+- Integrated the offline Tiangong 2.5D assembly lab as a full-screen layer that slides in from left to right over the inspection view.
+- Added a top-right Back control that closes the assembly lab and restores the existing spacecraft inspection state.
+- Replaced the fading canvas trails with subtle, always-visible circular orbit lanes centred on Earth and synchronized with each responsive spacecraft path.
+- Kept the home markers at a deliberately relaxed pace with opposite starting positions and hover slowdown.
+- Rebuilt the assembly pieces from fixed-camera Blender renders so the draggable modules and completed station share consistent scale, lighting and alignment.
+- Switched the ISS viewer to the alternate tracked model and its matching CC BY-ND 4.0 attribution.
+
 ## 2026-07-17
 
-### v0.37 — Scrollable timeline information and 4K presets
+### v0.37 — Timeline media, interaction and responsive presentation
 
-- Made page two's information body independently scrollable, with a visible themed scrollbar when its complete text cannot fit at the current display height.
-- Reset the information scroll position when a different timeline event is selected.
-- Added HD, Full HD, QHD and 4K viewport presets so the timeline card, photo controls and history slider grow with standard large-format display resolutions instead of leaving excessive unused space.
-
-### v0.36 — Eighty-percent trail opacity
-
-- Raised the locally packaged Android home-screen trail's peak white opacity from 72% to 80% and increased the matching glow strength while retaining the 3.4-second fade length.
-
-### v0.35 — Longer white orbital trails
-
-- Changed both home-screen hotspot trails to white.
-- Extended the trail fade from 1.85 seconds to 3.4 seconds, producing approximately twice the visible orbital path length without increasing the number of active canvas layers.
-
-### v0.34 — True orbital trails behind home hotspots
-
-- Removed the circles and arc animations that rotated around each hotspot itself.
-- Added a lightweight canvas layer that samples the moving Tiangong and ISS hotspot positions and draws short blue/teal paths that fade behind them along their actual orbits.
-- Trails follow hover speed changes automatically, clear when leaving the home page and stay disabled for reduced-motion users.
-
-### v0.33 — Home hotspot targeting rings and arc tails
-
-- Extended both orbiting home-screen hotspots with a crisp targeting circle and two rotating arc-tail segments while preserving the existing pulse, orbit, label and click behavior.
-- Gave Tiangong blue arcs and the ISS teal counter-rotating arcs so the two moving targets remain easy to distinguish.
-- Added static ring and tail states for reduced-motion users.
-
-### v0.32 — Balanced title-row typography
-
-- Set the timeline genre and year to the same reference size while keeping the spacecraft name 12% larger, staying below the requested 15% maximum difference.
-
-### v0.31 — Event-specific photos and present-day effects
-
-- Connected every page-two timeline milestone to exactly one locally packaged, licensed photograph and documented all creators, source records and reuse terms.
-- Reset the zoom and drag position whenever a different milestone photo is selected.
-- Folded each mission purpose into its main Description and removed the separate Purpose section.
-- Added an Effect today section only for milestones with a clear ongoing scientific, operational or technological legacy.
-- Increased the genre pill's internal padding and line height so two-line labels remain comfortably inside its edge.
-
-### v0.30 — Conditional name meanings, two home spacecraft, visible photo host
-
-- Show the Name meaning section only when timeline data provides a non-English translation, namesake, symbolic reference, abbreviation, or other specific origin; ordinary English labels such as Voyager and New Horizons omit the section.
-- Removed JWST from the home selector, catalog, orbit layout, and packaged 3D/data assets while retaining its historical timeline milestone; the two remaining home markers now begin opposite each other.
-- Reworked the page-two card as a WebView-compatible flex layout and replaced the unsupported absolute-position shorthand with explicit edges so the NASA photo appears in both browser and app hosts.
-
-### v0.29 — Real spacecraft photo and exact timeline centering
-
-- Replaced the synthetic page-two image with NASA photograph STS102-357-031, an in-flight view of the International Space Station above the Ganges River taken from Space Shuttle Discovery.
-- Documented the NASA source and media-usage guidance alongside the local image asset.
-- Centered every year marker on the range control's measured thumb travel path so selection snapping and timeline spots no longer drift apart.
-- Kept the image to the right of the information card without changing the separate timeline bar.
-- Added clipped pointer dragging, wheel and pinch zoom, keyboard panning, zoom buttons, and a reset control inside the image viewer.
-- Removed the spacecraft names beneath the timeline years while retaining descriptive labels for assistive technology.
-- Added responsive card layouts so the information and image remain usable on narrower displays.
+- Connected every timeline milestone to one locally packaged, licensed photograph and documented its creator, source record and reuse terms.
+- Added clipped dragging, wheel and pinch zoom, keyboard panning, zoom controls and per-event view reset to the photograph viewer.
+- Centered every year marker on the range control's measured thumb path and retained descriptive labels for assistive technology after removing visible spacecraft names beneath the years.
+- Folded each mission purpose into its Description, made Name meaning conditional on useful origin data and added Effect today only when a milestone has an ongoing legacy.
+- Reworked the information/photo card for legacy Android WebView compatibility, narrow displays and independently scrollable text at constrained heights.
+- Added HD, Full HD, QHD and 4K layout presets and balanced the title-row and genre-pill typography.
+- Removed JWST from the current home selector, catalog and packaged model data while retaining its historical timeline milestone; Tiangong and the ISS became the two opposite home markers.
+- Added reduced-motion-aware orbital trails that followed the two moving home markers and their hover speed.
 
 ## v0.21 — Android Credit panel compatibility
 

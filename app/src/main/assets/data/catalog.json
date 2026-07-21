@@ -18,7 +18,7 @@
       "subtitle": "International orbital research laboratory",
       "data": "./data/spacecraft/iss.json",
       "camera": "./data/spacecraft/iss-camera.json",
-      "credit": "./models/ISS/ISS",
+      "credit": "./models/ISS/ISS 2",
       "status": "Available"
     }
   ]

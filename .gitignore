@@ -11,6 +11,10 @@
 *.swo
 *~
 
+# Blender working files and automatic backups
+*.blend1
+blender/tiangong-assembly/tiangong-assembly-2.5d.blend
+
 # Local configuration and secrets
 .env
 .env.*
@@ -43,4 +47,3 @@ coverage/
 tmp/
 *.log
 *.pid
-

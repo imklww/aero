@@ -1,5 +1,5 @@
 /**
- * Aero web viewer v0.37.
+ * Aero web viewer v0.42.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -21,9 +21,9 @@ const viewer = document.getElementById('viewer');
 const app = document.querySelector('.app');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
+const homeOrbitRings = document.querySelectorAll('[data-orbit-for]');
 const homePageDownButton = document.getElementById('home-page-down');
 const homePageUpButton = document.getElementById('home-page-up');
-const homeHotspotTrailCanvas = document.getElementById('home-hotspot-trails');
 const timelineSlider = document.getElementById('timeline-slider');
 const timelineTicks = document.getElementById('timeline-ticks');
 const timelineEventYear = document.getElementById('timeline-event-year');
@@ -54,7 +54,7 @@ const infoPanel = document.getElementById('info-panel');
 const panelToggleButton = document.getElementById('panel-toggle-button');
 const panelToggleIcon = document.getElementById('panel-toggle-icon');
 const homeButton = document.getElementById('home-button');
-const qaButton = document.getElementById('qa-button');
+const gameButton = document.getElementById('game-button');
 const resetCameraButton = document.getElementById('reset-camera-button');
 const modelLoadingText = document.getElementById('model-loading-text');
 const viewerSpacecraftTitle = document.getElementById('viewer-spacecraft-title');
@@ -64,6 +64,9 @@ const creditPanel = document.getElementById('credit-panel');
 const creditContent = document.getElementById('credit-content');
 const creditPanelTitle = document.getElementById('credit-panel-title');
 const creditPanelHeader = creditPanel?.querySelector('.credit-panel__header');
+const assemblyOverlay = document.getElementById('assembly-overlay');
+const assemblyFrame = document.getElementById('assembly-frame');
+const assemblyBackButton = document.getElementById('assembly-back-button');
 let resetSpacecraftPhotoView = () => {};
 
 console.log('APP_ELEMENT_EXISTS', !!document.querySelector('.app'));
@@ -191,6 +194,15 @@ function updateEarthOrbitScale() {
       `${(referenceRadius * boundedScale).toFixed(2)}px`
     );
   });
+
+  homeOrbitRings.forEach((ring) => {
+    const referenceRadius = ORBIT_REFERENCE_RADII[ring.dataset.orbitFor];
+    if (!referenceRadius) return;
+    ring.style.setProperty(
+      '--orbit-radius',
+      `${(referenceRadius * boundedScale).toFixed(2)}px`
+    );
+  });
 }
 
 function setupEarthOrbitScale() {
@@ -264,136 +276,6 @@ function setupOrbitHoverSpeedControls() {
       setHotspotOrbitPlaybackRate(hotspot, 1);
     });
   });
-}
-
-// v0.34: Draw fading paths from each hotspot's measured screen position so the
-// trail stays behind the moving spacecraft even when its orbit speed changes.
-function setupHomeHotspotTrails() {
-  if (!homeHotspotTrailCanvas || !homeSpacecraftHotspots.length) return;
-
-  const context = homeHotspotTrailCanvas.getContext('2d');
-  if (!context) return;
-
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const trailLifetime = 3400;
-  const sampleInterval = 38;
-  const frameInterval = 30;
-  const histories = new Map();
-  const colors = {
-    tiangong: [255, 255, 255],
-    iss: [255, 255, 255]
-  };
-  let lastSampleTime = 0;
-  let lastFrameTime = 0;
-  let wasActive = false;
-
-  homeSpacecraftHotspots.forEach((hotspot) => {
-    histories.set(hotspot, []);
-  });
-
-  function clearTrails() {
-    histories.forEach((history) => {
-      history.length = 0;
-    });
-    context.clearRect(0, 0, homeHotspotTrailCanvas.width, homeHotspotTrailCanvas.height);
-  }
-
-  function sizeCanvas(bounds) {
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = Math.max(1, Math.round(bounds.width * pixelRatio));
-    const height = Math.max(1, Math.round(bounds.height * pixelRatio));
-
-    if (homeHotspotTrailCanvas.width === width && homeHotspotTrailCanvas.height === height) {
-      return;
-    }
-
-    homeHotspotTrailCanvas.width = width;
-    homeHotspotTrailCanvas.height = height;
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    histories.forEach((history) => {
-      history.length = 0;
-    });
-  }
-
-  function sampleHotspots(time, canvasBounds) {
-    homeSpacecraftHotspots.forEach((hotspot) => {
-      const hotspotBounds = hotspot.getBoundingClientRect();
-      const point = {
-        x: hotspotBounds.left + hotspotBounds.width / 2 - canvasBounds.left,
-        y: hotspotBounds.top + hotspotBounds.height / 2 - canvasBounds.top,
-        time
-      };
-      const history = histories.get(hotspot);
-      const previous = history[history.length - 1];
-
-      if (previous && Math.hypot(point.x - previous.x, point.y - previous.y) > 90) {
-        history.length = 0;
-      }
-      history.push(point);
-    });
-  }
-
-  function drawTrails(time, canvasBounds) {
-    context.clearRect(0, 0, canvasBounds.width, canvasBounds.height);
-    context.lineCap = 'round';
-    context.lineJoin = 'round';
-
-    histories.forEach((history, hotspot) => {
-      while (history.length && time - history[0].time > trailLifetime) {
-        history.shift();
-      }
-
-      const color = colors[hotspot.dataset.spacecraftId] || colors.tiangong;
-      for (let index = 1; index < history.length; index += 1) {
-        const previous = history[index - 1];
-        const point = history[index];
-        const life = Math.max(0, 1 - (time - point.time) / trailLifetime);
-        if (life <= 0) continue;
-
-        context.beginPath();
-        context.moveTo(previous.x, previous.y);
-        context.lineTo(point.x, point.y);
-        context.lineWidth = 0.7 + life * 3.2;
-        context.strokeStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${life * 0.8})`;
-        context.shadowBlur = 2 + life * 8;
-        context.shadowColor = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${life * 0.62})`;
-        context.stroke();
-      }
-    });
-
-    context.shadowBlur = 0;
-  }
-
-  function render(time) {
-    window.requestAnimationFrame(render);
-    if (time - lastFrameTime < frameInterval) return;
-    lastFrameTime = time;
-
-    const isActive =
-      app.dataset.screen === 'home' &&
-      app.dataset.homePage === '0' &&
-      !document.hidden &&
-      !reduceMotion?.matches;
-
-    if (!isActive) {
-      if (wasActive) clearTrails();
-      wasActive = false;
-      return;
-    }
-
-    const canvasBounds = homeHotspotTrailCanvas.getBoundingClientRect();
-    if (canvasBounds.width <= 0 || canvasBounds.height <= 0) return;
-
-    wasActive = true;
-    sizeCanvas(canvasBounds);
-    if (time - lastSampleTime >= sampleInterval) {
-      sampleHotspots(time, canvasBounds);
-      lastSampleTime = time;
-    }
-    drawTrails(time, canvasBounds);
-  }
-
-  window.requestAnimationFrame(render);
 }
 
 function getCreditText() {
@@ -786,6 +668,59 @@ function returnFromQuizToSpacecraftDetails() {
   `);
 }
 
+// v0.42: The controller opens a shared entrance before either learning activity.
+function openActivityEntrance() {
+  currentQuestion = null;
+  clearActiveHotspots();
+
+  showPanel(`
+    <section class="activity-screen">
+      <button class="qa-back-button" type="button" data-qa-back="details">
+        <span aria-hidden="true">←</span> Spacecraft details
+      </button>
+      <p class="panel-kicker">Spacecraft activities</p>
+      <h2>Choose an activity</h2>
+      <p>Build Tiangong or test your spacecraft knowledge.</p>
+      <div class="activity-choice-grid">
+        <button class="activity-choice-button" type="button" data-activity="assemble">
+          <strong>Assemble</strong><span>Dock five components to complete the station.</span>
+        </button>
+        <button class="activity-choice-button" type="button" data-activity="qa">
+          <strong>Q&amp;A</strong><span>Choose a difficulty and answer part-focused questions.</span>
+        </button>
+      </div>
+    </section>
+  `);
+}
+
+function openAssemblyGame() {
+  if (!assemblyOverlay || !assemblyFrame || activeSpacecraftId !== 'tiangong') return;
+
+  if (!assemblyFrame.getAttribute('src')) {
+    assemblyFrame.setAttribute('src', assemblyFrame.dataset.src);
+  }
+
+  setPanelOpen(false);
+  setCreditPanelOpen(false);
+  clearRotateResumeTimer();
+  pauseAutoRotate();
+  app.dataset.assembly = 'open';
+  assemblyOverlay.setAttribute('aria-hidden', 'false');
+
+  window.setTimeout(() => {
+    assemblyBackButton?.focus();
+  }, 520);
+}
+
+function closeAssemblyGame(restoreFocus = true) {
+  if (!assemblyOverlay) return;
+
+  app.dataset.assembly = 'closed';
+  assemblyOverlay.setAttribute('aria-hidden', 'true');
+  if (app.dataset.screen === 'detail') resumeAutoRotate();
+  if (restoreFocus && !gameButton?.hidden) gameButton.focus();
+}
+
 // v0.7: Q&A begins with difficulty choice, then focuses the linked part camera.
 function openQuizDifficulty() {
   currentQuestion = null;
@@ -793,8 +728,8 @@ function openQuizDifficulty() {
 
   showPanel(`
     <section class="qa-screen">
-      <button class="qa-back-button" type="button" data-qa-back="details">
-        <span aria-hidden="true">←</span> Spacecraft details
+      <button class="qa-back-button" type="button" data-qa-back="activities">
+        <span aria-hidden="true">←</span> Activities
       </button>
       <p class="panel-kicker">Tiangong Q&amp;A</p>
       <h2>Choose difficulty</h2>
@@ -878,6 +813,18 @@ function setupPanelInteractions() {
     if (backButton) {
       if (backButton.dataset.qaBack === 'details') {
         returnFromQuizToSpacecraftDetails();
+      } else if (backButton.dataset.qaBack === 'activities') {
+        openActivityEntrance();
+      } else {
+        openQuizDifficulty();
+      }
+      return;
+    }
+
+    const activityButton = event.target.closest('[data-activity]');
+    if (activityButton) {
+      if (activityButton.dataset.activity === 'assemble') {
+        openAssemblyGame();
       } else {
         openQuizDifficulty();
       }
@@ -945,6 +892,7 @@ function unloadCurrentModel() {
   currentQuestion = null;
   lastSelectedPartId = null;
   lastProgressPercent = -1;
+  closeAssemblyGame(false);
 
   viewer.removeAttribute('src');
   viewer.removeAttribute('camera-orbit');
@@ -971,7 +919,7 @@ function returnToHome() {
   app.dataset.homePage = '0';
   app.dataset.model = 'idle';
   app.dataset.spacecraft = '';
-  qaButton.hidden = true;
+  gameButton.hidden = true;
   setCreditPanelOpen(false);
   if (creditButton) creditButton.hidden = true;
   viewerSpacecraftTitle.textContent = '';
@@ -1518,7 +1466,7 @@ function openSpacecraftFromHome(spacecraftId) {
   app.dataset.model = 'loading';
   app.dataset.spacecraft = spacecraftId;
   pauseBackgroundVideo();
-  qaButton.hidden = !questionBank;
+  gameButton.hidden = !questionBank;
   viewerSpacecraftTitle.textContent = spacecraft.title;
   viewer.setAttribute('aria-label', `${spacecraft.title} 3D model`);
 
@@ -1549,7 +1497,7 @@ function describeHitTarget(element) {
 function auditDetailControlHitTargets(phase) {
   if (app.dataset.screen !== 'detail') return;
 
-  const controls = [homeButton, qaButton, resetCameraButton, panelToggleButton]
+  const controls = [homeButton, gameButton, resetCameraButton, panelToggleButton]
     .concat(Array.from(viewer.querySelectorAll('.hotspot')))
     .filter((control) => control && !control.hidden);
 
@@ -1672,7 +1620,6 @@ async function fetchText(url) {
 async function init() {
   setupEarthOrbitScale();
   setupOrbitHoverSpeedControls();
-  setupHomeHotspotTrails();
   const [catalog, timelineData] = await Promise.all([
     fetchJson(CATALOG_URL),
     fetchJson(TIMELINE_URL)
@@ -1707,8 +1654,14 @@ async function init() {
   setupSpacecraftPhotoViewer();
 
   homeButton.addEventListener('click', returnToHome);
-  qaButton.addEventListener('click', openQuizDifficulty);
-  qaButton.hidden = true;
+  gameButton.addEventListener('click', openActivityEntrance);
+  gameButton.hidden = true;
+  assemblyBackButton?.addEventListener('click', () => closeAssemblyGame());
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && app.dataset.assembly === 'open') {
+      closeAssemblyGame();
+    }
+  });
   resetCameraButton.addEventListener('click', resetCamera);
   setupPanelInteractions();
   setupHotspotDevTools();

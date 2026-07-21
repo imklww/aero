@@ -7,16 +7,17 @@ spacecraft assembly game.
 
 Serve `app/src/main/assets` and open:
 
-`http://127.0.0.1:4173/demos/tiangong-assembly/`
+`http://127.0.0.1:5173/demos/tiangong-assembly/`
 
-The demo deliberately uses CSS-rendered station components rather than the
-large GLB model. A fixed orbital perspective, raised surfaces, depth edges,
-layered shadows and depth-based docking motion give it a 3D appearance without
-adding another renderer or physics engine. It tests the core product loop:
+The demo uses transparent WebP renders prepared from the original Blender
+model. Every module shares one fixed orthographic camera, lighting rig and
+physical scale. Completed-frame layer renders align on the same 1600 × 1000
+canvas, allowing the station to assemble without shipping a second realtime
+3D renderer or physics engine. It tests the core product loop:
 
 - tap a component and then its socket;
 - drag a component into a socket with generous snap tolerance;
-- use a live selected-module preview and exploded connection paths;
+- use real spacecraft thumbnails, a selected-module preview and exploded connection paths;
 - switch between Guided labels/targets and an Expert view;
 - install Tianhe before dependent modules;
 - receive incorrect-port feedback and hints;
@@ -26,10 +27,13 @@ adding another renderer or physics engine. It tests the core product loop:
 This route is isolated from the main Aero navigation and can be removed or
 iterated without changing the production viewer.
 
-## Photo decision
+The production viewer now opens this route inside its full-screen assembly
+layer. When embedded, the lab reserves top-right header space for the parent
+viewer's Back control while keeping its standalone layout unchanged.
 
-A single disassembled-photo collage is not needed for the game pieces. It would
-mix different scales, lighting and camera angles, making docking targets harder
-to compare. The unified 2.5D schematic is clearer for assembly. If more visual
-authenticity is needed later, add one licensed real photograph per module to the
-information panel after selection or placement, not to the draggable pieces.
+## Render assets
+
+`assets/components` contains centered 1024 × 1024 draggable pieces.
+`assets/layers` contains aligned 1600 × 1000 completed-position layers.
+`assets/tiangong-exploded.webp` is the opening guide and
+`assets/tiangong-complete.webp` is the completion comparison.

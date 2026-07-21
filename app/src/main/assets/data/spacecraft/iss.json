@@ -2,13 +2,13 @@
   "id": "iss",
   "title": "International Space Station",
   "model": {
-    "src": "./models/ISS/ISS.glb"
+    "src": "./models/ISS/ISS 2.glb"
   },
   "source": {
-    "title": "International Space Station - ISS",
-    "creator": "Osvaldo Mendes",
-    "url": "https://skfb.ly/6VQvn",
-    "license": "CC BY 4.0"
+    "title": "International Space Station - ISS - 3D",
+    "creator": "arnaudbanner",
+    "url": "https://skfb.ly/onPTv",
+    "license": "CC BY-ND 4.0"
   },
   "parts": {}
 }

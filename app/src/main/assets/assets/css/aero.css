@@ -130,17 +130,27 @@ body {
   pointer-events: auto;
 }
 
-.home-hotspot-trails {
+.home-static-orbit {
+  --orbit-radius: 259px;
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  top: var(--orbit-center-y);
+  left: var(--orbit-center-x);
   z-index: 0;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: calc(var(--orbit-radius) + var(--orbit-radius));
+  height: calc(var(--orbit-radius) + var(--orbit-radius));
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.18),
+    inset 0 0 8px rgba(255, 255, 255, 0.1);
   pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.home-static-orbit--iss {
+  --orbit-radius: 295px;
 }
 
 .home-page--secondary {
@@ -1294,6 +1304,28 @@ model-viewer {
   background: rgba(37, 99, 235, 0.92);
 }
 
+.ui-button--icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+}
+
+.ui-button--icon[hidden] {
+  display: none;
+}
+
+.ui-button--icon svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* v0.7: Loading feedback for the large Tiangong GLB. */
 .model-loading {
   position: absolute;
@@ -1458,6 +1490,7 @@ model-viewer {
   color: #fff;
 }
 
+.activity-choice-grid,
 .qa-difficulty-grid,
 .qa-option-list {
   display: grid;
@@ -1465,6 +1498,7 @@ model-viewer {
   margin-top: 18px;
 }
 
+.activity-choice-button,
 .qa-difficulty-button,
 .qa-option-button {
   width: 100%;
@@ -1479,17 +1513,24 @@ model-viewer {
   cursor: pointer;
 }
 
+.activity-choice-button:hover,
+.activity-choice-button:focus-visible,
 .qa-difficulty-button:hover,
+.qa-difficulty-button:focus-visible,
+.qa-option-button:focus-visible,
 .qa-option-button:hover {
   border-color: rgba(147, 197, 253, 0.78);
   background: rgba(51, 65, 85, 0.96);
 }
 
+.activity-choice-button strong,
+.activity-choice-button span,
 .qa-difficulty-button strong,
 .qa-difficulty-button span {
   display: block;
 }
 
+.activity-choice-button span,
 .qa-difficulty-button span {
   margin-top: 4px;
   color: var(--text-muted);
@@ -1511,6 +1552,71 @@ model-viewer {
   background: rgba(30, 41, 59, 0.74);
   font-size: 18px;
   font-weight: 800;
+}
+
+/* v0.42: The assembly lab enters from the left and preserves the 3D viewer below. */
+.assembly-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 60;
+  overflow: hidden;
+  background: #030918;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-100%);
+  transition:
+    opacity 360ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 520ms;
+}
+
+.app[data-assembly="open"] .assembly-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: 0s;
+}
+
+.assembly-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #030918;
+}
+
+.assembly-back-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 9px 15px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.assembly-back-button:hover,
+.assembly-back-button:focus-visible {
+  border-color: rgba(147, 197, 253, 0.78);
+  background: rgba(30, 64, 175, 0.94);
 }
 
 .app[data-screen="detail"] .home-screen {
@@ -1653,6 +1759,17 @@ model-viewer {
   .app[data-panel="open"] .panel-toggle-button {
     right: 14px;
     bottom: calc(44vh + 12px);
+  }
+
+  .assembly-back-button {
+    width: 42px;
+    padding-right: 0;
+    padding-left: 0;
+    justify-content: center;
+  }
+
+  .assembly-back-button span:last-child {
+    display: none;
   }
 }
 
@@ -1843,8 +1960,9 @@ body.debug-collapsed #debug-output {
    * push it outward relative to the Earth.
    */
   --orbit-radius: 259px;
-  --orbit-duration: 60s;
-  --orbit-hover-duration: 120s;
+  /* v0.42: Run at 90% of the original 60-second orbit speed. */
+  --orbit-duration: 66.666667s;
+  --orbit-hover-duration: 133.333333s;
   --orbit-delay: 0s;
 
   animation: home-spacecraft-orbit var(--orbit-duration) linear infinite;
@@ -1859,6 +1977,8 @@ body.debug-collapsed #debug-output {
 .home-spacecraft-hotspot--tiangong {
   --orbit-altitude-km: 396;
   --orbit-radius: 259px;
+  --orbit-duration: 66.666667s;
+  --orbit-hover-duration: 133.333333s;
   --orbit-delay: 0s;
 }
 
@@ -1868,7 +1988,9 @@ body.debug-collapsed #debug-output {
   --home-dot-color: #2dd4bf;
   --home-pulse-color: rgba(45, 212, 191, 0.28);
   --home-glow-color: rgba(45, 212, 191, 0.82);
-  --orbit-delay: -30s;
+  --orbit-duration: 66.666667s;
+  --orbit-hover-duration: 133.333333s;
+  --orbit-delay: -33.333333s;
 }
 
 @keyframes home-spacecraft-orbit {
@@ -1896,6 +2018,10 @@ body.debug-collapsed #debug-output {
 
   .home-spacecraft-hotspot {
     animation: none;
+  }
+
+  .assembly-overlay {
+    transition: none;
   }
 
   .home-spacecraft-hotspot--tiangong {

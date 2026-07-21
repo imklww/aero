@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.37
+  Aero web UI v0.42
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,7 @@
   />
   <title>Aero — Tiangong Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=43" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=46" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=43"></script>
+  <script type="module" src="./assets/js/aero.js?v=44"></script>
 </head>
 
 <body>
@@ -316,7 +316,8 @@
     data-credit-panel="closed"
     data-model="idle"
     data-resolution-preset="hd"
-    data-home-page="0">
+    data-home-page="0"
+    data-assembly="closed">
     <video
       id="earth-background-video"
       class="earth-background-video"
@@ -334,10 +335,14 @@
     <section id="home-screen" class="home-screen" aria-label="Aero home screen">
       <div id="home-pages" class="home-pages">
         <section class="home-page home-page--orbit" aria-label="Spacecraft selection">
-          <canvas
-            id="home-hotspot-trails"
-            class="home-hotspot-trails"
-            aria-hidden="true"></canvas>
+          <div
+            class="home-static-orbit home-static-orbit--tiangong"
+            data-orbit-for="tiangong"
+            aria-hidden="true"></div>
+          <div
+            class="home-static-orbit home-static-orbit--iss"
+            data-orbit-for="iss"
+            aria-hidden="true"></div>
           <button
             id="home-tiangong-hotspot"
             class="home-spacecraft-hotspot home-spacecraft-hotspot--tiangong"
@@ -345,7 +350,6 @@
             data-spacecraft-id="tiangong"
             data-orbit-altitude-km="396"
             data-orbit-epoch="2026-07"
-            data-pause-background-video
             aria-label="Load Tiangong Space Station">
             <span class="home-spacecraft-hotspot__pulse"></span>
             <span class="home-spacecraft-hotspot__dot"></span>
@@ -361,7 +365,6 @@
             data-spacecraft-id="iss"
             data-orbit-altitude-km="420"
             data-orbit-epoch="2026-07"
-            data-pause-background-video
             aria-label="Load International Space Station">
             <span class="home-spacecraft-hotspot__pulse"></span>
             <span class="home-spacecraft-hotspot__dot"></span>
@@ -531,8 +534,19 @@
         <button id="home-button" class="ui-button" type="button" data-pause-background-video>
           Home
         </button>
-        <button id="qa-button" class="ui-button ui-button--accent" type="button" data-pause-background-video>
-          Q&amp;A
+        <button
+          id="game-button"
+          class="ui-button ui-button--accent ui-button--icon"
+          type="button"
+          aria-label="Open spacecraft activities"
+          aria-controls="info-panel"
+          title="Spacecraft activities"
+          data-pause-background-video
+          hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8.2 7.5h7.6c2.1 0 3.8 1.4 4.3 3.4l1 4.1c.5 2.1-1.9 3.6-3.5 2.2l-2.2-2h-6.8l-2.2 2c-1.6 1.4-4-.1-3.5-2.2l1-4.1c.5-2 2.2-3.4 4.3-3.4Z" />
+            <path d="M8 10v4M6 12h4M16.5 10.8h.01M18.5 13.2h.01" />
+          </svg>
         </button>
         <button id="reset-camera-button" class="ui-button" type="button" data-pause-background-video>
           Reset View
@@ -584,6 +598,26 @@
       hidden>
       <span aria-hidden="true">i</span>
     </button>
+
+    <section
+      id="assembly-overlay"
+      class="assembly-overlay"
+      aria-label="Spacecraft assembly game"
+      aria-hidden="true">
+      <iframe
+        id="assembly-frame"
+        class="assembly-frame"
+        data-src="./demos/tiangong-assembly/index.html?v=42"
+        title="Tiangong Assembly Lab"></iframe>
+      <button
+        id="assembly-back-button"
+        class="assembly-back-button"
+        type="button"
+        aria-label="Return to spacecraft inspection">
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
+      </button>
+    </section>
   </main>
 </body>
 </html>

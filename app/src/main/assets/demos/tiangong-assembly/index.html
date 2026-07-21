@@ -7,6 +7,11 @@
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="theme-color" content="#07111f" />
   <title>Tiangong Assembly Lab</title>
+  <script>
+    if (window.self !== window.top) {
+      document.documentElement.classList.add("is-embedded");
+    }
+  </script>
   <style>
     :root {
       --ink: #eff8ff;
@@ -88,6 +93,10 @@
       padding: 13px 22px;
       border-bottom: 1px solid var(--line);
       background: rgba(5, 14, 25, 0.82);
+    }
+
+    .is-embedded .topbar {
+      padding-right: 140px;
     }
 
     .brand {
@@ -303,63 +312,20 @@
       white-space: nowrap;
     }
 
-    .part-icon {
-      position: relative;
+    .part-image {
       display: block;
-      width: 52px;
-      height: 46px;
+      width: 58px;
+      height: 54px;
       margin: auto;
-      filter: drop-shadow(7px 8px 5px rgba(0, 0, 0, 0.48));
-      transform: rotate(-7deg) skewY(3deg);
-      transform-origin: center;
+      object-fit: contain;
+      filter: drop-shadow(5px 7px 5px rgba(0, 0, 0, 0.52));
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .part-icon::before,
-    .part-icon::after {
-      content: "";
-      position: absolute;
-      display: block;
-    }
-
-    .part-icon::before {
-      top: 15px;
-      left: 14px;
-      width: 24px;
-      height: 16px;
-      border: 2px solid #eaf7ff;
-      border-radius: 7px;
-      background: linear-gradient(90deg, #879aa8, #eef7fb 48%, #6c8290);
-      box-shadow: 0 0 12px rgba(89, 216, 255, 0.32);
-    }
-
-    .part-icon::after {
-      top: 19px;
-      left: 1px;
-      width: 50px;
-      height: 9px;
-      border: 1px solid #4ca4d7;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 6px, rgba(114, 197, 244, 0.42) 6px 7px),
-        #153d64;
-    }
-
-    .part-icon--tianhe {
-      transform: rotate(83deg) skewY(3deg);
-    }
-
-    .part-icon--shenzhou::before {
-      top: 11px;
-      left: 16px;
-      width: 20px;
-      height: 24px;
-      border-radius: 50% 50% 8px 8px;
-    }
-
-    .part-icon--tianzhou::before {
-      top: 9px;
-      left: 14px;
-      height: 28px;
-      border-radius: 6px;
+    .part-card.is-used .part-image {
+      opacity: 0.38;
+      filter: grayscale(0.7);
     }
 
     .workspace {
@@ -471,12 +437,9 @@
       display: none;
     }
 
-    .approach-preview .part-icon {
-      transform: rotate(-9deg) skewY(4deg) scale(0.88);
-    }
-
-    .approach-preview .part-icon--tianhe {
-      transform: rotate(81deg) skewY(4deg) scale(0.88);
+    .approach-preview .part-image {
+      width: 58px;
+      height: 52px;
     }
 
     .approach-preview__copy strong,
@@ -523,12 +486,52 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(94%, 760px);
-      height: min(82%, 460px);
-      min-height: 350px;
-      transform: translate(-50%, -50%) rotateX(48deg) rotateZ(-8deg);
+      width: min(96%, 800px);
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 8 / 5;
+      transform: translate(-50%, -50%);
       transform-origin: 50% 50%;
       transform-style: preserve-3d;
+    }
+
+    .assembly-reference,
+    .station-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .assembly-reference {
+      z-index: 1;
+      opacity: 0.2;
+      filter: saturate(0.55) brightness(0.82);
+      transition: opacity 260ms ease;
+    }
+
+    .assembly-board.has-placement .assembly-reference {
+      opacity: 0.055;
+    }
+
+    .assembly-board.is-complete .assembly-reference {
+      opacity: 0;
+    }
+
+    .station-layer {
+      z-index: 2;
+      opacity: 0;
+      transform: translate3d(0, -24px, 0) scale(1.035);
+      transition: opacity 260ms ease, transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .station-layer.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .assembly-board::before {
@@ -549,7 +552,7 @@
 
     .connector {
       position: absolute;
-      z-index: 1;
+      z-index: 3;
       display: block;
       border-color: rgba(89, 216, 255, 0.34);
       border-style: dashed;
@@ -593,7 +596,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      z-index: 2;
+      z-index: 3;
       width: 18px;
       height: 18px;
       border: 3px solid rgba(155, 232, 255, 0.7);
@@ -627,7 +630,7 @@
 
     .socket {
       position: absolute;
-      z-index: 3;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -658,24 +661,6 @@
       pointer-events: none;
     }
 
-    .socket.is-placed::before {
-      content: "";
-      position: absolute;
-      top: 17%;
-      right: 17%;
-      bottom: 17%;
-      left: 17%;
-      z-index: 1;
-      border: 1px solid rgba(237, 250, 255, 0.42);
-      border-radius: 5px;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 7px, rgba(10, 48, 70, 0.22) 7px 8px),
-        rgba(224, 238, 243, 0.18);
-      box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.24);
-      transform: translateZ(6px);
-      pointer-events: none;
-    }
-
     .socket:hover,
     .socket.is-hinted,
     .socket.is-target {
@@ -694,20 +679,16 @@
     }
 
     .socket.is-placed {
-      border-style: solid;
-      border-color: rgba(142, 226, 255, 0.72);
-      color: #fff;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 13px, rgba(109, 195, 235, 0.18) 13px 14px),
-        linear-gradient(135deg, #214f6d, #a8bbc6 45%, #365e72 67%, #183a52);
-      box-shadow: 0 0 24px rgba(89, 216, 255, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+      border-color: transparent;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
       cursor: default;
-      transform: translateZ(18px);
-      animation: module-lock 360ms ease-out;
+      pointer-events: none;
     }
 
     .socket.is-placed::after {
-      opacity: 1;
+      opacity: 0;
     }
 
     .socket__name {
@@ -725,71 +706,49 @@
     }
 
     .socket.is-placed .socket__name {
-      padding: 3px 5px;
-      border-radius: 5px;
-      background: rgba(5, 16, 28, 0.72);
-      box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.28);
-      transform: translateZ(8px);
+      opacity: 0;
     }
 
     .socket--tianhe {
-      top: 25%;
-      left: 44%;
-      width: 12%;
-      height: 50%;
-      border-radius: 18px;
+      top: 36%;
+      left: 45%;
+      width: 14%;
+      height: 19%;
+      border-radius: 12px;
     }
 
     .socket--wentian,
     .socket--mengtian {
-      top: 42%;
-      width: 32%;
-      height: 16%;
+      width: 15%;
+      height: 20%;
       border-radius: 12px;
     }
 
     .socket--wentian {
-      left: 12%;
+      top: 35%;
+      left: 30%;
     }
 
     .socket--mengtian {
-      left: 56%;
+      top: 49%;
+      left: 59%;
     }
 
     .socket--shenzhou,
     .socket--tianzhou {
-      left: 45.5%;
-      width: 9%;
-      height: 22%;
-      border-radius: 50% 50% 10px 10px;
-    }
-
-    .socket--shenzhou {
-      top: 3%;
-    }
-
-    .socket--tianzhou {
-      top: 75%;
+      width: 12%;
+      height: 13%;
       border-radius: 10px;
     }
 
-    .socket.is-placed.socket--wentian,
-    .socket.is-placed.socket--mengtian {
-      background:
-        repeating-linear-gradient(90deg, transparent 0 12px, rgba(88, 186, 235, 0.34) 12px 13px),
-        linear-gradient(180deg, #123e69 0 30%, #9baeb9 31% 68%, #123e69 69%);
-      box-shadow:
-        8px 12px 0 rgba(4, 18, 31, 0.82),
-        0 0 24px rgba(89, 216, 255, 0.25),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+    .socket--shenzhou {
+      top: 51%;
+      left: 34%;
     }
 
-    .socket.is-placed.socket--shenzhou {
-      background: linear-gradient(90deg, #889da9, #f1f7f9 52%, #566d7b);
-    }
-
-    .socket.is-placed.socket--tianzhou {
-      background: linear-gradient(90deg, #526b7b, #c6d4d9 48%, #3a5363);
+    .socket--tianzhou {
+      top: 33%;
+      left: 61%;
     }
 
     @keyframes module-lock {
@@ -1010,7 +969,7 @@
       top: 50%;
       left: 50%;
       z-index: 30;
-      width: min(420px, calc(100% - 34px));
+      width: min(500px, calc(100% - 34px));
       border: 1px solid rgba(115, 224, 170, 0.46);
       border-radius: 22px;
       padding: 25px;
@@ -1045,6 +1004,16 @@
       font-size: 28px;
     }
 
+    .completion__image {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      margin: -8px auto 4px;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
     .completion p {
       margin: 0 0 17px;
       color: var(--muted);
@@ -1065,15 +1034,20 @@
       position: fixed;
       z-index: 100;
       display: grid;
-      width: 90px;
-      height: 70px;
+      width: 126px;
+      height: 96px;
       border: 1px solid var(--cyan);
       border-radius: 14px;
       place-items: center;
       pointer-events: none;
       background: rgba(12, 42, 62, 0.94);
       box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48), 0 0 24px rgba(89, 216, 255, 0.25);
-      transform: translate(-50%, -50%) rotate(-8deg) skewY(3deg);
+      transform: translate(-50%, -50%);
+    }
+
+    .drag-proxy .part-image {
+      width: 112px;
+      height: 84px;
     }
 
     @media (max-width: 1040px) {
@@ -1110,6 +1084,10 @@
       .topbar {
         align-items: flex-start;
         padding: 14px;
+      }
+
+      .is-embedded .topbar {
+        padding-right: 70px;
       }
 
       .telemetry__item {
@@ -1226,7 +1204,7 @@
         <ul class="parts">
           <li>
             <button class="part-card" type="button" data-part="tianhe">
-              <span class="part-icon part-icon--tianhe" aria-hidden="true"></span>
+              <img class="part-image" src="assets/components/tianhe.webp" alt="" draggable="false" />
               <span class="part-card__copy">
                 <strong>Tianhe</strong>
                 <small>Core and control module</small>
@@ -1235,7 +1213,7 @@
           </li>
           <li>
             <button class="part-card" type="button" data-part="wentian">
-              <span class="part-icon" aria-hidden="true"></span>
+              <img class="part-image" src="assets/components/wentian.webp" alt="" draggable="false" />
               <span class="part-card__copy">
                 <strong>Wentian</strong>
                 <small>Laboratory module A</small>
@@ -1244,7 +1222,7 @@
           </li>
           <li>
             <button class="part-card" type="button" data-part="mengtian">
-              <span class="part-icon" aria-hidden="true"></span>
+              <img class="part-image" src="assets/components/mengtian.webp" alt="" draggable="false" />
               <span class="part-card__copy">
                 <strong>Mengtian</strong>
                 <small>Laboratory module B</small>
@@ -1253,7 +1231,7 @@
           </li>
           <li>
             <button class="part-card" type="button" data-part="tianzhou">
-              <span class="part-icon part-icon--tianzhou" aria-hidden="true"></span>
+              <img class="part-image" src="assets/components/tianzhou.webp" alt="" draggable="false" />
               <span class="part-card__copy">
                 <strong>Tianzhou</strong>
                 <small>Cargo and resupply craft</small>
@@ -1262,7 +1240,7 @@
           </li>
           <li>
             <button class="part-card" type="button" data-part="shenzhou">
-              <span class="part-icon part-icon--shenzhou" aria-hidden="true"></span>
+              <img class="part-image" src="assets/components/shenzhou.webp" alt="" draggable="false" />
               <span class="part-card__copy">
                 <strong>Shenzhou</strong>
                 <small>Crew transport spacecraft</small>
@@ -1279,7 +1257,7 @@
           <button id="guide-button" class="workspace__guide" type="button" aria-pressed="true">Guide: on</button>
         </div>
         <div id="approach-preview" class="approach-preview" hidden>
-          <span id="approach-icon" class="part-icon" aria-hidden="true"></span>
+          <img id="approach-image" class="part-image" src="assets/components/tianhe.webp" alt="" draggable="false" />
           <span class="approach-preview__copy">
             <strong id="approach-name">Selected module</strong>
             <small>Approach vector ready</small>
@@ -1287,7 +1265,14 @@
         </div>
         <div class="earth" aria-hidden="true"></div>
 
-        <div class="assembly-board">
+        <div id="assembly-board" class="assembly-board">
+          <img class="assembly-reference" src="assets/tiangong-exploded.webp" alt="" draggable="false" />
+          <!-- Completed-frame layers are ordered from farthest to nearest. -->
+          <img class="station-layer" data-layer="tianzhou" src="assets/layers/tianzhou.webp" alt="" draggable="false" />
+          <img class="station-layer" data-layer="tianhe" src="assets/layers/tianhe.webp" alt="" draggable="false" />
+          <img class="station-layer" data-layer="mengtian" src="assets/layers/mengtian.webp" alt="" draggable="false" />
+          <img class="station-layer" data-layer="wentian" src="assets/layers/wentian.webp" alt="" draggable="false" />
+          <img class="station-layer" data-layer="shenzhou" src="assets/layers/shenzhou.webp" alt="" draggable="false" />
           <div class="orbit-ring" aria-hidden="true"></div>
           <span class="connector connector--wentian" aria-hidden="true"></span>
           <span class="connector connector--mengtian" aria-hidden="true"></span>
@@ -1350,12 +1335,12 @@
           </ul>
 
           <p class="mission__note">
-            Lightweight 2.5D demo: layered perspective, depth and snap motion without a physics engine, network connection or large 3D model.
+            Blender-rendered 2.5D modules use one fixed camera, consistent lighting and transparent layers while remaining fully offline.
           </p>
 
           <div class="reference-note">
-            <strong>Reference mode: unified schematic</strong>
-            <span>A disassembled photo collage is not required for docking. Individual module photos can be added later as optional learning references.</span>
+            <strong>Reference mode: original spacecraft model</strong>
+            <span>The faint opening frame shows the exploded arrangement. Correct placements reveal aligned final-frame layers.</span>
           </div>
 
           <div class="actions">
@@ -1369,6 +1354,7 @@
     <section id="completion" class="completion" role="dialog" aria-modal="true" aria-labelledby="completion-title" hidden>
       <div class="completion__mark" aria-hidden="true">✓</div>
       <h2 id="completion-title">Station assembled</h2>
+      <img class="completion__image" src="assets/tiangong-complete.webp" alt="Completed Tiangong space station" draggable="false" />
       <p id="completion-copy">All five components are locked and Tiangong is ready for orbital operations.</p>
       <strong id="completion-score" class="completion__score">1,000 pts</strong>
       <button id="play-again-button" class="action-button action-button--primary" type="button">Assemble again</button>
@@ -1382,28 +1368,33 @@
       var PARTS = {
         tianhe: {
           name: "Tianhe Core Module",
+          asset: "assets/components/tianhe.webp",
           text: "Tianhe provides command, navigation, life support, power management and the central docking hub.",
           hint: "Place Tianhe in the tall central socket first. Every other component depends on it."
         },
         wentian: {
           name: "Wentian Laboratory",
+          asset: "assets/components/wentian.webp",
           text: "Wentian adds research facilities, crew workspace and backup control functions on one side of the station.",
           hint: "Wentian locks into the laboratory port on the left side of the central core."
         },
         mengtian: {
           name: "Mengtian Laboratory",
+          asset: "assets/components/mengtian.webp",
           text: "Mengtian supports microgravity experiments and completes the opposite arm of the station's T shape.",
           hint: "Mengtian belongs in the laboratory port on the right side of Tianhe."
         },
         tianzhou: {
           name: "Tianzhou Cargo Spacecraft",
+          asset: "assets/components/tianzhou.webp",
           text: "Tianzhou delivers food, equipment and propellant, sustaining the station between crew rotations.",
-          hint: "Tianzhou uses the rectangular cargo socket below the core in this training layout."
+          hint: "Tianzhou uses the compact cargo port above and to the right of the core."
         },
         shenzhou: {
           name: "Shenzhou Crewed Spacecraft",
+          asset: "assets/components/shenzhou.webp",
           text: "Shenzhou transports astronauts and remains available as their return vehicle while docked.",
-          hint: "Shenzhou uses the rounded crew socket above the core in this training layout."
+          hint: "Shenzhou uses the crew port below and to the left of the core."
         }
       };
 
@@ -1420,6 +1411,7 @@
       var partButtons = document.querySelectorAll(".part-card");
       var sockets = document.querySelectorAll(".socket");
       var workspace = document.querySelector(".workspace");
+      var assemblyBoard = document.getElementById("assembly-board");
       var statusLine = document.getElementById("status-line");
       var infoTitle = document.getElementById("info-title");
       var infoText = document.getElementById("info-text");
@@ -1436,7 +1428,7 @@
       var resetButton = document.getElementById("reset-button");
       var guideButton = document.getElementById("guide-button");
       var approachPreview = document.getElementById("approach-preview");
-      var approachIcon = document.getElementById("approach-icon");
+      var approachImage = document.getElementById("approach-image");
       var approachName = document.getElementById("approach-name");
 
       function getPartButton(partId) {
@@ -1445,6 +1437,10 @@
 
       function getSocket(partId) {
         return document.querySelector('.socket[data-socket="' + partId + '"]');
+      }
+
+      function getLayer(partId) {
+        return document.querySelector('.station-layer[data-layer="' + partId + '"]');
       }
 
       function setStatus(message, tone) {
@@ -1463,10 +1459,7 @@
         var part = PARTS[partId];
         if (!part) return;
         approachName.textContent = part.name;
-        approachIcon.className = "part-icon";
-        if (partId === "tianhe" || partId === "tianzhou" || partId === "shenzhou") {
-          approachIcon.classList.add("part-icon--" + partId);
-        }
+        approachImage.src = part.asset;
         approachPreview.hidden = false;
       }
 
@@ -1566,6 +1559,7 @@
           "All five components locked in " + missionTime.textContent +
           " with " + mistakes + (mistakes === 1 ? " mistake." : " mistakes.");
         completionScore.textContent = score.toLocaleString() + " pts";
+        assemblyBoard.classList.add("is-complete");
         completion.hidden = false;
         playAgainButton.focus();
       }
@@ -1573,12 +1567,17 @@
       function placePart(partId) {
         var socket = getSocket(partId);
         var button = getPartButton(partId);
+        var layer = getLayer(partId);
         placed[partId] = true;
         placedCount += 1;
+
+        if (layer) layer.classList.add("is-visible");
+        assemblyBoard.classList.add("has-placement");
 
         socket.classList.add("is-placed");
         socket.classList.remove("is-hinted", "is-locked", "is-target");
         socket.setAttribute("aria-label", PARTS[partId].name + " installed");
+        socket.blur();
 
         button.classList.add("is-used");
         button.classList.remove("is-selected", "is-hinted");
@@ -1644,8 +1643,8 @@
       function createDragProxy(partId, clientX, clientY) {
         var proxy = document.createElement("div");
         proxy.className = "drag-proxy";
-        var icon = getPartButton(partId).querySelector(".part-icon").cloneNode(true);
-        proxy.appendChild(icon);
+        var image = getPartButton(partId).querySelector(".part-image").cloneNode(true);
+        proxy.appendChild(image);
         document.body.appendChild(proxy);
         proxy.style.left = clientX + "px";
         proxy.style.top = clientY + "px";
@@ -1680,6 +1679,7 @@
         startedAt = Date.now();
         completedAt = null;
         completion.hidden = true;
+        assemblyBoard.classList.remove("has-placement", "is-complete");
 
         var index;
         for (index = 0; index < partButtons.length; index += 1) {
@@ -1693,6 +1693,11 @@
           sockets[index].classList.remove("is-target");
           sockets[index].classList.toggle("is-locked", socketId !== "tianhe");
           sockets[index].setAttribute("aria-label", "Install " + PARTS[socketId].name);
+        }
+
+        var layers = document.querySelectorAll(".station-layer");
+        for (index = 0; index < layers.length; index += 1) {
+          layers[index].classList.remove("is-visible");
         }
 
         var checklist = document.querySelectorAll("[data-check]");
