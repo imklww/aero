@@ -20,6 +20,7 @@ blender/iss-assembly/iss-assembly-2.5d.blend
 .env
 .env.*
 !.env.example
+!.env.*.example
 local.properties
 *.jks
 *.keystore
@@ -48,3 +49,6 @@ coverage/
 tmp/
 *.log
 *.pid
+
+# Original protected content stays outside the Android package and Git.
+protected-assets/source/

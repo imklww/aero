@@ -45,7 +45,7 @@ android {
         noCompress += "glb"
         ignoreAssetsPatterns += listOf(
             "*.blend",
-            "tiangong-1.glb",
+            "*.glb",
             // earth.mp4 is the canonical background video.
             "earth-orbit-loop.mp4",
         )

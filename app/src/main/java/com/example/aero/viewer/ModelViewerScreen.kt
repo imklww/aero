@@ -24,15 +24,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.aero.auth.AuthApi
+import com.example.aero.auth.AuthenticatedSession
+import java.io.ByteArrayInputStream
 
 private const val LOCAL_WEB_ORIGIN = "https://aero.local"
 private const val LOCAL_WEB_ENTRY = "$LOCAL_WEB_ORIGIN/index.html"
+private const val PROTECTED_ASSET_PREFIX = "/protected-assets/"
 private const val TAG = "TiangongWebView"
 
 @Composable
-fun ModelViewerScreen() {
+fun ModelViewerScreen(
+    session: AuthenticatedSession,
+    authApi: AuthApi,
+    apiBaseUrl: String
+) {
     val context = LocalContext.current
-    val webView = remember { createTiangongWebView(context) }
+    val protectedAssets = remember(session.account.id, session.accessToken, apiBaseUrl) {
+        ProtectedAssetRepository(
+            context = context,
+            apiBaseUrl = apiBaseUrl,
+            authApi = authApi,
+            session = session
+        )
+    }
+    val webView = remember(protectedAssets) {
+        createTiangongWebView(context, protectedAssets)
+    }
 
     DisposableEffect(webView) {
         onDispose {
@@ -94,7 +112,10 @@ private class AeroWebView(context: Context) : WebView(context) {
 }
 
 @SuppressLint("SetJavaScriptEnabled")
-private fun createTiangongWebView(context: Context): WebView {
+private fun createTiangongWebView(
+    context: Context,
+    protectedAssets: ProtectedAssetRepository
+): WebView {
     // v0.11: Make debug APKs inspectable on boards whose older WebView does not
     // automatically enable chrome://inspect for debuggable applications.
     if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
@@ -147,13 +168,14 @@ private fun createTiangongWebView(context: Context): WebView {
                 return true
             }
         }
-        webViewClient = LocalAssetWebViewClient(context)
+        webViewClient = LocalAssetWebViewClient(context, protectedAssets)
         loadUrl(LOCAL_WEB_ENTRY)
     }
 }
 
 private class LocalAssetWebViewClient(
-    private val context: Context
+    private val context: Context,
+    private val protectedAssets: ProtectedAssetRepository
 ) : WebViewClient() {
     override fun shouldInterceptRequest(
         view: WebView,
@@ -161,6 +183,41 @@ private class LocalAssetWebViewClient(
     ): WebResourceResponse? {
         val url = request.url ?: return null
         if (url.scheme != "https" || url.host != "aero.local") return null
+
+        if (url.path?.startsWith(PROTECTED_ASSET_PREFIX) == true) {
+            val logicalKey = url.path
+                ?.removePrefix(PROTECTED_ASSET_PREFIX)
+                ?.takeIf { it.isNotBlank() }
+                ?: return errorResponse(400, "Invalid protected asset request.")
+
+            return try {
+                Log.d(TAG, "Serving protected asset: $logicalKey")
+                val asset = protectedAssets.open(logicalKey)
+                WebResourceResponse(
+                    asset.mimeType,
+                    null,
+                    200,
+                    "OK",
+                    mapOf(
+                        "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+                        "Cache-Control" to "private, no-store",
+                        "Content-Length" to asset.byteSize.toString(),
+                        "X-Asset-SHA256" to asset.sha256,
+                        "X-Content-Type-Options" to "nosniff"
+                    ),
+                    asset.stream
+                )
+            } catch (error: ProtectedAssetException) {
+                Log.e(
+                    TAG,
+                    "Protected asset request failed: $logicalKey status=${error.statusCode}"
+                )
+                errorResponse(error.statusCode, error.message)
+            } catch (error: Exception) {
+                Log.e(TAG, "Protected asset request failed: $logicalKey", error)
+                errorResponse(500, "Protected asset loading failed.")
+            }
+        }
 
         val requestedAssetPath = url.path
             ?.removePrefix("/")
@@ -192,6 +249,23 @@ private class LocalAssetWebViewClient(
         }.onFailure { error ->
             Log.e(TAG, "Failed to serve local asset: $assetPath", error)
         }.getOrNull()
+    }
+
+    private fun errorResponse(status: Int, message: String): WebResourceResponse {
+        val body = message.toByteArray(Charsets.UTF_8)
+        return WebResourceResponse(
+            "text/plain",
+            Charsets.UTF_8.name(),
+            status.coerceIn(400, 599),
+            "Protected asset error",
+            mapOf(
+                "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+                "Cache-Control" to "no-store",
+                "Content-Length" to body.size.toString(),
+                "X-Content-Type-Options" to "nosniff"
+            ),
+            ByteArrayInputStream(body)
+        )
     }
 
     override fun onReceivedError(

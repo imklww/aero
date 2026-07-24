@@ -2,7 +2,7 @@
   "id": "tiangong",
   "title": "Tiangong Space Station",
   "model": {
-    "src": "./models/TG/TG_opt.glb"
+    "src": "https://aero.local/protected-assets/tiangong-model"
   },
   "parts": {
     "core_module": {

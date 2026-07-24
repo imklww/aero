@@ -1,0 +1,19 @@
+{
+  "name": "aero-auth-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "bootstrap-admin": "node scripts/bootstrap-admin.mjs",
+    "import-glb": "node scripts/import-glb.mjs",
+    "grant-package": "node scripts/grant-package.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}

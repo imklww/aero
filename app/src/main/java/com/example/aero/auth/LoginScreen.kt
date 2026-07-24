@@ -1,0 +1,406 @@
+package com.example.aero.auth
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val AeroBackground = Color(0xFF050B19)
+private val AeroPanel = Color(0xF20B1930)
+private val AeroCyan = Color(0xFF5DE7FF)
+private val AeroBlue = Color(0xFF2D7BFF)
+private val AeroMuted = Color(0xFF9CB1CC)
+private val AeroError = Color(0xFFFF9B9B)
+
+@Composable
+fun AeroLoginScreen(
+    message: String?,
+    isSigningIn: Boolean,
+    onSignIn: (email: String, password: String) -> Unit,
+    onPreviewExhibit: (() -> Unit)?,
+    modifier: Modifier = Modifier
+) {
+    var email by rememberSaveable { mutableStateOf("admin@aero.local") }
+    var password by rememberSaveable { mutableStateOf("") }
+    var passwordVisible by rememberSaveable { mutableStateOf(false) }
+    var validationMessage by rememberSaveable { mutableStateOf<String?>(null) }
+
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxSize()
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFF12315C),
+                        AeroBackground
+                    ),
+                    radius = 1300f
+                )
+            )
+    ) {
+        StarField()
+
+        val wideLayout = maxWidth >= 760.dp
+        val contentModifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 48.dp, vertical = 36.dp)
+
+        if (wideLayout) {
+            Row(
+                modifier = contentModifier,
+                horizontalArrangement = Arrangement.spacedBy(64.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BrandPanel(
+                    modifier = Modifier
+                        .weight(1.1f)
+                        .fillMaxHeight()
+                )
+                LoginPanel(
+                    email = email,
+                    password = password,
+                    passwordVisible = passwordVisible,
+                    message = validationMessage ?: message,
+                    isSigningIn = isSigningIn,
+                    onEmailChange = {
+                        email = it
+                        validationMessage = null
+                    },
+                    onPasswordChange = {
+                        password = it
+                        validationMessage = null
+                    },
+                    onTogglePassword = { passwordVisible = !passwordVisible },
+                    onSubmit = {
+                        validationMessage = when {
+                            email.isBlank() -> "Enter the approved account email."
+                            password.isBlank() -> "Enter the account password."
+                            else -> {
+                                onSignIn(email.trim(), password)
+                                null
+                            }
+                        }
+                    },
+                    onPreviewExhibit = onPreviewExhibit,
+                    modifier = Modifier
+                        .width(430.dp)
+                        .fillMaxHeight()
+                )
+            }
+        } else {
+            Column(
+                modifier = contentModifier.verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(24.dp)
+            ) {
+                BrandPanel(modifier = Modifier.fillMaxWidth())
+                LoginPanel(
+                    email = email,
+                    password = password,
+                    passwordVisible = passwordVisible,
+                    message = validationMessage ?: message,
+                    isSigningIn = isSigningIn,
+                    onEmailChange = {
+                        email = it
+                        validationMessage = null
+                    },
+                    onPasswordChange = {
+                        password = it
+                        validationMessage = null
+                    },
+                    onTogglePassword = { passwordVisible = !passwordVisible },
+                    onSubmit = {
+                        validationMessage = when {
+                            email.isBlank() -> "Enter the approved account email."
+                            password.isBlank() -> "Enter the account password."
+                            else -> {
+                                onSignIn(email.trim(), password)
+                                null
+                            }
+                        }
+                    },
+                    onPreviewExhibit = onPreviewExhibit,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrandPanel(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.padding(vertical = 24.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(12.dp)
+                    .background(AeroCyan, CircleShape)
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(
+                text = "AERO",
+                color = AeroCyan,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 5.sp
+            )
+        }
+        Spacer(Modifier.height(28.dp))
+        Text(
+            text = "ENTER THE\nORBITAL MUSEUM",
+            color = Color.White,
+            fontSize = 42.sp,
+            lineHeight = 48.sp,
+            fontWeight = FontWeight.Light,
+            letterSpacing = 2.sp
+        )
+        Spacer(Modifier.height(18.dp))
+        Text(
+            text = "Authorized access to interactive spacecraft, " +
+                "assembly activities and aerospace history.",
+            color = AeroMuted,
+            fontSize = 17.sp,
+            lineHeight = 26.sp,
+            modifier = Modifier.fillMaxWidth(0.82f)
+        )
+    }
+}
+
+@Composable
+private fun LoginPanel(
+    email: String,
+    password: String,
+    passwordVisible: Boolean,
+    message: String?,
+    isSigningIn: Boolean,
+    onEmailChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onTogglePassword: () -> Unit,
+    onSubmit: () -> Unit,
+    onPreviewExhibit: (() -> Unit)?,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier,
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            color = AeroPanel,
+            shape = RoundedCornerShape(24.dp),
+            shadowElevation = 24.dp,
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(
+                    width = 1.dp,
+                    color = AeroCyan.copy(alpha = 0.25f),
+                    shape = RoundedCornerShape(24.dp)
+                )
+        ) {
+            Column(
+                modifier = Modifier
+                    .padding(horizontal = 34.dp, vertical = 32.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "AUTHORIZED ACCESS",
+                    color = AeroCyan,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 2.sp
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Sign in to Aero",
+                    color = Color.White,
+                    fontSize = 27.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "Only approved accounts can load protected exhibits.",
+                    color = AeroMuted,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(Modifier.height(28.dp))
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = onEmailChange,
+                    enabled = !isSigningIn,
+                    label = { Text("Account email") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email
+                    ),
+                    colors = loginFieldColors(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(16.dp))
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = onPasswordChange,
+                    enabled = !isSigningIn,
+                    label = { Text("Password") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password
+                    ),
+                    visualTransformation = if (passwordVisible) {
+                        VisualTransformation.None
+                    } else {
+                        PasswordVisualTransformation()
+                    },
+                    trailingIcon = {
+                        TextButton(onClick = onTogglePassword) {
+                            Text(
+                                text = if (passwordVisible) "HIDE" else "SHOW",
+                                color = AeroCyan,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    },
+                    colors = loginFieldColors(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (message != null) {
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = message,
+                        color = AeroError,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                Spacer(Modifier.height(22.dp))
+                Button(
+                    onClick = onSubmit,
+                    enabled = !isSigningIn,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = AeroBlue,
+                        contentColor = Color.White
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                ) {
+                    Text(
+                        text = if (isSigningIn) "SIGNING IN…" else "SIGN IN",
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.4.sp
+                    )
+                }
+                if (onPreviewExhibit != null) {
+                    Spacer(Modifier.height(8.dp))
+                    TextButton(
+                        onClick = onPreviewExhibit,
+                        enabled = !isSigningIn,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "Preview exhibit — debug build",
+                            color = AeroMuted
+                        )
+                    }
+                }
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "Access is recorded for security and licence compliance.",
+                    color = AeroMuted.copy(alpha = 0.78f),
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun loginFieldColors() = OutlinedTextFieldDefaults.colors(
+    focusedTextColor = Color.White,
+    unfocusedTextColor = Color.White,
+    focusedBorderColor = AeroCyan,
+    unfocusedBorderColor = AeroMuted.copy(alpha = 0.45f),
+    focusedLabelColor = AeroCyan,
+    unfocusedLabelColor = AeroMuted,
+    cursorColor = AeroCyan
+)
+
+@Composable
+private fun StarField() {
+    val stars = listOf(
+        Offset(0.08f, 0.13f),
+        Offset(0.16f, 0.78f),
+        Offset(0.25f, 0.31f),
+        Offset(0.34f, 0.67f),
+        Offset(0.46f, 0.10f),
+        Offset(0.54f, 0.86f),
+        Offset(0.65f, 0.26f),
+        Offset(0.73f, 0.72f),
+        Offset(0.83f, 0.16f),
+        Offset(0.91f, 0.58f),
+        Offset(0.96f, 0.89f)
+    )
+
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        stars.forEachIndexed { index, position ->
+            drawCircle(
+                color = AeroCyan.copy(alpha = if (index % 3 == 0) 0.65f else 0.3f),
+                radius = if (index % 4 == 0) 2.8f else 1.6f,
+                center = Offset(
+                    x = size.width * position.x,
+                    y = size.height * position.y
+                )
+            )
+        }
+    }
+}

@@ -2,7 +2,7 @@
   "id": "iss",
   "title": "International Space Station",
   "model": {
-    "src": "./models/ISS/ISS 2.glb"
+    "src": "https://aero.local/protected-assets/iss-model"
   },
   "source": {
     "title": "International Space Station - ISS - 3D",

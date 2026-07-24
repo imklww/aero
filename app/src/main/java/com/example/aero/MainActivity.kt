@@ -3,41 +3,84 @@ package com.example.aero
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
+import com.example.aero.auth.AeroLoginScreen
+import com.example.aero.auth.AuthApi
+import com.example.aero.auth.AuthenticatedSession
+import com.example.aero.auth.LoginResult
 import com.example.aero.viewer.ModelViewerScreen
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
-            MaterialTheme {
-                ModelViewerScreen()
+            MaterialTheme(
+                colorScheme = darkColorScheme(
+                    primary = Color(0xFF5DE7FF),
+                    secondary = Color(0xFF2D7BFF),
+                    background = Color(0xFF050B19),
+                    surface = Color(0xFF0B1930)
+                )
+            ) {
+                AeroApp()
             }
         }
     }
 }
 
 @Composable
-fun AeroTestScreen() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF0B1020))
-            .padding(32.dp)
-    ) {
-        Text(
-            text = "Aero native Android build test",
-            color = Color.White
+private fun AeroApp() {
+    var loginMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    var isSigningIn by rememberSaveable { mutableStateOf(false) }
+    var authenticatedSession by remember {
+        mutableStateOf<AuthenticatedSession?>(null)
+    }
+    val context = LocalContext.current
+    val authApi = remember {
+        AuthApi(context.getString(R.string.auth_api_base_url))
+    }
+    val coroutineScope = rememberCoroutineScope()
+
+    if (authenticatedSession != null) {
+        ModelViewerScreen(
+            session = checkNotNull(authenticatedSession),
+            authApi = authApi,
+            apiBaseUrl = context.getString(R.string.auth_api_base_url)
+        )
+    } else {
+        AeroLoginScreen(
+            message = loginMessage,
+            isSigningIn = isSigningIn,
+            onSignIn = { email, password ->
+                if (!isSigningIn) {
+                    isSigningIn = true
+                    loginMessage = null
+                    coroutineScope.launch {
+                        when (val result = authApi.login(email, password)) {
+                            is LoginResult.Success -> {
+                                authenticatedSession = result.session
+                            }
+                            is LoginResult.Failure -> {
+                                loginMessage = result.message
+                            }
+                        }
+                        isSigningIn = false
+                    }
+                }
+            },
+            onPreviewExhibit = null
         )
     }
 }
