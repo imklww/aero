@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.42
+  Aero web UI v0.56
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,7 @@
   />
   <title>Aero — Tiangong Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=46" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=56" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=44"></script>
+  <script type="module" src="./assets/js/aero.js?v=56"></script>
 </head>
 
 <body>
@@ -317,7 +317,10 @@
     data-model="idle"
     data-resolution-preset="hd"
     data-home-page="0"
-    data-assembly="closed">
+    data-assembly="closed"
+    data-home-intro="waiting"
+    data-home-orbit="hidden"
+    data-home-hotspots="hidden">
     <video
       id="earth-background-video"
       class="earth-background-video"
@@ -327,7 +330,7 @@
       playsinline
       preload="auto"
       aria-hidden="true">
-      <source src="./videos/backgrounds/earth-orbit-loop.mp4" type="video/mp4" />
+      <source src="./videos/backgrounds/earth.mp4" type="video/mp4" />
     </video>
 
     <div class="space-background-overlay" aria-hidden="true"></div>
@@ -335,6 +338,14 @@
     <section id="home-screen" class="home-screen" aria-label="Aero home screen">
       <div id="home-pages" class="home-pages">
         <section class="home-page home-page--orbit" aria-label="Spacecraft selection">
+          <button
+            id="home-title-overlay"
+            class="home-title-overlay"
+            type="button"
+            aria-label="Enter Explorer">
+            <span class="home-title-overlay__shade" aria-hidden="true"></span>
+            <span class="home-title-overlay__word" aria-hidden="true">EXPLORER</span>
+          </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
             data-orbit-for="tiangong"
@@ -436,7 +447,7 @@
                     class="spacecraft-photo-viewer__viewport"
                     tabindex="0"
                     role="group"
-                    aria-label="Photograph of Sputnik 1. Drag to inspect; scroll or pinch to zoom.">
+                    aria-label="Photograph of Sputnik 1. Tap to expand; drag, scroll or pinch to inspect.">
                     <img
                       id="spacecraft-photo"
                       class="spacecraft-photo-viewer__image"
@@ -444,12 +455,18 @@
                       alt="Sputnik 1 displayed as a polished spherical satellite with four long antennas"
                       draggable="false" />
                     <div class="spacecraft-photo-viewer__hint" aria-hidden="true">
-                      Drag to inspect · Scroll or pinch to zoom
+                      Tap to expand · Pinch or scroll to zoom
                     </div>
-                    <div class="spacecraft-photo-viewer__controls" aria-label="Image zoom controls">
-                      <button id="spacecraft-photo-zoom-out" type="button" aria-label="Zoom out">−</button>
-                      <button id="spacecraft-photo-reset" type="button" aria-label="Reset image view">1×</button>
-                      <button id="spacecraft-photo-zoom-in" type="button" aria-label="Zoom in">+</button>
+                    <div class="spacecraft-photo-viewer__scale-tools" aria-label="Expanded image controls">
+                      <button id="spacecraft-photo-exit" type="button" aria-label="Exit expanded image">×</button>
+                      <input
+                        id="spacecraft-photo-scale"
+                        type="range"
+                        min="1"
+                        max="4"
+                        step="0.01"
+                        value="1"
+                        aria-label="Image scale" />
                     </div>
                   </div>
                   <figcaption id="spacecraft-photo-caption">U.S. Air Force photo · Public domain</figcaption>
@@ -529,6 +546,19 @@
 
       </model-viewer>
 
+      <div class="model-zoom-control">
+        <input
+          id="model-zoom-bar"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="50"
+          orient="vertical"
+          aria-label="Model zoom"
+          data-pause-background-video />
+      </div>
+
       <div class="viewer-toolbar" aria-label="Viewer controls">
         <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
         <button id="home-button" class="ui-button" type="button" data-pause-background-video>
@@ -607,8 +637,7 @@
       <iframe
         id="assembly-frame"
         class="assembly-frame"
-        data-src="./demos/tiangong-assembly/index.html?v=42"
-        title="Tiangong Assembly Lab"></iframe>
+        title="Spacecraft Assembly Lab"></iframe>
       <button
         id="assembly-back-button"
         class="assembly-back-button"

@@ -1,0 +1,162 @@
+{
+  "spacecraft_id": "iss",
+  "version": 1,
+  "difficulties": {
+    "easy": [
+      {
+        "id": "easy-truss-1",
+        "part_id": "port_truss",
+        "focus_label": "Integrated Truss Structure",
+        "question": "Which large ISS structure supports the station's main solar arrays and power equipment?",
+        "options": ["The integrated truss", "The Cupola", "The Quest airlock"],
+        "correct_option": 0,
+        "correct_message": "Correct — the integrated truss is the station's long structural and electrical backbone.",
+        "incorrect_message": "Not quite — the integrated truss supports the main solar arrays, radiators, and power equipment."
+      },
+      {
+        "id": "easy-destiny-1",
+        "part_id": "international_labs",
+        "focus_label": "Destiny Laboratory",
+        "question": "What is the name of the United States laboratory module on the ISS?",
+        "options": ["Harmony", "Destiny", "Zvezda"],
+        "correct_option": 1,
+        "correct_message": "Correct — Destiny is the primary United States laboratory module.",
+        "incorrect_message": "Not quite — the United States laboratory module is named Destiny."
+      },
+      {
+        "id": "easy-kibo-1",
+        "part_id": "international_labs",
+        "focus_label": "Kibo Laboratory",
+        "question": "Which ISS laboratory was developed by Japan?",
+        "options": ["Kibo", "Columbus", "Unity"],
+        "correct_option": 0,
+        "correct_message": "Correct — Kibo is Japan's laboratory complex on the ISS.",
+        "incorrect_message": "Not quite — Kibo is the Japanese laboratory complex."
+      },
+      {
+        "id": "easy-zvezda-1",
+        "part_id": "russian_segment",
+        "focus_label": "Zvezda Service Module",
+        "question": "Which Russian module provides major living quarters and service systems?",
+        "options": ["Zvezda", "Cupola", "Columbus"],
+        "correct_option": 0,
+        "correct_message": "Correct — Zvezda provides living space and important station service systems.",
+        "incorrect_message": "Not quite — Zvezda is the Russian service module with living quarters and support systems."
+      },
+      {
+        "id": "easy-canadarm-1",
+        "part_id": "central_core",
+        "focus_label": "Canadarm2",
+        "question": "What is the ISS's large Canadian robotic arm called?",
+        "options": ["Canadarm2", "Dextre Wing", "Solar Alpha"],
+        "correct_option": 0,
+        "correct_message": "Correct — Canadarm2 helps capture spacecraft and move equipment around the station.",
+        "incorrect_message": "Not quite — the station's large Canadian robotic arm is Canadarm2."
+      }
+    ],
+    "medium": [
+      {
+        "id": "medium-columbus-1",
+        "part_id": "international_labs",
+        "focus_label": "Columbus Laboratory",
+        "question": "Which space agency operates the Columbus laboratory?",
+        "options": ["European Space Agency", "Japan Aerospace Exploration Agency", "Canadian Space Agency"],
+        "correct_option": 0,
+        "correct_message": "Correct — Columbus is the European Space Agency's ISS laboratory.",
+        "incorrect_message": "Not quite — Columbus is operated by the European Space Agency."
+      },
+      {
+        "id": "medium-harmony-1",
+        "part_id": "central_core",
+        "focus_label": "Harmony Node",
+        "question": "What is a main role of the Harmony module?",
+        "options": ["Connecting laboratories and visiting vehicles", "Producing all propulsion for the station", "Returning crews through Earth's atmosphere"],
+        "correct_option": 0,
+        "correct_message": "Correct — Harmony is a connecting node for laboratories, crew systems, and visiting vehicles.",
+        "incorrect_message": "Not quite — Harmony primarily acts as a connecting node for modules and visiting vehicles."
+      },
+      {
+        "id": "medium-cupola-1",
+        "part_id": "central_core",
+        "focus_label": "Cupola",
+        "question": "Why are the Cupola's windows especially useful to the crew?",
+        "options": ["They support Earth observation and robotic-arm operations", "They focus sunlight into the station's batteries", "They guide the station during atmospheric re-entry"],
+        "correct_option": 0,
+        "correct_message": "Correct — the Cupola gives crews a wide view for observing Earth and controlling robotics.",
+        "incorrect_message": "Not quite — the Cupola supports Earth observation and visual monitoring of robotic operations."
+      },
+      {
+        "id": "medium-zarya-1",
+        "part_id": "russian_segment",
+        "focus_label": "Zarya Functional Cargo Block",
+        "question": "Which module was the first ISS element launched into orbit?",
+        "options": ["Zarya", "Destiny", "Kibo"],
+        "correct_option": 0,
+        "correct_message": "Correct — Zarya became the first ISS element in orbit in 1998.",
+        "incorrect_message": "Not quite — Zarya was the first ISS element launched, in 1998."
+      },
+      {
+        "id": "medium-solar-1",
+        "part_id": "starboard_truss",
+        "focus_label": "Solar Array Wings",
+        "question": "What energy conversion happens in the ISS solar arrays?",
+        "options": ["Sunlight is converted into electrical energy", "Heat is converted directly into oxygen", "Radio signals are converted into propellant"],
+        "correct_option": 0,
+        "correct_message": "Correct — photovoltaic cells convert sunlight into electrical power for the station.",
+        "incorrect_message": "Not quite — the photovoltaic solar arrays convert sunlight into electrical energy."
+      }
+    ],
+    "hard": [
+      {
+        "id": "hard-dextre-1",
+        "part_id": "central_core",
+        "focus_label": "Dextre Robotic Manipulator",
+        "question": "What is Dextre designed to do on the ISS?",
+        "options": ["Perform precise external maintenance tasks", "Provide the station's main orbital propulsion", "Carry crew through atmospheric re-entry"],
+        "correct_option": 0,
+        "correct_message": "Correct — Dextre performs delicate external servicing and maintenance with robotic tools.",
+        "incorrect_message": "Not quite — Dextre is a precise robotic manipulator for external maintenance work."
+      },
+      {
+        "id": "hard-eclss-1",
+        "part_id": "central_core",
+        "focus_label": "Environmental Control and Life Support System",
+        "question": "Which task belongs to the ISS Environmental Control and Life Support System?",
+        "options": ["Managing cabin air and recycling water", "Controlling launch vehicle separation", "Deploying a planetary landing parachute"],
+        "correct_option": 0,
+        "correct_message": "Correct — the life-support system manages the cabin environment and recovers water.",
+        "incorrect_message": "Not quite — ISS life support manages air quality and recycles water for the crew."
+      },
+      {
+        "id": "hard-orbit-1",
+        "part_id": "central_core",
+        "focus_label": "Low Earth Orbit",
+        "question": "Approximately how long does the ISS take to complete one orbit of Earth?",
+        "options": ["About 90 minutes", "About 12 hours", "About 7 days"],
+        "correct_option": 0,
+        "correct_message": "Correct — the ISS circles Earth roughly once every 90 minutes.",
+        "incorrect_message": "Not quite — one ISS orbit takes approximately 90 minutes."
+      },
+      {
+        "id": "hard-assembly-1",
+        "part_id": "central_core",
+        "focus_label": "Early ISS Assembly",
+        "question": "Which pair formed the first connected core of the ISS?",
+        "options": ["Zarya and Unity", "Kibo and Columbus", "Cupola and Harmony"],
+        "correct_option": 0,
+        "correct_message": "Correct — Zarya was joined by Unity to form the station's first connected core.",
+        "incorrect_message": "Not quite — Zarya and Unity were the first two ISS elements connected in orbit."
+      },
+      {
+        "id": "hard-microgravity-1",
+        "part_id": "international_labs",
+        "focus_label": "Microgravity Research",
+        "question": "Why do astronauts and objects appear weightless inside the ISS?",
+        "options": ["The station and everything inside it are continuously falling around Earth", "Earth's gravity no longer reaches the station", "The station generates an equal upward magnetic force"],
+        "correct_option": 0,
+        "correct_message": "Correct — the ISS and its contents share continuous orbital free fall around Earth.",
+        "incorrect_message": "Not quite — gravity is still present; apparent weightlessness comes from continuous orbital free fall."
+      }
+    ]
+  }
+}

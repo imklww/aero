@@ -2,8 +2,7 @@
 
 Aero is an offline-first Android space museum and viewer. The home screen
 places spacecraft in orbit around Earth and opens interactive 3D detail views
-for Tiangong, the International Space Station, and the James Webb Space
-Telescope.
+for Tiangong and the International Space Station.
 
 ## Repository layout
 

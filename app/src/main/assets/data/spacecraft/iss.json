@@ -10,5 +10,96 @@
     "url": "https://skfb.ly/onPTv",
     "license": "CC BY-ND 4.0"
   },
-  "parts": {}
+  "parts": {
+    "russian_segment": {
+      "title": "Russian Orbital Segment",
+      "short": "The propulsion, habitation, docking, and service modules on the station's Russian side.",
+      "description": "The Russian Orbital Segment is centered on Zarya and the Zvezda service module. Its pressurized modules provide living and working volume, navigation and propulsion support, docking ports, and connections for visiting spacecraft.",
+      "history": "Zarya was the first ISS element launched, and Zvezda later added major service and habitation capability. Additional Russian modules expanded the segment around this early core.",
+      "hotspot": {
+        "label": "Russian Segment",
+        "position": "0m -0.013m -0.683m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "cargo",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "central_core": {
+      "title": "Central Core",
+      "short": "The station's main pressurized connection, laboratory, airlock, and robotics area.",
+      "description": "This central group includes the Unity and Tranquility nodes, the Destiny laboratory, the Quest airlock, the Cupola, and major robotics connections. Together they form the busy structural and operational heart of the ISS.",
+      "history": "The central core grew around Unity, the first United States-built ISS element in orbit. Later laboratories, nodes, airlocks, and observation facilities turned it into the station's main crossroads.",
+      "hotspot": {
+        "label": "Central Core",
+        "position": "0.062m 0.214m 0.321m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "primary",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "international_labs": {
+      "title": "International Laboratories",
+      "short": "The connected European and Japanese research facilities beside Harmony.",
+      "description": "This group contains the Columbus laboratory, Japan's Kibo laboratory complex, Harmony, and attached external experiment facilities. It supports research inside pressurized racks and outside in the space environment.",
+      "history": "The international laboratory complex expanded the ISS into a shared research platform, with partner-built facilities connected through the Harmony node.",
+      "hotspot": {
+        "label": "International Labs",
+        "position": "0.224m 0.037m 0.607m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "lab",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "port_truss": {
+      "title": "Port Truss and Solar Arrays",
+      "short": "The port half of the ISS power and thermal-control backbone.",
+      "description": "The port truss supports large solar-array wings, radiators, electrical equipment, and external payload carriers. It distributes power and provides a rigid structure for systems spread far from the pressurized modules.",
+      "history": "Successive port truss sections extended the station's backbone in orbit, adding power-generation and heat-rejection capacity as the ISS grew.",
+      "hotspot": {
+        "label": "Port Truss",
+        "position": "0.895m 0.201m -0.039m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "solar",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    },
+    "starboard_truss": {
+      "title": "Starboard Truss and Solar Arrays",
+      "short": "The starboard half of the ISS power and thermal-control backbone.",
+      "description": "The starboard truss carries solar-array wings, radiators, external experiment hardware, and power-distribution equipment. It mirrors the port-side structure across the station's central truss.",
+      "history": "The starboard truss was assembled section by section during shuttle missions, completing the broad power-generating structure visible in the ISS silhouette.",
+      "hotspot": {
+        "label": "Starboard Truss",
+        "position": "-1.074m 0.175m -0.01m",
+        "normal": "0m 0m 1m",
+        "type": "dot",
+        "variant": "solar",
+        "size": "md"
+      },
+      "media": {
+        "images": [],
+        "videos": []
+      }
+    }
+  }
 }

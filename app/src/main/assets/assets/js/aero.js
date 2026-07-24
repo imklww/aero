@@ -1,10 +1,14 @@
 /**
- * Aero web viewer v0.42.
+ * Aero web viewer v0.56.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
 const CATALOG_URL = './data/catalog.json';
 const TIMELINE_URL = './data/timeline.json';
+const ASSEMBLY_URLS = {
+  tiangong: './demos/tiangong-assembly/index.html?v=44',
+  iss: './demos/iss-assembly/index.html?v=3'
+};
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -12,13 +16,20 @@ const EARTH_LAYOUT_REFERENCE_HEIGHT = 720;
 const EARTH_LAYOUT_MIN_SCALE = 0.72;
 const EARTH_LAYOUT_MAX_SCALE = 1.5;
 const ORBIT_VIEWPORT_PADDING = 28;
+const BACKGROUND_VIDEO_RELOAD_LIMIT = 2;
+const HOME_INTRO_INACTIVITY_MS = 5 * 60 * 1000;
+const HOME_INTRO_ORBIT_REVEAL_DELAY_MS = 140;
+const HOME_INTRO_HOTSPOT_REVEAL_DELAY_MS = 360;
+const HOME_INTRO_COMPLETE_DELAY_MS = 1050;
 const ORBIT_REFERENCE_RADII = {
   tiangong: 259,
   iss: 295
 };
 
 const viewer = document.getElementById('viewer');
+const viewerSection = document.querySelector('.viewer-section');
 const app = document.querySelector('.app');
+const homeTitleOverlay = document.getElementById('home-title-overlay');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
 const homeOrbitRings = document.querySelectorAll('[data-orbit-for]');
@@ -45,17 +56,18 @@ const timelineEventMeaningTitle = document.getElementById('timeline-event-meanin
 const timelineEventCard = document.querySelector('.timeline-event-card');
 const timelineCountryTooltip = document.getElementById('timeline-country-tooltip');
 const spacecraftPhotoViewport = document.getElementById('spacecraft-photo-viewport');
+const spacecraftPhotoViewer = document.querySelector('.spacecraft-photo-viewer');
 const spacecraftPhoto = document.getElementById('spacecraft-photo');
 const spacecraftPhotoCaption = document.getElementById('spacecraft-photo-caption');
-const spacecraftPhotoZoomOut = document.getElementById('spacecraft-photo-zoom-out');
-const spacecraftPhotoReset = document.getElementById('spacecraft-photo-reset');
-const spacecraftPhotoZoomIn = document.getElementById('spacecraft-photo-zoom-in');
+const spacecraftPhotoScale = document.getElementById('spacecraft-photo-scale');
+const spacecraftPhotoExit = document.getElementById('spacecraft-photo-exit');
 const infoPanel = document.getElementById('info-panel');
 const panelToggleButton = document.getElementById('panel-toggle-button');
 const panelToggleIcon = document.getElementById('panel-toggle-icon');
 const homeButton = document.getElementById('home-button');
 const gameButton = document.getElementById('game-button');
 const resetCameraButton = document.getElementById('reset-camera-button');
+const modelZoomBar = document.getElementById('model-zoom-bar');
 const modelLoadingText = document.getElementById('model-loading-text');
 const viewerSpacecraftTitle = document.getElementById('viewer-spacecraft-title');
 const creditButton = document.getElementById('credit-button');
@@ -68,6 +80,13 @@ const assemblyOverlay = document.getElementById('assembly-overlay');
 const assemblyFrame = document.getElementById('assembly-frame');
 const assemblyBackButton = document.getElementById('assembly-back-button');
 let resetSpacecraftPhotoView = () => {};
+let closeSpacecraftPhotoFullscreen = () => {};
+let backgroundVideoNeedsReload = false;
+let backgroundVideoReloadAttempts = 0;
+let homeIntroIdleTimer = null;
+let homeIntroLastActivityAt = Date.now();
+let homeIntroSequenceTimers = [];
+let lastPointerActivityAt = 0;
 
 console.log('APP_ELEMENT_EXISTS', !!document.querySelector('.app'));
 console.log('VIEWER_EXISTS', !!document.getElementById('viewer'));
@@ -75,15 +94,162 @@ console.log('HOME_HOTSPOT_COUNT', homeSpacecraftHotspots.length);
 console.log('HOME_PAGE_ARROWS_EXIST', !!homePageDownButton, !!homePageUpButton);
 console.log('INFO_PANEL_EXISTS', !!document.getElementById('info-panel'));
 
+function getHomeIntroInactivityMs() {
+  const isLocalTest = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if (!isLocalTest) return HOME_INTRO_INACTIVITY_MS;
+
+  const searchParams = new URLSearchParams(location.search);
+  const requestedDelay = Number(
+    searchParams.get('homeIdleMs') || searchParams.get('titleIdleMs')
+  );
+  return Number.isFinite(requestedDelay) && requestedDelay >= 250
+    ? requestedDelay
+    : HOME_INTRO_INACTIVITY_MS;
+}
+
+const homeIntroInactivityMs = getHomeIntroInactivityMs();
+
+function clearHomeIntroIdleTimer() {
+  if (homeIntroIdleTimer === null) return;
+  window.clearTimeout(homeIntroIdleTimer);
+  homeIntroIdleTimer = null;
+}
+
+function clearHomeIntroSequenceTimers() {
+  homeIntroSequenceTimers.forEach((timer) => window.clearTimeout(timer));
+  homeIntroSequenceTimers = [];
+}
+
+function scheduleHomeIntroReturn(delay = homeIntroInactivityMs) {
+  clearHomeIntroIdleTimer();
+  if (
+    app.dataset.homeIntro !== 'complete' ||
+    document.hidden
+  ) {
+    return;
+  }
+
+  homeIntroIdleTimer = window.setTimeout(() => {
+    const remaining = homeIntroInactivityMs - (Date.now() - homeIntroLastActivityAt);
+    if (remaining > 0) {
+      scheduleHomeIntroReturn(remaining);
+      return;
+    }
+    playHomeIntro('idle');
+  }, Math.max(0, delay));
+}
+
+function registerHomeActivity() {
+  if (app.dataset.homeIntro !== 'complete') return;
+  homeIntroLastActivityAt = Date.now();
+  scheduleHomeIntroReturn();
+}
+
+function playHomeIntro(reason = 'idle') {
+  if (!homeTitleOverlay) return;
+
+  clearHomeIntroIdleTimer();
+  clearHomeIntroSequenceTimers();
+  app.dataset.homeIntro = 'waiting';
+  app.dataset.homeOrbit = 'hidden';
+  app.dataset.homeHotspots = 'hidden';
+  homeTitleOverlay.hidden = false;
+  homeTitleOverlay.disabled = false;
+
+  if (reason !== 'initial') {
+    returnToHome();
+  }
+
+  setHomeOrbitRunning(false);
+  resumeBackgroundVideoOnHome();
+  console.log('HOME_INTRO_WAITING', reason);
+}
+
+function enterHomeIntro() {
+  if (!homeTitleOverlay || app.dataset.homeIntro !== 'waiting') return;
+
+  clearHomeIntroSequenceTimers();
+  app.dataset.homeIntro = 'fading';
+  homeTitleOverlay.disabled = true;
+
+  homeIntroSequenceTimers.push(window.setTimeout(() => {
+    app.dataset.homeOrbit = 'visible';
+  }, HOME_INTRO_ORBIT_REVEAL_DELAY_MS));
+
+  homeIntroSequenceTimers.push(window.setTimeout(() => {
+    app.dataset.homeHotspots = 'visible';
+    setHomeOrbitRunning(true, true);
+  }, HOME_INTRO_HOTSPOT_REVEAL_DELAY_MS));
+
+  homeIntroSequenceTimers.push(window.setTimeout(() => {
+    app.dataset.homeIntro = 'complete';
+    homeTitleOverlay.hidden = true;
+    homeIntroLastActivityAt = Date.now();
+    scheduleHomeIntroReturn();
+    console.log('HOME_INTRO_COMPLETE');
+  }, HOME_INTRO_COMPLETE_DELAY_MS));
+}
+
+function setupHomeIntro() {
+  if (!homeTitleOverlay) return;
+  homeTitleOverlay.addEventListener('click', enterHomeIntro);
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((eventName) => {
+    document.addEventListener(eventName, registerHomeActivity, {
+      capture: true,
+      passive: true
+    });
+  });
+
+  document.addEventListener('pointermove', () => {
+    const now = Date.now();
+    if (now - lastPointerActivityAt < 1000) return;
+    lastPointerActivityAt = now;
+    registerHomeActivity();
+  }, { capture: true, passive: true });
+
+  window.addEventListener('message', (event) => {
+    if (
+      event.source === assemblyFrame?.contentWindow &&
+      event.data?.type === 'aero-user-activity'
+    ) {
+      registerHomeActivity();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearHomeIntroIdleTimer();
+      return;
+    }
+
+    const remaining = homeIntroInactivityMs - (Date.now() - homeIntroLastActivityAt);
+    if (app.dataset.homeIntro === 'complete' && remaining <= 0) playHomeIntro('idle');
+    else if (app.dataset.homeIntro === 'complete') scheduleHomeIntroReturn(remaining);
+  });
+
+  window.homeIntroTools = {
+    enter: enterHomeIntro,
+    replay: () => playHomeIntro('manual'),
+    inactivityMs: homeIntroInactivityMs
+  };
+
+  playHomeIntro('initial');
+  console.log('HOME_INTRO_READY', homeIntroInactivityMs);
+}
+
 earthBackgroundVideo?.addEventListener('canplay', () => {
   console.log('BACKGROUND_VIDEO_CAN_PLAY');
-}, { once: true });
+  backgroundVideoNeedsReload = false;
+  resumeBackgroundVideoOnHome();
+});
 
 earthBackgroundVideo?.addEventListener('play', () => {
+  backgroundVideoReloadAttempts = 0;
   console.log('BACKGROUND_VIDEO_PLAYING');
 });
 
 earthBackgroundVideo?.addEventListener('error', () => {
+  backgroundVideoNeedsReload = true;
   console.error('BACKGROUND_VIDEO_ERROR', earthBackgroundVideo.error);
 });
 
@@ -92,21 +258,53 @@ let cameraConfig = null;
 let questionBank = null;
 let activeSpacecraftId = null;
 let currentQuestion = null;
+let quizSession = null;
+let activeCameraPartId = null;
 let lastSelectedPartId = null;
 let rotateResumeTimer = null;
 let lastProgressPercent = -1;
 let panelPointerStart = null;
 let earthLayoutResizeFrame = null;
+let defaultCameraRadius = null;
 const spacecraftRecords = new Map();
 const questionCursor = { easy: 0, medium: 0, hard: 0 };
+const QUIZ_POINTS = { easy: 100, medium: 200, hard: 300 };
+const QUIZ_ROUND_SIZE = 5;
 
 // v0.7: Pause the decorative Earth loop while interactive UI is hovered/focused.
 function pauseBackgroundVideo() {
   earthBackgroundVideo?.pause();
 }
 
+function reloadBackgroundVideo() {
+  if (!earthBackgroundVideo || backgroundVideoReloadAttempts >= BACKGROUND_VIDEO_RELOAD_LIMIT) {
+    return false;
+  }
+
+  backgroundVideoReloadAttempts += 1;
+  backgroundVideoNeedsReload = false;
+  earthBackgroundVideo.pause();
+  // load() clears MediaError and rebuilds the decoder/compositor surface. A
+  // play() retry alone cannot recover Android's PIPELINE_ERROR_DECODE state.
+  earthBackgroundVideo.load();
+  console.log('BACKGROUND_VIDEO_RELOADED', backgroundVideoReloadAttempts);
+  return true;
+}
+
 function resumeBackgroundVideoOnHome() {
-  if (app.dataset.screen !== 'home' || !earthBackgroundVideo) return;
+  if (
+    app.dataset.screen !== 'home' ||
+    app.dataset.homePage !== '0' ||
+    !earthBackgroundVideo
+  ) {
+    return;
+  }
+
+  if (backgroundVideoNeedsReload || earthBackgroundVideo.error) {
+    reloadBackgroundVideo();
+    return;
+  }
+
   earthBackgroundVideo.play().catch(() => {
     // Autoplay can be blocked by browser policy; the page remains usable.
   });
@@ -250,6 +448,7 @@ function alignHotspotLabel(hotspot) {
 function setupOrbitHoverSpeedControls() {
   const firstHotspot = homeSpacecraftHotspots[0];
   const supportsAnimationPlaybackRate = Boolean(getHotspotOrbitAnimation(firstHotspot));
+  const supportsHover = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches;
   app.dataset.orbitSpeedMode = supportsAnimationPlaybackRate
     ? 'playback-rate'
     : 'duration-fallback';
@@ -263,18 +462,39 @@ function setupOrbitHoverSpeedControls() {
     });
   });
 
-  if (!supportsAnimationPlaybackRate) {
+  if (!supportsHover || !supportsAnimationPlaybackRate) {
     app.classList.add('orbit-speed-fallback');
-    return;
+  } else {
+    homeSpacecraftHotspots.forEach((hotspot) => {
+      hotspot.addEventListener('mouseenter', () => {
+        setHotspotOrbitPlaybackRate(hotspot, 0.5);
+      });
+      hotspot.addEventListener('mouseleave', () => {
+        setHotspotOrbitPlaybackRate(hotspot, 1);
+      });
+    });
   }
 
+  // Touch-generated :hover can change a CSS animation's duration in older
+  // WebView builds. That recalculates the animation position, moving the button
+  // away before ACTION_UP and making a tap look like it needs several tries.
   homeSpacecraftHotspots.forEach((hotspot) => {
-    hotspot.addEventListener('mouseenter', () => {
-      setHotspotOrbitPlaybackRate(hotspot, 0.5);
+    const resumeTouchOrbit = (event) => {
+      if (event.pointerType === 'mouse') return;
+      window.requestAnimationFrame(() => {
+        if (app.dataset.screen === 'home' && app.dataset.homePage === '0') {
+          hotspot.style.animationPlayState = 'running';
+        }
+      });
+    };
+
+    hotspot.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse') return;
+      alignHotspotLabel(hotspot);
+      hotspot.style.animationPlayState = 'paused';
     });
-    hotspot.addEventListener('mouseleave', () => {
-      setHotspotOrbitPlaybackRate(hotspot, 1);
-    });
+    hotspot.addEventListener('pointerup', resumeTouchOrbit);
+    hotspot.addEventListener('pointercancel', resumeTouchOrbit);
   });
 }
 
@@ -370,9 +590,94 @@ function resumeAutoRotate() {
 }
 
 function getDistanceLimit(cameraOrbitValue, fallback) {
-  const distanceToken = cameraOrbitValue?.trim().split(/\s+/).at(-1);
+  const distanceTokens = cameraOrbitValue?.trim().split(/\s+/) || [];
+  const distanceToken = distanceTokens[distanceTokens.length - 1];
   const parsed = Number.parseFloat(distanceToken);
   return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+// v0.56: Wide ISS truss views use a part-specific zoom floor when the side
+// panel reduces the available model viewport.
+function getZoomRadiusBounds() {
+  const wheelZoom = cameraConfig?.wheel_zoom || {};
+  const partCamera = activeCameraPartId
+    ? cameraConfig?.parts?.[activeCameraPartId]
+    : null;
+  const partMinimum = Number(partCamera?.min_radius);
+  const partMaximum = Number(partCamera?.max_radius);
+  const minimum = Number.isFinite(partMinimum) && partMinimum > 0
+    ? partMinimum
+    : getDistanceLimit(
+      cameraConfig?.limits?.min_camera_orbit,
+      wheelZoom.min_radius || 0.5
+    );
+  const maximum = Number.isFinite(partMaximum) && partMaximum > 0
+    ? partMaximum
+    : getDistanceLimit(
+      cameraConfig?.limits?.max_camera_orbit,
+      wheelZoom.max_radius || 10
+    );
+  const minRadius = Math.max(0.001, minimum);
+  const maxRadius = Math.max(minRadius + 0.001, maximum);
+  return { minRadius, maxRadius };
+}
+
+function setCameraRadius(nextRadius) {
+  const orbit = viewer.getCameraOrbit?.();
+  if (!orbit || !Number.isFinite(orbit.radius) || !Number.isFinite(nextRadius)) {
+    return false;
+  }
+
+  const { minRadius, maxRadius } = getZoomRadiusBounds();
+  const radius = Math.max(minRadius, Math.min(maxRadius, nextRadius));
+
+  clearRotateResumeTimer();
+  pauseAutoRotate();
+  viewer.setAttribute(
+    'camera-orbit',
+    `${orbit.theta}rad ${orbit.phi}rad ${radius}m`
+  );
+  updateModelZoomBar(radius);
+  return true;
+}
+
+function updateModelZoomBar(radiusOverride) {
+  if (!modelZoomBar || !cameraConfig) return;
+
+  const orbit = viewer.getCameraOrbit?.();
+  const cameraRadius = Number.isFinite(radiusOverride) ? radiusOverride : orbit?.radius;
+  if (!Number.isFinite(cameraRadius)) return;
+
+  const { minRadius, maxRadius } = getZoomRadiusBounds();
+  const radius = Math.max(minRadius, Math.min(maxRadius, cameraRadius));
+  const logarithmicSpan = Math.log(maxRadius / minRadius);
+  const zoom = logarithmicSpan > 0
+    ? (Math.log(maxRadius / radius) / logarithmicSpan) * 100
+    : 0;
+  const roundedZoom = Math.max(0, Math.min(100, Math.round(zoom)));
+
+  modelZoomBar.value = String(roundedZoom);
+  modelZoomBar.setAttribute('aria-valuetext', `${roundedZoom}% zoom`);
+}
+
+function setupModelZoomBar() {
+  if (!modelZoomBar) return;
+
+  modelZoomBar.addEventListener('input', () => {
+    if (app.dataset.screen !== 'detail' || app.dataset.model !== 'loaded') return;
+
+    const { minRadius, maxRadius } = getZoomRadiusBounds();
+    const zoom = Math.max(0, Math.min(100, Number(modelZoomBar.value))) / 100;
+    const nextRadius = Math.exp(
+      Math.log(maxRadius) + (Math.log(minRadius) - Math.log(maxRadius)) * zoom
+    );
+
+    setCameraRadius(nextRadius);
+  });
+
+  viewer.addEventListener('camera-change', (event) => {
+    if (event.detail?.source === 'user-interaction') updateModelZoomBar();
+  });
 }
 
 // v0.8: One zoom function serves browser wheel events and Android generic motion.
@@ -388,14 +693,7 @@ function zoomCameraByWheel(deltaY) {
   }
 
   const wheelZoom = cameraConfig?.wheel_zoom || {};
-  const minRadius = getDistanceLimit(
-    cameraConfig?.limits?.min_camera_orbit,
-    wheelZoom.min_radius || 0.5
-  );
-  const maxRadius = getDistanceLimit(
-    cameraConfig?.limits?.max_camera_orbit,
-    wheelZoom.max_radius || 10
-  );
+  const { minRadius, maxRadius } = getZoomRadiusBounds();
   const sensitivity = wheelZoom.sensitivity || 0.0018;
   const maxDelta = wheelZoom.max_delta || 120;
   const normalizedDelta = Math.max(-maxDelta, Math.min(maxDelta, deltaY));
@@ -408,14 +706,7 @@ function zoomCameraByWheel(deltaY) {
     Math.min(maxRadius, orbit.radius * Math.exp(normalizedDelta * sensitivity))
   );
 
-  clearRotateResumeTimer();
-  pauseAutoRotate();
-  viewer.setAttribute(
-    'camera-orbit',
-    `${orbit.theta}rad ${orbit.phi}rad ${nextRadius}m`
-  );
-
-  return true;
+  return setCameraRadius(nextRadius);
 }
 
 function setupWheelZoom() {
@@ -443,6 +734,58 @@ function setupWheelZoom() {
 
     if (!target?.closest?.('model-viewer')) return false;
     return zoomCameraByWheel(deltaY);
+  };
+}
+
+let viewerSurfaceSyncFrame = null;
+
+function synchronizeModelViewerSurface(reason = 'layout') {
+  if (!viewer || !viewerSection) return;
+  if (viewerSurfaceSyncFrame !== null) {
+    window.cancelAnimationFrame(viewerSurfaceSyncFrame);
+  }
+
+  viewerSurfaceSyncFrame = window.requestAnimationFrame(() => {
+    viewerSurfaceSyncFrame = null;
+    const width = Math.max(1, Math.round(viewerSection.clientWidth));
+    const height = Math.max(1, Math.round(viewerSection.clientHeight));
+    if (width <= 1 || height <= 1) return;
+
+    // Chrome 83-era WebView can keep model-viewer's WebGL drawing surface at
+    // its pre-Compose measurement while the light-DOM hotspots use the final
+    // viewport. A one-pixel layout pulse makes its ResizeObserver update the
+    // renderer and camera aspect ratio without touching model coordinates.
+    viewer.style.width = `${Math.max(1, width - 1)}px`;
+    viewer.style.height = `${height}px`;
+    void viewer.offsetWidth;
+
+    window.requestAnimationFrame(() => {
+      viewer.style.width = `${width}px`;
+      viewer.style.height = `${height}px`;
+      viewer.requestUpdate?.();
+
+      const canvas = viewer.shadowRoot?.querySelector('canvas');
+      console.log('MODEL_VIEWER_SURFACE_SYNC', reason, {
+        viewport: `${width}x${height}`,
+        canvas: canvas ? `${canvas.width}x${canvas.height}` : 'unavailable',
+        pixelRatio: window.devicePixelRatio || 1
+      });
+    });
+  });
+}
+
+function setupNativeViewportSynchronization() {
+  const synchronizeLayout = () => {
+    updateEarthOrbitScale();
+    synchronizeModelViewerSurface('web-resize');
+  };
+
+  window.addEventListener('resize', synchronizeLayout, { passive: true });
+  window.addEventListener('orientationchange', synchronizeLayout, { passive: true });
+  window.aeroHandleNativeViewportResize = (physicalWidth, physicalHeight, density) => {
+    console.log('NATIVE_VIEWPORT_RESIZE', physicalWidth, physicalHeight, density);
+    synchronizeLayout();
+    window.setTimeout(() => synchronizeModelViewerSurface('native-size'), 120);
   };
 }
 
@@ -572,7 +915,9 @@ function focusCameraOnPart(partId) {
 
   clearRotateResumeTimer();
   pauseAutoRotate();
+  activeCameraPartId = partId;
   setCamera(camera);
+  updateModelZoomBar(getDistanceLimit(camera.camera_orbit));
 
   rotateResumeTimer = window.setTimeout(() => {
     resumeAutoRotate();
@@ -618,6 +963,7 @@ function showPartInfo(partId) {
   }
 
   currentQuestion = null;
+  quizSession = null;
   lastSelectedPartId = partId;
   setActiveHotspot(partId);
   focusCameraOnPart(partId);
@@ -647,6 +993,7 @@ function showPartInfo(partId) {
 // a part was selected, provide a small spacecraft overview instead of a blank panel.
 function returnFromQuizToSpacecraftDetails() {
   currentQuestion = null;
+  quizSession = null;
 
   if (lastSelectedPartId && spacecraft?.parts?.[lastSelectedPartId]) {
     showPartInfo(lastSelectedPartId);
@@ -654,6 +1001,7 @@ function returnFromQuizToSpacecraftDetails() {
   }
 
   clearActiveHotspots();
+  activeCameraPartId = null;
   setCamera(cameraConfig?.default_camera);
   showPanel(`
     <article class="panel-content">
@@ -671,7 +1019,13 @@ function returnFromQuizToSpacecraftDetails() {
 // v0.42: The controller opens a shared entrance before either learning activity.
 function openActivityEntrance() {
   currentQuestion = null;
+  quizSession = null;
   clearActiveHotspots();
+  const assemblyAvailable = Boolean(ASSEMBLY_URLS[activeSpacecraftId]);
+  const quizAvailable = Boolean(questionBank);
+  const activitySummary = quizAvailable
+    ? `Build ${spacecraft.title} or test your spacecraft knowledge.`
+    : `Assemble the five major sections of ${spacecraft.title}.`;
 
   showPanel(`
     <section class="activity-screen">
@@ -680,25 +1034,28 @@ function openActivityEntrance() {
       </button>
       <p class="panel-kicker">Spacecraft activities</p>
       <h2>Choose an activity</h2>
-      <p>Build Tiangong or test your spacecraft knowledge.</p>
+      <p>${activitySummary}</p>
       <div class="activity-choice-grid">
-        <button class="activity-choice-button" type="button" data-activity="assemble">
+        ${assemblyAvailable ? `<button class="activity-choice-button" type="button" data-activity="assemble">
           <strong>Assemble</strong><span>Dock five components to complete the station.</span>
-        </button>
-        <button class="activity-choice-button" type="button" data-activity="qa">
-          <strong>Q&amp;A</strong><span>Choose a difficulty and answer part-focused questions.</span>
-        </button>
+        </button>` : ''}
+        ${quizAvailable ? `<button class="activity-choice-button" type="button" data-activity="qa">
+          <strong>Q&amp;A</strong><span>Take a five-question scored spacecraft challenge.</span>
+        </button>` : ''}
       </div>
     </section>
   `);
 }
 
 function openAssemblyGame() {
-  if (!assemblyOverlay || !assemblyFrame || activeSpacecraftId !== 'tiangong') return;
+  const assemblyUrl = ASSEMBLY_URLS[activeSpacecraftId];
+  if (!assemblyOverlay || !assemblyFrame || !assemblyUrl) return;
 
-  if (!assemblyFrame.getAttribute('src')) {
-    assemblyFrame.setAttribute('src', assemblyFrame.dataset.src);
+  if (assemblyFrame.getAttribute('src') !== assemblyUrl) {
+    assemblyFrame.setAttribute('src', assemblyUrl);
   }
+  assemblyFrame.title = `${spacecraft.title} Assembly Lab`;
+  assemblyOverlay.setAttribute('aria-label', `${spacecraft.title} assembly game`);
 
   setPanelOpen(false);
   setCreditPanelOpen(false);
@@ -721,9 +1078,10 @@ function closeAssemblyGame(restoreFocus = true) {
   if (restoreFocus && !gameButton?.hidden) gameButton.focus();
 }
 
-// v0.7: Q&A begins with difficulty choice, then focuses the linked part camera.
+// v0.55: Q&A runs as a five-question scored round for every spacecraft bank.
 function openQuizDifficulty() {
   currentQuestion = null;
+  quizSession = null;
   clearActiveHotspots();
 
   showPanel(`
@@ -731,39 +1089,59 @@ function openQuizDifficulty() {
       <button class="qa-back-button" type="button" data-qa-back="activities">
         <span aria-hidden="true">←</span> Activities
       </button>
-      <p class="panel-kicker">Tiangong Q&amp;A</p>
+      <p class="panel-kicker">${spacecraft.title} Q&amp;A</p>
       <h2>Choose difficulty</h2>
-      <p>Select a level. Each question will focus the related spacecraft part.</p>
+      <p>Answer five questions. Correct answers earn more points at higher difficulties.</p>
       <div class="qa-difficulty-grid">
         <button class="qa-difficulty-button" type="button" data-difficulty="easy">
-          <strong>Easy</strong><span>Identify major modules and spacecraft.</span>
+          <strong>Easy · 100 points each</strong><span>Identify major modules and spacecraft.</span>
         </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="medium">
-          <strong>Medium</strong><span>Connect systems with their functions.</span>
+          <strong>Medium · 200 points each</strong><span>Connect systems with their functions.</span>
         </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="hard">
-          <strong>Hard</strong><span>Apply mission and research knowledge.</span>
+          <strong>Hard · 300 points each</strong><span>Apply mission and research knowledge.</span>
         </button>
       </div>
     </section>
   `);
 }
 
-function startQuizQuestion(difficulty) {
-  const questions = questionBank?.difficulties?.[difficulty] || [];
-  if (questions.length === 0) {
-    showPanel('<h2>No questions yet</h2><p>This difficulty has no questions.</p>');
-    return;
+function renderQuizScoreboard() {
+  if (!quizSession) return '';
+
+  return `
+    <div class="qa-scoreboard" aria-label="Quiz progress">
+      <div><span>Question</span><strong>${quizSession.index + 1} / ${quizSession.questions.length}</strong></div>
+      <div><span>Score</span><strong>${quizSession.score}</strong></div>
+      <div><span>Value</span><strong>${quizSession.pointsPerQuestion} pts</strong></div>
+    </div>
+  `;
+}
+
+function focusQuestionPart(question) {
+  const partId = question?.part_id;
+  const part = spacecraft?.parts?.[partId];
+  const cameraPreset = cameraConfig?.parts?.[partId];
+
+  if (part && cameraPreset) {
+    setActiveHotspot(partId);
+    focusCameraOnPart(partId);
+  } else {
+    clearActiveHotspots();
+    activeCameraPartId = null;
+    setCamera(cameraConfig?.default_camera);
   }
 
-  const cursor = questionCursor[difficulty] % questions.length;
-  currentQuestion = questions[cursor];
-  questionCursor[difficulty] += 1;
+  return question?.focus_label || part?.title || spacecraft?.title || 'Spacecraft overview';
+}
 
-  const part = spacecraft.parts[currentQuestion.part_id];
-  setActiveHotspot(currentQuestion.part_id);
-  focusCameraOnPart(currentQuestion.part_id);
+function renderQuizQuestion() {
+  if (!quizSession) return;
 
+  currentQuestion = quizSession.questions[quizSession.index];
+  quizSession.answered = false;
+  const focusLabel = focusQuestionPart(currentQuestion);
   const options = currentQuestion.options.map((option, index) => `
     <button class="qa-option-button" type="button" data-answer-index="${index}">
       ${option}
@@ -773,34 +1151,108 @@ function startQuizQuestion(difficulty) {
   showPanel(`
     <section class="qa-screen">
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
-        <span aria-hidden="true">←</span> Difficulty selection
+        <span aria-hidden="true">←</span> End round
       </button>
-      <p class="panel-kicker">${difficulty} question</p>
-      <p class="qa-part-label">Camera focus: ${part.title}</p>
+      <p class="panel-kicker">${quizSession.difficulty} challenge</p>
+      ${renderQuizScoreboard()}
+      <p class="qa-part-label">Focus: ${focusLabel}</p>
       <h2>${currentQuestion.question}</h2>
       <div class="qa-option-list">${options}</div>
     </section>
   `);
 }
 
+function startQuiz(difficulty) {
+  const availableQuestions = questionBank?.difficulties?.[difficulty] || [];
+  if (availableQuestions.length === 0) {
+    showPanel('<h2>No questions yet</h2><p>This difficulty has no questions.</p>');
+    return;
+  }
+
+  const roundSize = Math.min(QUIZ_ROUND_SIZE, availableQuestions.length);
+  const startIndex = questionCursor[difficulty] % availableQuestions.length;
+  const roundQuestions = Array.from(
+    { length: roundSize },
+    (_, index) => availableQuestions[(startIndex + index) % availableQuestions.length]
+  );
+  questionCursor[difficulty] = (startIndex + roundSize) % availableQuestions.length;
+  quizSession = {
+    difficulty,
+    questions: roundQuestions,
+    index: 0,
+    score: 0,
+    correctCount: 0,
+    pointsPerQuestion: QUIZ_POINTS[difficulty] || 100,
+    answered: false
+  };
+  renderQuizQuestion();
+}
+
 function answerQuizQuestion(answerIndex) {
-  if (!currentQuestion) return;
+  if (!currentQuestion || !quizSession || quizSession.answered) return;
 
   const correct = answerIndex === currentQuestion.correct_option;
+  quizSession.answered = true;
+  if (correct) {
+    quizSession.correctCount += 1;
+    quizSession.score += quizSession.pointsPerQuestion;
+  }
   const message = correct
     ? currentQuestion.correct_message
     : currentQuestion.incorrect_message;
+  const finalQuestion = quizSession.index === quizSession.questions.length - 1;
 
-  // Requested first version: show only a result message, without scores or progression.
   showPanel(`
     <section class="qa-screen qa-result-screen">
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
-        <span aria-hidden="true">←</span> Difficulty selection
+        <span aria-hidden="true">←</span> End round
       </button>
-      <p class="panel-kicker">Answer result</p>
-      <div class="qa-result-message">${message}</div>
+      <p class="panel-kicker">${correct ? `Correct · +${quizSession.pointsPerQuestion} points` : 'Answer checked'}</p>
+      ${renderQuizScoreboard()}
+      <div class="qa-result-message ${correct ? 'is-correct' : 'is-incorrect'}" role="status">${message}</div>
+      <button class="qa-next-button" type="button" data-quiz-next>
+        ${finalQuestion ? 'View results' : 'Next question'}
+      </button>
     </section>
   `);
+}
+
+function showQuizSummary() {
+  if (!quizSession) return;
+
+  currentQuestion = null;
+  clearActiveHotspots();
+  const maximumScore = quizSession.questions.length * quizSession.pointsPerQuestion;
+  const percentage = Math.round((quizSession.correctCount / quizSession.questions.length) * 100);
+
+  showPanel(`
+    <section class="qa-screen qa-summary-screen">
+      <button class="qa-back-button" type="button" data-qa-back="difficulty">
+        <span aria-hidden="true">←</span> Difficulty selection
+      </button>
+      <p class="panel-kicker">${quizSession.difficulty} challenge complete</p>
+      <h2>Round complete</h2>
+      <div class="qa-summary-score">
+        <strong>${quizSession.score}</strong>
+        <span>of ${maximumScore} points</span>
+      </div>
+      <p class="qa-summary-detail">${quizSession.correctCount} of ${quizSession.questions.length} correct · ${percentage}%</p>
+      <button class="qa-next-button" type="button" data-quiz-restart="${quizSession.difficulty}">
+        Try this difficulty again
+      </button>
+    </section>
+  `);
+}
+
+function advanceQuiz() {
+  if (!quizSession?.answered) return;
+
+  if (quizSession.index < quizSession.questions.length - 1) {
+    quizSession.index += 1;
+    renderQuizQuestion();
+  } else {
+    showQuizSummary();
+  }
 }
 
 function setupPanelInteractions() {
@@ -833,13 +1285,25 @@ function setupPanelInteractions() {
 
     const difficultyButton = event.target.closest('[data-difficulty]');
     if (difficultyButton) {
-      startQuizQuestion(difficultyButton.dataset.difficulty);
+      startQuiz(difficultyButton.dataset.difficulty);
       return;
     }
 
     const answerButton = event.target.closest('[data-answer-index]');
     if (answerButton) {
       answerQuizQuestion(Number(answerButton.dataset.answerIndex));
+      return;
+    }
+
+    const nextButton = event.target.closest('[data-quiz-next]');
+    if (nextButton) {
+      advanceQuiz();
+      return;
+    }
+
+    const restartButton = event.target.closest('[data-quiz-restart]');
+    if (restartButton) {
+      startQuiz(restartButton.dataset.quizRestart);
       return;
     }
 
@@ -873,10 +1337,16 @@ function resetCamera() {
 
   clearRotateResumeTimer();
   clearActiveHotspots();
+  activeCameraPartId = null;
   // v0.9: Reset changes the camera and collapses any existing panel. Its
   // content and expand arrow remain available so visitors can reopen it.
   setPanelOpen(false);
   setCamera(cameraConfig.default_camera);
+  const configuredRadius = getDistanceLimit(
+    cameraConfig?.default_camera?.camera_orbit,
+    defaultCameraRadius
+  );
+  updateModelZoomBar(configuredRadius);
   resumeAutoRotate();
 }
 
@@ -890,8 +1360,11 @@ function unloadCurrentModel() {
   clearPanel();
 
   currentQuestion = null;
+  quizSession = null;
+  activeCameraPartId = null;
   lastSelectedPartId = null;
   lastProgressPercent = -1;
+  defaultCameraRadius = null;
   closeAssemblyGame(false);
 
   viewer.removeAttribute('src');
@@ -906,6 +1379,37 @@ function unloadCurrentModel() {
   if (unloadedId) console.log('MODEL_UNLOADED', unloadedId);
 }
 
+function setHomeOrbitRunning(running, restart = false) {
+  homeSpacecraftHotspots.forEach((hotspot) => {
+    if (restart) {
+      hotspot.style.animation = 'none';
+      void hotspot.offsetWidth;
+      hotspot.style.removeProperty('animation');
+    }
+    hotspot.style.animationPlayState = running ? 'running' : 'paused';
+  });
+}
+
+function refreshHomeVideoSurface() {
+  if (!earthBackgroundVideo) return;
+
+  // Recreate the promoted video layer after page two is removed. Some Android
+  // WebView GPU compositors otherwise reuse the opaque page-two surface and
+  // leave the Earth frame tinted until another full repaint.
+  earthBackgroundVideo.pause();
+  earthBackgroundVideo.style.visibility = 'hidden';
+  void earthBackgroundVideo.offsetHeight;
+
+  const reloadStarted = backgroundVideoNeedsReload || earthBackgroundVideo.error
+    ? reloadBackgroundVideo()
+    : false;
+
+  window.requestAnimationFrame(() => {
+    earthBackgroundVideo.style.visibility = 'visible';
+    if (!reloadStarted) resumeBackgroundVideoOnHome();
+  });
+}
+
 // v0.15: Home always tears down the active model before exposing another
 // selector. model-viewer's internal model cache is disabled in index.html.
 function returnToHome() {
@@ -916,7 +1420,6 @@ function returnToHome() {
   cameraConfig = null;
   questionBank = null;
   app.dataset.screen = 'home';
-  app.dataset.homePage = '0';
   app.dataset.model = 'idle';
   app.dataset.spacecraft = '';
   gameButton.hidden = true;
@@ -926,12 +1429,25 @@ function returnToHome() {
   viewer.setAttribute('aria-label', '3D spacecraft model');
 
   if (modelLoadingText) modelLoadingText.textContent = 'Preparing spacecraft…';
-  resumeBackgroundVideoOnHome();
+  setHomePage(0, true);
 }
 
-function setHomePage(pageIndex) {
+function setHomePage(pageIndex, forceRefresh = false) {
   const safePageIndex = Math.max(0, Math.min(1, pageIndex));
+  const previousPageIndex = Number(app.dataset.homePage || 0);
+  if (safePageIndex !== previousPageIndex) closeSpacecraftPhotoFullscreen();
   app.dataset.homePage = String(safePageIndex);
+
+  if (safePageIndex === 1) {
+    setHomeOrbitRunning(false);
+    pauseBackgroundVideo();
+  } else {
+    updateEarthOrbitScale();
+    setHomeOrbitRunning(true, forceRefresh || previousPageIndex !== 0);
+    if (forceRefresh || previousPageIndex !== 0) refreshHomeVideoSurface();
+    else resumeBackgroundVideoOnHome();
+  }
+
   console.log('HOME_PAGE_CHANGED', safePageIndex);
 }
 
@@ -946,6 +1462,10 @@ function setupSpacecraftPhotoViewer() {
   let offsetY = 0;
   let dragOrigin = null;
   let pinchOrigin = null;
+  let fullscreen = false;
+  let tapCandidate = null;
+  const photoViewerParent = spacecraftPhotoViewer?.parentNode || null;
+  const photoViewerNextSibling = spacecraftPhotoViewer?.nextSibling || null;
 
   function clampOffsets() {
     const bounds = spacecraftPhotoViewport.getBoundingClientRect();
@@ -959,8 +1479,35 @@ function setupSpacecraftPhotoViewer() {
     clampOffsets();
     spacecraftPhoto.style.transform =
       `translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`;
-    if (spacecraftPhotoReset) spacecraftPhotoReset.textContent = `${scale.toFixed(1)}×`;
+    if (spacecraftPhotoScale) spacecraftPhotoScale.value = String(scale);
   }
+
+  function setPhotoFullscreen(nextFullscreen) {
+    fullscreen = Boolean(nextFullscreen);
+    app.dataset.photoFullscreen = String(fullscreen);
+    if (fullscreen && spacecraftPhotoViewer) {
+      document.body.appendChild(spacecraftPhotoViewer);
+    } else if (photoViewerParent && spacecraftPhotoViewer) {
+      photoViewerParent.insertBefore(spacecraftPhotoViewer, photoViewerNextSibling);
+    }
+    spacecraftPhotoViewer?.classList.toggle('is-fullscreen', fullscreen);
+    scale = minimumScale;
+    offsetX = 0;
+    offsetY = 0;
+    if (!fullscreen && timelineEventCard) {
+      // Repaint the flex card after moving the image back. WebView 83 can retain
+      // the text-only layout until another unrelated screen update occurs.
+      timelineEventCard.style.display = 'none';
+      void timelineEventCard.offsetHeight;
+      timelineEventCard.style.removeProperty('display');
+    }
+    window.requestAnimationFrame(renderPhotoView);
+    console.log('SPACECRAFT_PHOTO_FULLSCREEN', fullscreen);
+  }
+
+  closeSpacecraftPhotoFullscreen = () => {
+    if (fullscreen) setPhotoFullscreen(false);
+  };
 
   function markInteracted() {
     spacecraftPhotoViewport.classList.add('is-interacted');
@@ -1017,11 +1564,14 @@ function setupSpacecraftPhotoViewer() {
   }, { passive: false });
 
   spacecraftPhotoViewport.addEventListener('pointerdown', (event) => {
-    if (event.target.closest?.('button')) return;
+    if (event.target.closest?.('button, input')) return;
     markInteracted();
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     spacecraftPhotoViewport.setPointerCapture?.(event.pointerId);
     spacecraftPhotoViewport.classList.add('is-dragging');
+    tapCandidate = pointers.size === 1
+      ? { pointerId: event.pointerId, x: event.clientX, y: event.clientY }
+      : null;
 
     if (pointers.size === 1) {
       dragOrigin = { x: event.clientX, y: event.clientY, offsetX, offsetY };
@@ -1034,6 +1584,13 @@ function setupSpacecraftPhotoViewer() {
   spacecraftPhotoViewport.addEventListener('pointermove', (event) => {
     if (!pointers.has(event.pointerId)) return;
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (
+      tapCandidate?.pointerId === event.pointerId &&
+      Math.hypot(event.clientX - tapCandidate.x, event.clientY - tapCandidate.y) > 12
+    ) {
+      tapCandidate = null;
+    }
 
     if (pointers.size === 2 && pinchOrigin) {
       const midpoint = pointerMidpoint();
@@ -1049,6 +1606,10 @@ function setupSpacecraftPhotoViewer() {
   });
 
   function releasePhotoPointer(event) {
+    const shouldExpand = event.type === 'pointerup' &&
+      !fullscreen &&
+      tapCandidate?.pointerId === event.pointerId;
+    tapCandidate = null;
     pointers.delete(event.pointerId);
     if (spacecraftPhotoViewport.hasPointerCapture?.(event.pointerId)) {
       spacecraftPhotoViewport.releasePointerCapture(event.pointerId);
@@ -1062,14 +1623,19 @@ function setupSpacecraftPhotoViewer() {
       dragOrigin = null;
       spacecraftPhotoViewport.classList.remove('is-dragging');
     }
+
+    if (shouldExpand) setPhotoFullscreen(true);
   }
 
   spacecraftPhotoViewport.addEventListener('pointerup', releasePhotoPointer);
   spacecraftPhotoViewport.addEventListener('pointercancel', releasePhotoPointer);
   spacecraftPhotoViewport.addEventListener('keydown', (event) => {
     const movement = 24;
-    if (event.key === '+' || event.key === '=') setScale(scale * 1.2);
+    if ((event.key === 'Enter' || event.key === ' ') && !fullscreen) {
+      setPhotoFullscreen(true);
+    } else if (event.key === '+' || event.key === '=') setScale(scale * 1.2);
     else if (event.key === '-') setScale(scale / 1.2);
+    else if (event.key === 'Escape' && fullscreen) setPhotoFullscreen(false);
     else if (event.key === '0' || event.key === 'Escape') resetPhotoView();
     else if (event.key === 'ArrowLeft') offsetX -= movement;
     else if (event.key === 'ArrowRight') offsetX += movement;
@@ -1082,17 +1648,12 @@ function setupSpacecraftPhotoViewer() {
     renderPhotoView();
   });
 
-  spacecraftPhotoZoomOut?.addEventListener('click', () => {
+  spacecraftPhotoScale?.addEventListener('input', () => {
     markInteracted();
-    setScale(scale / 1.25);
+    setScale(Number(spacecraftPhotoScale.value));
   });
-  spacecraftPhotoZoomIn?.addEventListener('click', () => {
-    markInteracted();
-    setScale(scale * 1.25);
-  });
-  spacecraftPhotoReset?.addEventListener('click', () => {
-    markInteracted();
-    resetPhotoView();
+  spacecraftPhotoExit?.addEventListener('click', () => {
+    setPhotoFullscreen(false);
   });
   window.addEventListener('resize', renderPhotoView);
 
@@ -1173,7 +1734,7 @@ function setupTimeline(timelineData) {
       }
       spacecraftPhotoViewport?.setAttribute(
         'aria-label',
-        `${photoAlt}. Drag to inspect; scroll or pinch to zoom.`
+        `${photoAlt}. Tap to expand; drag, scroll or pinch to inspect.`
       );
       resetSpacecraftPhotoView();
     }
@@ -1466,7 +2027,7 @@ function openSpacecraftFromHome(spacecraftId) {
   app.dataset.model = 'loading';
   app.dataset.spacecraft = spacecraftId;
   pauseBackgroundVideo();
-  gameButton.hidden = !questionBank;
+  gameButton.hidden = !questionBank && !ASSEMBLY_URLS[spacecraftId];
   viewerSpacecraftTitle.textContent = spacecraft.title;
   viewer.setAttribute('aria-label', `${spacecraft.title} 3D model`);
 
@@ -1481,8 +2042,12 @@ function openSpacecraftFromHome(spacecraftId) {
     spacecraftId,
     viewer.querySelectorAll('.hotspot').length
   );
+  synchronizeModelViewerSurface('model-selected');
   applyModelSettings();
-  window.setTimeout(() => auditDetailControlHitTargets('model-selected'), 120);
+  window.setTimeout(() => {
+    synchronizeModelViewerSurface('model-selected-settled');
+    auditDetailControlHitTargets('model-selected');
+  }, 120);
 }
 
 function describeHitTarget(element) {
@@ -1542,7 +2107,7 @@ function setupHotspotDevTools() {
       if (!hotspot) return console.warn(`No hotspot found for ${partId}`);
 
       const current = hotspot.dataset.position
-        .replaceAll('m', '')
+        .replace(/m/g, '')
         .trim()
         .split(/\s+/)
         .map(Number);
@@ -1576,15 +2141,35 @@ function setupHotspotDevTools() {
 viewer.addEventListener('load', () => {
   if (!activeSpacecraftId || !viewer.hasAttribute('src')) return;
 
-  app.dataset.model = 'loaded';
-  if (modelLoadingText) modelLoadingText.textContent = `${spacecraft.title} ready`;
+  app.dataset.model = 'aligning';
+  if (modelLoadingText) modelLoadingText.textContent = `Centering ${spacecraft.title}…`;
   console.log('MODEL_VIEWER_LOAD_OK', activeSpacecraftId, spacecraft.model.src);
 
+  // Keep the WebGL surface and slotted hotspots hidden until Android WebView
+  // has applied its final Compose size and model-viewer has recalculated the
+  // camera aspect. Revealing before this sequence causes a cached model to
+  // appear briefly on the right while hotspots already use the final viewport.
   window.setTimeout(() => {
+    synchronizeModelViewerSurface('model-aligning');
     setCamera(cameraConfig?.default_camera);
-    resumeAutoRotate();
-    auditDetailControlHitTargets('model-loaded');
-  }, 250);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (!activeSpacecraftId || !viewer.hasAttribute('src')) return;
+        setCamera(cameraConfig?.default_camera);
+        const defaultOrbit = viewer.getCameraOrbit?.();
+        defaultCameraRadius = Number.isFinite(defaultOrbit?.radius)
+          ? defaultOrbit.radius
+          : null;
+        app.dataset.model = 'loaded';
+        updateModelZoomBar(defaultCameraRadius);
+        if (modelLoadingText) modelLoadingText.textContent = `${spacecraft.title} ready`;
+        resumeAutoRotate();
+        auditDetailControlHitTargets('model-loaded');
+        console.log('MODEL_VIEWER_CENTERED', activeSpacecraftId);
+      });
+    });
+  }, 120);
 });
 
 viewer.addEventListener('progress', (event) => {
@@ -1618,7 +2203,9 @@ async function fetchText(url) {
 }
 
 async function init() {
+  setupHomeIntro();
   setupEarthOrbitScale();
+  setupNativeViewportSynchronization();
   setupOrbitHoverSpeedControls();
   const [catalog, timelineData] = await Promise.all([
     fetchJson(CATALOG_URL),
@@ -1670,6 +2257,7 @@ async function init() {
   setupCreditPanel();
   if (creditButton) creditButton.hidden = true;
   setupWheelZoom();
+  setupModelZoomBar();
   resumeBackgroundVideoOnHome();
 }
 

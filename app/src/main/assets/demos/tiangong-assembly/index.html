@@ -10,6 +10,11 @@
   <script>
     if (window.self !== window.top) {
       document.documentElement.classList.add("is-embedded");
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (eventName) {
+        document.addEventListener(eventName, function () {
+          window.parent.postMessage({ type: "aero-user-activity" }, "*");
+        }, { capture: true, passive: true });
+      });
     }
   </script>
   <style>
@@ -483,22 +488,35 @@
     }
 
     .assembly-board {
+      --board-pan-x: 0px;
+      --board-pan-y: 0px;
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(96%, 800px);
-      height: auto;
+      width: 96%;
+      max-width: 800px;
+      height: 62.5%;
+      max-height: 500px;
       min-height: 0;
       aspect-ratio: 8 / 5;
-      transform: translate(-50%, -50%);
+      cursor: grab;
+      touch-action: none;
+      transform: translate(-50%, -50%) translate3d(var(--board-pan-x), var(--board-pan-y), 0);
       transform-origin: 50% 50%;
       transform-style: preserve-3d;
+    }
+
+    .assembly-board.is-panning {
+      cursor: grabbing;
     }
 
     .assembly-reference,
     .station-layer {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -1251,7 +1269,7 @@
       </aside>
 
       <section class="panel workspace" aria-label="Orbital assembly workspace">
-        <div class="workspace__label">Docking guidance online</div>
+        <div class="workspace__label">Docking guidance online · Drag map to move</div>
         <div class="workspace__controls">
           <div class="workspace__mode">Fixed orbital perspective</div>
           <button id="guide-button" class="workspace__guide" type="button" aria-pressed="true">Guide: on</button>
@@ -1265,7 +1283,12 @@
         </div>
         <div class="earth" aria-hidden="true"></div>
 
-        <div id="assembly-board" class="assembly-board">
+        <div
+          id="assembly-board"
+          class="assembly-board"
+          role="group"
+          tabindex="0"
+          aria-label="Assembly map. Drag or use arrow keys to reposition.">
           <img class="assembly-reference" src="assets/tiangong-exploded.webp" alt="" draggable="false" />
           <!-- Completed-frame layers are ordered from farthest to nearest. -->
           <img class="station-layer" data-layer="tianzhou" src="assets/layers/tianzhou.webp" alt="" draggable="false" />
@@ -1405,6 +1428,9 @@
       var startedAt = Date.now();
       var completedAt = null;
       var dragState = null;
+      var boardPanState = null;
+      var boardPanX = 0;
+      var boardPanY = 0;
       var suppressClickUntil = 0;
       var guideEnabled = true;
 
@@ -1430,6 +1456,37 @@
       var approachPreview = document.getElementById("approach-preview");
       var approachImage = document.getElementById("approach-image");
       var approachName = document.getElementById("approach-name");
+
+      function renderBoardPan() {
+        assemblyBoard.style.setProperty("--board-pan-x", Math.round(boardPanX) + "px");
+        assemblyBoard.style.setProperty("--board-pan-y", Math.round(boardPanY) + "px");
+      }
+
+      function clampBoardPan() {
+        var horizontalLimit = Math.max(0, workspace.clientWidth / 2 - 72);
+        var verticalLimit = Math.max(0, workspace.clientHeight / 2 - 72);
+        boardPanX = Math.max(-horizontalLimit, Math.min(horizontalLimit, boardPanX));
+        boardPanY = Math.max(-verticalLimit, Math.min(verticalLimit, boardPanY));
+      }
+
+      function resetBoardPan() {
+        boardPanX = 0;
+        boardPanY = 0;
+        boardPanState = null;
+        assemblyBoard.classList.remove("is-panning");
+        renderBoardPan();
+      }
+
+      function sizeAssemblyBoard() {
+        var availableWidth = Math.max(1, workspace.clientWidth * 0.96);
+        var availableHeight = Math.max(1, workspace.clientHeight - 92);
+        var width = Math.min(800, availableWidth, availableHeight * 1.6);
+        var height = width / 1.6;
+        assemblyBoard.style.width = Math.round(width) + "px";
+        assemblyBoard.style.height = Math.round(height) + "px";
+        clampBoardPan();
+        renderBoardPan();
+      }
 
       function getPartButton(partId) {
         return document.querySelector('.part-card[data-part="' + partId + '"]');
@@ -1680,6 +1737,7 @@
         completedAt = null;
         completion.hidden = true;
         assemblyBoard.classList.remove("has-placement", "is-complete");
+        resetBoardPan();
 
         var index;
         for (index = 0; index < partButtons.length; index += 1) {
@@ -1774,6 +1832,56 @@
         });
       }
 
+      assemblyBoard.addEventListener("pointerdown", function (event) {
+        if (event.target.closest && event.target.closest(".socket")) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        boardPanState = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          originX: boardPanX,
+          originY: boardPanY
+        };
+        assemblyBoard.classList.add("is-panning");
+        if (assemblyBoard.setPointerCapture) {
+          assemblyBoard.setPointerCapture(event.pointerId);
+        }
+        event.preventDefault();
+      });
+
+      assemblyBoard.addEventListener("pointermove", function (event) {
+        if (!boardPanState || event.pointerId !== boardPanState.pointerId) return;
+        boardPanX = boardPanState.originX + event.clientX - boardPanState.startX;
+        boardPanY = boardPanState.originY + event.clientY - boardPanState.startY;
+        clampBoardPan();
+        renderBoardPan();
+      });
+
+      function stopBoardPan(event) {
+        if (!boardPanState || event.pointerId !== boardPanState.pointerId) return;
+        if (assemblyBoard.hasPointerCapture && assemblyBoard.hasPointerCapture(event.pointerId)) {
+          assemblyBoard.releasePointerCapture(event.pointerId);
+        }
+        boardPanState = null;
+        assemblyBoard.classList.remove("is-panning");
+      }
+
+      assemblyBoard.addEventListener("pointerup", stopBoardPan);
+      assemblyBoard.addEventListener("pointercancel", stopBoardPan);
+      assemblyBoard.addEventListener("keydown", function (event) {
+        var movement = event.shiftKey ? 64 : 24;
+        if (event.key === "ArrowLeft") boardPanX -= movement;
+        else if (event.key === "ArrowRight") boardPanX += movement;
+        else if (event.key === "ArrowUp") boardPanY -= movement;
+        else if (event.key === "ArrowDown") boardPanY += movement;
+        else if (event.key === "Home" || event.key === "0") resetBoardPan();
+        else return;
+
+        clampBoardPan();
+        renderBoardPan();
+        event.preventDefault();
+      });
+
       window.addEventListener("pointermove", function (event) {
         if (!dragState || event.pointerId !== dragState.pointerId) return;
         var distance = Math.sqrt(
@@ -1798,8 +1906,10 @@
       guideButton.addEventListener("click", function () {
         setGuideEnabled(!guideEnabled, true);
       });
+      window.addEventListener("resize", sizeAssemblyBoard);
       window.setInterval(updateTimer, 1000);
 
+      sizeAssemblyBoard();
       setGuideEnabled(true, false);
       resetGame();
     }());

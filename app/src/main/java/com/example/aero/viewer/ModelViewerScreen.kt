@@ -55,6 +55,20 @@ fun ModelViewerScreen() {
  * wheel event by WebView. Forward it to the web viewer's shared zoom function.
  */
 private class AeroWebView(context: Context) : WebView(context) {
+    override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
+        super.onSizeChanged(width, height, oldWidth, oldHeight)
+        if (width <= 0 || height <= 0) return
+
+        post {
+            val density = resources.displayMetrics.density
+            evaluateJavascript(
+                "if(window.aeroHandleNativeViewportResize){" +
+                    "window.aeroHandleNativeViewportResize($width,$height,$density);}",
+                null
+            )
+        }
+    }
+
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {
         val isPointerScroll = event.actionMasked == MotionEvent.ACTION_SCROLL &&
             (event.isFromSource(InputDevice.SOURCE_CLASS_POINTER) ||
@@ -95,13 +109,19 @@ private fun createTiangongWebView(context: Context): WebView {
         settings.cacheMode = WebSettings.LOAD_NO_CACHE
         settings.loadWithOverviewMode = false
         settings.mediaPlaybackRequiresUserGesture = false
-        settings.useWideViewPort = false
+        // Let the viewport meta tag define one stable CSS coordinate system.
+        // Forcing a 100% native scale with a narrow viewport can leave WebGL's
+        // drawing buffer and model-viewer's DOM hotspots at different ratios.
+        settings.useWideViewPort = true
+        settings.textZoom = 100
+        settings.setSupportZoom(false)
+        settings.builtInZoomControls = false
+        settings.displayZoomControls = false
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         settings.loadsImagesAutomatically = true
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
 
-        setInitialScale(100)
         isHorizontalScrollBarEnabled = false
         isVerticalScrollBarEnabled = false
         setLayerType(WebView.LAYER_TYPE_HARDWARE, null)

@@ -2,6 +2,105 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-23
+
+### v0.56 — ISS inspection hotspots and safe zoom
+
+- Added five ISS inspection hotspots matching the assembly groups: Russian
+  segment, central core, international laboratories, port truss, and starboard
+  truss.
+- Added focused camera presets and inspection copy for every ISS hotspot.
+- Replaced the ISS automatic 0.5–100 m zoom span with safe overview bounds and
+  part-aware minimum radii, keeping the solar arrays clear of the narrower
+  viewport boundary while an inspection panel is open.
+- Synchronized the zoom bar whenever a hotspot selects a camera preset.
+
+### v0.55 — ISS Q&A and scored five-question rounds
+
+- Added 15 ISS questions: five each for easy, medium, and hard.
+- Expanded Tiangong to five questions at every difficulty.
+- Replaced the single-question result with five-question rounds, live score and
+  progress, weighted points (100/200/300), final results, and retry.
+- Made question focus labels work for ISS topics even where the model has no
+  separable hotspot.
+
+### v0.54 — Click-to-enter home overlay
+
+- Added a click-to-enter title layered over the live Earth home background,
+  without a separate duplicate title-screen video.
+- Added a dark full-screen layer with a stronger horizontal band behind the
+  hollow `EXPLORER` lettering.
+- Hide the orbit rings, navigation and spacecraft hotspots while the title is
+  waiting. Clicking fades the title and dark layer, then fades the orbit and
+  hotspots into view.
+- The five-minute inactivity return now restores this waiting state and
+  requires a click before the home controls are revealed again.
+
+### v0.51 — ISS assembly activity and gameplay parity
+
+- Added a five-section ISS assembly activity using local Blender-rendered
+  component cards, exploded guidance, assembled layers and completion artwork.
+- Routed the activity controller to the selected spacecraft so both Tiangong
+  and the ISS expose their matching assembly activity.
+- Locked the ISS activity to the same five-part gameplay contract as the
+  Tiangong Assembly Lab: core-first unlocking, tap or drag placement, matching
+  sockets, hints, mistake counting, timer, scoring, reset and completion flow.
+- Advanced the ISS activity cache key so Android WebView loads the parity
+  refresh instead of a cached prototype.
+- Kept the ISS render set as a local prototype because the current model's
+  CC BY-ND source licence requires permission before distributing adaptations.
+
+### v0.49 — Model inspection zoom bar
+
+- Added a minimal vertical zoom bar at the middle-right of the model inspection
+  page for both Tiangong and ISS.
+- Kept the bar synchronized with wheel, camera, reset, and direct slider zoom
+  using each spacecraft's existing camera-radius limits.
+- Documented that model-viewer two-finger pinch zoom remains web-only and does
+  not work in the embedded Android WebView regardless of Android/API version.
+
+## 2026-07-21
+
+### v0.48 — Tiangong texture optimization
+
+- Reduced all embedded `TG_opt.glb` textures to a maximum 1024 px dimension and encoded them as WebP at balanced quality for lower APK size and Android GPU memory use.
+- Preserved the original scene, materials, meshes and geometry buffers; the optimized model retains identical object, vertex and polygon counts.
+
+### v0.47 — Canonical Earth video and ISS asset cleanup
+
+- Promoted `videos/backgrounds/earth.mp4` to the canonical packaged home video and excluded the superseded Earth loop.
+- Re-encoded that same Earth footage as fast-start H.264 at 1080p/30 fps so Android WebView can begin playback without stalling on the former 4K asset.
+- Retained the active `ISS 2.glb` model and its matching credit while removing the obsolete ISS model pair from the project.
+
+### v0.46 — Movable assembly map and simplified image inspection
+
+- Made the assembly map draggable and keyboard-movable within bounded workspace limits so every docking socket can be brought into view.
+- Normalized the Tiangong core hotspot from large to the same medium size used by its other module hotspots.
+- Replaced the inline image button row with one-tap expansion and a fullscreen-only vertical scale slider with its exit button above it.
+- Retained focal-point wheel zoom, two-finger pinch zoom and single-finger image dragging in the expanded viewer.
+
+### v0.45 — Visible home-theme palette for page two
+
+- Replaced page two's nearly-flat navy fill with the home screen's layered deep-blue and cyan orbital glow.
+- Increased blue separation between the timeline page, information card and timeline control surface.
+- Advanced the stylesheet cache key so Android Studio builds cannot reuse the previous page-two palette.
+
+### v0.44 — Packaged-model validation and media recovery
+
+- Corrected Android asset packaging so the active `ISS 2.glb` model and its matching credit ship in the APK while the obsolete ISS model is excluded.
+- Added a debug-build verification task that fails when runtime JSON points to a source or packaged asset that is missing.
+- Reload the Earth video's decoder and compositor surface after Android reports a media decode error instead of retrying `play()` on an unrecoverable media element.
+
+### v0.43 — Android touch, viewport and inspection fixes
+
+- Prevented coarse-touch hover from changing a moving home hotspot's animation duration, and pause its orbit while a finger is down so one physical tap remains on the same hit target.
+- Recreated the Earth video surface and explicitly restarted home orbits after returning from the timeline, avoiding stale tinted compositor layers and stopped animation.
+- Aligned Android WebView viewport scaling with the page viewport and pulsed model-viewer's measured surface after native size changes so the WebGL camera aspect and DOM hotspots share one coordinate system.
+- Kept the model and its slotted hotspots hidden during Android's final viewport/camera alignment pass, preventing a cached first frame from appearing at the right before settling in the center.
+- Added legacy pixel sizing for the assembly board and explicit positioned edges for station layers so Chrome 83-era WebViews do not collapse the component sockets.
+- Added double-click and double-tap full-screen timeline image inspection, with zoom, reset, drag and exit controls kept inside the expanded image.
+- Recolored the timeline from its separate red palette to the home screen's navy and cyan theme.
+
 ## 2026-07-20
 
 ### v0.42 — Integrated assembly activity and refined home orbits

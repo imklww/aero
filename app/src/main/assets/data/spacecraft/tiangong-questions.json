@@ -29,6 +29,24 @@
         "correct_option": 2,
         "correct_message": "Correct — Shenzhou transports astronauts.",
         "incorrect_message": "Not quite — Shenzhou is the crew transportation spacecraft."
+      },
+      {
+        "id": "easy-wentian-1",
+        "part_id": "wentian_lab_module",
+        "question": "Which Tiangong module provides extra experiment space and backup control functions?",
+        "options": ["Wentian Laboratory Module", "Tianzhou Cargo Spacecraft", "Shenzhou Crew Capsule"],
+        "correct_option": 0,
+        "correct_message": "Correct — Wentian expands the station's research space and can support backup control.",
+        "incorrect_message": "Not quite — Wentian is the laboratory module with added experiment and backup-control capability."
+      },
+      {
+        "id": "easy-mengtian-1",
+        "part_id": "mengtian_lab_module",
+        "question": "Which Tiangong module is designed mainly for microgravity science experiments?",
+        "options": ["Tianhe Core Module", "Mengtian Laboratory Module", "Shenzhou Crewed Spacecraft"],
+        "correct_option": 1,
+        "correct_message": "Correct — Mengtian is a laboratory module built for microgravity research.",
+        "incorrect_message": "Not quite — Mengtian is the laboratory module focused on microgravity experiments."
       }
     ],
     "medium": [
@@ -58,6 +76,24 @@
         "correct_option": 0,
         "correct_message": "Correct — these central systems are based in Tianhe.",
         "incorrect_message": "Not quite — Tianhe contains Tiangong's central control and interface systems."
+      },
+      {
+        "id": "medium-cargo-2",
+        "part_id": "tianzhou_cargo_spacecraft",
+        "question": "Besides delivering supplies, what important resource can Tianzhou transfer to Tiangong?",
+        "options": ["Launch-pad cooling water", "Propellant for the station", "Lunar surface samples"],
+        "correct_option": 1,
+        "correct_message": "Correct — Tianzhou can transfer propellant as well as cargo and supplies.",
+        "incorrect_message": "Not quite — Tianzhou can transfer propellant to help support station operations."
+      },
+      {
+        "id": "medium-crew-2",
+        "part_id": "shenzhou_crewed_spacecraft",
+        "question": "Why does a Shenzhou spacecraft remain docked during a crewed mission?",
+        "options": ["It serves as the crew's return and emergency evacuation vehicle", "It powers every laboratory experiment", "It replaces the station's robotic arm"],
+        "correct_option": 0,
+        "correct_message": "Correct — the docked Shenzhou provides the crew's normal return and emergency escape route.",
+        "incorrect_message": "Not quite — Shenzhou stays docked so the crew always has a return and emergency evacuation vehicle."
       }
     ],
     "hard": [
@@ -87,6 +123,24 @@
         "correct_option": 0,
         "correct_message": "Correct — Wentian includes backup systems that improve reliability.",
         "incorrect_message": "Not quite — Wentian is the module associated with those backup systems."
+      },
+      {
+        "id": "hard-configuration-1",
+        "part_id": "mengtian_lab_module",
+        "question": "What overall shape is formed when Wentian and Mengtian are attached to opposite radial ports on Tianhe?",
+        "options": ["A T-shaped configuration", "A closed triangular ring", "A single straight cylinder"],
+        "correct_option": 0,
+        "correct_message": "Correct — the two laboratory modules form the arms of Tiangong's T-shaped configuration.",
+        "incorrect_message": "Not quite — Wentian and Mengtian form the two arms of a T-shaped station."
+      },
+      {
+        "id": "hard-core-2",
+        "part_id": "core_module",
+        "question": "Which Tianhe feature allows several visiting spacecraft and modules to connect around its forward end?",
+        "options": ["A multi-directional docking hub", "A deployable landing gear system", "A heat-shield separation ring"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianhe's docking hub provides multiple ports for modules and visiting spacecraft.",
+        "incorrect_message": "Not quite — a multi-directional docking hub at Tianhe's forward end supports several connections."
       }
     ]
   }
