@@ -61,7 +61,7 @@ fun AeroLoginScreen(
     onPreviewExhibit: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    var email by rememberSaveable { mutableStateOf("admin@aero.local") }
+    var email by rememberSaveable { mutableStateOf("admin") }
     var password by rememberSaveable { mutableStateOf("") }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     var validationMessage by rememberSaveable { mutableStateOf<String?>(null) }
@@ -114,7 +114,7 @@ fun AeroLoginScreen(
                     onTogglePassword = { passwordVisible = !passwordVisible },
                     onSubmit = {
                         validationMessage = when {
-                            email.isBlank() -> "Enter the approved account email."
+                            email.isBlank() -> "Enter the approved account."
                             password.isBlank() -> "Enter the account password."
                             else -> {
                                 onSignIn(email.trim(), password)
@@ -152,7 +152,7 @@ fun AeroLoginScreen(
                     onTogglePassword = { passwordVisible = !passwordVisible },
                     onSubmit = {
                         validationMessage = when {
-                            email.isBlank() -> "Enter the approved account email."
+                            email.isBlank() -> "Enter the approved account."
                             password.isBlank() -> "Enter the account password."
                             else -> {
                                 onSignIn(email.trim(), password)
@@ -273,10 +273,10 @@ private fun LoginPanel(
                     value = email,
                     onValueChange = onEmailChange,
                     enabled = !isSigningIn,
-                    label = { Text("Account email") },
+                    label = { Text("Account") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Email
+                        keyboardType = KeyboardType.Text
                     ),
                     colors = loginFieldColors(),
                     modifier = Modifier.fillMaxWidth()

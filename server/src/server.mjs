@@ -102,7 +102,10 @@ const server = http.createServer(async (request, response) => {
       }
 
       const body = await readJson(request);
-      const result = await auth.login(body.email ?? "", body.password);
+      const result = await auth.login(
+        body.account ?? body.email ?? "",
+        body.password
+      );
       json(
         response,
         result.status,

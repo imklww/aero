@@ -2,6 +2,24 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-24
+
+### v0.57 — Database-backed protected models and account usernames
+
+- Removed the protected Tiangong and ISS GLBs from Git and APK packaging, then
+  added authenticated, entitlement-checked model delivery from PostgreSQL.
+- Added Android sign-in, access/refresh token handling, checksum verification
+  and an AES-GCM encrypted process-lifetime cache whose key remains in memory.
+- Added database migrations for accounts, credentials, sessions, roles,
+  packages, entitlements, protected assets and unique account usernames.
+- Allowed approved users to sign in with either username or email while
+  retaining password hashing, failed-attempt locking, token rotation and
+  logout revocation.
+- Added container deployment, model import, package grants, administrator
+  bootstrap tooling and separate debug/release API endpoint configuration.
+- Added integration coverage for authentication, refresh, identity, logout,
+  entitlement denial, protected manifests and complete binary checksums.
+
 ## 2026-07-23
 
 ### v0.56 — ISS inspection hotspots and safe zoom

@@ -14,6 +14,8 @@ psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/002_seed_content_packages.sql
 psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/003_authentication_credentials.sql
+psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
+  -f ../database/migrations/004_account_usernames.sql
 ```
 
 Create a separate restricted login for the API. It needs:

@@ -9,6 +9,7 @@ loadEnvironmentFile(".env.bootstrap.local");
 
 const baseUrl = `http://127.0.0.1:${process.env.AERO_SERVER_PORT ?? "8787"}`;
 const email = process.env.AERO_BOOTSTRAP_EMAIL;
+const username = process.env.AERO_BOOTSTRAP_USERNAME ?? "admin";
 const password = process.env.AERO_BOOTSTRAP_PASSWORD;
 
 async function jsonRequest(path, options = {}) {
@@ -25,17 +26,18 @@ test("password login, refresh, identity and logout", async () => {
   const rejected = await jsonRequest("/v1/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password: "incorrect-password" })
+    body: JSON.stringify({ account: username, password: "incorrect-password" })
   });
   assert.equal(rejected.response.status, 401);
 
   const login = await jsonRequest("/v1/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password })
+    body: JSON.stringify({ account: username, password })
   });
   assert.equal(login.response.status, 200);
   assert.equal(login.body.account.email, email);
+  assert.equal(login.body.account.username, username);
   assert.deepEqual(login.body.account.roles, ["admin", "owner"]);
   assert.ok(login.body.accessToken);
   assert.ok(login.body.refreshToken);

@@ -4,45 +4,60 @@ import { hashPassword } from "../src/security.mjs";
 
 loadEnvironmentFile(".env.bootstrap.local");
 
+const config = getConfig();
 const email = process.env.AERO_BOOTSTRAP_EMAIL?.trim().toLowerCase();
+const username = process.env.AERO_BOOTSTRAP_USERNAME?.trim().toLowerCase();
 const password = process.env.AERO_BOOTSTRAP_PASSWORD;
+const minimumPasswordLength = config.allowWeakDevPasswords ? 3 : 12;
 
-if (!email || !password || password.length < 12) {
+if (!email || !username || !password || password.length < minimumPasswordLength) {
   throw new Error(
-    "AERO_BOOTSTRAP_EMAIL and a password of at least 12 characters " +
+    "AERO_BOOTSTRAP_EMAIL, AERO_BOOTSTRAP_USERNAME and a password of at least " +
+      `${minimumPasswordLength} characters ` +
       "are required in server/.env.bootstrap.local"
   );
 }
 
-const database = createDatabase(getConfig().databaseUrl);
+const database = createDatabase(config.databaseUrl);
 
 try {
   const passwordHash = await hashPassword(password);
-  const result = await database.query(
-    `
-      INSERT INTO aero.account_password_credentials (
-        account_id,
-        password_hash
-      )
-      SELECT id, $2
-      FROM aero.accounts
-      WHERE lower(email) = $1
-      ON CONFLICT (account_id) DO UPDATE
-      SET
-        password_hash = EXCLUDED.password_hash,
-        failed_attempts = 0,
-        locked_until = NULL,
-        password_changed_at = now()
-      RETURNING account_id
-    `,
-    [email, passwordHash]
-  );
+  const result = await database.transaction(async (client) => {
+    const account = await client.query(
+      `
+        UPDATE aero.accounts
+        SET username = $2
+        WHERE lower(email) = $1
+        RETURNING id
+      `,
+      [email, username]
+    );
+    if (account.rowCount !== 1) return account;
+
+    return client.query(
+      `
+        INSERT INTO aero.account_password_credentials (
+          account_id,
+          password_hash
+        )
+        VALUES ($1, $2)
+        ON CONFLICT (account_id) DO UPDATE
+        SET
+          password_hash = EXCLUDED.password_hash,
+          failed_attempts = 0,
+          locked_until = NULL,
+          password_changed_at = now()
+        RETURNING account_id
+      `,
+      [account.rows[0].id, passwordHash]
+    );
+  });
 
   if (result.rowCount !== 1) {
     throw new Error(`No account exists for ${email}`);
   }
 
-  console.log(`Password initialized for ${email}`);
+  console.log(`Password initialized for ${username}`);
 } finally {
   await database.close();
 }

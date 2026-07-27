@@ -29,6 +29,25 @@ Open the repository root in Android Studio, or build a debug APK with:
 Generated build output, IDE state, local SDK paths, caches, and signing files
 are excluded from Git.
 
+## Local model loading
+
+The GLB files are protected assets and are not packaged in the APK. A debug
+build expects the local API at `http://10.0.2.2:8787`, the Android emulator
+alias for the host machine.
+
+Before opening a spacecraft in the emulator:
+
+```sh
+cd server
+npm install
+npm start
+```
+
+The local PostgreSQL database must contain the imported `iss-model` and
+`tiangong-model` assets, and the signed-in account must have both package
+entitlements. See `server/README.md` and `protected-assets/README.md` for the
+one-time database, import, and grant steps.
+
 ## Change history
 
 The current viewer change log is at

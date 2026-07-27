@@ -7,19 +7,23 @@ import {
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
-const GENERIC_LOGIN_ERROR = "Invalid email or password.";
+const GENERIC_LOGIN_ERROR = "Invalid account or password.";
 
-function normalizeEmail(email) {
-  return email.trim().toLowerCase();
+function normalizeIdentifier(identifier) {
+  return identifier.trim().toLowerCase();
 }
 
-function validEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email);
+function validIdentifier(identifier) {
+  return (
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(identifier) ||
+    /^[a-z0-9._-]{3,64}$/u.test(identifier)
+  );
 }
 
 function publicAccount(row) {
   return {
     id: row.id,
+    username: row.username,
     email: row.email,
     displayName: row.display_name,
     roles: row.roles ?? []
@@ -27,11 +31,12 @@ function publicAccount(row) {
 }
 
 export function createAuthService(database, config) {
-  async function findLoginAccount(email) {
+  async function findLoginAccount(identifier) {
     const result = await database.query(
       `
         SELECT
           a.id,
+          a.username,
           a.email,
           a.display_name,
           a.status,
@@ -49,9 +54,10 @@ export function createAuthService(database, config) {
         LEFT JOIN aero.account_roles r
           ON r.account_id = a.id
         WHERE lower(a.email) = $1
+          OR lower(a.username) = $1
         GROUP BY a.id, c.account_id
       `,
-      [email]
+      [identifier]
     );
     return result.rows[0] ?? null;
   }
@@ -172,16 +178,17 @@ export function createAuthService(database, config) {
     };
   }
 
-  async function login(emailInput, password) {
-    const email = normalizeEmail(emailInput);
-    if (!validEmail(email) || typeof password !== "string") {
-      return { ok: false, status: 400, message: "Email and password are required." };
+  async function login(identifierInput, password) {
+    const identifier = normalizeIdentifier(identifierInput);
+    if (!validIdentifier(identifier) || typeof password !== "string") {
+      return { ok: false, status: 400, message: "Account and password are required." };
     }
-    if (password.length < 8 || password.length > 256) {
+    const minimumPasswordLength = config.allowWeakDevPasswords ? 3 : 8;
+    if (password.length < minimumPasswordLength || password.length > 256) {
       return { ok: false, status: 401, message: GENERIC_LOGIN_ERROR };
     }
 
-    const account = await findLoginAccount(email);
+    const account = await findLoginAccount(identifier);
     if (!account?.password_hash) {
       await hashPassword(password);
       return { ok: false, status: 401, message: GENERIC_LOGIN_ERROR };

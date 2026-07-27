@@ -36,7 +36,7 @@ sealed interface RefreshResult {
 class AuthApi(baseUrl: String) {
     private val baseUrl = baseUrl.trimEnd('/')
 
-    suspend fun login(email: String, password: String): LoginResult =
+    suspend fun login(account: String, password: String): LoginResult =
         withContext(Dispatchers.IO) {
             val connection = try {
                 (URL("$baseUrl/v1/auth/login").openConnection() as HttpURLConnection)
@@ -57,7 +57,7 @@ class AuthApi(baseUrl: String) {
 
             try {
                 val request = JSONObject()
-                    .put("email", email)
+                    .put("account", account)
                     .put("password", password)
                     .toString()
                     .toByteArray(Charsets.UTF_8)

@@ -1,6 +1,6 @@
 # Aero authentication API
 
-Local authentication service for approved Aero accounts. It uses PostgreSQL
+Local authentication service for approved Aero usernames or email addresses. It uses PostgreSQL
 for account state and sessions, Node's `scrypt` implementation for password
 hashing, and opaque random access and refresh tokens. Only token hashes are
 stored in the database.

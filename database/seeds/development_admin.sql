@@ -1,12 +1,14 @@
 BEGIN;
 
 INSERT INTO aero.accounts (
+  username,
   email,
   display_name,
   identity_subject,
   status
 )
 VALUES (
+  'admin',
   'admin@aero.local',
   'Aero Administrator',
   'development:admin@aero.local',
@@ -14,6 +16,7 @@ VALUES (
 )
 ON CONFLICT (lower(email)) DO UPDATE
 SET
+  username = EXCLUDED.username,
   display_name = EXCLUDED.display_name,
   identity_subject = EXCLUDED.identity_subject,
   status = EXCLUDED.status;
