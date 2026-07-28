@@ -5,6 +5,16 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val releaseApiBaseUrl = providers
+    .gradleProperty("AERO_API_BASE_URL")
+    .orElse(providers.environmentVariable("AERO_API_BASE_URL"))
+
+val debugApiBaseUrl = providers
+    .gradleProperty("AERO_DEBUG_API_BASE_URL")
+    .orElse(providers.environmentVariable("AERO_DEBUG_API_BASE_URL"))
+    .orElse(releaseApiBaseUrl)
+    .orElse("http://10.0.2.2:8787")
+
 android {
     namespace = "com.example.aero"
 
@@ -25,7 +35,21 @@ android {
     }
 
     buildTypes {
+        debug {
+            resValue(
+                "string",
+                "auth_api_base_url",
+                debugApiBaseUrl.get()
+            )
+        }
+
         release {
+            resValue(
+                "string",
+                "auth_api_base_url",
+                releaseApiBaseUrl.orElse("https://api.aero.invalid").get()
+            )
+
             optimization {
                 enable = false
             }
@@ -39,6 +63,7 @@ android {
 
     buildFeatures {
         compose = true
+        resValues = true
     }
 
     androidResources {
@@ -50,6 +75,31 @@ android {
             "earth-orbit-loop.mp4",
         )
     }
+}
+
+val verifyReleaseApiBaseUrl by tasks.registering {
+    group = "verification"
+    description = "Requires a real HTTPS Aero API URL for release builds."
+
+    val configuredUrl = releaseApiBaseUrl.orElse("")
+    inputs.property("apiBaseUrl", configuredUrl)
+
+    doLast {
+        val apiBaseUrl = configuredUrl.get().trim().trimEnd('/')
+        check(apiBaseUrl.isNotBlank()) {
+            "Set AERO_API_BASE_URL or -PAERO_API_BASE_URL for release builds."
+        }
+        check(apiBaseUrl.startsWith("https://")) {
+            "Release AERO_API_BASE_URL must use HTTPS: $apiBaseUrl"
+        }
+        check(!apiBaseUrl.endsWith(".invalid") && !apiBaseUrl.contains(".example")) {
+            "Release AERO_API_BASE_URL must be a deployed API origin: $apiBaseUrl"
+        }
+    }
+}
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(verifyReleaseApiBaseUrl)
 }
 
 val verifyDebugRuntimeAssets by tasks.registering {

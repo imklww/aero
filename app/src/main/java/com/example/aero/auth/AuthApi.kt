@@ -8,6 +8,7 @@ import java.net.URL
 
 data class AuthenticatedAccount(
     val id: String,
+    val username: String,
     val email: String,
     val displayName: String?,
     val roles: List<String>
@@ -36,7 +37,7 @@ sealed interface RefreshResult {
 class AuthApi(baseUrl: String) {
     private val baseUrl = baseUrl.trimEnd('/')
 
-    suspend fun login(account: String, password: String): LoginResult =
+    suspend fun login(username: String, password: String): LoginResult =
         withContext(Dispatchers.IO) {
             val connection = try {
                 (URL("$baseUrl/v1/auth/login").openConnection() as HttpURLConnection)
@@ -57,7 +58,7 @@ class AuthApi(baseUrl: String) {
 
             try {
                 val request = JSONObject()
-                    .put("account", account)
+                    .put("username", username)
                     .put("password", password)
                     .toString()
                     .toByteArray(Charsets.UTF_8)
@@ -77,7 +78,7 @@ class AuthApi(baseUrl: String) {
                     return@withContext LoginResult.Failure(
                         response?.optString("error")
                             ?.takeIf { it.isNotBlank() }
-                            ?: "Sign-in failed. Check the account and try again."
+                            ?: "Sign-in failed. Check the username and try again."
                     )
                 }
 
@@ -95,6 +96,7 @@ class AuthApi(baseUrl: String) {
                         refreshToken = response.getString("refreshToken"),
                         account = AuthenticatedAccount(
                             id = accountJson.getString("id"),
+                            username = accountJson.getString("username"),
                             email = accountJson.getString("email"),
                             displayName = accountJson
                                 .takeUnless { it.isNull("displayName") }

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="auth_api_base_url" translatable="false">https://api.aero.example</string>
-</resources>

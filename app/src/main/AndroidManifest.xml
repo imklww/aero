@@ -8,6 +8,7 @@
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
         android:supportsRtl="true"
+        android:largeHeap="true"
         android:hardwareAccelerated="true">
 
         <activity

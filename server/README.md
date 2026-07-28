@@ -15,7 +15,7 @@ stored in the database.
    - `USAGE` and `SELECT` on the schema's sequences.
 3. Copy `.env.example` to `.env.local` and set the restricted database URL.
 4. Copy `.env.bootstrap.example` to `.env.bootstrap.local`, set a temporary
-   administrator password, and run:
+   administrator username and password, and run:
 
    ```sh
    npm install
@@ -25,6 +25,23 @@ stored in the database.
 
 The bootstrap file and local environment file are ignored by Git. Do not put
 the PostgreSQL administrator account in `.env.local`.
+
+User authentication is username-only:
+
+- usernames contain ASCII letters and numbers only and are 6-64 characters;
+- passwords are 8-256 characters, contain at least one letter, one number, and
+  one symbol, and contain no whitespace;
+- email addresses remain administrative account metadata but are not accepted
+  by `POST /v1/auth/login`.
+
+The login request body is:
+
+```json
+{
+  "username": "admin01",
+  "password": "your-policy-compliant-password"
+}
+```
 
 ## Endpoints
 
@@ -38,13 +55,22 @@ the PostgreSQL administrator account in `.env.local`.
 - `GET /v1/assets/{logical-key}/content`
 
 The Android debug build connects to `http://10.0.2.2:8787`, which reaches the
-host machine from the Android emulator. Release builds use the HTTPS endpoint
-configured in `app/src/main/res/values/auth_config.xml` and prohibit cleartext
-traffic.
+host machine from the Android emulator. Override a debug endpoint with
+`-PAERO_DEBUG_API_BASE_URL=http://host:port`. Release builds use
+`-PAERO_API_BASE_URL=https://api.yourdomain.com`, require HTTPS, and prohibit
+cleartext traffic.
 
 Protected content is returned only to an active authenticated account with a
 current package entitlement. See `../protected-assets/README.md` for importing
 models and `DEPLOYMENT.md` for the production container and hosting checklist.
+
+If `npm start` reports `EADDRINUSE` for port 8787, check the existing process:
+
+```sh
+curl http://127.0.0.1:8787/health
+```
+
+An `ok` response means the API is already running and should be reused.
 
 ## Tests
 

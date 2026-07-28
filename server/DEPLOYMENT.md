@@ -16,6 +16,8 @@ psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/003_authentication_credentials.sql
 psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/004_account_usernames.sql
+psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
+  -f ../database/migrations/005_username_password_policy.sql
 ```
 
 Create a separate restricted login for the API. It needs:
@@ -52,40 +54,39 @@ credentials or place them in the image.
 ## 3. Bootstrap content from a trusted machine
 
 With the production database URL supplied temporarily to the administration
-shell, create the first account, import each `.glb`, and grant packages:
+shell, create the first account, set a 6-64 character alphanumeric username and
+an 8-256 character password containing a letter, number, and symbol, then
+import each `.glb` and grant packages:
 
 ```sh
 npm ci
 npm run bootstrap-admin
 npm run import-glb -- \
-  --file ../protected-assets/source/TG/TG_opt.glb \
-  --package tiangong \
-  --package-name "Tiangong" \
-  --key tiangong-model \
-  --name "Tiangong Space Station" \
-  --license "Source licence not supplied"
-npm run grant-package -- \
-  --email admin@example.com \
-  --package tiangong
+  tiangong \
+  tiangong-model \
+  "Tiangong Space Station" \
+  "Source licence not supplied" \
+  ../protected-assets/source/TG/TG_opt.glb
+npm run grant-package -- tiangong
 ```
 
 Repeat the import and grant commands for other packages. The original files
 remain on the trusted machine; the API stores and serves the current database
-version only after authentication and entitlement checks.
+version only after authentication and entitlement checks. `grant-package`
+uses `AERO_BOOTSTRAP_EMAIL` from `.env.bootstrap.local`.
 
 ## 4. Point the release app at HTTPS
 
-Replace the placeholder in:
+From the repository root, inject the deployed HTTPS API origin while building:
 
-```text
-app/src/main/res/values/auth_config.xml
+```sh
+./gradlew assembleRelease \
+  -PAERO_API_BASE_URL=https://api.yourdomain.com
 ```
 
-with the deployed HTTPS origin, for example:
-
-```xml
-<string name="auth_api_base_url" translatable="false">https://api.example.com</string>
-```
+The same value may be supplied through the `AERO_API_BASE_URL` environment
+variable. Release builds fail when the URL is missing, uses HTTP, or still
+contains a placeholder domain.
 
 Build a release APK and verify that login, catalog access, model loading,
 logout/revocation, and a cold-process re-download all work against production.

@@ -1,22 +1,28 @@
 import { loadEnvironmentFile, getConfig } from "../src/config.mjs";
 import { createDatabase } from "../src/database.mjs";
 import { hashPassword } from "../src/security.mjs";
+import {
+  normalizeUsername,
+  passwordPolicyDescription,
+  usernamePolicyDescription,
+  validPassword,
+  validUsername
+} from "../src/credential-policy.mjs";
 
 loadEnvironmentFile(".env.bootstrap.local");
 
 const config = getConfig();
 const email = process.env.AERO_BOOTSTRAP_EMAIL?.trim().toLowerCase();
-const username = process.env.AERO_BOOTSTRAP_USERNAME?.trim().toLowerCase();
+const username = normalizeUsername(process.env.AERO_BOOTSTRAP_USERNAME ?? "");
 const password = process.env.AERO_BOOTSTRAP_PASSWORD;
-const minimumPasswordLength = config.allowWeakDevPasswords ? 3 : 12;
 
-if (!email || !username || !password || password.length < minimumPasswordLength) {
+if (!email) {
   throw new Error(
-    "AERO_BOOTSTRAP_EMAIL, AERO_BOOTSTRAP_USERNAME and a password of at least " +
-      `${minimumPasswordLength} characters ` +
-      "are required in server/.env.bootstrap.local"
+    "AERO_BOOTSTRAP_EMAIL is required in server/.env.bootstrap.local"
   );
 }
+if (!validUsername(username)) throw new Error(usernamePolicyDescription());
+if (!validPassword(password)) throw new Error(passwordPolicyDescription());
 
 const database = createDatabase(config.databaseUrl);
 

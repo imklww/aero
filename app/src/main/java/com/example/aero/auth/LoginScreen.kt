@@ -57,11 +57,11 @@ private val AeroError = Color(0xFFFF9B9B)
 fun AeroLoginScreen(
     message: String?,
     isSigningIn: Boolean,
-    onSignIn: (email: String, password: String) -> Unit,
+    onSignIn: (username: String, password: String) -> Unit,
     onPreviewExhibit: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    var email by rememberSaveable { mutableStateOf("admin") }
+    var username by rememberSaveable { mutableStateOf("admin01") }
     var password by rememberSaveable { mutableStateOf("") }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     var validationMessage by rememberSaveable { mutableStateOf<String?>(null) }
@@ -98,28 +98,26 @@ fun AeroLoginScreen(
                         .fillMaxHeight()
                 )
                 LoginPanel(
-                    email = email,
+                    username = username,
                     password = password,
                     passwordVisible = passwordVisible,
                     message = validationMessage ?: message,
                     isSigningIn = isSigningIn,
-                    onEmailChange = {
-                        email = it
+                    onUsernameChange = {
+                        username = CredentialPolicy.normalizeUsernameInput(it)
                         validationMessage = null
                     },
                     onPasswordChange = {
-                        password = it
+                        password = CredentialPolicy.normalizePasswordInput(it)
                         validationMessage = null
                     },
                     onTogglePassword = { passwordVisible = !passwordVisible },
                     onSubmit = {
-                        validationMessage = when {
-                            email.isBlank() -> "Enter the approved account."
-                            password.isBlank() -> "Enter the account password."
-                            else -> {
-                                onSignIn(email.trim(), password)
-                                null
-                            }
+                        validationMessage =
+                            CredentialPolicy.usernameError(username)
+                                ?: CredentialPolicy.passwordError(password)
+                        if (validationMessage == null) {
+                            onSignIn(username.trim(), password)
                         }
                     },
                     onPreviewExhibit = onPreviewExhibit,
@@ -136,28 +134,26 @@ fun AeroLoginScreen(
             ) {
                 BrandPanel(modifier = Modifier.fillMaxWidth())
                 LoginPanel(
-                    email = email,
+                    username = username,
                     password = password,
                     passwordVisible = passwordVisible,
                     message = validationMessage ?: message,
                     isSigningIn = isSigningIn,
-                    onEmailChange = {
-                        email = it
+                    onUsernameChange = {
+                        username = CredentialPolicy.normalizeUsernameInput(it)
                         validationMessage = null
                     },
                     onPasswordChange = {
-                        password = it
+                        password = CredentialPolicy.normalizePasswordInput(it)
                         validationMessage = null
                     },
                     onTogglePassword = { passwordVisible = !passwordVisible },
                     onSubmit = {
-                        validationMessage = when {
-                            email.isBlank() -> "Enter the approved account."
-                            password.isBlank() -> "Enter the account password."
-                            else -> {
-                                onSignIn(email.trim(), password)
-                                null
-                            }
+                        validationMessage =
+                            CredentialPolicy.usernameError(username)
+                                ?: CredentialPolicy.passwordError(password)
+                        if (validationMessage == null) {
+                            onSignIn(username.trim(), password)
                         }
                     },
                     onPreviewExhibit = onPreviewExhibit,
@@ -212,12 +208,12 @@ private fun BrandPanel(modifier: Modifier = Modifier) {
 
 @Composable
 private fun LoginPanel(
-    email: String,
+    username: String,
     password: String,
     passwordVisible: Boolean,
     message: String?,
     isSigningIn: Boolean,
-    onEmailChange: (String) -> Unit,
+    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onTogglePassword: () -> Unit,
     onSubmit: () -> Unit,
@@ -262,7 +258,7 @@ private fun LoginPanel(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Only approved accounts can load protected exhibits.",
+                    text = "Sign in with your approved username.",
                     color = AeroMuted,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
@@ -270,13 +266,13 @@ private fun LoginPanel(
                 )
                 Spacer(Modifier.height(28.dp))
                 OutlinedTextField(
-                    value = email,
-                    onValueChange = onEmailChange,
+                    value = username,
+                    onValueChange = onUsernameChange,
                     enabled = !isSigningIn,
-                    label = { Text("Account") },
+                    label = { Text("Username") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(
-                        keyboardType = KeyboardType.Text
+                        keyboardType = KeyboardType.Ascii
                     ),
                     colors = loginFieldColors(),
                     modifier = Modifier.fillMaxWidth()
@@ -307,6 +303,15 @@ private fun LoginPanel(
                         }
                     },
                     colors = loginFieldColors(),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Username: 6+ letters or numbers. " +
+                        "Password: 8+ characters with a letter, number and symbol.",
+                    color = AeroMuted,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.fillMaxWidth()
                 )
                 if (message != null) {

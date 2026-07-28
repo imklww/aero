@@ -8,7 +8,7 @@ INSERT INTO aero.accounts (
   status
 )
 VALUES (
-  'admin',
+  'admin01',
   'admin@aero.local',
   'Aero Administrator',
   'development:admin@aero.local',

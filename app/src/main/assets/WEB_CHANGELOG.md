@@ -2,6 +2,50 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-27
+
+### v0.61 — Username-only credential policy
+
+- Replaced account-or-email sign-in with a username-only request and form.
+- Restricted usernames to 6-64 ASCII letters and numbers in Android, the API,
+  bootstrap tooling, integration tests, and a PostgreSQL migration.
+- Required 8-256 character passwords containing at least one letter, number,
+  and symbol with no whitespace, and removed the weak development override.
+- Renamed the local administrator username to `admin01`, rotated its ignored
+  local bootstrap password, and verified protected model delivery after login.
+
+### v0.60 — Environment-aware API connection
+
+- Kept the Android emulator default at `http://10.0.2.2:8787` while allowing a
+  physical-device or LAN debug endpoint through `AERO_DEBUG_API_BASE_URL`.
+- Added release API injection through `AERO_API_BASE_URL` and made release
+  builds reject missing, placeholder, or non-HTTPS origins.
+- Documented local health checks, the meaning of `EADDRINUSE`, USB reverse
+  forwarding, LAN access, and the full production HTTPS path.
+
+### v0.59 — Tiangong mobile model optimization
+
+- Rebuilt Tiangong from its untouched source at 40% of the original triangle
+  count, consolidated 1,217 draw calls to 20, and limited WebP textures to
+  512 px for the offline Chrome 83 viewer.
+- Reduced the protected Tiangong asset from 87.5 MB at source and 23.9 MB in
+  the previous optimized build to 6.7 MB while preserving its coordinate frame
+  and all five inspection hotspots.
+- Promoted the emulator-tested build to protected asset version 2 and retained
+  the prior optimized file as a local rollback copy.
+- Kept ISS optimization candidates local-only because its CC BY-ND 4.0 licence
+  does not permit distributing derivatives without permission.
+
+### v0.58 — ISS Android memory configuration
+
+- Requested a larger Android application heap so the Chrome 83-era WebView can
+  decode and render the 35 MB protected ISS GLB instead of remaining at 0%
+  while repeatedly garbage collecting.
+- Verified the complete protected-asset path against the local API and
+  PostgreSQL asset store.
+- Verified that all five ISS inspection hotspots render, pass hit-testing, and
+  open their matching information panel on Android 11.
+
 ## 2026-07-24
 
 ### v0.57 — Database-backed protected models and account usernames

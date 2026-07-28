@@ -4,21 +4,15 @@ import {
   hashToken,
   verifyPassword
 } from "./security.mjs";
+import {
+  normalizeUsername,
+  validPassword,
+  validUsername
+} from "./credential-policy.mjs";
 
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
-const GENERIC_LOGIN_ERROR = "Invalid account or password.";
-
-function normalizeIdentifier(identifier) {
-  return identifier.trim().toLowerCase();
-}
-
-function validIdentifier(identifier) {
-  return (
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(identifier) ||
-    /^[a-z0-9._-]{3,64}$/u.test(identifier)
-  );
-}
+const GENERIC_LOGIN_ERROR = "Invalid username or password.";
 
 function publicAccount(row) {
   return {
@@ -31,7 +25,7 @@ function publicAccount(row) {
 }
 
 export function createAuthService(database, config) {
-  async function findLoginAccount(identifier) {
+  async function findLoginAccount(username) {
     const result = await database.query(
       `
         SELECT
@@ -53,11 +47,10 @@ export function createAuthService(database, config) {
           ON c.account_id = a.id
         LEFT JOIN aero.account_roles r
           ON r.account_id = a.id
-        WHERE lower(a.email) = $1
-          OR lower(a.username) = $1
+        WHERE lower(a.username) = $1
         GROUP BY a.id, c.account_id
       `,
-      [identifier]
+      [username]
     );
     return result.rows[0] ?? null;
   }
@@ -178,17 +171,20 @@ export function createAuthService(database, config) {
     };
   }
 
-  async function login(identifierInput, password) {
-    const identifier = normalizeIdentifier(identifierInput);
-    if (!validIdentifier(identifier) || typeof password !== "string") {
-      return { ok: false, status: 400, message: "Account and password are required." };
+  async function login(usernameInput, password) {
+    if (typeof usernameInput !== "string" || typeof password !== "string") {
+      return { ok: false, status: 400, message: "Username and password are required." };
     }
-    const minimumPasswordLength = config.allowWeakDevPasswords ? 3 : 8;
-    if (password.length < minimumPasswordLength || password.length > 256) {
+
+    const username = normalizeUsername(usernameInput);
+    if (!validUsername(username)) {
+      return { ok: false, status: 400, message: GENERIC_LOGIN_ERROR };
+    }
+    if (!validPassword(password)) {
       return { ok: false, status: 401, message: GENERIC_LOGIN_ERROR };
     }
 
-    const account = await findLoginAccount(identifier);
+    const account = await findLoginAccount(username);
     if (!account?.password_hash) {
       await hashPassword(password);
       return { ok: false, status: 401, message: GENERIC_LOGIN_ERROR };
@@ -237,6 +233,7 @@ export function createAuthService(database, config) {
         RETURNING
           token.session_id,
           account.id,
+          account.username,
           account.email,
           account.display_name
       `,
@@ -260,6 +257,7 @@ export function createAuthService(database, config) {
       sessionId: row.session_id,
       account: {
         id: row.id,
+        username: row.username,
         email: row.email,
         displayName: row.display_name,
         roles: rolesResult.rows.map((roleRow) => roleRow.role)

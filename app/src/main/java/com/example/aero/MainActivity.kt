@@ -63,12 +63,12 @@ private fun AeroApp() {
         AeroLoginScreen(
             message = loginMessage,
             isSigningIn = isSigningIn,
-            onSignIn = { email, password ->
+            onSignIn = { username, password ->
                 if (!isSigningIn) {
                     isSigningIn = true
                     loginMessage = null
                     coroutineScope.launch {
-                        when (val result = authApi.login(email, password)) {
+                        when (val result = authApi.login(username, password)) {
                             is LoginResult.Success -> {
                                 authenticatedSession = result.session
                             }

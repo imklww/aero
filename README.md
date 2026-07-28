@@ -43,10 +43,43 @@ npm install
 npm start
 ```
 
+In another terminal, confirm the API before launching Android:
+
+```sh
+curl http://127.0.0.1:8787/health
+```
+
+If that returns `{"status":"ok"}`, the server is already ready. Do not start a
+second copy: it will fail with `EADDRINUSE` because port 8787 is correctly in
+use by the first server.
+
 The local PostgreSQL database must contain the imported `iss-model` and
 `tiangong-model` assets, and the signed-in account must have both package
 entitlements. See `server/README.md` and `protected-assets/README.md` for the
 one-time database, import, and grant steps.
+
+Sign-in is username-only. Usernames are 6-64 letters or numbers. Passwords are
+8-256 characters and require at least one letter, one number, and one symbol,
+with no whitespace.
+
+### Android connection modes
+
+- Android emulator: build normally. Debug builds default to
+  `http://10.0.2.2:8787`.
+- Physical Android device over USB: run
+  `adb reverse tcp:8787 tcp:8787`, then build with
+  `./gradlew assembleDebug -PAERO_DEBUG_API_BASE_URL=http://127.0.0.1:8787`.
+- Device on the same LAN: build with
+  `-PAERO_DEBUG_API_BASE_URL=http://HOST_LAN_IP:8787` and allow inbound TCP 8787
+  through the host firewall.
+- Production: deploy the API behind HTTPS, then build with
+  `./gradlew assembleRelease -PAERO_API_BASE_URL=https://api.yourdomain.com`.
+  Release builds reject a missing, placeholder, or non-HTTPS endpoint.
+
+`AERO_DEBUG_API_BASE_URL` and `AERO_API_BASE_URL` may also be supplied as
+environment variables instead of Gradle properties. The API base URL is build
+configuration, not a password; database and bootstrap credentials remain only
+in the server environment files or production secret manager.
 
 ## Change history
 
