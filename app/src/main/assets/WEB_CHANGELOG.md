@@ -2,6 +2,25 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-28
+
+### v0.68 — Bilingual orbital planting activity and viewer refinements
+
+- Added Traditional Chinese throughout the explorer and a synchronized
+  bilingual planting activity with an Earth/space introduction, crop
+  selection, and a playable space-growing mission.
+- Added progressive, confirmation-based growth across water, CO₂, and LED
+  encounters, including reversible choices, floating-water feedback, astronaut
+  chamber management, and a localized wet-soil state.
+- Integrated games into a dedicated responsive host with normal-flow Back and
+  language controls, reliable touch scrolling, and labels that wrap without
+  colliding on narrow screens.
+- Refined the hollow explorer title, shortened timeline genres, protected long
+  spacecraft names, fixed zoom-bar dragging after part selection, and tuned
+  ISS and Tiangong camera framing.
+- Documented the measured protected-asset pipeline and licence-safe options
+  for reducing first-time ISS loading.
+
 ## 2026-07-27
 
 ### v0.61 — Username-only credential policy

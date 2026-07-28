@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Space Seed Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #020617;
+      --panel: rgba(10, 23, 46, 0.94);
+      --panel-soft: rgba(17, 38, 68, 0.78);
+      --line: rgba(148, 203, 255, 0.24);
+      --text: #f8fbff;
+      --muted: #a9bad3;
+      --blue: #60a5fa;
+      --cyan: #67e8f9;
+      --green: #6ee7a0;
+      --yellow: #fde68a;
+      --red: #fb7185;
+      --orange: #fdba74;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      overflow-y: visible;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 5%, rgba(37, 99, 235, 0.25), transparent 31%),
+        radial-gradient(circle at 90% 18%, rgba(8, 145, 178, 0.15), transparent 29%),
+        linear-gradient(145deg, #020617 0%, #07152f 50%, #03111f 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      touch-action: pan-y;
+    }
+
+    button {
+      min-width: 0;
+      max-width: 100%;
+      font: inherit;
+      overflow-wrap: anywhere;
+      touch-action: manipulation;
+    }
+
+    .stars,
+    .stars::before {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: 0.28;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.62) 0 1px, transparent 1.3px),
+        radial-gradient(circle, rgba(103,232,249,.45) 0 1px, transparent 1.3px);
+      background-position: 20px 30px, 110px 80px;
+      background-size: 170px 150px, 230px 190px;
+    }
+
+    .stars::before {
+      transform: translate(58px, 22px) scale(.82);
+      opacity: .55;
+    }
+
+    .language-button {
+      position: static;
+      flex: 0 0 auto;
+      min-width: 54px;
+      height: 42px;
+      border: 1px solid rgba(147, 197, 253, .56);
+      border-radius: 999px;
+      padding: 0 12px;
+      color: #fff;
+      background: rgba(15, 23, 42, .94);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      cursor: pointer;
+    }
+
+    .lab {
+      position: relative;
+      z-index: 1;
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 22px clamp(16px, 3.4vw, 52px) 44px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .topbar > div { min-width: 0; }
+
+    .eyebrow,
+    .section-kicker {
+      margin: 0;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 5px 0 0;
+      font-size: clamp(29px, 4vw, 55px);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      max-width: 820px;
+      margin: 14px 0 20px;
+      color: var(--muted);
+      font-size: clamp(14px, 1.3vw, 17px);
+      line-height: 1.55;
+    }
+
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(2, 10, 28, .7);
+    }
+
+    .progress-step {
+      position: relative;
+      min-width: 0;
+      border-radius: 12px;
+      padding: 10px 8px;
+      color: #7f93af;
+      text-align: center;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .progress-step strong,
+    .progress-step small { display: block; }
+
+    .progress-step strong {
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .progress-step small {
+      margin-bottom: 3px;
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+    .progress-step.is-active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(37,99,235,.88), rgba(8,145,178,.74));
+    }
+
+    .progress-step.is-complete {
+      color: var(--green);
+      background: rgba(16, 185, 129, .11);
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: minmax(330px, .78fr) minmax(470px, 1.22fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--panel), rgba(5, 15, 34, .92));
+      box-shadow: 0 24px 65px rgba(0,0,0,.28);
+    }
+
+    .chamber-panel {
+      position: sticky;
+      top: 16px;
+      min-height: 570px;
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .panel-heading h2,
+    .encounter h2 {
+      margin: 4px 0 0;
+      font-size: clamp(22px, 2.4vw, 34px);
+      line-height: 1.05;
+    }
+
+    .growth-readout {
+      flex: 0 0 auto;
+      border: 1px solid rgba(110,231,160,.32);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--green);
+      background: rgba(16,185,129,.09);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .chamber {
+      --lamp-color: rgba(148, 163, 184, .24);
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      border: 1px solid rgba(148,203,255,.32);
+      border-radius: 22px;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(148,203,255,.08) 49% 51%, transparent 52%),
+        radial-gradient(circle at 50% 44%, var(--lamp-color), transparent 55%),
+        linear-gradient(180deg, #071226, #07192c 70%, #04101d);
+      box-shadow: inset 0 0 42px rgba(0,0,0,.5);
+      transition: background .4s ease;
+    }
+
+    .chamber::before,
+    .chamber::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 12px;
+      content: "";
+      background: linear-gradient(90deg, #334155, #0f172a, #475569);
+      opacity: .7;
+    }
+
+    .chamber::before { left: 0; }
+    .chamber::after { right: 0; transform: scaleX(-1); }
+
+    .lamp {
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      width: 170px;
+      height: 18px;
+      border: 2px solid #64748b;
+      border-radius: 7px;
+      background: var(--lamp-color);
+      box-shadow: 0 9px 30px var(--lamp-color);
+      transform: translateX(-50%);
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+
+    .lamp::before,
+    .lamp::after {
+      position: absolute;
+      top: 3px;
+      width: 4px;
+      height: 8px;
+      border-radius: 4px;
+      content: "";
+      background: rgba(255,255,255,.76);
+    }
+
+    .lamp::before { left: 48px; }
+    .lamp::after { right: 48px; }
+
+    .chamber-label {
+      position: absolute;
+      top: 45px;
+      left: 50%;
+      color: #8ca3bd;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+
+    .plant-rig {
+      position: absolute;
+      right: 45px;
+      bottom: 26px;
+      left: 45px;
+      height: 315px;
+    }
+
+    .soil-pouch {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 205px;
+      height: 92px;
+      border: 2px solid #64748b;
+      border-radius: 34px 34px 22px 22px;
+      background:
+        radial-gradient(circle at 30% 24%, #8b5e3c 0 3px, transparent 4px),
+        radial-gradient(circle at 68% 40%, #71442d 0 4px, transparent 5px),
+        radial-gradient(circle at 48% 72%, #9a6642 0 3px, transparent 4px),
+        linear-gradient(180deg, #7c5134, #4d2d22);
+      box-shadow: inset 0 10px 18px rgba(0,0,0,.38), 0 14px 28px rgba(0,0,0,.35);
+      opacity: 0;
+      transform: translateX(-50%) translateY(18px);
+      transition: opacity .4s ease, transform .4s ease;
+    }
+
+    .soil-pouch::after {
+      position: absolute;
+      right: 13px;
+      bottom: 11px;
+      z-index: 2;
+      content: "SEALED SOIL POUCH";
+      color: rgba(255,255,255,.45);
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .08em;
+    }
+
+    .soil-pouch::before {
+      position: absolute;
+      bottom: 9px;
+      left: 18px;
+      width: 78px;
+      height: 57px;
+      border-radius: 48% 52% 42% 58%;
+      content: "";
+      background:
+        radial-gradient(circle at 55% 42%, rgba(20,12,10,.62), rgba(45,25,19,.48) 58%, transparent 72%);
+      opacity: 0;
+      transform: scale(.72);
+      transition: opacity .35s ease, transform .45s ease;
+    }
+
+    .chamber.is-watered .soil-pouch::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .seed-dot {
+      position: absolute;
+      bottom: 73px;
+      left: 50%;
+      z-index: 4;
+      width: 15px;
+      height: 10px;
+      border-radius: 60% 40% 60% 40%;
+      background: #d6ad72;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.1);
+      opacity: 0;
+      transform: translateX(-50%);
+      transition: opacity .3s ease;
+    }
+
+    .plant {
+      position: absolute;
+      bottom: 76px;
+      left: 50%;
+      z-index: 3;
+      width: 190px;
+      height: 220px;
+      transform: translateX(-50%);
+    }
+
+    .stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 9px;
+      height: 0;
+      border-radius: 9px;
+      background: linear-gradient(90deg, #15803d, #6ee7a0, #166534);
+      box-shadow: 0 0 12px rgba(110,231,160,.26);
+      transform: translateX(-50%);
+      transform-origin: bottom;
+      transition: height .7s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .leaf {
+      position: absolute;
+      width: 56px;
+      height: 29px;
+      border: 2px solid #86efac;
+      border-radius: 100% 10% 100% 10%;
+      background: linear-gradient(145deg, #16a34a, #4ade80);
+      box-shadow: 0 8px 18px rgba(22,163,74,.23);
+      opacity: 0;
+      transition: opacity .5s ease, transform .6s ease;
+    }
+
+    .leaf::after {
+      position: absolute;
+      top: 50%;
+      right: 6px;
+      left: 6px;
+      height: 1px;
+      content: "";
+      background: rgba(236,253,245,.55);
+      transform: rotate(-18deg);
+    }
+
+    .leaf--1 { bottom: 34px; left: 43px; transform: rotate(22deg) scale(.4); }
+    .leaf--2 { bottom: 66px; right: 42px; transform: rotate(152deg) scale(.4); }
+    .leaf--3 { bottom: 104px; left: 34px; transform: rotate(12deg) scale(.4); }
+    .leaf--4 { bottom: 138px; right: 34px; transform: rotate(164deg) scale(.4); }
+
+    .flower {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 52px;
+      height: 52px;
+      opacity: 0;
+      transform: translateX(-50%) scale(.25);
+      transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.2,1.2);
+    }
+
+    .flower span {
+      display: none;
+    }
+
+    .flower::before {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      content: "🌿";
+      font-size: 46px;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,.28));
+    }
+
+    .chamber[data-seed="lettuce"] .flower::before { content: "🥬"; }
+    .chamber[data-seed="radish"] .flower::before { content: "🌱"; }
+    .chamber[data-seed="tomato"] .flower::before { content: "🍅"; }
+
+    .chamber[data-planted="true"] .soil-pouch {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .chamber[data-planted="true"] .seed-dot { opacity: 1; }
+    .chamber[data-growth="1"] .seed-dot,
+    .chamber[data-growth="2"] .seed-dot,
+    .chamber[data-growth="3"] .seed-dot,
+    .chamber[data-growth="4"] .seed-dot { opacity: 0; }
+    .chamber[data-growth="1"] .stem { height: 72px; }
+    .chamber[data-growth="2"] .stem { height: 125px; }
+    .chamber[data-growth="3"] .stem { height: 176px; }
+    .chamber[data-growth="4"] .stem { height: 194px; }
+
+    .chamber[data-growth="1"] .leaf--1,
+    .chamber[data-growth="2"] .leaf--1,
+    .chamber[data-growth="2"] .leaf--2,
+    .chamber[data-growth="3"] .leaf,
+    .chamber[data-growth="4"] .leaf {
+      opacity: 1;
+    }
+
+    .chamber[data-growth="1"] .leaf--1 { transform: rotate(22deg) scale(.72); }
+    .chamber[data-growth="2"] .leaf--1,
+    .chamber[data-growth="3"] .leaf--1,
+    .chamber[data-growth="4"] .leaf--1 { transform: rotate(22deg) scale(1); }
+    .chamber[data-growth="2"] .leaf--2,
+    .chamber[data-growth="3"] .leaf--2,
+    .chamber[data-growth="4"] .leaf--2 { transform: rotate(152deg) scale(1); }
+    .chamber[data-growth="3"] .leaf--3,
+    .chamber[data-growth="4"] .leaf--3 { transform: rotate(12deg) scale(1); }
+    .chamber[data-growth="3"] .leaf--4,
+    .chamber[data-growth="4"] .leaf--4 { transform: rotate(164deg) scale(1); }
+    .chamber[data-growth="4"] .flower {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .floating-water {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .chamber.is-water-failure .floating-water { opacity: 1; }
+
+    .droplet {
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      border: 2px solid rgba(186,230,253,.95);
+      border-radius: 50% 50% 48% 55%;
+      background: rgba(56,189,248,.34);
+      box-shadow: inset 4px 4px 6px rgba(255,255,255,.45), 0 0 16px rgba(56,189,248,.5);
+      animation: float-water 3.8s ease-in-out infinite alternate;
+    }
+
+    .droplet:nth-child(1) { top: 24%; left: 23%; }
+    .droplet:nth-child(2) { top: 42%; right: 19%; width: 30px; height: 30px; animation-delay: -.8s; }
+    .droplet:nth-child(3) { top: 59%; left: 15%; width: 24px; height: 24px; animation-delay: -1.6s; }
+    .droplet:nth-child(4) { top: 31%; right: 38%; width: 14px; height: 14px; animation-delay: -2.1s; }
+
+    @keyframes float-water {
+      from { transform: translate(-8px, 13px) scale(.9); }
+      to { transform: translate(18px, -20px) scale(1.08); }
+    }
+
+    .co2-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .chamber.has-co2 .co2-particles { opacity: 1; }
+
+    .co2-particles span {
+      position: absolute;
+      color: rgba(103,232,249,.72);
+      font-size: 10px;
+      font-weight: 900;
+      animation: drift-co2 4s linear infinite;
+    }
+
+    .co2-particles span:nth-child(1) { left: 18%; bottom: 22%; }
+    .co2-particles span:nth-child(2) { right: 20%; bottom: 30%; animation-delay: -1.2s; }
+    .co2-particles span:nth-child(3) { left: 32%; bottom: 42%; animation-delay: -2.4s; }
+
+    @keyframes drift-co2 {
+      from { transform: translateY(14px); opacity: 0; }
+      35%, 75% { opacity: 1; }
+      to { transform: translateY(-36px); opacity: 0; }
+    }
+
+    .visual-astronauts {
+      position: absolute;
+      top: 74px;
+      right: 18px;
+      z-index: 4;
+      display: grid;
+      gap: 4px;
+      font-size: 22px;
+    }
+
+    .chamber-caption {
+      margin: 12px 2px 0;
+      min-height: 42px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .encounter-panel { min-height: 570px; padding: clamp(18px, 2.6vw, 30px); }
+    .encounter { animation: enter-card .35s ease both; }
+
+    @keyframes enter-card {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .encounter-lead {
+      margin: 10px 0 17px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-button {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 11px;
+      align-items: center;
+      width: 100%;
+      min-height: 91px;
+      border: 1px solid rgba(148,203,255,.2);
+      border-radius: 16px;
+      padding: 12px;
+      color: var(--text);
+      background: rgba(15, 31, 57, .72);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .choice-button:hover,
+    .choice-button:focus-visible {
+      border-color: rgba(103,232,249,.72);
+      outline: none;
+      transform: translateY(-2px);
+    }
+
+    .choice-button[aria-pressed="true"] {
+      border-color: rgba(110,231,160,.82);
+      background: rgba(16,185,129,.13);
+      box-shadow: inset 4px 0 0 var(--green);
+    }
+
+    .choice-button.is-failed {
+      border-color: rgba(251,113,133,.8);
+      background: rgba(159,18,57,.18);
+      box-shadow: inset 4px 0 0 var(--red);
+    }
+
+    .choice-icon {
+      display: grid;
+      width: 45px;
+      height: 45px;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(2,10,28,.65);
+      font-size: 25px;
+    }
+
+    .choice-button strong,
+    .choice-button small { display: block; }
+
+    .choice-button strong { font-size: 14px; }
+    .choice-button small {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .feedback {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+      min-height: 68px;
+      margin-top: 14px;
+      border: 1px solid rgba(148,203,255,.18);
+      border-radius: 15px;
+      padding: 11px 13px;
+      color: var(--muted);
+      background: rgba(2,10,28,.48);
+      line-height: 1.45;
+    }
+
+    .feedback.is-success {
+      border-color: rgba(110,231,160,.35);
+      color: #d1fae5;
+      background: rgba(16,185,129,.08);
+    }
+
+    .feedback.is-failure {
+      border-color: rgba(251,113,133,.42);
+      color: #ffe4e6;
+      background: rgba(159,18,57,.12);
+    }
+
+    .feedback__icon { font-size: 24px; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 15px;
+    }
+
+    .action-button {
+      min-height: 44px;
+      border: 1px solid rgba(148,203,255,.32);
+      border-radius: 13px;
+      padding: 10px 16px;
+      color: #fff;
+      background: rgba(30,41,59,.9);
+      font-weight: 850;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .action-button--primary {
+      border-color: rgba(167,243,208,.7);
+      background: linear-gradient(135deg, #24825c, #18899a);
+    }
+
+    .action-button:disabled {
+      cursor: not-allowed;
+      opacity: .42;
+    }
+
+    .co2-board {
+      display: grid;
+      gap: 13px;
+      border: 1px solid rgba(148,203,255,.2);
+      border-radius: 18px;
+      padding: 15px;
+      background: rgba(2,10,28,.52);
+    }
+
+    .co2-readout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .co2-value {
+      color: var(--red);
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 950;
+      line-height: 1;
+      transition: color .3s ease;
+    }
+
+    .co2-value.is-low { animation: blink-low .85s steps(2, end) infinite; }
+    .co2-value.is-enough { color: var(--green); }
+
+    @keyframes blink-low {
+      50% { color: #7f1d1d; text-shadow: 0 0 18px rgba(251,113,133,.15); }
+    }
+
+    .co2-status {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .co2-meter {
+      position: relative;
+      height: 20px;
+      border: 1px solid rgba(148,203,255,.24);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7f1d1d 0 56%, #166534 56% 84%, #854d0e 84%);
+      box-shadow: inset 0 3px 8px rgba(0,0,0,.35);
+    }
+
+    .co2-meter__fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: rgba(255,255,255,.5);
+      mix-blend-mode: overlay;
+      transition: width .4s ease;
+    }
+
+    .co2-meter__needle {
+      position: absolute;
+      top: -5px;
+      width: 4px;
+      height: 30px;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(255,255,255,.8);
+      transform: translateX(-50%);
+      transition: left .4s ease;
+    }
+
+    .co2-meter__mark {
+      position: absolute;
+      top: 24px;
+      left: 56%;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 900;
+      transform: translateX(-50%);
+    }
+
+    .crew-transfer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: 20px;
+    }
+
+    .mini-room {
+      min-height: 148px;
+      border: 1px solid rgba(148,203,255,.2);
+      border-radius: 16px;
+      padding: 12px;
+      background: rgba(15,31,57,.68);
+    }
+
+    .mini-room.is-target { border-color: rgba(110,231,160,.3); }
+    .mini-room strong { display: block; margin-bottom: 9px; font-size: 12px; }
+
+    .crew-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: flex-start;
+    }
+
+    .astronaut-button {
+      display: grid;
+      flex: 0 0 50px;
+      width: 50px;
+      height: 50px;
+      place-items: center;
+      border: 1px solid rgba(148,203,255,.28);
+      border-radius: 15px;
+      color: inherit;
+      background: rgba(2,10,28,.74);
+      font-size: 28px;
+      cursor: grab;
+    }
+
+    .astronaut-button:focus-visible {
+      border-color: var(--cyan);
+      outline: none;
+    }
+
+    .transfer-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .drop-copy {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .light-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .light-choice {
+      width: 100%;
+      min-height: 126px;
+      border: 1px solid rgba(148,203,255,.2);
+      border-radius: 16px;
+      padding: 12px;
+      color: var(--text);
+      background: rgba(15,31,57,.7);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .light-choice[aria-pressed="true"] {
+      border-color: rgba(110,231,160,.78);
+      box-shadow: inset 0 0 28px rgba(16,185,129,.11);
+    }
+
+    .light-choice.is-failed {
+      border-color: rgba(251,113,133,.78);
+      box-shadow: inset 0 0 28px rgba(159,18,57,.14);
+    }
+
+    .light-swatch {
+      display: block;
+      width: 100%;
+      height: 25px;
+      margin-bottom: 9px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .light-choice strong,
+    .light-choice small { display: block; }
+    .light-choice strong { font-size: 13px; }
+    .light-choice small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .mission-complete {
+      display: grid;
+      place-items: center;
+      min-height: 470px;
+      text-align: center;
+    }
+
+    .mission-complete__icon {
+      display: grid;
+      width: 98px;
+      height: 98px;
+      place-items: center;
+      border: 1px solid rgba(110,231,160,.5);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,.24), rgba(16,185,129,.05));
+      box-shadow: 0 0 42px rgba(16,185,129,.18);
+      font-size: 54px;
+    }
+
+    .mission-complete h2 { margin: 18px 0 8px; font-size: clamp(30px, 4vw, 50px); }
+    .mission-complete p { max-width: 590px; margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .notice {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(1,5,16,.84);
+      backdrop-filter: blur(12px);
+    }
+
+    .notice[hidden] { display: none; }
+
+    .notice__card {
+      width: min(760px, 100%);
+      max-height: calc(100vh - 44px);
+      overflow: auto;
+      border: 1px solid rgba(103,232,249,.36);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 36px);
+      background:
+        radial-gradient(circle at 92% 0%, rgba(14,116,144,.28), transparent 38%),
+        #09142b;
+      box-shadow: 0 32px 90px rgba(0,0,0,.62);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .notice__card h2 { margin: 7px 0 10px; font-size: clamp(28px, 4vw, 43px); line-height: 1.04; }
+    .notice__card > p:not(.section-kicker) { color: var(--muted); line-height: 1.55; }
+
+    .notice__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .notice__header .section-kicker { min-width: 0; }
+
+    .environment-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: min(390px, 100%);
+      margin: 18px 0 14px;
+      border: 1px solid rgba(148,203,255,.22);
+      border-radius: 999px;
+      padding: 5px;
+      background: rgba(2,6,23,.58);
+    }
+
+    .environment-toggle button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 15px;
+      color: #92a7c2;
+      background: transparent;
+      font-weight: 900;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .environment-toggle button[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(37,99,235,.94), rgba(8,145,178,.82));
+      box-shadow: 0 7px 20px rgba(37,99,235,.24);
+    }
+
+    .environment-comparison {
+      border: 1px solid rgba(103,232,249,.22);
+      border-radius: 18px;
+      padding: 15px;
+      background: rgba(2,10,28,.62);
+    }
+
+    .environment-comparison__heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #e8f7ff;
+      font-size: 15px;
+    }
+
+    .environment-comparison__heading span {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(96,165,250,.14);
+      font-size: 21px;
+    }
+
+    .briefing-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+    }
+
+    .briefing-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 11px;
+      align-items: center;
+      border: 1px solid rgba(148,203,255,.17);
+      border-radius: 14px;
+      padding: 11px;
+      background: rgba(2,6,23,.42);
+    }
+
+    .briefing-item span { font-size: 24px; text-align: center; }
+    .briefing-item strong,
+    .briefing-item small { display: block; }
+    .briefing-item small { margin-top: 3px; color: var(--muted); line-height: 1.4; }
+
+    @media (max-width: 920px) {
+      .game-grid { grid-template-columns: 1fr; }
+      .chamber-panel { position: relative; top: auto; min-height: auto; }
+      .chamber { height: 390px; }
+      .encounter-panel { min-height: 510px; }
+    }
+
+    @media (max-width: 620px) {
+      .lab { padding: 17px 13px 34px; }
+      .topbar { gap: 10px; }
+      .topbar h1 { font-size: clamp(25px, 8.4vw, 32px); }
+      .progress-step { padding: 8px 3px; }
+      .progress-step strong { font-size: 9px; }
+      .choice-grid,
+      .light-grid { grid-template-columns: 1fr; }
+      .action-row .action-button { width: 100%; }
+      .crew-transfer { grid-template-columns: 1fr; }
+      .transfer-arrow { transform: rotate(90deg); }
+      .chamber { height: 355px; }
+      .plant-rig { right: 12px; left: 12px; height: 285px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="lab">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">Aero orbital agriculture mission</p>
+        <h1 data-i18n="title">Space Seed Lab</h1>
+      </div>
+      <button class="language-button" type="button" data-language-toggle>EN</button>
+    </header>
+    <p class="intro" data-i18n="intro">
+      Build one complete crop cycle inside a sealed station chamber. Each successful
+      decision changes the plant you can see.
+    </p>
+
+    <nav id="progress" class="progress" aria-label="Growing mission progress"></nav>
+
+    <div class="game-grid">
+      <section class="panel chamber-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="section-kicker" data-i18n="live_chamber">Live chamber</p>
+            <h2 data-i18n="crop_graphic">Crop graphic</h2>
+          </div>
+          <span id="growth-readout" class="growth-readout"></span>
+        </div>
+
+        <div
+          id="chamber"
+          class="chamber"
+          data-planted="false"
+          data-growth="0"
+          aria-label="Space crop growth chamber">
+          <div class="lamp" aria-hidden="true"></div>
+          <span class="chamber-label" data-i18n="station_growth_chamber">Station growth chamber</span>
+          <div id="visual-astronauts" class="visual-astronauts" aria-hidden="true"></div>
+          <div class="co2-particles" aria-hidden="true">
+            <span>CO₂</span><span>CO₂</span><span>CO₂</span>
+          </div>
+          <div class="floating-water" aria-hidden="true">
+            <span class="droplet"></span><span class="droplet"></span>
+            <span class="droplet"></span><span class="droplet"></span>
+          </div>
+          <div class="plant-rig" aria-hidden="true">
+            <div class="plant">
+              <div class="flower"><span></span><span></span><span></span><span></span></div>
+              <span class="leaf leaf--1"></span>
+              <span class="leaf leaf--2"></span>
+              <span class="leaf leaf--3"></span>
+              <span class="leaf leaf--4"></span>
+              <span class="stem"></span>
+            </div>
+            <span class="seed-dot"></span>
+            <div class="soil-pouch"></div>
+          </div>
+        </div>
+        <p id="chamber-caption" class="chamber-caption"></p>
+      </section>
+
+      <section class="panel encounter-panel">
+        <div id="encounter"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="notice" class="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title">
+    <div class="notice__card">
+      <div class="notice__header">
+        <p class="section-kicker" data-i18n="mission_briefing">Before launch</p>
+        <button class="language-button" type="button" data-language-toggle>EN</button>
+      </div>
+      <h2 id="notice-title" data-i18n="briefing_title">Growing on Earth and in space</h2>
+      <p data-i18n="briefing_lead">
+        Switch between the two environments to see why water, air, and light need
+        different solutions in orbit.
+      </p>
+      <div class="environment-toggle" role="group" aria-label="Growth environment comparison">
+        <button id="comparison-earth" type="button" aria-pressed="false">
+          🌍 <span data-i18n="earth_mode">Earth</span>
+        </button>
+        <button id="comparison-space" type="button" aria-pressed="true">
+          🛰️ <span data-i18n="space_mode">Space</span>
+        </button>
+      </div>
+      <div id="environment-comparison" class="environment-comparison" aria-live="polite"></div>
+      <button id="begin-button" class="action-button action-button--primary" type="button" data-i18n="begin">
+        Start mission
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TEXT = {
+        en: {
+          title: "Space Seed Lab",
+          eyebrow: "Aero orbital agriculture mission",
+          intro: "Build one complete crop cycle inside a sealed station chamber. Each successful decision changes the plant you can see.",
+          live_chamber: "Live chamber",
+          crop_graphic: "Crop graphic",
+          station_growth_chamber: "Station growth chamber",
+          mission_briefing: "Before launch",
+          briefing_title: "Growing on Earth and in space",
+          briefing_lead: "Switch between the two environments to see why water, air, and light need different solutions in orbit.",
+          earth_mode: "Earth",
+          space_mode: "Space",
+          comparison_earth_title: "On Earth, gravity does much of the work",
+          comparison_space_title: "In space, every resource must be controlled",
+          compare_water: "Water",
+          compare_air: "Air",
+          compare_light: "Light",
+          comparison_earth_water: "Gravity pulls poured water down through loose soil toward the roots.",
+          comparison_space_water: "Water floats into blobs, so tubes, syringes, or pumps must deliver it inside a sealed root pouch.",
+          comparison_earth_air: "Open air and natural circulation continually exchange oxygen and carbon dioxide.",
+          comparison_space_air: "A sealed chamber needs measured CO₂ and ventilation; crew breathing can help raise a low level.",
+          comparison_earth_light: "A long outdoor day provides a broad, powerful spectrum of sunlight.",
+          comparison_space_light: "Orbital day-night cycles and station structure interrupt sunlight, so tuned LEDs provide a reliable plant day.",
+          begin: "Start mission",
+          progress_label: "Growing mission progress",
+          progress_seed: "Seed",
+          progress_water: "Water",
+          progress_air: "Air",
+          progress_light: "Light",
+          progress_finish: "Grown",
+          step: "Step {value}",
+          growth_empty: "Waiting for seed",
+          growth_seed: "Seed in soil",
+          growth_sprout: "Sprout",
+          growth_leaves: "New leaves",
+          growth_light: "Light response",
+          growth_complete: "Crop established",
+          caption_empty: "Choose a seed to place a contained soil pouch in the chamber.",
+          caption_seed: "{plant} seed is secured inside the soil pouch.",
+          caption_water: "Controlled water reached the roots. The first shoot has emerged.",
+          caption_air: "The CO₂ range is healthy. New leaves can exchange gases efficiently.",
+          caption_light: "The LED spectrum is driving photosynthesis and shaping growth.",
+          caption_complete: "The crop has completed its setup cycle: contained roots, water, CO₂, and controlled light.",
+          seed_kicker: "Choose a seed",
+          seed_title: "What will you grow?",
+          seed_lead: "Selecting a seed places it inside a sealed soil pouch so loose particles cannot drift through the cabin.",
+          lettuce: "Leaf lettuce",
+          lettuce_copy: "Fast, compact, and useful as fresh food.",
+          radish: "Radish",
+          radish_copy: "Quick roots make water problems easy to observe.",
+          tomato: "Dwarf tomato",
+          tomato_copy: "Slower, but produces a familiar fruit.",
+          plant_seed: "Plant selected seed",
+          seed_feedback: "{plant} is ready in its contained soil pouch.",
+          water_kicker: "Encounter 1 · Water",
+          water_title: "How will you water the roots?",
+          water_lead: "In microgravity, poured water forms floating blobs. Choose a tool that delivers a measured amount directly into the pouch.",
+          tubes: "Root tubes",
+          tubes_copy: "Porous tubes spread water along the root zone.",
+          syringe: "Syringe",
+          syringe_copy: "A crew member injects an exact dose through a sealed port.",
+          pump: "Small pump",
+          pump_copy: "A timed pump sends repeatable pulses to the roots.",
+          watering_can: "Watering can",
+          watering_can_copy: "Pours water openly, just like a normal garden can.",
+          water_success_tubes: "The tubes keep water attached to the root zone. The seed receives an even supply.",
+          water_success_syringe: "The syringe works: the dose enters through a sealed port with no loose droplets.",
+          water_success_pump: "The small pump works: controlled pulses reach the pouch without flooding it.",
+          water_failure: "The watering can does not work. Water leaves the spout as floating blobs instead of falling into the soil.",
+          continue_air: "Continue to air control",
+          air_kicker: "Encounter 2 · Air",
+          air_title: "Raise the carbon dioxide level",
+          air_lead: "The counter is blinking red because the plant chamber is low in CO₂. Tap or drag astronauts from the crew bay into the chamber; their breathing raises the level.",
+          co2_low: "LOW · plant cannot photosynthesise efficiently",
+          co2_enough: "ENOUGH · inside the marked growing range",
+          enough_mark: "ENOUGH 700 ppm",
+          crew_bay: "Crew bay",
+          plant_chamber: "Plant chamber",
+          tap_move: "Tap an astronaut or drag one to the plant chamber.",
+          crew_inside: "{value} crew in chamber",
+          air_feedback_low: "Move more crew into the chamber. The target begins at 700 ppm.",
+          air_feedback_good: "The crew's breathing raised CO₂ into the marked range. Ventilation keeps it mixed around the leaves.",
+          continue_light: "Continue to light control",
+          light_kicker: "Encounter 3 · Light",
+          light_title: "Choose the plant's light",
+          light_lead: "Different LED colours guide different parts of growth. Select an LED plan; sunlight is offered as a tempting but insufficient option.",
+          led_red: "Red LED",
+          led_red_copy: "Efficient photosynthesis; supports leaf expansion and flowering.",
+          led_blue: "Blue LED",
+          led_blue_copy: "Keeps stems compact and supports strong leaf development.",
+          led_mix: "Red + blue LEDs",
+          led_mix_copy: "Balances photosynthesis, compact form, and flowering.",
+          led_white: "White full-spectrum LED",
+          led_white_copy: "Broad spectrum makes crop colour easier for the crew to inspect.",
+          sunlight: "Station sunlight",
+          sunlight_copy: "Natural, but interrupted by orbit and blocked by station structure.",
+          light_success_red: "Red light strongly supports photosynthesis and expansion. Blue can be added later to keep growth compact.",
+          light_success_blue: "Blue light supports compact stems and healthy leaves. Red can be added later for higher photosynthetic output.",
+          light_success_mix: "The red-blue mix covers efficient photosynthesis and compact, directed growth.",
+          light_success_white: "Full-spectrum white light supports growth and lets astronauts judge the crop's natural colour.",
+          light_failure: "Sunlight alone is not enough. The station does not give this chamber the long, steady exposure a crop receives outdoors on Earth, so controlled LEDs are required.",
+          finish_cycle: "Finish grow cycle",
+          complete_kicker: "Mission complete",
+          complete_title: "Your orbital crop is growing",
+          complete_copy: "You contained the soil, delivered water without floating droplets, raised CO₂ with crew breathing, and supplied a controlled LED day. These systems help astronauts grow fresh food during long missions and teach us how to use water and energy precisely.",
+          grow_again: "Grow another seed",
+          current_en: "English",
+          current_zh: "Traditional Chinese",
+          switch_zh: "切換至繁體中文",
+          switch_en: "Switch to English"
+        },
+        zh: {
+          title: "太空種子實驗室",
+          eyebrow: "Aero 軌道農業任務",
+          intro: "在密封的太空站培育艙內完成一次作物生長週期。每個正確決定都會改變眼前的植物。",
+          live_chamber: "即時培育艙",
+          crop_graphic: "作物圖像",
+          station_growth_chamber: "太空站植物培育艙",
+          mission_briefing: "出發前",
+          briefing_title: "地球與太空的植物生長",
+          briefing_lead: "切換兩種環境，了解水、空氣及光照為何在軌道上需要不同的處理方法。",
+          earth_mode: "地球",
+          space_mode: "太空",
+          comparison_earth_title: "在地球上，重力完成了不少工作",
+          comparison_space_title: "在太空中，每項資源都必須受控",
+          compare_water: "水分",
+          compare_air: "空氣",
+          compare_light: "光照",
+          comparison_earth_water: "重力令倒出的水向下滲進鬆散土壤，到達根部。",
+          comparison_space_water: "水會形成漂浮水珠，因此必須用導管、針筒或水泵送進密封根部土壤袋。",
+          comparison_earth_air: "開放空氣及自然對流持續交換氧氣與二氧化碳。",
+          comparison_space_air: "密封培育艙需要量度二氧化碳和通風；乘員呼吸可協助提高過低水平。",
+          comparison_earth_light: "戶外漫長的白晝提供廣闊而強烈的太陽光譜。",
+          comparison_space_light: "軌道晝夜週期及太空站結構令陽光中斷，因此需用特調 LED 建立穩定日照。",
+          begin: "開始任務",
+          progress_label: "種植任務進度",
+          progress_seed: "種子",
+          progress_water: "水分",
+          progress_air: "空氣",
+          progress_light: "光照",
+          progress_finish: "完成",
+          step: "步驟 {value}",
+          growth_empty: "等待種子",
+          growth_seed: "種子已入土",
+          growth_sprout: "嫩芽",
+          growth_leaves: "新葉",
+          growth_light: "光照反應",
+          growth_complete: "作物已建立",
+          caption_empty: "選擇種子，在培育艙內放入密封土壤袋。",
+          caption_seed: "{plant}種子已固定在土壤袋內。",
+          caption_water: "受控水分已到達根部，第一支嫩芽長出。",
+          caption_air: "二氧化碳已達健康範圍，新葉可有效交換氣體。",
+          caption_light: "LED 光譜正推動光合作用並塑造植物生長。",
+          caption_complete: "作物已完成建立週期：密封根部、受控供水、二氧化碳及人造光照。",
+          seed_kicker: "選擇種子",
+          seed_title: "你想種植甚麼？",
+          seed_lead: "選擇種子後，它會放入密封土壤袋，避免鬆散顆粒在艙內漂浮。",
+          lettuce: "葉用生菜",
+          lettuce_copy: "生長快速、體積細小，可提供新鮮食物。",
+          radish: "蘿蔔",
+          radish_copy: "根部生長快速，容易觀察供水問題。",
+          tomato: "矮生番茄",
+          tomato_copy: "生長較慢，但可結出熟悉的果實。",
+          plant_seed: "種下所選種子",
+          seed_feedback: "{plant}已放入密封土壤袋。",
+          water_kicker: "遭遇 1 · 水分",
+          water_title: "如何為根部供水？",
+          water_lead: "在微重力下，倒出的水會形成漂浮水珠。請選擇能把定量水分直接送入土壤袋的工具。",
+          tubes: "根部導水管",
+          tubes_copy: "多孔管沿根區平均分配水分。",
+          syringe: "針筒",
+          syringe_copy: "太空人經密封接口注入準確水量。",
+          pump: "小型水泵",
+          pump_copy: "定時水泵把穩定脈衝送到根部。",
+          watering_can: "普通澆水壺",
+          watering_can_copy: "像地面花園一樣把水直接倒出。",
+          water_success_tubes: "導水管令水分貼近根區，種子獲得平均供水。",
+          water_success_syringe: "針筒有效：水經密封接口進入，沒有鬆散水珠。",
+          water_success_pump: "小型水泵有效：受控脈衝到達土壤袋而不會造成淹水。",
+          water_failure: "普通澆水壺無效。水離開壺嘴後會形成漂浮水珠，而不是落進土壤。",
+          continue_air: "前往空氣控制",
+          air_kicker: "遭遇 2 · 空氣",
+          air_title: "提高二氧化碳水平",
+          air_lead: "計量器紅燈閃爍，表示植物艙的二氧化碳過低。點按或拖動太空人進入植物艙，利用呼吸提高水平。",
+          co2_low: "過低 · 植物無法有效進行光合作用",
+          co2_enough: "足夠 · 已進入標示的生長範圍",
+          enough_mark: "足夠 700 ppm",
+          crew_bay: "乘員艙",
+          plant_chamber: "植物艙",
+          tap_move: "點按太空人，或把他拖到植物艙。",
+          crew_inside: "{value} 名太空人在植物艙",
+          air_feedback_low: "請把更多太空人移進植物艙，目標由 700 ppm 開始。",
+          air_feedback_good: "太空人的呼吸把二氧化碳提高至標示範圍，通風會把氣體混合到葉片周圍。",
+          continue_light: "前往光照控制",
+          light_kicker: "遭遇 3 · 光照",
+          light_title: "選擇植物的光線",
+          light_lead: "不同 LED 顏色引導不同生長功能。請選擇 LED 方案；陽光看似自然，但並不足夠。",
+          led_red: "紅色 LED",
+          led_red_copy: "有效推動光合作用，支援葉片擴張及開花。",
+          led_blue: "藍色 LED",
+          led_blue_copy: "令莖部保持矮壯，支援健康葉片發展。",
+          led_mix: "紅藍混合 LED",
+          led_mix_copy: "平衡光合作用、緊湊形態及開花。",
+          led_white: "白色全光譜 LED",
+          led_white_copy: "廣闊光譜方便乘員觀察作物的自然顏色。",
+          sunlight: "太空站陽光",
+          sunlight_copy: "天然但會被軌道週期中斷，亦受太空站結構遮擋。",
+          light_success_red: "紅光強力支援光合作用及擴張，日後可加入藍光令生長更緊湊。",
+          light_success_blue: "藍光支援矮壯莖部及健康葉片，日後可加入紅光提高光合作用輸出。",
+          light_success_mix: "紅藍混合光同時提供有效光合作用與緊湊、定向的生長。",
+          light_success_white: "全光譜白光支援生長，亦讓太空人判斷作物的自然顏色。",
+          light_failure: "只靠陽光並不足夠。太空站無法讓培育艙獲得地球戶外作物所享有的長時間穩定照射，因此必須使用受控 LED。",
+          finish_cycle: "完成生長週期",
+          complete_kicker: "任務完成",
+          complete_title: "你的軌道作物正在生長",
+          complete_copy: "你密封了土壤、在沒有漂浮水珠下供水、利用乘員呼吸提高二氧化碳，並建立受控 LED 日照。這些系統可為長期任務提供新鮮食物，亦教導人類更精準使用水與能源。",
+          grow_again: "再種一株",
+          current_en: "英文",
+          current_zh: "繁體中文",
+          switch_zh: "切換至繁體中文",
+          switch_en: "Switch to English"
+        }
+      };
+
+      var SEEDS = {
+        lettuce: { icon: "🥬", name: "lettuce", copy: "lettuce_copy" },
+        radish: { icon: "🌱", name: "radish", copy: "radish_copy" },
+        tomato: { icon: "🍅", name: "tomato", copy: "tomato_copy" }
+      };
+
+      var WATER_TOOLS = {
+        tubes: { icon: "🧪", name: "tubes", copy: "tubes_copy", works: true },
+        syringe: { icon: "💉", name: "syringe", copy: "syringe_copy", works: true },
+        pump: { icon: "⚙️", name: "pump", copy: "pump_copy", works: true },
+        watering_can: { icon: "🪣", name: "watering_can", copy: "watering_can_copy", works: false }
+      };
+
+      var LIGHTS = {
+        red: { color: "rgba(248, 58, 88, .68)", swatch: "#ef4444", name: "led_red", copy: "led_red_copy", works: true },
+        blue: { color: "rgba(59, 130, 246, .68)", swatch: "#3b82f6", name: "led_blue", copy: "led_blue_copy", works: true },
+        mix: { color: "rgba(168, 85, 247, .68)", swatch: "linear-gradient(90deg,#ef4444,#3b82f6)", name: "led_mix", copy: "led_mix_copy", works: true },
+        white: { color: "rgba(241, 245, 249, .62)", swatch: "#f8fafc", name: "led_white", copy: "led_white_copy", works: true },
+        sun: { color: "rgba(251, 191, 36, .18)", swatch: "linear-gradient(90deg,#f59e0b,#fde68a)", name: "sunlight", copy: "sunlight_copy", works: false }
+      };
+
+      var locale = "en";
+      var state = {};
+      var comparisonMode = "space";
+      var draggedCrewId = null;
+      var chamber = document.getElementById("chamber");
+      var encounter = document.getElementById("encounter");
+
+      function t(key, values) {
+        var template = TEXT[locale][key] || TEXT.en[key] || key;
+        return String(template).replace(/\{(\w+)\}/g, function (_match, name) {
+          return values && Object.prototype.hasOwnProperty.call(values, name)
+            ? values[name]
+            : "{" + name + "}";
+        });
+      }
+
+      function notifyActivity() {
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: "aero-user-activity" }, "*");
+        }
+      }
+
+      function notifyLocale() {
+        if (window.parent !== window) {
+          window.parent.postMessage({
+            type: "aero-locale-change",
+            locale: locale === "zh" ? "zh-Hant" : "en"
+          }, "*");
+        }
+      }
+
+      function resetOpeningScroll() {
+        window.setTimeout(function () {
+          window.scrollTo(0, 0);
+          var card = document.querySelector(".notice__card");
+          if (card) card.scrollTop = 0;
+        }, 0);
+      }
+
+      function resetState() {
+        state = {
+          step: 0,
+          seed: null,
+          planted: false,
+          water: null,
+          waterFailure: false,
+          crewMoved: [],
+          co2: 300,
+          light: null,
+          lightFailure: false,
+          growth: 0
+        };
+        draggedCrewId = null;
+      }
+
+      function progressKey(index) {
+        return ["progress_seed", "progress_water", "progress_air", "progress_light", "progress_finish"][index];
+      }
+
+      function renderProgress() {
+        var html = "";
+        for (var i = 0; i < 5; i += 1) {
+          var className = "progress-step";
+          if (i === state.step) className += " is-active";
+          if (i < state.step) className += " is-complete";
+          html += '<div class="' + className + '">' +
+            "<small>" + (i < state.step ? "✓" : t("step", { value: i + 1 })) + "</small>" +
+            "<strong>" + t(progressKey(i)) + "</strong></div>";
+        }
+        document.getElementById("progress").innerHTML = html;
+        document.getElementById("progress").setAttribute("aria-label", t("progress_label"));
+      }
+
+      function growthKey() {
+        if (!state.planted) return "growth_empty";
+        return ["growth_seed", "growth_sprout", "growth_leaves", "growth_light", "growth_complete"][state.growth];
+      }
+
+      function captionText() {
+        if (!state.planted) return t("caption_empty");
+        if (state.growth === 0) return t("caption_seed", { plant: t(SEEDS[state.seed].name) });
+        if (state.growth === 1) return t("caption_water");
+        if (state.growth === 2) return t("caption_air");
+        if (state.growth === 3) return t("caption_light");
+        return t("caption_complete");
+      }
+
+      function renderChamber() {
+        chamber.dataset.planted = String(state.planted);
+        chamber.dataset.growth = String(state.growth);
+        chamber.dataset.seed = state.seed || "";
+        chamber.classList.toggle("is-water-failure", state.waterFailure);
+        chamber.classList.toggle("is-watered", Boolean(state.water));
+        chamber.classList.toggle("has-co2", state.co2 >= 700);
+        chamber.style.setProperty(
+          "--lamp-color",
+          state.light ? LIGHTS[state.light].color : "rgba(148, 163, 184, .24)"
+        );
+        document.getElementById("growth-readout").textContent = t(growthKey());
+        document.getElementById("chamber-caption").textContent = captionText();
+        document.getElementById("visual-astronauts").textContent =
+          state.crewMoved.map(function (_id, index) {
+            return index % 2 === 0 ? "👨‍🚀" : "👩‍🚀";
+          }).join("");
+      }
+
+      function feedbackHtml(kind, icon, copy) {
+        return '<div class="feedback ' + (kind ? "is-" + kind : "") + '" role="status">' +
+          '<span class="feedback__icon" aria-hidden="true">' + icon + "</span>" +
+          "<span>" + copy + "</span></div>";
+      }
+
+      function renderComparison() {
+        var isEarth = comparisonMode === "earth";
+        var modeKey = isEarth ? "earth" : "space";
+        var modeIcon = isEarth ? "🌍" : "🛰️";
+        document.getElementById("comparison-earth").setAttribute("aria-pressed", String(isEarth));
+        document.getElementById("comparison-space").setAttribute("aria-pressed", String(!isEarth));
+        document.getElementById("environment-comparison").innerHTML =
+          '<div class="environment-comparison__heading"><span aria-hidden="true">' +
+          modeIcon + "</span><strong>" + t("comparison_" + modeKey + "_title") + "</strong></div>" +
+          '<div class="briefing-list">' +
+          '<div class="briefing-item"><span>💧</span><div><strong>' + t("compare_water") +
+          "</strong><small>" + t("comparison_" + modeKey + "_water") + "</small></div></div>" +
+          '<div class="briefing-item"><span>🫧</span><div><strong>' + t("compare_air") +
+          "</strong><small>" + t("comparison_" + modeKey + "_air") + "</small></div></div>" +
+          '<div class="briefing-item"><span>💡</span><div><strong>' + t("compare_light") +
+          "</strong><small>" + t("comparison_" + modeKey + "_light") + "</small></div></div></div>";
+      }
+
+      function renderSeed() {
+        var seedButtons = Object.keys(SEEDS).map(function (id) {
+          var seed = SEEDS[id];
+          return '<button class="choice-button" type="button" data-seed="' + id +
+            '" aria-pressed="' + String(state.seed === id) + '">' +
+            '<span class="choice-icon" aria-hidden="true">' + seed.icon + "</span>" +
+            "<span><strong>" + t(seed.name) + "</strong><small>" + t(seed.copy) +
+            "</small></span></button>";
+        }).join("");
+
+        encounter.innerHTML = '<div class="encounter">' +
+          '<p class="section-kicker">' + t("seed_kicker") + "</p>" +
+          "<h2>" + t("seed_title") + "</h2>" +
+          '<p class="encounter-lead">' + t("seed_lead") + "</p>" +
+          '<div class="choice-grid">' + seedButtons + "</div>" +
+          (state.seed
+            ? feedbackHtml("success", "🌰", t("seed_feedback", { plant: t(SEEDS[state.seed].name) }))
+            : "") +
+          '<div class="action-row"><button id="plant-seed-button" class="action-button action-button--primary" type="button"' +
+          (state.seed ? "" : " disabled") + ">" + t("plant_seed") + "</button></div></div>";
+
+        encounter.querySelectorAll("[data-seed]").forEach(function (button) {
+          button.addEventListener("click", function () {
+            state.seed = button.dataset.seed;
+            state.planted = true;
+            renderAll();
+            notifyActivity();
+          });
+        });
+
+        document.getElementById("plant-seed-button").addEventListener("click", function () {
+          if (!state.seed) return;
+          state.step = 1;
+          renderAll();
+          notifyActivity();
+        });
+      }
+
+      function selectWater(toolId) {
+        var tool = WATER_TOOLS[toolId];
+        if (!tool.works) {
+          state.water = null;
+          state.waterFailure = true;
+          state.growth = 0;
+          renderAll();
+          notifyActivity();
+          return;
+        }
+        state.water = toolId;
+        state.waterFailure = false;
+        renderAll();
+        notifyActivity();
+      }
+
+      function renderWater() {
+        var buttons = Object.keys(WATER_TOOLS).map(function (id) {
+          var tool = WATER_TOOLS[id];
+          var extraClass = state.waterFailure && id === "watering_can" ? " is-failed" : "";
+          return '<button class="choice-button' + extraClass + '" type="button" data-water="' + id +
+            '" aria-pressed="' + String(state.water === id) + '">' +
+            '<span class="choice-icon" aria-hidden="true">' + tool.icon + "</span>" +
+            "<span><strong>" + t(tool.name) + "</strong><small>" + t(tool.copy) +
+            "</small></span></button>";
+        }).join("");
+
+        var feedback = "";
+        if (state.waterFailure) {
+          feedback = feedbackHtml("failure", "💦", t("water_failure"));
+        } else if (state.water) {
+          feedback = feedbackHtml("success", "✓", t("water_success_" + state.water));
+        }
+
+        encounter.innerHTML = '<div class="encounter">' +
+          '<p class="section-kicker">' + t("water_kicker") + "</p>" +
+          "<h2>" + t("water_title") + "</h2>" +
+          '<p class="encounter-lead">' + t("water_lead") + "</p>" +
+          '<div class="choice-grid">' + buttons + "</div>" + feedback +
+          '<div class="action-row"><button id="continue-air-button" class="action-button action-button--primary" type="button"' +
+          (state.water ? "" : " disabled") + ">" + t("continue_air") + "</button></div></div>";
+
+        encounter.querySelectorAll("[data-water]").forEach(function (button) {
+          button.addEventListener("click", function () { selectWater(button.dataset.water); });
+        });
+        document.getElementById("continue-air-button").addEventListener("click", function () {
+          if (!state.water) return;
+          state.growth = 1;
+          state.step = 2;
+          renderAll();
+          notifyActivity();
+        });
+      }
+
+      function moveAstronaut(id) {
+        if (state.crewMoved.indexOf(id) >= 0) return;
+        state.crewMoved.push(id);
+        state.co2 = Math.min(1100, 300 + state.crewMoved.length * 180);
+        renderAll();
+        notifyActivity();
+      }
+
+      function astronautButton(id) {
+        var icon = Number(id.replace("crew-", "")) % 2 === 0 ? "👩‍🚀" : "👨‍🚀";
+        return '<button class="astronaut-button" type="button" draggable="true" data-crew="' +
+          id + '" aria-label="' + t("crew_bay") + " " + id.replace("crew-", "") + '">' +
+          icon + "</button>";
+      }
+
+      function renderAir() {
+        var available = ["crew-1", "crew-2", "crew-3", "crew-4"].filter(function (id) {
+          return state.crewMoved.indexOf(id) < 0;
+        }).map(astronautButton).join("");
+        var moved = state.crewMoved.map(astronautButton).join("");
+        var enough = state.co2 >= 700;
+        var meterPosition = Math.min(100, state.co2 / 1200 * 100);
+
+        encounter.innerHTML = '<div class="encounter">' +
+          '<p class="section-kicker">' + t("air_kicker") + "</p>" +
+          "<h2>" + t("air_title") + "</h2>" +
+          '<p class="encounter-lead">' + t("air_lead") + "</p>" +
+          '<div class="co2-board"><div class="co2-readout">' +
+          '<div id="co2-value" class="co2-value ' + (enough ? "is-enough" : "is-low") + '">' +
+          state.co2 + ' <small>ppm</small></div>' +
+          '<div class="co2-status">' + t(enough ? "co2_enough" : "co2_low") + "</div></div>" +
+          '<div class="co2-meter"><div class="co2-meter__fill" style="width:' + meterPosition + '%"></div>' +
+          '<span class="co2-meter__needle" style="left:' + meterPosition + '%"></span>' +
+          '<span class="co2-meter__mark">' + t("enough_mark") + "</span></div></div>" +
+          '<div class="crew-transfer"><div class="mini-room"><strong>' + t("crew_bay") + "</strong>" +
+          '<div class="crew-list">' + (available || '<span class="drop-copy">—</span>') + "</div>" +
+          '<p class="drop-copy">' + t("tap_move") + "</p></div>" +
+          '<div class="transfer-arrow" aria-hidden="true">→</div>' +
+          '<div id="plant-room-drop" class="mini-room is-target"><strong>' + t("plant_chamber") + "</strong>" +
+          '<div class="crew-list">' + moved + "</div><p class=\"drop-copy\">" +
+          t("crew_inside", { value: state.crewMoved.length }) + "</p></div></div>" +
+          feedbackHtml(enough ? "success" : "failure", enough ? "✓" : "⚠", t(enough ? "air_feedback_good" : "air_feedback_low")) +
+          '<div class="action-row"><button id="continue-light-button" class="action-button action-button--primary" type="button"' +
+          (enough ? "" : " disabled") + ">" + t("continue_light") + "</button></div></div>";
+
+        encounter.querySelectorAll("[data-crew]").forEach(function (button) {
+          if (state.crewMoved.indexOf(button.dataset.crew) >= 0) return;
+          button.addEventListener("click", function () { moveAstronaut(button.dataset.crew); });
+          button.addEventListener("dragstart", function () {
+            draggedCrewId = button.dataset.crew;
+          });
+        });
+
+        var drop = document.getElementById("plant-room-drop");
+        drop.addEventListener("dragover", function (event) { event.preventDefault(); });
+        drop.addEventListener("drop", function (event) {
+          event.preventDefault();
+          if (draggedCrewId) moveAstronaut(draggedCrewId);
+          draggedCrewId = null;
+        });
+
+        document.getElementById("continue-light-button").addEventListener("click", function () {
+          if (!enough) return;
+          state.growth = 2;
+          state.step = 3;
+          renderAll();
+          notifyActivity();
+        });
+      }
+
+      function selectLight(lightId) {
+        var light = LIGHTS[lightId];
+        if (!light.works) {
+          state.light = null;
+          state.lightFailure = true;
+          state.growth = 2;
+          renderAll();
+          notifyActivity();
+          return;
+        }
+        state.light = lightId;
+        state.lightFailure = false;
+        renderAll();
+        notifyActivity();
+      }
+
+      function renderLight() {
+        var buttons = Object.keys(LIGHTS).map(function (id) {
+          var light = LIGHTS[id];
+          var className = "light-choice";
+          if (state.lightFailure && id === "sun") className += " is-failed";
+          return '<button class="' + className + '" type="button" data-light="' + id +
+            '" aria-pressed="' + String(state.light === id) + '">' +
+            '<span class="light-swatch" style="background:' + light.swatch + ';color:' +
+            (id === "mix" ? "#a855f7" : light.swatch) + '"></span>' +
+            "<strong>" + t(light.name) + "</strong><small>" + t(light.copy) +
+            "</small></button>";
+        }).join("");
+
+        var feedback = "";
+        if (state.lightFailure) {
+          feedback = feedbackHtml("failure", "☀️", t("light_failure"));
+        } else if (state.light) {
+          feedback = feedbackHtml("success", "💡", t("light_success_" + state.light));
+        }
+
+        encounter.innerHTML = '<div class="encounter">' +
+          '<p class="section-kicker">' + t("light_kicker") + "</p>" +
+          "<h2>" + t("light_title") + "</h2>" +
+          '<p class="encounter-lead">' + t("light_lead") + "</p>" +
+          '<div class="light-grid">' + buttons + "</div>" + feedback +
+          '<div class="action-row"><button id="finish-button" class="action-button action-button--primary" type="button"' +
+          (state.light ? "" : " disabled") + ">" + t("finish_cycle") + "</button></div></div>";
+
+        encounter.querySelectorAll("[data-light]").forEach(function (button) {
+          button.addEventListener("click", function () { selectLight(button.dataset.light); });
+        });
+        document.getElementById("finish-button").addEventListener("click", function () {
+          if (!state.light) return;
+          state.step = 4;
+          state.growth = 4;
+          renderAll();
+          notifyActivity();
+        });
+      }
+
+      function renderComplete() {
+        encounter.innerHTML = '<div class="encounter mission-complete">' +
+          '<div><div class="mission-complete__icon" aria-hidden="true">🌿</div>' +
+          '<p class="section-kicker" style="margin-top:18px">' + t("complete_kicker") + "</p>" +
+          "<h2>" + t("complete_title") + "</h2><p>" + t("complete_copy") + "</p>" +
+          '<div class="action-row" style="justify-content:center"><button id="grow-again-button" class="action-button action-button--primary" type="button">' +
+          t("grow_again") + "</button></div></div></div>";
+        document.getElementById("grow-again-button").addEventListener("click", function () {
+          resetState();
+          renderAll();
+          notifyActivity();
+        });
+      }
+
+      function renderEncounter() {
+        if (state.step === 0) renderSeed();
+        else if (state.step === 1) renderWater();
+        else if (state.step === 2) renderAir();
+        else if (state.step === 3) renderLight();
+        else renderComplete();
+      }
+
+      function renderAll() {
+        renderProgress();
+        renderChamber();
+        renderEncounter();
+      }
+
+      function applyLocale() {
+        document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
+        document.title = t("title");
+        document.querySelectorAll("[data-i18n]").forEach(function (element) {
+          element.textContent = t(element.dataset.i18n);
+        });
+        document.querySelectorAll("[data-language-toggle]").forEach(function (button) {
+          button.textContent = locale === "zh" ? "中" : "EN";
+          button.setAttribute(
+            "aria-label",
+            t(locale === "zh" ? "switch_en" : "switch_zh")
+          );
+        });
+        chamber.setAttribute(
+          "aria-label",
+          locale === "zh" ? "太空作物培育艙" : "Space crop growth chamber"
+        );
+        renderAll();
+        renderComparison();
+      }
+
+      try {
+        locale = window.localStorage.getItem("aero-locale") === "zh-Hant" ? "zh" : "en";
+      } catch (_error) {
+        locale = "en";
+      }
+
+      resetState();
+
+      document.querySelectorAll("[data-language-toggle]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          locale = locale === "zh" ? "en" : "zh";
+          try {
+            window.localStorage.setItem("aero-locale", locale === "zh" ? "zh-Hant" : "en");
+          } catch (_error) {}
+          applyLocale();
+          notifyLocale();
+          notifyActivity();
+        });
+      });
+
+      document.getElementById("comparison-earth").addEventListener("click", function () {
+        comparisonMode = "earth";
+        renderComparison();
+        notifyActivity();
+      });
+
+      document.getElementById("comparison-space").addEventListener("click", function () {
+        comparisonMode = "space";
+        renderComparison();
+        notifyActivity();
+      });
+
+      document.getElementById("begin-button").addEventListener("click", function () {
+        document.getElementById("notice").hidden = true;
+        notifyActivity();
+      });
+
+      applyLocale();
+      resetOpeningScroll();
+    })();
+  </script>
+</body>
+</html>

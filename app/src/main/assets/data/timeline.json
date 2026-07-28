@@ -20,7 +20,7 @@
     },
     {
       "year": "1961",
-      "genre": "Crewed Capsule",
+      "genre": "Crewed",
       "origin": "Soviet Union",
       "flag": "./images/flags/soviet.svg",
       "name": "Vostok 1",
@@ -38,7 +38,7 @@
     },
     {
       "year": "1969",
-      "genre": "Lunar Spacecraft",
+      "genre": "Moon Mission",
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "Apollo 11",
@@ -73,7 +73,7 @@
     },
     {
       "year": "1977",
-      "genre": "Deep-space Probe",
+      "genre": "Deep Space",
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "Voyager 1",
@@ -90,7 +90,7 @@
     },
     {
       "year": "1981",
-      "genre": "Reusable Orbiter",
+      "genre": "Orbiter",
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "Columbia",
@@ -108,7 +108,7 @@
     },
     {
       "year": "1990",
-      "genre": "Space Observatory",
+      "genre": "Observatory",
       "origin": "NASA and ESA",
       "flag": "./images/flags/international.svg",
       "name": "Hubble",
@@ -126,7 +126,7 @@
     },
     {
       "year": "1998",
-      "genre": "Space Station",
+      "genre": "Station",
       "origin": "International",
       "flag": "./images/flags/international.svg",
       "name": "ISS",
@@ -144,7 +144,7 @@
     },
     {
       "year": "2003",
-      "genre": "Crewed Capsule",
+      "genre": "Crewed",
       "origin": "China",
       "flag": "./images/flags/china.svg",
       "name": "Shenzhou 5",
@@ -161,7 +161,7 @@
     },
     {
       "year": "2004",
-      "genre": "Planetary Rovers",
+      "genre": "Mars Rovers",
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "Spirit & Opportunity",
@@ -179,7 +179,7 @@
     },
     {
       "year": "2014",
-      "genre": "Comet Orbiter & Lander",
+      "genre": "Comet Mission",
       "origin": "ESA-led",
       "flag": "./images/flags/europe.svg",
       "name": "Rosetta & Philae",
@@ -196,7 +196,7 @@
     },
     {
       "year": "2015",
-      "genre": "Deep-space Probe",
+      "genre": "Deep Space",
       "origin": "United States",
       "flag": "./images/flags/united-states.svg",
       "name": "New Horizons",
@@ -212,7 +212,7 @@
     },
     {
       "year": "2019",
-      "genre": "Lunar Lander & Rover",
+      "genre": "Moon Mission",
       "origin": "China",
       "flag": "./images/flags/china.svg",
       "name": "Chang'e 4",
@@ -230,7 +230,7 @@
     },
     {
       "year": "2020",
-      "genre": "Sample-return Probe",
+      "genre": "Sample Return",
       "origin": "China",
       "flag": "./images/flags/china.svg",
       "name": "Chang'e 5",
@@ -265,7 +265,7 @@
     },
     {
       "year": "2021",
-      "genre": "Space Observatory",
+      "genre": "Observatory",
       "origin": "NASA, ESA and CSA",
       "flag": "./images/flags/international.svg",
       "name": "James Webb",
@@ -283,7 +283,7 @@
     },
     {
       "year": "2022",
-      "genre": "Space Station",
+      "genre": "Station",
       "origin": "China",
       "flag": "./images/flags/china.svg",
       "name": "Tiangong",

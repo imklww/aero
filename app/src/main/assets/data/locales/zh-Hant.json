@@ -1,0 +1,628 @@
+{
+  "ui": {
+    "app_title": "Aero — 太空船探索館",
+    "home_screen": "Aero 首頁",
+    "explorer": "探索者",
+    "enter_explorer": "進入探索館",
+    "spacecraft_selection": "太空站選擇",
+    "additional_content": "其他 Aero 內容",
+    "expanded_image_controls": "展開圖片控制",
+    "timeline_label": "世界航太歷史時間軸",
+    "home_navigation": "首頁分頁導覽",
+    "show_next_page": "顯示下一頁",
+    "return_spacecraft_page": "返回太空站頁面",
+    "spacecraft_viewer": "3D 太空站檢視器",
+    "viewer_controls": "檢視器控制",
+    "home": "首頁",
+    "reset_view": "重設視角",
+    "back": "返回",
+    "credit": "鳴謝",
+    "name_meaning": "名稱含義",
+    "effect_today": "今日影響",
+    "timeline_title": "世界航太發展時間軸",
+    "photo_hint": "點按放大 · 雙指縮放或滾動檢視",
+    "preparing_spacecraft": "正在準備太空船…",
+    "switch_language": "Switch to English",
+    "model_zoom": "模型縮放",
+    "open_activities": "開啟太空站活動",
+    "close_credit_panel": "關閉鳴謝面板",
+    "return_to_inspection": "返回太空站檢視",
+    "load_spacecraft": "載入{name}",
+    "altitude": "高度約 {value} 公里",
+    "model_zoom_value": "縮放 {value}%",
+    "collapse_panel": "收合資訊面板",
+    "expand_panel": "展開資訊面板",
+    "close_credit": "關閉鳴謝資訊",
+    "open_credit": "開啟鳴謝資訊",
+    "spacecraft_credit": "{name}鳴謝",
+    "no_credit": "此太空船目前沒有鳴謝文件。",
+    "spacecraft_part": "太空站組件",
+    "function": "功能",
+    "history": "歷史",
+    "unknown_part": "未知組件",
+    "no_description": "此組件目前沒有說明。",
+    "spacecraft": "太空站",
+    "inspect_prompt": "選擇模型上的熱點，以檢視艙段或到訪太空船。",
+    "spacecraft_details": "太空站詳情",
+    "spacecraft_activities": "太空站活動",
+    "choose_activity": "選擇活動",
+    "activity_summary_quiz": "組裝{name}、培育太空作物，或測試你的太空站知識。",
+    "activity_summary_assembly": "組裝{name}的五個主要部分。",
+    "assemble": "組裝",
+    "assemble_description": "將五個組件對接，完成太空站。",
+    "planting": "種植實驗",
+    "planting_description": "引導種子完成軌道上的供水、二氧化碳及光照挑戰。",
+    "planting_lab": "太空種子實驗室",
+    "planting_game": "太空種植遊戲",
+    "qa": "問答",
+    "qa_description": "完成五題計分太空站挑戰。",
+    "assembly_lab": "{name}組裝實驗室",
+    "assembly_game": "{name}組裝遊戲",
+    "activities": "活動",
+    "choose_difficulty": "選擇難度",
+    "difficulty_intro": "回答五條問題。難度越高，答對可獲得的分數越多。",
+    "easy": "簡單",
+    "medium": "中等",
+    "hard": "困難",
+    "points_each": "{difficulty} · 每題 {points} 分",
+    "easy_description": "辨認主要艙段與太空船。",
+    "medium_description": "連結各系統與其功能。",
+    "hard_description": "運用任務與科研知識。",
+    "quiz_progress": "問答進度",
+    "question": "題目",
+    "score": "得分",
+    "value": "分值",
+    "points_short": "{value} 分",
+    "spacecraft_overview": "太空站總覽",
+    "end_round": "結束本輪",
+    "challenge": "{difficulty}挑戰",
+    "focus": "焦點：{name}",
+    "no_questions": "尚未有題目",
+    "no_questions_description": "此難度目前沒有題目。",
+    "correct_points": "答對 · +{value} 分",
+    "answer_checked": "答案已核對",
+    "view_results": "查看結果",
+    "next_question": "下一題",
+    "difficulty_selection": "難度選擇",
+    "challenge_complete": "{difficulty}挑戰完成",
+    "round_complete": "本輪完成",
+    "of_points": "滿分 {value} 分",
+    "correct_summary": "答對 {correct} / {total} 題 · {percentage}%",
+    "try_again": "再挑戰此難度",
+    "what_it_meant": "在 {year} 年的意義",
+    "spacecraft_photo": "太空船照片",
+    "photo_inspect": "{description}。點按放大；拖曳、滾動或雙指縮放檢視。",
+    "loading_model": "正在載入{name}… {percent}%",
+    "centering_model": "正在置中{name}…",
+    "model_ready": "{name}已就緒",
+    "model_failed": "無法載入{name}",
+    "viewer_label": "{name} 3D 模型",
+    "viewer_default_label": "3D 太空船模型",
+    "unavailable_title": "3D 檢視器無法使用",
+    "unavailable_description": "此 Android WebView 無法啟動本機 3D 檢視器。你仍可返回首頁；請更新 Android System WebView，或使用輕量遠端算繪版本。",
+    "loading_error": "載入錯誤"
+  },
+  "spacecraft": {
+    "tiangong": {
+      "title": "天宮太空站",
+      "parts": {
+        "core_module": {
+          "title": "天和核心艙",
+          "hotspot_label": "天和核心艙",
+          "short": "天宮太空站的中央控制與生活艙段。",
+          "description": "天和是中國太空站的核心艙，提供主要控制系統、太空人生活空間、電力管理、通訊、導航，以及供其他太空船和艙段使用的對接介面。",
+          "history": "天和構成天宮太空站的基礎。其他艙段與到訪太空船均與它連接，完成整座太空站的配置。",
+          "media": {
+            "images": [
+              {
+                "title": "天和核心艙內部"
+              }
+            ]
+          }
+        },
+        "wentian_lab_module": {
+          "title": "問天實驗艙",
+          "hotspot_label": "問天實驗艙",
+          "short": "用於科學實驗及支援太空站運作的實驗艙。",
+          "description": "問天是天宮的實驗艙之一，支援太空科學實驗、提供額外工作空間，並設有後備系統以提升太空站的可靠性。",
+          "history": "問天把天宮由單一核心艙擴展為更大型的模組化太空站，增加科研與運作能力。"
+        },
+        "mengtian_lab_module": {
+          "title": "夢天實驗艙",
+          "hotspot_label": "夢天實驗艙",
+          "short": "以科學研究及實驗載荷為主的實驗艙。",
+          "description": "夢天提供額外實驗設施，用於微重力、材料科學、流體物理、太空技術及其他科學領域的研究。",
+          "history": "夢天與天和、問天共同完成中國太空站的主要 T 字形配置。"
+        },
+        "tianzhou_cargo_spacecraft": {
+          "title": "天舟貨運太空船",
+          "hotspot_label": "天舟貨運太空船",
+          "short": "為太空站補給物資的貨運太空船。",
+          "description": "天舟向天宮運送補給品、設備、推進劑、實驗材料、食物、水及其他貨物，透過定期補充資源支援太空站長期運作。",
+          "history": "天舟貨運任務對維持天宮持續運作及支援載人任務不可或缺。"
+        },
+        "shenzhou_crewed_spacecraft": {
+          "title": "神舟載人太空船",
+          "hotspot_label": "神舟載人太空船",
+          "short": "接送太空人往返太空站的載人太空船。",
+          "description": "神舟負責接送太空人往返天宮，具備載人運輸、軌道飛行、對接、再入大氣層及着陸所需的系統。",
+          "history": "神舟太空船是中國載人航天工程的核心，建立了地球與天宮之間的載人運輸連繫。"
+        }
+      }
+    },
+    "iss": {
+      "title": "國際太空站",
+      "parts": {
+        "russian_segment": {
+          "title": "俄羅斯軌道艙段",
+          "hotspot_label": "俄羅斯艙段",
+          "short": "太空站俄羅斯一側的推進、居住、對接及服務艙段。",
+          "description": "俄羅斯軌道艙段以曙光號與星辰號服務艙為核心。其加壓艙段提供生活與工作空間、導航與推進支援、對接口，以及連接到訪太空船的設施。",
+          "history": "曙光號是首個發射升空的國際太空站組件，其後星辰號加入重要服務與居住功能。後續俄羅斯艙段再圍繞這個早期核心擴建。"
+        },
+        "central_core": {
+          "title": "中央核心區",
+          "hotspot_label": "中央核心區",
+          "short": "太空站主要的加壓連接、實驗室、氣閘及機械人操作區。",
+          "description": "中央核心區包括團結號與寧靜號節點、命運號實驗艙、探索號氣閘艙、穹頂艙及主要機械人系統連接點，共同構成國際太空站結構與運作最繁忙的中心。",
+          "history": "中央核心區由首個在軌的美國製國際太空站組件團結號開始發展。其後加入實驗艙、節點、氣閘與觀景設施，使它成為太空站的主要樞紐。"
+        },
+        "international_labs": {
+          "title": "國際實驗艙群",
+          "hotspot_label": "國際實驗艙群",
+          "short": "連接在和諧號旁的歐洲與日本科研設施。",
+          "description": "這個艙群包括哥倫布號實驗艙、日本希望號實驗艙群、和諧號及附設的艙外實驗設施，支援在加壓實驗櫃內及太空環境中的研究。",
+          "history": "國際實驗艙群把國際太空站擴展為共享科研平台，各合作夥伴建造的設施透過和諧號節點連接。"
+        },
+        "port_truss": {
+          "title": "左舷桁架與太陽能板",
+          "hotspot_label": "左舷桁架",
+          "short": "國際太空站電力及熱控骨架的左舷部分。",
+          "description": "左舷桁架承托大型太陽能翼、散熱器、電力設備及艙外載荷平台，負責分配電力，並為遠離加壓艙段的系統提供剛性結構。",
+          "history": "隨着國際太空站在軌擴建，左舷桁架逐段延伸太空站骨架，增加發電及散熱能力。"
+        },
+        "starboard_truss": {
+          "title": "右舷桁架與太陽能板",
+          "hotspot_label": "右舷桁架",
+          "short": "國際太空站電力及熱控骨架的右舷部分。",
+          "description": "右舷桁架承載太陽能翼、散熱器、艙外實驗硬件及配電設備，與太空站中央桁架另一側的左舷結構互相對應。",
+          "history": "右舷桁架在多次穿梭機任務中逐段組裝，最終完成國際太空站輪廓中寬闊的發電結構。"
+        }
+      }
+    }
+  },
+  "questions": {
+    "tiangong": {
+      "easy-core-1": {
+        "question": "哪個艙段是天宮的主要控制及太空人生活區？",
+        "options": ["天和核心艙", "天舟貨運太空船", "夢天實驗艙"],
+        "correct_message": "答對了——天和是太空站的中央控制與生活艙段。",
+        "incorrect_message": "未答對——正確答案是天和核心艙。"
+      },
+      "easy-cargo-1": {
+        "question": "哪艘太空船向天宮運送食物、水、設備及推進劑？",
+        "options": ["神舟", "天舟", "問天"],
+        "correct_message": "答對了——天舟執行貨運與補給任務。",
+        "incorrect_message": "未答對——天舟是天宮的貨運與補給太空船。"
+      },
+      "easy-crew-1": {
+        "question": "哪艘太空船接送太空人往返天宮？",
+        "options": ["夢天", "天舟", "神舟"],
+        "correct_message": "答對了——神舟負責運送太空人。",
+        "incorrect_message": "未答對——神舟是載人運輸太空船。"
+      },
+      "easy-wentian-1": {
+        "question": "天宮哪個艙段提供額外實驗空間及後備控制功能？",
+        "options": ["問天實驗艙", "天舟貨運太空船", "神舟返回艙"],
+        "correct_message": "答對了——問天擴大科研空間，亦可支援後備控制。",
+        "incorrect_message": "未答對——問天實驗艙具備額外實驗及後備控制能力。"
+      },
+      "easy-mengtian-1": {
+        "question": "天宮哪個艙段主要為微重力科學實驗而設？",
+        "options": ["天和核心艙", "夢天實驗艙", "神舟載人太空船"],
+        "correct_message": "答對了——夢天是為微重力研究而建的實驗艙。",
+        "incorrect_message": "未答對——夢天實驗艙以微重力實驗為重點。"
+      },
+      "medium-wentian-1": {
+        "question": "哪個實驗艙亦加入後備系統，以提升太空站可靠性？",
+        "options": ["問天", "天舟", "神舟"],
+        "correct_message": "答對了——問天結合實驗空間與太空站後備系統。",
+        "incorrect_message": "未答對——問天提供實驗空間及重要後備系統。"
+      },
+      "medium-mengtian-1": {
+        "question": "哪個艙段協助完成天宮的主要 T 字形配置？",
+        "options": ["天和", "夢天", "天舟"],
+        "correct_message": "答對了——夢天完成太空站的主要 T 字形配置。",
+        "incorrect_message": "未答對——完成主要 T 字形配置的是夢天。"
+      },
+      "medium-core-1": {
+        "question": "天宮的主要控制、導航及對接介面集中在哪裏？",
+        "options": ["天和核心艙", "神舟太空船", "夢天實驗艙"],
+        "correct_message": "答對了——這些中央系統設於天和。",
+        "incorrect_message": "未答對——天和設有天宮的中央控制與介面系統。"
+      },
+      "medium-cargo-2": {
+        "question": "除運送補給品外，天舟還可向天宮轉移哪項重要資源？",
+        "options": ["發射台冷卻水", "太空站推進劑", "月球表面樣本"],
+        "correct_message": "答對了——天舟除運送貨物及補給品外，亦可轉移推進劑。",
+        "incorrect_message": "未答對——天舟可轉移推進劑，支援太空站運作。"
+      },
+      "medium-crew-2": {
+        "question": "載人任務期間，神舟為何持續與太空站對接？",
+        "options": ["作為太空人返回及緊急撤離工具", "為所有實驗提供電力", "取代太空站機械臂"],
+        "correct_message": "答對了——對接的神舟提供正常返回及緊急逃生路徑。",
+        "incorrect_message": "未答對——神舟保持對接，確保太空人隨時有返回及緊急撤離工具。"
+      },
+      "hard-cargo-1": {
+        "question": "任務需要運送實驗樣本並補充太空站推進劑，應使用哪種飛行器？",
+        "options": ["天舟", "神舟", "問天"],
+        "correct_message": "答對了——天舟可運送貨物並補充推進劑。",
+        "incorrect_message": "未答對——這項任務需要天舟貨運太空船。"
+      },
+      "hard-mengtian-1": {
+        "question": "哪個艙段與微重力、材料及流體物理實驗設施關係最密切？",
+        "options": ["神舟", "夢天", "天舟"],
+        "correct_message": "答對了——夢天支援這些進階實驗領域。",
+        "incorrect_message": "未答對——支援這些實驗設施的是夢天。"
+      },
+      "hard-wentian-1": {
+        "question": "若首要考慮關鍵系統的備援能力，鏡頭應檢視哪個實驗艙？",
+        "options": ["問天", "夢天", "神舟"],
+        "correct_message": "答對了——問天設有提升可靠性的後備系統。",
+        "incorrect_message": "未答對——具備這些後備系統的是問天。"
+      },
+      "hard-configuration-1": {
+        "question": "問天與夢天連接到天和相對的徑向接口後，形成甚麼整體形狀？",
+        "options": ["T 字形配置", "封閉三角環", "單一直線圓柱"],
+        "correct_message": "答對了——兩個實驗艙形成天宮 T 字形配置的兩翼。",
+        "incorrect_message": "未答對——問天與夢天組成 T 字形太空站的兩翼。"
+      },
+      "hard-core-2": {
+        "question": "天和哪項設施讓多艘到訪太空船及艙段連接到前端周圍？",
+        "options": ["多方向對接樞紐", "可展開着陸架", "隔熱罩分離環"],
+        "correct_message": "答對了——天和的對接樞紐為艙段及到訪太空船提供多個接口。",
+        "incorrect_message": "未答對——天和前端的多方向對接樞紐支援多個連接。"
+      }
+    },
+    "iss": {
+      "easy-truss-1": {
+        "focus_label": "綜合桁架結構",
+        "question": "國際太空站哪個大型結構承托主要太陽能板及電力設備？",
+        "options": ["綜合桁架", "穹頂艙", "探索號氣閘艙"],
+        "correct_message": "答對了——綜合桁架是太空站狹長的結構與電力骨架。",
+        "incorrect_message": "未答對——綜合桁架承托主要太陽能板、散熱器及電力設備。"
+      },
+      "easy-destiny-1": {
+        "focus_label": "命運號實驗艙",
+        "question": "國際太空站的美國實驗艙名為甚麼？",
+        "options": ["和諧號", "命運號", "星辰號"],
+        "correct_message": "答對了——命運號是美國的主要實驗艙。",
+        "incorrect_message": "未答對——美國實驗艙名為命運號。"
+      },
+      "easy-kibo-1": {
+        "focus_label": "希望號實驗艙",
+        "question": "哪個國際太空站實驗艙由日本研發？",
+        "options": ["希望號", "哥倫布號", "團結號"],
+        "correct_message": "答對了——希望號是日本在國際太空站的實驗艙群。",
+        "incorrect_message": "未答對——希望號是日本的實驗艙群。"
+      },
+      "easy-zvezda-1": {
+        "focus_label": "星辰號服務艙",
+        "question": "哪個俄羅斯艙段提供主要生活空間及服務系統？",
+        "options": ["星辰號", "穹頂艙", "哥倫布號"],
+        "correct_message": "答對了——星辰號提供生活空間及重要太空站服務系統。",
+        "incorrect_message": "未答對——星辰號是設有生活區及支援系統的俄羅斯服務艙。"
+      },
+      "easy-canadarm-1": {
+        "focus_label": "加拿大臂二號",
+        "question": "國際太空站的大型加拿大機械臂稱為甚麼？",
+        "options": ["加拿大臂二號", "靈巧臂機翼", "太陽阿爾法"],
+        "correct_message": "答對了——加拿大臂二號協助捕捉太空船及搬運設備。",
+        "incorrect_message": "未答對——太空站的大型加拿大機械臂是加拿大臂二號。"
+      },
+      "medium-columbus-1": {
+        "focus_label": "哥倫布號實驗艙",
+        "question": "哪個太空機構營運哥倫布號實驗艙？",
+        "options": ["歐洲太空總署", "日本宇宙航空研究開發機構", "加拿大太空局"],
+        "correct_message": "答對了——哥倫布號是歐洲太空總署的國際太空站實驗艙。",
+        "incorrect_message": "未答對——哥倫布號由歐洲太空總署營運。"
+      },
+      "medium-harmony-1": {
+        "focus_label": "和諧號節點艙",
+        "question": "和諧號艙段的主要作用是甚麼？",
+        "options": ["連接實驗艙及到訪飛行器", "提供太空站全部推進力", "載人穿越大氣層返回"],
+        "correct_message": "答對了——和諧號是連接實驗艙、載人系統及到訪飛行器的節點。",
+        "incorrect_message": "未答對——和諧號主要作為艙段與到訪飛行器的連接節點。"
+      },
+      "medium-cupola-1": {
+        "focus_label": "穹頂艙",
+        "question": "穹頂艙的窗戶對太空人特別有甚麼用途？",
+        "options": ["支援地球觀測及機械臂操作", "把陽光聚焦到電池", "引導太空站再入大氣層"],
+        "correct_message": "答對了——穹頂艙提供廣闊視野，方便觀察地球及控制機械系統。",
+        "incorrect_message": "未答對——穹頂艙支援地球觀測及機械操作的視覺監察。"
+      },
+      "medium-zarya-1": {
+        "focus_label": "曙光號功能貨艙",
+        "question": "哪個艙段是首個發射升空的國際太空站組件？",
+        "options": ["曙光號", "命運號", "希望號"],
+        "correct_message": "答對了——曙光號於 1998 年成為首個在軌國際太空站組件。",
+        "incorrect_message": "未答對——1998 年首個發射的國際太空站組件是曙光號。"
+      },
+      "medium-solar-1": {
+        "focus_label": "太陽能翼",
+        "question": "國際太空站太陽能板進行哪種能量轉換？",
+        "options": ["把陽光轉化為電能", "把熱能直接轉化為氧氣", "把無線電訊號轉化為推進劑"],
+        "correct_message": "答對了——光伏電池把陽光轉化為太空站使用的電力。",
+        "incorrect_message": "未答對——光伏太陽能板把陽光轉化為電能。"
+      },
+      "hard-dextre-1": {
+        "focus_label": "靈巧號機械操作器",
+        "question": "靈巧號在國際太空站的設計用途是甚麼？",
+        "options": ["執行精密艙外維修工作", "提供太空站主要軌道推進力", "載人穿越大氣層返回"],
+        "correct_message": "答對了——靈巧號使用機械工具執行精細的艙外保養與維修。",
+        "incorrect_message": "未答對——靈巧號是用於艙外維修的精密機械操作器。"
+      },
+      "hard-eclss-1": {
+        "focus_label": "環境控制與生命保障系統",
+        "question": "哪項工作屬於國際太空站環境控制與生命保障系統？",
+        "options": ["管理艙內空氣及循環再用水", "控制運載火箭分離", "展開行星着陸降落傘"],
+        "correct_message": "答對了——生命保障系統管理艙內環境並回收水。",
+        "incorrect_message": "未答對——國際太空站生命保障系統管理空氣質素及循環再用水。"
+      },
+      "hard-orbit-1": {
+        "focus_label": "近地軌道",
+        "question": "國際太空站繞地球一周大約需要多久？",
+        "options": ["約 90 分鐘", "約 12 小時", "約 7 日"],
+        "correct_message": "答對了——國際太空站約每 90 分鐘繞地球一周。",
+        "incorrect_message": "未答對——國際太空站一個軌道周期約為 90 分鐘。"
+      },
+      "hard-assembly-1": {
+        "focus_label": "國際太空站早期組裝",
+        "question": "哪兩個艙段組成國際太空站最早連接的核心？",
+        "options": ["曙光號與團結號", "希望號與哥倫布號", "穹頂艙與和諧號"],
+        "correct_message": "答對了——曙光號與團結號連接，形成太空站最初的核心。",
+        "incorrect_message": "未答對——曙光號與團結號是首兩個在軌連接的國際太空站組件。"
+      },
+      "hard-microgravity-1": {
+        "focus_label": "微重力研究",
+        "question": "太空人與物件為何在國際太空站內看似失重？",
+        "options": ["太空站及內部所有物件持續環繞地球自由落體", "地球引力無法到達太空站", "太空站產生大小相等的向上磁力"],
+        "correct_message": "答對了——國際太空站及其內部物件共同處於持續的軌道自由落體。",
+        "incorrect_message": "未答對——引力仍然存在；看似失重是持續軌道自由落體造成的。"
+      }
+    }
+  },
+  "timeline": {
+    "1957:Sputnik 1": {
+      "genre": "人造衛星",
+      "origin": "蘇聯",
+      "name": "史普尼克一號",
+      "title": "史普尼克一號開啟太空時代",
+      "name_meaning": "「Sputnik」在俄語中意指旅伴或衛星。",
+      "description": "世界首枚人造衛星進入地球軌道，揭開太空時代，並改變科學、工程及國際競爭。它展示了軌道發射能力、發送無線電信標，亦提供研究高層大氣的數據。",
+      "effect_today": "今天，衛星支撐全球導航、通訊、天氣預報及地球觀測。",
+      "meaning": "它證明蘇聯能建造強力運載火箭，並精確控制物體進入軌道。",
+      "image": {
+        "alt": "一枚拋光球形、裝有四支長天線的史普尼克一號",
+        "credit": "美國空軍照片 · 公有領域"
+      }
+    },
+    "1961:Vostok 1": {
+      "genre": "載人",
+      "origin": "蘇聯",
+      "name": "東方一號",
+      "title": "東方一號把首位人類送上太空",
+      "name_meaning": "「Vostok」在俄語中意指「東方」。",
+      "description": "尤里・加加林繞地球一周，成為首位進入太空的人類。任務測試人體能否在小型太空船中承受發射、軌道飛行及返回大氣層。",
+      "effect_today": "現代載人太空船仍建基於東方一號等早期任務驗證的生命保障、追蹤及再入技術。",
+      "meaning": "載人太空飛行由理論變成現實，令蘇聯太空計劃再次取得矚目領先。",
+      "image": {
+        "alt": "在博物館展出的東方號返回艙",
+        "credit": "SiefkinDR · CC BY-SA 3.0"
+      }
+    },
+    "1969:Apollo 11": {
+      "genre": "月球任務",
+      "origin": "美國",
+      "name": "太陽神十一號",
+      "title": "太陽神十一號登陸月球",
+      "name_meaning": "太陽神計劃以古典神話中象徵光明與知識的阿波羅命名。",
+      "description": "尼爾・岩士唐與伯茲・艾德靈成為首批踏足另一個世界的人類，米高・哥連斯則留在月球軌道。任務讓太空人登月、採集科學樣本，並安全返回地球。",
+      "effect_today": "太陽神任務的樣本與工程紀錄至今仍支援月球科學，並指引新一代載人登月任務。",
+      "meaning": "任務把精密深空導航、登月、生命保障及安全返回整合成一個完整系統。",
+      "image": {
+        "alt": "矗立月面的太陽神十一號鷹號登月艙",
+        "credit": "NASA／尼爾・岩士唐照片 · 公有領域"
+      }
+    },
+    "1970:Dongfanghong-1": {
+      "genre": "人造衛星",
+      "origin": "中國",
+      "name": "東方紅一號",
+      "title": "東方紅一號",
+      "name_meaning": "「東方紅」是衛星在軌播放的同名樂曲。",
+      "description": "中國成功發射首枚人造衛星，成為第五個能獨立把衛星送入軌道的國家，並驗證運載火箭、衛星工程、追蹤網絡及太空無線電傳輸。",
+      "meaning": "中國建立了獨立進入太空的能力，並奠定國家航天計劃的基礎。",
+      "image": {
+        "alt": "在室內展出的東方紅一號衛星",
+        "credit": "Brücke-Osteuropa · CC0"
+      }
+    },
+    "1977:Voyager 1": {
+      "genre": "深空",
+      "origin": "美國",
+      "name": "航海家一號",
+      "title": "航海家一號展開外行星旅程",
+      "description": "航海家一號飛往木星及土星，發現新的衛星與光環，其後成為首艘進入星際空間的太空船。它至今仍量度太陽圈外圍及星際環境。",
+      "effect_today": "航海家一號仍是日球層頂以外獨有的量測來源，也是超長期深空任務的標竿。",
+      "meaning": "長壽命自主探測器能從外行星帶回發現，並遠超原定任務期持續運作。",
+      "image": {
+        "alt": "發射前在 NASA 無塵室內的航海家測試太空船",
+        "credit": "NASA／JPL 照片 · 公有領域"
+      }
+    },
+    "1981:Columbia": {
+      "genre": "軌道器",
+      "origin": "美國",
+      "name": "哥倫比亞號",
+      "title": "哥倫比亞號太空穿梭機首航",
+      "name_meaning": "「Columbia」是美國的歷史詩意稱呼，亦是與探索相關的名稱。",
+      "description": "STS-1 展示載人軌道太空船垂直發射並返回地球重用。哥倫比亞號證明有翼軌道飛行器可進入軌道、再入大氣層並降落跑道。",
+      "effect_today": "穿梭機任務促成哈勃維修及大部分國際太空站組裝，其可重用太空船經驗亦影響新一代發射系統。",
+      "meaning": "太空船可結合火箭發射與飛機式回收，改變人們對軌道運輸的想像。",
+      "image": {
+        "alt": "哥倫比亞號執行 STS-1 任務升空",
+        "credit": "NASA／KSC 照片 · 公有領域"
+      }
+    },
+    "1990:Hubble": {
+      "genre": "天文台",
+      "origin": "NASA 與 ESA",
+      "name": "哈勃太空望遠鏡",
+      "title": "哈勃太空望遠鏡發射",
+      "name_meaning": "天文台以天文學家愛德文・哈勃命名；他的研究協助確立宇宙尺度及膨脹理論。",
+      "description": "哈勃展開長期太空觀測計劃，重塑人類對星系、恆星、行星及宇宙膨脹的認識。它在大氣層之上以高解像度觀測紫外、可見光及近紅外波段。",
+      "effect_today": "哈勃仍持續產出科研成果，天文學家亦把其觀測與新一代天文台結合，以取得更廣闊的宇宙視野。",
+      "meaning": "可在軌維修的天文台能帶來數十年發現，並改變公眾對宇宙的觀感。",
+      "image": {
+        "alt": "維修任務期間在軌拍攝的哈勃太空望遠鏡",
+        "credit": "NASA 照片 · 公有領域"
+      }
+    },
+    "1998:ISS": {
+      "genre": "太空站",
+      "origin": "國際合作",
+      "name": "國際太空站",
+      "title": "國際太空站開始組裝",
+      "name_meaning": "ISS 是 International Space Station 的縮寫，反映其國際夥伴關係與用途。",
+      "description": "曙光號發射升空，開始建造由國際夥伴共同組裝及營運的軌道實驗室。太空站支援微重力科學、技術測試及長期載人研究。",
+      "effect_today": "國際太空站仍是持續有人駐守的實驗室，也是長途任務、商業太空站及近地軌道以外生活的試驗平台。",
+      "meaning": "大型結構可在軌組裝，並由昔日競爭對手長期合作維持。",
+      "image": {
+        "alt": "發現號太空穿梭機從地球上空拍攝的國際太空站",
+        "credit": "NASA 照片 · STS102-357-031"
+      }
+    },
+    "2003:Shenzhou 5": {
+      "genre": "載人",
+      "origin": "中國",
+      "name": "神舟五號",
+      "title": "神舟五號",
+      "name_meaning": "「神舟」可理解為神聖之舟。",
+      "description": "楊利偉成為中國首位進入太空的太空人，確立中國獨立載人航天能力。任務驗證由發射、軌道控制至再入及回收的完整飛行鏈。",
+      "meaning": "中國成為第三個能獨立把人送入軌道並安全接返的國家。",
+      "image": {
+        "alt": "在中國國家博物館展出的神舟五號返回艙",
+        "credit": "Shujianyang · CC BY-SA 4.0"
+      }
+    },
+    "2004:Spirit & Opportunity": {
+      "genre": "火星車",
+      "origin": "美國",
+      "name": "勇氣號與機遇號",
+      "title": "勇氣號與機遇號探索火星",
+      "name_meaning": "這兩個名稱代表鼓勵探索的兩種人類特質：勇氣與機遇。",
+      "description": "NASA 的雙探測車開始探索火星；機遇號發現其着陸地點曾有液態水的證據。兩者均用於研究火星岩石與土壤，尋找昔日水環境的線索。",
+      "effect_today": "它們的長距離地面運作及野外地質方法，影響後續火星車的規劃與軟件。",
+      "meaning": "流動機械人能在火星進行長期野外工作，並揭示部分地區昔日曾經濕潤。",
+      "image": {
+        "alt": "測試期間合照的勇氣號與機遇號火星車",
+        "credit": "NASA 照片 · 公有領域"
+      }
+    },
+    "2014:Rosetta & Philae": {
+      "genre": "彗星任務",
+      "origin": "歐洲太空總署主導",
+      "name": "羅塞塔號與菲萊號",
+      "title": "羅塞塔號與菲萊號抵達 67P 彗星",
+      "name_meaning": "羅塞塔號取名自羅塞塔石碑；菲萊號則來自協助解讀石碑的方尖碑所在島嶼。",
+      "description": "羅塞塔號成為首個與彗星會合並進入其軌道的任務，隨後投放菲萊號，首次在彗星表面着陸。兩者研究 67P 彗星的核心、成分及近太陽活動變化。",
+      "meaning": "太空船能配合細小不規則天體的運動，進入其軌道並嘗試受控着陸。",
+      "image": {
+        "alt": "羅塞塔號與菲萊號在馬克斯・普朗克研究所的展品",
+        "credit": "Kryp · CC0"
+      }
+    },
+    "2015:New Horizons": {
+      "genre": "深空",
+      "origin": "美國",
+      "name": "新視野號",
+      "title": "新視野號飛越冥王星",
+      "description": "人類首次近距離探索冥王星，發現冰川、山脈、大氣薄霧及出乎意料的新近地質活動跡象。新視野號其後繼續深入柯伊伯帶偵察。",
+      "meaning": "遙遠矮行星不再只是簡單的冰凍殘餘，而是複雜且活躍的世界。",
+      "image": {
+        "alt": "在無塵室準備期間拍攝的新視野號太空船",
+        "credit": "NASA 照片 · 公有領域"
+      }
+    },
+    "2019:Chang'e 4": {
+      "genre": "月球任務",
+      "origin": "中國",
+      "name": "嫦娥四號",
+      "title": "嫦娥四號登陸月球背面",
+      "name_meaning": "嫦娥是中國神話中的月神；數字代表計劃中的任務序號。",
+      "description": "嫦娥四號完成人類首次月球背面軟着陸，並與玉兔二號月球車及中繼衛星研究當地地質與環境。",
+      "effect_today": "玉兔二號持續延伸首份月球背面長期地面紀錄，並為未來使用中繼通訊的月球探索提供資料。",
+      "meaning": "中繼支援任務能在無法與地球直接通訊的地區導航、着陸及運作。",
+      "image": {
+        "alt": "玉兔二號在月球背面拍攝的嫦娥四號着陸器",
+        "credit": "劉建軍等人 · CC BY-SA 4.0"
+      }
+    },
+    "2020:Chang'e 5": {
+      "genre": "採樣返回",
+      "origin": "中國",
+      "name": "嫦娥五號",
+      "title": "嫦娥五號帶回月球樣本",
+      "name_meaning": "嫦娥是中國神話中的月神；數字代表這次採樣返回任務的序號。",
+      "description": "任務採集較年輕的月球物質，透過自動上升、交會對接及再入，把 1,731 克樣本帶回地球，完成中國繞、落、回月球探測計劃。",
+      "effect_today": "樣本正改善人類對月球年齡與火山史的理解，其自主交會技術亦支援後續採樣返回計劃。",
+      "meaning": "中國展示了從另一個世界取回物質所需的複雜機械人任務鏈。",
+      "image": {
+        "alt": "在主降落傘下下降的嫦娥五號返回器",
+        "credit": "納瓦拉的亨利 · CC BY-SA 4.0"
+      }
+    },
+    "2021:Zhurong": {
+      "genre": "火星車",
+      "origin": "中國",
+      "name": "祝融號",
+      "title": "祝融號登陸火星",
+      "name_meaning": "祝融是中國古代與火相關的人物，呼應火星與火元素的傳統連繫。",
+      "description": "天問一號着陸器把中國首輛火星車送到表面，研究物質、天氣、地質及地下水冰的可能證據。",
+      "meaning": "中國首次獨立行星任務便完成火星環繞、着陸及地面運作。",
+      "image": {
+        "alt": "祝融號與天問一號着陸器在火星上的合成自拍照",
+        "credit": "中國新聞社 · CC BY 4.0"
+      }
+    },
+    "2021:James Webb": {
+      "genre": "天文台",
+      "origin": "NASA、ESA 與 CSA",
+      "name": "詹姆斯・韋伯太空望遠鏡",
+      "title": "詹姆斯・韋伯太空望遠鏡發射",
+      "name_meaning": "天文台以 NASA 第二任局長詹姆斯・E・韋伯命名。",
+      "description": "紅外線天文台飛往日地 L2 區域，研究最早期星系、恆星與行星形成，以及系外行星大氣。",
+      "effect_today": "韋伯的紅外線觀測正以前所未有的細節揭示早期星系、恆星誕生區及系外行星大氣。",
+      "meaning": "大型分段式天文台可在太空展開，並在遠離地球的位置精確對準運作。",
+      "image": {
+        "alt": "地面組裝期間拍攝的韋伯太空望遠鏡主鏡",
+        "credit": "NASA／MSFC 照片 · 公有領域"
+      }
+    },
+    "2022:Tiangong": {
+      "genre": "太空站",
+      "origin": "中國",
+      "name": "天宮",
+      "title": "天宮完成 T 字形配置",
+      "name_meaning": "「天宮」意指天上的宮殿。",
+      "description": "問天與夢天實驗艙先後連接天和，建立模組化、長期有人駐守軌道實驗室的完整 T 字形配置。",
+      "effect_today": "天宮現時支援定期載人任務、微重力研究及近地軌道長期載人航天運作。",
+      "meaning": "中國在近地軌道完成組裝並開始營運獨立的多艙段太空站。",
+      "image": {
+        "alt": "在地球上空運行的完整天宮太空站後視圖",
+        "credit": "中國載人航天工程辦公室 · CC BY 4.0"
+      }
+    }
+  }
+}

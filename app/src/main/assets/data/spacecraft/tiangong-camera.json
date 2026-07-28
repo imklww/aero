@@ -2,7 +2,7 @@
   "spacecraft_id": "tiangong",
   "version": 2,
   "default_camera": {
-    "camera_orbit": "0deg 70deg 7.5m",
+    "camera_orbit": "0deg 70deg 8m",
     "camera_target": "0m 0m 0m",
     "field_of_view": "50deg"
   },

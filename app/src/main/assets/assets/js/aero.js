@@ -1,14 +1,16 @@
 /**
- * Aero web viewer v0.56.
+ * Aero web viewer v0.68.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
 const CATALOG_URL = './data/catalog.json';
 const TIMELINE_URL = './data/timeline.json';
+const ZH_HANT_URL = './data/locales/zh-Hant.json';
 const ASSEMBLY_URLS = {
   tiangong: './demos/tiangong-assembly/index.html?v=44',
   iss: './demos/iss-assembly/index.html?v=3'
 };
+const PLANTING_URL = './demos/planting/index.html?v=7';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -79,14 +81,121 @@ const creditPanelHeader = creditPanel?.querySelector('.credit-panel__header');
 const assemblyOverlay = document.getElementById('assembly-overlay');
 const assemblyFrame = document.getElementById('assembly-frame');
 const assemblyBackButton = document.getElementById('assembly-back-button');
+const languageButton = document.getElementById('language-button');
+const languageButtonText = document.getElementById('language-button-text');
 let resetSpacecraftPhotoView = () => {};
 let closeSpacecraftPhotoFullscreen = () => {};
+let refreshTimelineLocalization = () => {};
 let backgroundVideoNeedsReload = false;
 let backgroundVideoReloadAttempts = 0;
 let homeIntroIdleTimer = null;
 let homeIntroLastActivityAt = Date.now();
 let homeIntroSequenceTimers = [];
 let lastPointerActivityAt = 0;
+
+const ENGLISH_UI = {
+  app_title: 'Aero — Spacecraft Explorer',
+  home_screen: 'Aero home screen',
+  explorer: 'EXPLORER',
+  enter_explorer: 'Enter Explorer',
+  spacecraft_selection: 'Spacecraft selection',
+  additional_content: 'Additional Aero content',
+  expanded_image_controls: 'Expanded image controls',
+  timeline_label: 'World aerospace history timeline',
+  home_navigation: 'Home page navigation',
+  show_next_page: 'Show next page',
+  return_spacecraft_page: 'Return to spacecraft page',
+  spacecraft_viewer: '3D spacecraft viewer',
+  viewer_controls: 'Viewer controls',
+  home: 'Home',
+  reset_view: 'Reset View',
+  back: 'Back',
+  credit: 'Credit',
+  name_meaning: 'Name meaning',
+  effect_today: 'Effect today',
+  timeline_title: 'World Aerospace Timeline',
+  photo_hint: 'Tap to expand · Pinch or scroll to zoom',
+  preparing_spacecraft: 'Preparing spacecraft…',
+  switch_language: '切換至繁體中文',
+  model_zoom: 'Model zoom',
+  open_activities: 'Open spacecraft activities',
+  close_credit_panel: 'Close credit panel',
+  return_to_inspection: 'Return to spacecraft inspection',
+  load_spacecraft: 'Load {name}',
+  altitude: '~{value} km altitude',
+  model_zoom_value: '{value}% zoom',
+  collapse_panel: 'Collapse information panel',
+  expand_panel: 'Expand information panel',
+  close_credit: 'Close credit information',
+  open_credit: 'Open credit information',
+  spacecraft_credit: '{name} Credit',
+  no_credit: 'No credit document is available for this spacecraft.',
+  spacecraft_part: 'Spacecraft Part',
+  function: 'Function',
+  history: 'History',
+  unknown_part: 'Unknown Part',
+  no_description: 'No description is available.',
+  spacecraft: 'Spacecraft',
+  inspect_prompt: 'Select a hotspot on the model to inspect a module or visiting spacecraft.',
+  spacecraft_details: 'Spacecraft details',
+  spacecraft_activities: 'Spacecraft activities',
+  choose_activity: 'Choose an activity',
+  activity_summary_quiz: 'Build {name}, grow a space crop, or test your spacecraft knowledge.',
+  activity_summary_assembly: 'Assemble the five major sections of {name}.',
+  assemble: 'Assemble',
+  assemble_description: 'Dock five components to complete the station.',
+  planting: 'Planting',
+  planting_description: 'Guide a seed through water, CO₂, and light challenges in orbit.',
+  planting_lab: 'Space Seed Lab',
+  planting_game: 'Space planting game',
+  qa: 'Q&A',
+  qa_description: 'Take a five-question scored spacecraft challenge.',
+  assembly_lab: '{name} Assembly Lab',
+  assembly_game: '{name} assembly game',
+  activities: 'Activities',
+  choose_difficulty: 'Choose difficulty',
+  difficulty_intro: 'Answer five questions. Correct answers earn more points at higher difficulties.',
+  easy: 'Easy',
+  medium: 'Medium',
+  hard: 'Hard',
+  points_each: '{difficulty} · {points} points each',
+  easy_description: 'Identify major modules and spacecraft.',
+  medium_description: 'Connect systems with their functions.',
+  hard_description: 'Apply mission and research knowledge.',
+  quiz_progress: 'Quiz progress',
+  question: 'Question',
+  score: 'Score',
+  value: 'Value',
+  points_short: '{value} pts',
+  spacecraft_overview: 'Spacecraft overview',
+  end_round: 'End round',
+  challenge: '{difficulty} challenge',
+  focus: 'Focus: {name}',
+  no_questions: 'No questions yet',
+  no_questions_description: 'This difficulty has no questions.',
+  correct_points: 'Correct · +{value} points',
+  answer_checked: 'Answer checked',
+  view_results: 'View results',
+  next_question: 'Next question',
+  difficulty_selection: 'Difficulty selection',
+  challenge_complete: '{difficulty} challenge complete',
+  round_complete: 'Round complete',
+  of_points: 'of {value} points',
+  correct_summary: '{correct} of {total} correct · {percentage}%',
+  try_again: 'Try this difficulty again',
+  what_it_meant: 'What it meant in {year}',
+  spacecraft_photo: 'Spacecraft photograph',
+  photo_inspect: '{description}. Tap to expand; drag, scroll or pinch to inspect.',
+  loading_model: 'Loading {name}… {percent}%',
+  centering_model: 'Centering {name}…',
+  model_ready: '{name} ready',
+  model_failed: '{name} could not be loaded',
+  viewer_label: '{name} 3D model',
+  viewer_default_label: '3D spacecraft model',
+  unavailable_title: '3D viewer unavailable',
+  unavailable_description: 'This Android WebView cannot start the local 3D viewer. The board can still return Home; update Android System WebView or use the lightweight remote-rendered edition.',
+  loading_error: 'Loading Error'
+};
 
 console.log('APP_ELEMENT_EXISTS', !!document.querySelector('.app'));
 console.log('VIEWER_EXISTS', !!document.getElementById('viewer'));
@@ -208,11 +317,12 @@ function setupHomeIntro() {
   }, { capture: true, passive: true });
 
   window.addEventListener('message', (event) => {
-    if (
-      event.source === assemblyFrame?.contentWindow &&
-      event.data?.type === 'aero-user-activity'
-    ) {
+    if (event.source !== assemblyFrame?.contentWindow) return;
+
+    if (event.data?.type === 'aero-user-activity') {
       registerHomeActivity();
+    } else if (event.data?.type === 'aero-locale-change') {
+      setLocale(event.data.locale);
     }
   });
 
@@ -256,9 +366,14 @@ earthBackgroundVideo?.addEventListener('error', () => {
 let spacecraft = null;
 let cameraConfig = null;
 let questionBank = null;
+let zhHantContent = null;
+let activeLocale = 'en';
 let activeSpacecraftId = null;
 let currentQuestion = null;
 let quizSession = null;
+let quizAnswerState = null;
+let activePanelView = null;
+let activeEmbeddedActivity = null;
 let activeCameraPartId = null;
 let lastSelectedPartId = null;
 let rotateResumeTimer = null;
@@ -270,6 +385,195 @@ const spacecraftRecords = new Map();
 const questionCursor = { easy: 0, medium: 0, hard: 0 };
 const QUIZ_POINTS = { easy: 100, medium: 200, hard: 300 };
 const QUIZ_ROUND_SIZE = 5;
+
+function interpolateText(template, values = {}) {
+  return String(template || '').replace(/\{(\w+)\}/g, (_match, key) => (
+    Object.prototype.hasOwnProperty.call(values, key) ? values[key] : `{${key}}`
+  ));
+}
+
+function uiText(key, values) {
+  const translated = activeLocale === 'zh-Hant'
+    ? zhHantContent?.ui?.[key]
+    : null;
+  return interpolateText(translated || ENGLISH_UI[key] || key, values);
+}
+
+function localizedSpacecraftTitle(spacecraftRecord = spacecraft, spacecraftId = activeSpacecraftId) {
+  if (!spacecraftRecord) return '';
+  return activeLocale === 'zh-Hant'
+    ? zhHantContent?.spacecraft?.[spacecraftId]?.title || spacecraftRecord.title
+    : spacecraftRecord.title;
+}
+
+function localizedPartValue(partId, part, field) {
+  if (!part) return '';
+  return activeLocale === 'zh-Hant'
+    ? zhHantContent?.spacecraft?.[activeSpacecraftId]?.parts?.[partId]?.[field] || part[field] || ''
+    : part[field] || '';
+}
+
+function localizedMediaTitle(partId, mediaType, index, fallback) {
+  if (activeLocale !== 'zh-Hant') return fallback || '';
+  return zhHantContent?.spacecraft?.[activeSpacecraftId]?.parts?.[partId]
+    ?.media?.[mediaType]?.[index]?.title || fallback || '';
+}
+
+function localizedQuestionValue(question, field) {
+  if (!question) return field === 'options' ? [] : '';
+  const translated = activeLocale === 'zh-Hant'
+    ? zhHantContent?.questions?.[activeSpacecraftId]?.[question.id]?.[field]
+    : null;
+  return translated || question[field] || (field === 'options' ? [] : '');
+}
+
+function timelineTranslationKey(event) {
+  return `${event?.year || ''}:${event?.name || event?.title || ''}`;
+}
+
+function localizedTimelineValue(event, field) {
+  if (!event) return '';
+  const translated = activeLocale === 'zh-Hant'
+    ? zhHantContent?.timeline?.[timelineTranslationKey(event)]?.[field]
+    : null;
+  return translated || event[field] || '';
+}
+
+function localizedDifficulty(difficulty) {
+  return uiText(difficulty || 'easy');
+}
+
+function updateHomeLocalization() {
+  homeSpacecraftHotspots.forEach((hotspot) => {
+    const spacecraftId = hotspot.dataset.spacecraftId;
+    const record = spacecraftRecords.get(spacecraftId)?.spacecraft;
+    if (!record) return;
+
+    const title = localizedSpacecraftTitle(record, spacecraftId);
+    const altitude = hotspot.dataset.orbitAltitudeKm || '';
+    const nameElement = hotspot.querySelector('.home-spacecraft-hotspot__name');
+    const altitudeElement = hotspot.querySelector('.home-spacecraft-hotspot__altitude');
+    if (nameElement) nameElement.textContent = title;
+    if (altitudeElement) {
+      altitudeElement.textContent = uiText('altitude', { value: altitude });
+    }
+    hotspot.setAttribute('aria-label', uiText('load_spacecraft', { name: title }));
+  });
+}
+
+function updateHotspotLocalization() {
+  if (!spacecraft) return;
+
+  viewer.querySelectorAll('.hotspot').forEach((hotspot) => {
+    const partId = hotspot.dataset.partId;
+    const part = spacecraft.parts?.[partId];
+    if (!part) return;
+    const label = activeLocale === 'zh-Hant'
+      ? localizedPartValue(partId, part, 'hotspot_label')
+        || localizedPartValue(partId, part, 'title')
+        || partId
+      : part.hotspot?.label || part.title || partId;
+    hotspot.setAttribute('aria-label', label);
+    const labelElement = hotspot.querySelector('.hotspot__label');
+    if (labelElement) labelElement.textContent = label;
+  });
+}
+
+function refreshActivePanelLocalization() {
+  if (!activePanelView || !spacecraft) return;
+
+  if (activePanelView.type === 'part') {
+    renderPartInfoPanel(activePanelView.partId);
+  } else if (activePanelView.type === 'overview') {
+    renderSpacecraftOverview();
+  } else if (activePanelView.type === 'activities') {
+    renderActivityEntrance();
+  } else if (activePanelView.type === 'difficulty') {
+    renderQuizDifficulty();
+  } else if (activePanelView.type === 'question') {
+    renderQuizQuestion(false);
+  } else if (activePanelView.type === 'answer') {
+    renderQuizAnswerResult();
+  } else if (activePanelView.type === 'summary') {
+    renderQuizSummary();
+  }
+}
+
+function applyLocalization() {
+  document.documentElement.lang = activeLocale;
+  app.dataset.locale = activeLocale;
+  document.title = uiText('app_title');
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = uiText(element.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
+    element.setAttribute('aria-label', uiText(element.dataset.i18nAria));
+  });
+
+  if (languageButton) {
+    languageButton.setAttribute('aria-label', uiText('switch_language'));
+    languageButton.setAttribute('aria-pressed', String(activeLocale === 'zh-Hant'));
+    if (languageButtonText) {
+      languageButtonText.textContent = activeLocale === 'zh-Hant' ? '中' : 'EN';
+    }
+  }
+  modelZoomBar?.setAttribute('aria-label', uiText('model_zoom'));
+  gameButton?.setAttribute('aria-label', uiText('open_activities'));
+  gameButton?.setAttribute('title', uiText('spacecraft_activities'));
+  creditCloseButton?.setAttribute('aria-label', uiText('close_credit_panel'));
+  assemblyBackButton?.setAttribute('aria-label', uiText('return_to_inspection'));
+
+  updateHomeLocalization();
+  updateHotspotLocalization();
+  refreshTimelineLocalization();
+  refreshActivePanelLocalization();
+
+  if (activeSpacecraftId && spacecraft) {
+    const title = localizedSpacecraftTitle();
+    viewerSpacecraftTitle.textContent = title;
+    viewer.setAttribute('aria-label', uiText('viewer_label', { name: title }));
+    if (app.dataset.model === 'loaded' && modelLoadingText) {
+      modelLoadingText.textContent = uiText('model_ready', { name: title });
+    }
+    if (app.dataset.creditPanel === 'open') renderCreditPanel();
+    if (activeEmbeddedActivity === 'planting') {
+      if (assemblyFrame) assemblyFrame.title = uiText('planting_lab');
+      assemblyOverlay?.setAttribute('aria-label', uiText('planting_game'));
+    } else if (assemblyFrame) {
+      assemblyFrame.title = uiText('assembly_lab', { name: title });
+      assemblyOverlay?.setAttribute('aria-label', uiText('assembly_game', { name: title }));
+    }
+  } else {
+    viewer.setAttribute('aria-label', uiText('viewer_default_label'));
+  }
+
+  setCreditPanelOpen(app.dataset.creditPanel === 'open');
+}
+
+function setLocale(locale) {
+  activeLocale = locale === 'zh-Hant' ? 'zh-Hant' : 'en';
+  try {
+    window.localStorage.setItem('aero-locale', activeLocale);
+  } catch (_error) {
+    // Local storage can be unavailable in restricted WebView profiles.
+  }
+  applyLocalization();
+}
+
+function setupLanguageToggle() {
+  try {
+    activeLocale = window.localStorage.getItem('aero-locale') === 'zh-Hant'
+      ? 'zh-Hant'
+      : 'en';
+  } catch (_error) {
+    activeLocale = 'en';
+  }
+
+  languageButton?.addEventListener('click', () => {
+    setLocale(activeLocale === 'zh-Hant' ? 'en' : 'zh-Hant');
+  });
+}
 
 // v0.7: Pause the decorative Earth loop while interactive UI is hovered/focused.
 function pauseBackgroundVideo() {
@@ -505,7 +809,7 @@ function getCreditText() {
 
   return documentText
     ? documentText
-    : 'No credit document is available for this spacecraft.';
+    : uiText('no_credit');
 }
 
 function sizeCreditPanelToContent() {
@@ -528,9 +832,10 @@ function sizeCreditPanelToContent() {
 
 function renderCreditPanel() {
   if (creditPanelTitle) {
-    creditPanelTitle.textContent = spacecraft?.title
-      ? `${spacecraft.title} Credit`
-      : 'Credit';
+    const title = localizedSpacecraftTitle();
+    creditPanelTitle.textContent = title
+      ? uiText('spacecraft_credit', { name: title })
+      : uiText('credit');
   }
   if (creditContent) creditContent.textContent = getCreditText();
   sizeCreditPanelToContent();
@@ -549,7 +854,7 @@ function setCreditPanelOpen(open) {
   creditButton?.setAttribute('aria-expanded', String(open));
   creditButton?.setAttribute(
     'aria-label',
-    open ? 'Close credit information' : 'Open credit information'
+    open ? uiText('close_credit') : uiText('open_credit')
   );
   creditPanel?.setAttribute('aria-hidden', String(!open));
   if (open) renderCreditPanel();
@@ -657,15 +962,49 @@ function updateModelZoomBar(radiusOverride) {
   const roundedZoom = Math.max(0, Math.min(100, Math.round(zoom)));
 
   modelZoomBar.value = String(roundedZoom);
-  modelZoomBar.setAttribute('aria-valuetext', `${roundedZoom}% zoom`);
+  modelZoomBar.setAttribute(
+    'aria-valuetext',
+    uiText('model_zoom_value', { value: roundedZoom })
+  );
+}
+
+// A part preset uses a temporary zoom floor so its focused framing is not
+// clipped by the open information panel. As soon as the visitor operates the
+// zoom bar, switch back to the spacecraft-wide range and rebase the thumb to
+// the current camera radius. Reset View used to be the only path that cleared
+// this part-focus constraint.
+function beginManualZoom() {
+  if (!activeCameraPartId) return;
+
+  activeCameraPartId = null;
+  updateModelZoomBar();
 }
 
 function setupModelZoomBar() {
   if (!modelZoomBar) return;
 
+  modelZoomBar.addEventListener('pointerdown', beginManualZoom);
+  modelZoomBar.addEventListener('focus', beginManualZoom);
+  modelZoomBar.addEventListener('keydown', (event) => {
+    const zoomKeys = [
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'End',
+      'Home',
+      'PageDown',
+      'PageUp'
+    ];
+    if (zoomKeys.includes(event.key)) beginManualZoom();
+  });
+
   modelZoomBar.addEventListener('input', () => {
     if (app.dataset.screen !== 'detail' || app.dataset.model !== 'loaded') return;
 
+    // Fallback for older WebViews that can emit range input without first
+    // delivering pointer or focus events.
+    beginManualZoom();
     const { minRadius, maxRadius } = getZoomRadiusBounds();
     const zoom = Math.max(0, Math.min(100, Number(modelZoomBar.value))) / 100;
     const nextRadius = Math.exp(
@@ -852,7 +1191,11 @@ function createHotspots(parts) {
       button.classList.add('use-visibility');
     }
 
-    const label = config.label || part.title || partId;
+    const label = activeLocale === 'zh-Hant'
+      ? localizedPartValue(partId, part, 'hotspot_label')
+        || localizedPartValue(partId, part, 'title')
+        || partId
+      : config.label || part.title || partId;
     button.setAttribute('aria-label', label);
     button.innerHTML = `
       <span class="hotspot__dot" aria-hidden="true"></span>
@@ -875,27 +1218,29 @@ function clearActiveHotspots() {
   });
 }
 
-function renderMedia(part) {
+function renderMedia(partId, part) {
   const media = part.media || {};
   const images = media.images || [];
   const videos = media.videos || [];
 
-  const imageHtml = images.map((image) => {
+  const imageHtml = images.map((image, index) => {
     const fitClass = image.fit === 'contain' ? 'contain' : '';
+    const title = localizedMediaTitle(partId, 'images', index, image.title);
     return `
       <div class="panel-media">
-        ${image.title ? `<div class="panel-media-title">${image.title}</div>` : ''}
+        ${title ? `<div class="panel-media-title">${title}</div>` : ''}
         <img class="panel-image ${fitClass}" src="${image.src}"
-             alt="${image.title || part.title}" />
+             alt="${title || localizedPartValue(partId, part, 'title')}" />
       </div>
     `;
   }).join('');
 
-  const videoHtml = videos.map((video) => {
+  const videoHtml = videos.map((video, index) => {
     const fitClass = video.fit === 'contain' ? 'contain' : '';
+    const title = localizedMediaTitle(partId, 'videos', index, video.title);
     return `
       <div class="panel-media">
-        ${video.title ? `<div class="panel-media-title">${video.title}</div>` : ''}
+        ${title ? `<div class="panel-media-title">${title}</div>` : ''}
         <video class="panel-video ${fitClass}" controls playsinline preload="metadata">
           <source src="${video.src}" type="video/mp4" />
         </video>
@@ -937,7 +1282,7 @@ function setPanelOpen(open) {
   panelToggleButton.setAttribute('aria-expanded', String(open));
   panelToggleButton.setAttribute(
     'aria-label',
-    open ? 'Collapse information panel' : 'Expand information panel'
+    open ? uiText('collapse_panel') : uiText('expand_panel')
   );
   panelToggleIcon.textContent = open ? '›' : '‹';
 }
@@ -952,39 +1297,71 @@ function clearPanel() {
   setPanelOpen(false);
   setPanelAvailable(false);
   infoPanel.innerHTML = '';
+  activePanelView = null;
+}
+
+function renderPartInfoPanel(partId) {
+  const part = spacecraft?.parts?.[partId];
+
+  if (!part) {
+    showPanel(`<h2>${uiText('unknown_part')}</h2><p>${uiText('no_description')}</p>`);
+    return;
+  }
+
+  activePanelView = { type: 'part', partId };
+  const title = localizedPartValue(partId, part, 'title');
+  const translatedTitle = activeLocale === 'zh-Hant'
+    ? ''
+    : localizedPartValue(partId, part, 'secondary_title') || part.title_cn || '';
+
+  showPanel(`
+    <article class="panel-content">
+      <header class="panel-header">
+        <p class="panel-kicker">${uiText('spacecraft_part')}</p>
+        <h2>${title}</h2>
+        ${translatedTitle ? `<p class="panel-cn">${translatedTitle}</p>` : ''}
+      </header>
+      <section class="panel-section">
+        <h3>${uiText('function')}</h3>
+        <p>${localizedPartValue(partId, part, 'short')}</p>
+        <p>${localizedPartValue(partId, part, 'description')}</p>
+      </section>
+      <section class="panel-section">
+        <h3>${uiText('history')}</h3>
+        <p>${localizedPartValue(partId, part, 'history')}</p>
+      </section>
+      ${renderMedia(partId, part)}
+    </article>
+  `);
 }
 
 function showPartInfo(partId) {
   const part = spacecraft?.parts?.[partId];
-
   if (!part) {
-    showPanel('<h2>Unknown Part</h2><p>No description is available.</p>');
+    renderPartInfoPanel(partId);
     return;
   }
 
   currentQuestion = null;
   quizSession = null;
+  quizAnswerState = null;
   lastSelectedPartId = partId;
   setActiveHotspot(partId);
   focusCameraOnPart(partId);
+  renderPartInfoPanel(partId);
+}
 
+function renderSpacecraftOverview() {
+  activePanelView = { type: 'overview' };
   showPanel(`
     <article class="panel-content">
       <header class="panel-header">
-        <p class="panel-kicker">Spacecraft Part</p>
-        <h2>${part.title}</h2>
-        ${part.title_cn ? `<p class="panel-cn">${part.title_cn}</p>` : ''}
+        <p class="panel-kicker">${uiText('spacecraft')}</p>
+        <h2>${localizedSpacecraftTitle()}</h2>
       </header>
       <section class="panel-section">
-        <h3>Function</h3>
-        <p>${part.short}</p>
-        <p>${part.description}</p>
+        <p>${uiText('inspect_prompt')}</p>
       </section>
-      <section class="panel-section">
-        <h3>History</h3>
-        <p>${part.history}</p>
-      </section>
-      ${renderMedia(part)}
     </article>
   `);
 }
@@ -994,6 +1371,7 @@ function showPartInfo(partId) {
 function returnFromQuizToSpacecraftDetails() {
   currentQuestion = null;
   quizSession = null;
+  quizAnswerState = null;
 
   if (lastSelectedPartId && spacecraft?.parts?.[lastSelectedPartId]) {
     showPartInfo(lastSelectedPartId);
@@ -1003,59 +1381,59 @@ function returnFromQuizToSpacecraftDetails() {
   clearActiveHotspots();
   activeCameraPartId = null;
   setCamera(cameraConfig?.default_camera);
-  showPanel(`
-    <article class="panel-content">
-      <header class="panel-header">
-        <p class="panel-kicker">Spacecraft</p>
-        <h2>${spacecraft.title}</h2>
-      </header>
-      <section class="panel-section">
-        <p>Select a hotspot on the model to inspect a module or visiting spacecraft.</p>
-      </section>
-    </article>
-  `);
+  renderSpacecraftOverview();
 }
 
 // v0.42: The controller opens a shared entrance before either learning activity.
 function openActivityEntrance() {
   currentQuestion = null;
   quizSession = null;
+  quizAnswerState = null;
   clearActiveHotspots();
+  renderActivityEntrance();
+}
+
+function renderActivityEntrance() {
   const assemblyAvailable = Boolean(ASSEMBLY_URLS[activeSpacecraftId]);
   const quizAvailable = Boolean(questionBank);
+  const title = localizedSpacecraftTitle();
   const activitySummary = quizAvailable
-    ? `Build ${spacecraft.title} or test your spacecraft knowledge.`
-    : `Assemble the five major sections of ${spacecraft.title}.`;
+    ? uiText('activity_summary_quiz', { name: title })
+    : uiText('activity_summary_assembly', { name: title });
 
+  activePanelView = { type: 'activities' };
   showPanel(`
     <section class="activity-screen">
       <button class="qa-back-button" type="button" data-qa-back="details">
-        <span aria-hidden="true">←</span> Spacecraft details
+        <span aria-hidden="true">←</span> ${uiText('spacecraft_details')}
       </button>
-      <p class="panel-kicker">Spacecraft activities</p>
-      <h2>Choose an activity</h2>
+      <p class="panel-kicker">${uiText('spacecraft_activities')}</p>
+      <h2>${uiText('choose_activity')}</h2>
       <p>${activitySummary}</p>
       <div class="activity-choice-grid">
         ${assemblyAvailable ? `<button class="activity-choice-button" type="button" data-activity="assemble">
-          <strong>Assemble</strong><span>Dock five components to complete the station.</span>
+          <strong>${uiText('assemble')}</strong><span>${uiText('assemble_description')}</span>
         </button>` : ''}
+        <button class="activity-choice-button" type="button" data-activity="planting">
+          <strong>${uiText('planting')}</strong><span>${uiText('planting_description')}</span>
+        </button>
         ${quizAvailable ? `<button class="activity-choice-button" type="button" data-activity="qa">
-          <strong>Q&amp;A</strong><span>Take a five-question scored spacecraft challenge.</span>
+          <strong>${uiText('qa')}</strong><span>${uiText('qa_description')}</span>
         </button>` : ''}
       </div>
     </section>
   `);
 }
 
-function openAssemblyGame() {
-  const assemblyUrl = ASSEMBLY_URLS[activeSpacecraftId];
-  if (!assemblyOverlay || !assemblyFrame || !assemblyUrl) return;
+function openEmbeddedActivity(url, title, label, activityId) {
+  if (!assemblyOverlay || !assemblyFrame || !url) return;
 
-  if (assemblyFrame.getAttribute('src') !== assemblyUrl) {
-    assemblyFrame.setAttribute('src', assemblyUrl);
+  activeEmbeddedActivity = activityId;
+  if (assemblyFrame.getAttribute('src') !== url) {
+    assemblyFrame.setAttribute('src', url);
   }
-  assemblyFrame.title = `${spacecraft.title} Assembly Lab`;
-  assemblyOverlay.setAttribute('aria-label', `${spacecraft.title} assembly game`);
+  assemblyFrame.title = title;
+  assemblyOverlay.setAttribute('aria-label', label);
 
   setPanelOpen(false);
   setCreditPanelOpen(false);
@@ -1069,11 +1447,31 @@ function openAssemblyGame() {
   }, 520);
 }
 
+function openAssemblyGame() {
+  const title = localizedSpacecraftTitle();
+  openEmbeddedActivity(
+    ASSEMBLY_URLS[activeSpacecraftId],
+    uiText('assembly_lab', { name: title }),
+    uiText('assembly_game', { name: title }),
+    'assembly'
+  );
+}
+
+function openPlantingGame() {
+  openEmbeddedActivity(
+    PLANTING_URL,
+    uiText('planting_lab'),
+    uiText('planting_game'),
+    'planting'
+  );
+}
+
 function closeAssemblyGame(restoreFocus = true) {
   if (!assemblyOverlay) return;
 
   app.dataset.assembly = 'closed';
   assemblyOverlay.setAttribute('aria-hidden', 'true');
+  activeEmbeddedActivity = null;
   if (app.dataset.screen === 'detail') resumeAutoRotate();
   if (restoreFocus && !gameButton?.hidden) gameButton.focus();
 }
@@ -1082,25 +1480,31 @@ function closeAssemblyGame(restoreFocus = true) {
 function openQuizDifficulty() {
   currentQuestion = null;
   quizSession = null;
+  quizAnswerState = null;
   clearActiveHotspots();
+  renderQuizDifficulty();
+}
 
+function renderQuizDifficulty() {
+  const title = localizedSpacecraftTitle();
+  activePanelView = { type: 'difficulty' };
   showPanel(`
     <section class="qa-screen">
       <button class="qa-back-button" type="button" data-qa-back="activities">
-        <span aria-hidden="true">←</span> Activities
+        <span aria-hidden="true">←</span> ${uiText('activities')}
       </button>
-      <p class="panel-kicker">${spacecraft.title} Q&amp;A</p>
-      <h2>Choose difficulty</h2>
-      <p>Answer five questions. Correct answers earn more points at higher difficulties.</p>
+      <p class="panel-kicker">${title} ${uiText('qa')}</p>
+      <h2>${uiText('choose_difficulty')}</h2>
+      <p>${uiText('difficulty_intro')}</p>
       <div class="qa-difficulty-grid">
         <button class="qa-difficulty-button" type="button" data-difficulty="easy">
-          <strong>Easy · 100 points each</strong><span>Identify major modules and spacecraft.</span>
+          <strong>${uiText('points_each', { difficulty: localizedDifficulty('easy'), points: 100 })}</strong><span>${uiText('easy_description')}</span>
         </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="medium">
-          <strong>Medium · 200 points each</strong><span>Connect systems with their functions.</span>
+          <strong>${uiText('points_each', { difficulty: localizedDifficulty('medium'), points: 200 })}</strong><span>${uiText('medium_description')}</span>
         </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="hard">
-          <strong>Hard · 300 points each</strong><span>Apply mission and research knowledge.</span>
+          <strong>${uiText('points_each', { difficulty: localizedDifficulty('hard'), points: 300 })}</strong><span>${uiText('hard_description')}</span>
         </button>
       </div>
     </section>
@@ -1111,10 +1515,10 @@ function renderQuizScoreboard() {
   if (!quizSession) return '';
 
   return `
-    <div class="qa-scoreboard" aria-label="Quiz progress">
-      <div><span>Question</span><strong>${quizSession.index + 1} / ${quizSession.questions.length}</strong></div>
-      <div><span>Score</span><strong>${quizSession.score}</strong></div>
-      <div><span>Value</span><strong>${quizSession.pointsPerQuestion} pts</strong></div>
+    <div class="qa-scoreboard" aria-label="${uiText('quiz_progress')}">
+      <div><span>${uiText('question')}</span><strong>${quizSession.index + 1} / ${quizSession.questions.length}</strong></div>
+      <div><span>${uiText('score')}</span><strong>${quizSession.score}</strong></div>
+      <div><span>${uiText('value')}</span><strong>${uiText('points_short', { value: quizSession.pointsPerQuestion })}</strong></div>
     </div>
   `;
 }
@@ -1133,30 +1537,43 @@ function focusQuestionPart(question) {
     setCamera(cameraConfig?.default_camera);
   }
 
-  return question?.focus_label || part?.title || spacecraft?.title || 'Spacecraft overview';
+  return localizedQuestionValue(question, 'focus_label')
+    || localizedPartValue(partId, part, 'title')
+    || localizedSpacecraftTitle()
+    || uiText('spacecraft_overview');
 }
 
-function renderQuizQuestion() {
+function renderQuizQuestion(refocus = true) {
   if (!quizSession) return;
 
   currentQuestion = quizSession.questions[quizSession.index];
-  quizSession.answered = false;
-  const focusLabel = focusQuestionPart(currentQuestion);
-  const options = currentQuestion.options.map((option, index) => `
+  if (refocus) {
+    quizSession.answered = false;
+    quizAnswerState = null;
+  }
+  const partId = currentQuestion?.part_id;
+  const part = spacecraft?.parts?.[partId];
+  const focusLabel = refocus
+    ? focusQuestionPart(currentQuestion)
+    : localizedQuestionValue(currentQuestion, 'focus_label')
+      || localizedPartValue(partId, part, 'title')
+      || localizedSpacecraftTitle();
+  const options = localizedQuestionValue(currentQuestion, 'options').map((option, index) => `
     <button class="qa-option-button" type="button" data-answer-index="${index}">
       ${option}
     </button>
   `).join('');
 
+  activePanelView = { type: 'question' };
   showPanel(`
     <section class="qa-screen">
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
-        <span aria-hidden="true">←</span> End round
+        <span aria-hidden="true">←</span> ${uiText('end_round')}
       </button>
-      <p class="panel-kicker">${quizSession.difficulty} challenge</p>
+      <p class="panel-kicker">${uiText('challenge', { difficulty: localizedDifficulty(quizSession.difficulty) })}</p>
       ${renderQuizScoreboard()}
-      <p class="qa-part-label">Focus: ${focusLabel}</p>
-      <h2>${currentQuestion.question}</h2>
+      <p class="qa-part-label">${uiText('focus', { name: focusLabel })}</p>
+      <h2>${localizedQuestionValue(currentQuestion, 'question')}</h2>
       <div class="qa-option-list">${options}</div>
     </section>
   `);
@@ -1165,7 +1582,7 @@ function renderQuizQuestion() {
 function startQuiz(difficulty) {
   const availableQuestions = questionBank?.difficulties?.[difficulty] || [];
   if (availableQuestions.length === 0) {
-    showPanel('<h2>No questions yet</h2><p>This difficulty has no questions.</p>');
+    showPanel(`<h2>${uiText('no_questions')}</h2><p>${uiText('no_questions_description')}</p>`);
     return;
   }
 
@@ -1197,27 +1614,37 @@ function answerQuizQuestion(answerIndex) {
     quizSession.correctCount += 1;
     quizSession.score += quizSession.pointsPerQuestion;
   }
-  const message = correct
-    ? currentQuestion.correct_message
-    : currentQuestion.incorrect_message;
   const finalQuestion = quizSession.index === quizSession.questions.length - 1;
+  quizAnswerState = { correct, finalQuestion };
+  renderQuizAnswerResult();
+}
 
+function renderQuizAnswerResult() {
+  if (!currentQuestion || !quizSession || !quizAnswerState) return;
+
+  const { correct, finalQuestion } = quizAnswerState;
+  const message = correct
+    ? localizedQuestionValue(currentQuestion, 'correct_message')
+    : localizedQuestionValue(currentQuestion, 'incorrect_message');
+  activePanelView = { type: 'answer' };
   showPanel(`
     <section class="qa-screen qa-result-screen">
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
-        <span aria-hidden="true">←</span> End round
+        <span aria-hidden="true">←</span> ${uiText('end_round')}
       </button>
-      <p class="panel-kicker">${correct ? `Correct · +${quizSession.pointsPerQuestion} points` : 'Answer checked'}</p>
+      <p class="panel-kicker">${correct
+    ? uiText('correct_points', { value: quizSession.pointsPerQuestion })
+    : uiText('answer_checked')}</p>
       ${renderQuizScoreboard()}
       <div class="qa-result-message ${correct ? 'is-correct' : 'is-incorrect'}" role="status">${message}</div>
       <button class="qa-next-button" type="button" data-quiz-next>
-        ${finalQuestion ? 'View results' : 'Next question'}
+        ${finalQuestion ? uiText('view_results') : uiText('next_question')}
       </button>
     </section>
   `);
 }
 
-function showQuizSummary() {
+function renderQuizSummary() {
   if (!quizSession) return;
 
   currentQuestion = null;
@@ -1225,20 +1652,25 @@ function showQuizSummary() {
   const maximumScore = quizSession.questions.length * quizSession.pointsPerQuestion;
   const percentage = Math.round((quizSession.correctCount / quizSession.questions.length) * 100);
 
+  activePanelView = { type: 'summary' };
   showPanel(`
     <section class="qa-screen qa-summary-screen">
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
-        <span aria-hidden="true">←</span> Difficulty selection
+        <span aria-hidden="true">←</span> ${uiText('difficulty_selection')}
       </button>
-      <p class="panel-kicker">${quizSession.difficulty} challenge complete</p>
-      <h2>Round complete</h2>
+      <p class="panel-kicker">${uiText('challenge_complete', { difficulty: localizedDifficulty(quizSession.difficulty) })}</p>
+      <h2>${uiText('round_complete')}</h2>
       <div class="qa-summary-score">
         <strong>${quizSession.score}</strong>
-        <span>of ${maximumScore} points</span>
+        <span>${uiText('of_points', { value: maximumScore })}</span>
       </div>
-      <p class="qa-summary-detail">${quizSession.correctCount} of ${quizSession.questions.length} correct · ${percentage}%</p>
+      <p class="qa-summary-detail">${uiText('correct_summary', {
+    correct: quizSession.correctCount,
+    total: quizSession.questions.length,
+    percentage
+  })}</p>
       <button class="qa-next-button" type="button" data-quiz-restart="${quizSession.difficulty}">
-        Try this difficulty again
+        ${uiText('try_again')}
       </button>
     </section>
   `);
@@ -1251,7 +1683,7 @@ function advanceQuiz() {
     quizSession.index += 1;
     renderQuizQuestion();
   } else {
-    showQuizSummary();
+    renderQuizSummary();
   }
 }
 
@@ -1277,6 +1709,8 @@ function setupPanelInteractions() {
     if (activityButton) {
       if (activityButton.dataset.activity === 'assemble') {
         openAssemblyGame();
+      } else if (activityButton.dataset.activity === 'planting') {
+        openPlantingGame();
       } else {
         openQuizDifficulty();
       }
@@ -1361,6 +1795,7 @@ function unloadCurrentModel() {
 
   currentQuestion = null;
   quizSession = null;
+  quizAnswerState = null;
   activeCameraPartId = null;
   lastSelectedPartId = null;
   lastProgressPercent = -1;
@@ -1426,9 +1861,9 @@ function returnToHome() {
   setCreditPanelOpen(false);
   if (creditButton) creditButton.hidden = true;
   viewerSpacecraftTitle.textContent = '';
-  viewer.setAttribute('aria-label', '3D spacecraft model');
+  viewer.setAttribute('aria-label', uiText('viewer_default_label'));
 
-  if (modelLoadingText) modelLoadingText.textContent = 'Preparing spacecraft…';
+  if (modelLoadingText) modelLoadingText.textContent = uiText('preparing_spacecraft');
   setHomePage(0, true);
 }
 
@@ -1699,15 +2134,20 @@ function setupTimeline(timelineData) {
   }
 
   function applyEventContent(event) {
-    const nameMeaning = event.name_meaning?.trim() || '';
-    const effectToday = event.effect_today?.trim() || '';
+    const nameMeaning = localizedTimelineValue(event, 'name_meaning').trim();
+    const effectToday = localizedTimelineValue(event, 'effect_today').trim();
     const hasNameMeaning = Boolean(nameMeaning);
     const hasEffectToday = Boolean(effectToday);
 
     timelineEventYear.textContent = event.year;
-    timelineEventType.textContent = event.genre || event.type;
-    timelineEventTitle.textContent = event.name || event.short_title || event.title;
-    timelineEventDescription.textContent = event.description;
+    timelineEventType.textContent = localizedTimelineValue(event, 'genre')
+      || localizedTimelineValue(event, 'type');
+    const eventTitle = localizedTimelineValue(event, 'name')
+      || localizedTimelineValue(event, 'short_title')
+      || localizedTimelineValue(event, 'title');
+    timelineEventTitle.textContent = eventTitle;
+    timelineEventTitle.dataset.titleLength = eventTitle.length >= 17 ? 'long' : 'standard';
+    timelineEventDescription.textContent = localizedTimelineValue(event, 'description');
     timelineEventNameMeaning.textContent = nameMeaning;
     if (timelineEventNameMeaningSection) {
       timelineEventNameMeaningSection.hidden = !hasNameMeaning;
@@ -1721,29 +2161,36 @@ function setupTimeline(timelineData) {
         1 + Number(hasNameMeaning) + Number(hasEffectToday)
       );
     }
-    timelineEventMeaning.textContent = event.meaning || event.description;
-    timelineEventMeaningTitle.textContent = `What it meant in ${event.year}`;
+    timelineEventMeaning.textContent = localizedTimelineValue(event, 'meaning')
+      || localizedTimelineValue(event, 'description');
+    timelineEventMeaningTitle.textContent = uiText('what_it_meant', { year: event.year });
     if (timelineEventBody) timelineEventBody.scrollTop = 0;
 
     if (event.image?.src && spacecraftPhoto) {
-      const photoAlt = event.image.alt || `${event.name || event.title} spacecraft photograph`;
+      const translatedImage = activeLocale === 'zh-Hant'
+        ? zhHantContent?.timeline?.[timelineTranslationKey(event)]?.image
+        : null;
+      const photoAlt = translatedImage?.alt || event.image.alt || uiText('spacecraft_photo');
       spacecraftPhoto.src = event.image.src;
       spacecraftPhoto.alt = photoAlt;
       if (spacecraftPhotoCaption) {
-        spacecraftPhotoCaption.textContent = event.image.credit || 'Spacecraft photograph';
+        spacecraftPhotoCaption.textContent = translatedImage?.credit
+          || event.image.credit
+          || uiText('spacecraft_photo');
       }
       spacecraftPhotoViewport?.setAttribute(
         'aria-label',
-        `${photoAlt}. Tap to expand; drag, scroll or pinch to inspect.`
+        uiText('photo_inspect', { description: photoAlt })
       );
       resetSpacecraftPhotoView();
     }
 
     if (event.flag && timelineEventFlag && timelineEventFlagImage) {
       timelineEventFlag.hidden = false;
-      timelineEventFlag.dataset.country = event.origin;
-      timelineEventFlag.title = event.origin;
-      timelineEventFlag.setAttribute('aria-label', event.origin);
+      const origin = localizedTimelineValue(event, 'origin');
+      timelineEventFlag.dataset.country = origin;
+      timelineEventFlag.title = origin;
+      timelineEventFlag.setAttribute('aria-label', origin);
       timelineEventFlagImage.src = event.flag;
     } else if (timelineEventFlag) {
       timelineEventFlag.hidden = true;
@@ -1801,7 +2248,10 @@ function setupTimeline(timelineData) {
     const event = events[safeIndex];
     const previousEventIndex = activeEventIndex;
 
-    timelineSlider.setAttribute('aria-valuetext', `${event.year}: ${event.title}`);
+    timelineSlider.setAttribute(
+      'aria-valuetext',
+      `${event.year}: ${localizedTimelineValue(event, 'title')}`
+    );
     timelineTicks.querySelectorAll('.timeline-tick').forEach((tick) => {
       const active = Number(tick.dataset.timelineIndex) === safeIndex;
       tick.classList.toggle('is-active', active);
@@ -1927,7 +2377,10 @@ function setupTimeline(timelineData) {
     tick.type = 'button';
     tick.className = 'timeline-tick';
     tick.dataset.timelineIndex = String(index);
-    tick.setAttribute('aria-label', `${event.year}: ${event.title}`);
+    tick.setAttribute(
+      'aria-label',
+      `${event.year}: ${localizedTimelineValue(event, 'title')}`
+    );
     tick.innerHTML = `<span>${event.year}</span>`;
     tick.addEventListener('click', () => {
       selectEvent(index);
@@ -1935,6 +2388,24 @@ function setupTimeline(timelineData) {
     });
     timelineTicks.appendChild(tick);
   });
+
+  refreshTimelineLocalization = () => {
+    if (activeEventIndex < 0) return;
+    const activeEvent = events[activeEventIndex];
+    applyEventContent(activeEvent);
+    timelineSlider.setAttribute(
+      'aria-valuetext',
+      `${activeEvent.year}: ${localizedTimelineValue(activeEvent, 'title')}`
+    );
+    timelineTicks.querySelectorAll('.timeline-tick').forEach((tick) => {
+      const event = events[Number(tick.dataset.timelineIndex)];
+      if (!event) return;
+      tick.setAttribute(
+        'aria-label',
+        `${event.year}: ${localizedTimelineValue(event, 'title')}`
+      );
+    });
+  };
 
   positionTimelineTicks();
   window.addEventListener('resize', positionTimelineTicks, { passive: true });
@@ -1998,13 +2469,11 @@ function openSpacecraftFromHome(spacecraftId) {
     clearPanel();
     setPanelAvailable(true);
     if (modelLoadingText) {
-      modelLoadingText.textContent = '3D viewer is unavailable';
+      modelLoadingText.textContent = uiText('unavailable_title');
     }
     showPanel(
-      '<h2>3D viewer unavailable</h2>' +
-      '<p>This Android WebView cannot start the local 3D viewer. ' +
-      'The board can still return Home; update Android System WebView ' +
-      'or use the lightweight remote-rendered edition.</p>'
+      `<h2>${uiText('unavailable_title')}</h2>` +
+      `<p>${uiText('unavailable_description')}</p>`
     );
     console.error('MODEL_VIEWER_NOT_REGISTERED', {
       chromeMajor: window.AERO_ENV?.chromeMajor || 0,
@@ -2028,12 +2497,13 @@ function openSpacecraftFromHome(spacecraftId) {
   app.dataset.spacecraft = spacecraftId;
   pauseBackgroundVideo();
   gameButton.hidden = !questionBank && !ASSEMBLY_URLS[spacecraftId];
-  viewerSpacecraftTitle.textContent = spacecraft.title;
-  viewer.setAttribute('aria-label', `${spacecraft.title} 3D model`);
+  const title = localizedSpacecraftTitle();
+  viewerSpacecraftTitle.textContent = title;
+  viewer.setAttribute('aria-label', uiText('viewer_label', { name: title }));
 
   if (modelLoadingText) {
     lastProgressPercent = -1;
-    modelLoadingText.textContent = `Loading ${spacecraft.title}… 0%`;
+    modelLoadingText.textContent = uiText('loading_model', { name: title, percent: 0 });
   }
 
   createHotspots(spacecraft.parts || {});
@@ -2142,7 +2612,11 @@ viewer.addEventListener('load', () => {
   if (!activeSpacecraftId || !viewer.hasAttribute('src')) return;
 
   app.dataset.model = 'aligning';
-  if (modelLoadingText) modelLoadingText.textContent = `Centering ${spacecraft.title}…`;
+  if (modelLoadingText) {
+    modelLoadingText.textContent = uiText('centering_model', {
+      name: localizedSpacecraftTitle()
+    });
+  }
   console.log('MODEL_VIEWER_LOAD_OK', activeSpacecraftId, spacecraft.model.src);
 
   // Keep the WebGL surface and slotted hotspots hidden until Android WebView
@@ -2163,7 +2637,11 @@ viewer.addEventListener('load', () => {
           : null;
         app.dataset.model = 'loaded';
         updateModelZoomBar(defaultCameraRadius);
-        if (modelLoadingText) modelLoadingText.textContent = `${spacecraft.title} ready`;
+        if (modelLoadingText) {
+          modelLoadingText.textContent = uiText('model_ready', {
+            name: localizedSpacecraftTitle()
+          });
+        }
         resumeAutoRotate();
         auditDetailControlHitTargets('model-loaded');
         console.log('MODEL_VIEWER_CENTERED', activeSpacecraftId);
@@ -2179,14 +2657,19 @@ viewer.addEventListener('progress', (event) => {
   if (percent === lastProgressPercent) return;
 
   lastProgressPercent = percent;
-  modelLoadingText.textContent = `Loading ${spacecraft?.title || 'spacecraft'}… ${percent}%`;
+  modelLoadingText.textContent = uiText('loading_model', {
+    name: localizedSpacecraftTitle() || uiText('spacecraft').toLowerCase(),
+    percent
+  });
 });
 
 viewer.addEventListener('error', (event) => {
   console.error('MODEL_VIEWER_ERROR', event);
   app.dataset.model = 'error';
   if (modelLoadingText) {
-    modelLoadingText.textContent = `${spacecraft?.title || 'Spacecraft'} could not be loaded`;
+    modelLoadingText.textContent = uiText('model_failed', {
+      name: localizedSpacecraftTitle() || uiText('spacecraft')
+    });
   }
 });
 
@@ -2203,14 +2686,17 @@ async function fetchText(url) {
 }
 
 async function init() {
+  setupLanguageToggle();
   setupHomeIntro();
   setupEarthOrbitScale();
   setupNativeViewportSynchronization();
   setupOrbitHoverSpeedControls();
-  const [catalog, timelineData] = await Promise.all([
+  const [catalog, timelineData, selectedZhHantContent] = await Promise.all([
     fetchJson(CATALOG_URL),
-    fetchJson(TIMELINE_URL)
+    fetchJson(TIMELINE_URL),
+    fetchJson(ZH_HANT_URL)
   ]);
+  zhHantContent = selectedZhHantContent;
 
   await Promise.all(catalog.spacecraft.map(async (entry) => {
     const [spacecraftData, selectedCameraConfig, selectedQuestionBank, selectedCredit] = await Promise.all([
@@ -2258,6 +2744,7 @@ async function init() {
   if (creditButton) creditButton.hidden = true;
   setupWheelZoom();
   setupModelZoomBar();
+  applyLocalization();
   resumeBackgroundVideoOnHome();
 }
 
@@ -2265,5 +2752,5 @@ init().catch((error) => {
   console.error(error);
   app.dataset.screen = 'detail';
   setPanelAvailable(true);
-  showPanel(`<h2>Loading Error</h2><p>${error.message}</p>`);
+  showPanel(`<h2>${uiText('loading_error')}</h2><p>${error.message}</p>`);
 });

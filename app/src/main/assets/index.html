@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.56
+  Aero web UI v0.68
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,7 @@
   />
   <title>Aero — Tiangong Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=56" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=68" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=56"></script>
+  <script type="module" src="./assets/js/aero.js?v=68"></script>
 </head>
 
 <body>
@@ -335,16 +335,37 @@
 
     <div class="space-background-overlay" aria-hidden="true"></div>
 
-    <section id="home-screen" class="home-screen" aria-label="Aero home screen">
+    <button
+      id="language-button"
+      class="language-button"
+      type="button"
+      aria-label="切換至繁體中文"
+      title="繁體中文 / English"
+      data-pause-background-video>
+      <span id="language-button-text" aria-hidden="true">EN</span>
+    </button>
+
+    <section
+      id="home-screen"
+      class="home-screen"
+      aria-label="Aero home screen"
+      data-i18n-aria="home_screen">
       <div id="home-pages" class="home-pages">
-        <section class="home-page home-page--orbit" aria-label="Spacecraft selection">
+        <section
+          class="home-page home-page--orbit"
+          aria-label="Spacecraft selection"
+          data-i18n-aria="spacecraft_selection">
           <button
             id="home-title-overlay"
             class="home-title-overlay"
             type="button"
-            aria-label="Enter Explorer">
+            aria-label="Enter Explorer"
+            data-i18n-aria="enter_explorer">
             <span class="home-title-overlay__shade" aria-hidden="true"></span>
-            <span class="home-title-overlay__word" aria-hidden="true">EXPLORER</span>
+            <span
+              class="home-title-overlay__word"
+              aria-hidden="true"
+              data-i18n="explorer">EXPLORER</span>
           </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
@@ -386,7 +407,10 @@
           </button>
         </section>
 
-        <section class="home-page home-page--secondary" aria-label="Additional Aero content">
+        <section
+          class="home-page home-page--secondary"
+          aria-label="Additional Aero content"
+          data-i18n-aria="additional_content">
           <div class="timeline-exhibit">
             <article class="timeline-event-card" aria-live="polite">
               <div class="timeline-event-card__content">
@@ -420,13 +444,13 @@
 
                     <div class="timeline-event-card__insights" data-visible-sections="3">
                       <section id="timeline-event-name-meaning-section">
-                        <h2>Name meaning</h2>
+                        <h2 data-i18n="name_meaning">Name meaning</h2>
                         <p id="timeline-event-name-meaning">
                           “Sputnik” is Russian for a travelling companion or satellite.
                         </p>
                       </section>
                       <section id="timeline-event-effect-section">
-                        <h2>Effect today</h2>
+                        <h2 data-i18n="effect_today">Effect today</h2>
                         <p id="timeline-event-effect">
                           Satellites now underpin navigation, communications, weather forecasting and Earth observation.
                         </p>
@@ -455,9 +479,12 @@
                       alt="Sputnik 1 displayed as a polished spherical satellite with four long antennas"
                       draggable="false" />
                     <div class="spacecraft-photo-viewer__hint" aria-hidden="true">
-                      Tap to expand · Pinch or scroll to zoom
+                      <span data-i18n="photo_hint">Tap to expand · Pinch or scroll to zoom</span>
                     </div>
-                    <div class="spacecraft-photo-viewer__scale-tools" aria-label="Expanded image controls">
+                    <div
+                      class="spacecraft-photo-viewer__scale-tools"
+                      aria-label="Expanded image controls"
+                      data-i18n-aria="expanded_image_controls">
                       <button id="spacecraft-photo-exit" type="button" aria-label="Exit expanded image">×</button>
                       <input
                         id="spacecraft-photo-scale"
@@ -474,9 +501,12 @@
               </div>
             </article>
 
-            <div class="timeline-volume" aria-label="World aerospace history timeline">
+            <div
+              class="timeline-volume"
+              aria-label="World aerospace history timeline"
+              data-i18n-aria="timeline_label">
               <div class="timeline-volume__header">
-                <span>World Aerospace Timeline</span>
+                <span data-i18n="timeline_title">World Aerospace Timeline</span>
               </div>
 
               <input
@@ -503,12 +533,16 @@
       role="tooltip"
       hidden></div>
 
-    <nav class="home-page-navigation" aria-label="Home page navigation">
+    <nav
+      class="home-page-navigation"
+      aria-label="Home page navigation"
+      data-i18n-aria="home_navigation">
       <button
         id="home-page-down"
         class="home-page-arrow home-page-arrow--down"
         type="button"
-        aria-label="Show next page">
+        aria-label="Show next page"
+        data-i18n-aria="show_next_page">
         <span class="home-page-arrow__icon" aria-hidden="true"></span>
       </button>
 
@@ -516,17 +550,21 @@
         id="home-page-up"
         class="home-page-arrow home-page-arrow--up"
         type="button"
-        aria-label="Return to spacecraft page">
+        aria-label="Return to spacecraft page"
+        data-i18n-aria="return_spacecraft_page">
         <span class="home-page-arrow__icon" aria-hidden="true"></span>
       </button>
     </nav>
 
-    <section class="viewer-section" aria-label="3D spacecraft viewer">
+    <section
+      class="viewer-section"
+      aria-label="3D spacecraft viewer"
+      data-i18n-aria="spacecraft_viewer">
       <!-- v0.7: Make the large GLB load explicit instead of leaving an Earth-only screen. -->
       <div id="model-loading" class="model-loading" role="status" aria-live="polite">
         <div class="model-loading__content">
           <span class="model-loading__spinner" aria-hidden="true"></span>
-          <span id="model-loading-text">Preparing spacecraft…</span>
+          <span id="model-loading-text" data-i18n="preparing_spacecraft">Preparing spacecraft…</span>
         </div>
       </div>
 
@@ -559,9 +597,17 @@
           data-pause-background-video />
       </div>
 
-      <div class="viewer-toolbar" aria-label="Viewer controls">
+      <div
+        class="viewer-toolbar"
+        aria-label="Viewer controls"
+        data-i18n-aria="viewer_controls">
         <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
-        <button id="home-button" class="ui-button" type="button" data-pause-background-video>
+        <button
+          id="home-button"
+          class="ui-button"
+          type="button"
+          data-i18n="home"
+          data-pause-background-video>
           Home
         </button>
         <button
@@ -578,7 +624,12 @@
             <path d="M8 10v4M6 12h4M16.5 10.8h.01M18.5 13.2h.01" />
           </svg>
         </button>
-        <button id="reset-camera-button" class="ui-button" type="button" data-pause-background-video>
+        <button
+          id="reset-camera-button"
+          class="ui-button"
+          type="button"
+          data-i18n="reset_view"
+          data-pause-background-video>
           Reset View
         </button>
         <span id="viewer-spacecraft-title" class="viewer-spacecraft-title"></span>
@@ -610,7 +661,7 @@
       aria-hidden="true"
       data-pause-background-video>
       <div class="credit-panel__header">
-        <strong id="credit-panel-title">Credit</strong>
+        <strong id="credit-panel-title" data-i18n="credit">Credit</strong>
         <button id="credit-close-button" type="button" aria-label="Close credit panel">×</button>
       </div>
       <pre id="credit-content" class="credit-panel__content"></pre>
@@ -634,18 +685,21 @@
       class="assembly-overlay"
       aria-label="Spacecraft assembly game"
       aria-hidden="true">
+      <div class="assembly-toolbar">
+        <button
+          id="assembly-back-button"
+          class="assembly-back-button"
+          type="button"
+          aria-label="Return to spacecraft inspection">
+          <span aria-hidden="true">←</span>
+          <span data-i18n="back">Back</span>
+        </button>
+      </div>
       <iframe
         id="assembly-frame"
         class="assembly-frame"
-        title="Spacecraft Assembly Lab"></iframe>
-      <button
-        id="assembly-back-button"
-        class="assembly-back-button"
-        type="button"
-        aria-label="Return to spacecraft inspection">
-        <span aria-hidden="true">←</span>
-        <span>Back</span>
-      </button>
+        title="Spacecraft Assembly Lab"
+        scrolling="yes"></iframe>
     </section>
   </main>
 </body>

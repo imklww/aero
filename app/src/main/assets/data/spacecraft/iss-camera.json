@@ -2,52 +2,52 @@
   "spacecraft_id": "iss",
   "version": 2,
   "default_camera": {
-    "camera_orbit": "0deg 75deg 7.2m",
+    "camera_orbit": "0deg 75deg 5.5m",
     "camera_target": "0m 0.201m -0.142m",
     "field_of_view": "45deg"
   },
   "limits": {
-    "min_camera_orbit": "auto auto 4.8m",
-    "max_camera_orbit": "auto auto 16m",
+    "min_camera_orbit": "auto auto 1m",
+    "max_camera_orbit": "auto auto 7m",
     "min_field_of_view": "18deg",
     "max_field_of_view": "60deg"
   },
   "wheel_zoom": {
     "sensitivity": 0.0018,
     "max_delta": 120,
-    "min_radius": 4.8,
-    "max_radius": 16
+    "min_radius": 1,
+    "max_radius": 7
   },
   "parts": {
     "russian_segment": {
-      "camera_orbit": "0deg 70deg 8.5m",
+      "camera_orbit": "0deg 70deg 5.5m",
       "camera_target": "0.6m 0.201m -0.142m",
       "field_of_view": "45deg",
-      "min_radius": 8.5
+      "min_radius": 5
     },
     "central_core": {
-      "camera_orbit": "20deg 70deg 8.8m",
+      "camera_orbit": "20deg 70deg 5.2m",
       "camera_target": "0.6m 0.201m -0.142m",
       "field_of_view": "45deg",
-      "min_radius": 8.8
+      "min_radius": 5
     },
     "international_labs": {
-      "camera_orbit": "335deg 70deg 9.2m",
+      "camera_orbit": "335deg 70deg 5.2m",
       "camera_target": "0.6m 0.201m -0.142m",
       "field_of_view": "45deg",
-      "min_radius": 9.2
+      "min_radius": 5
     },
     "port_truss": {
-      "camera_orbit": "0deg 75deg 9.5m",
+      "camera_orbit": "0deg 75deg 5.5m",
       "camera_target": "0.6m 0.201m -0.142m",
       "field_of_view": "45deg",
-      "min_radius": 9.5
+      "min_radius": 5
     },
     "starboard_truss": {
-      "camera_orbit": "0deg 75deg 9.5m",
+      "camera_orbit": "0deg 75deg 5.5m",
       "camera_target": "0.6m 0.201m -0.142m",
       "field_of_view": "45deg",
-      "min_radius": 9.5
+      "min_radius": 5
     }
   }
 }
