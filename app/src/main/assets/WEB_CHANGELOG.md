@@ -1,6 +1,30 @@
-# Aero Web Viewer Change Log
+# space-explorer Web Viewer Change Log
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
+
+## 2026-07-29
+
+### v0.70 — Unified title and compact activity navigation
+
+- Standardized the Android app label, login title, browser document titles,
+  localized home title, and embedded activity metadata as `space-explorer`.
+- Kept internal package, theme, API-origin, and asset identifiers stable to
+  avoid breaking application and index references.
+- Moved the synchronized language control into the activity toolbar beside
+  Back and removed the duplicate embedded control.
+- Floated the activity controls over the game so the toolbar no longer creates
+  an empty header band.
+- Removed the planting mission progress bar.
+
+### Manual-stop checkpoint — Learning progress groundwork
+
+- Added database tables and authenticated server routes for per-account
+  activity progress and quiz revision records.
+- Added Android API and JavaScript-bridge groundwork for submitting learning
+  events and retrying once after an expired access token.
+- End-to-end event capture remains unfinished at this checkpoint: the bridge
+  is not yet attached to the WebView and the web activities do not emit the
+  new records.
 
 ## 2026-07-28
 

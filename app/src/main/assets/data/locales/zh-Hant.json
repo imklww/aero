@@ -1,11 +1,11 @@
 {
   "ui": {
-    "app_title": "Aero — 太空船探索館",
-    "home_screen": "Aero 首頁",
-    "explorer": "探索者",
-    "enter_explorer": "進入探索館",
+    "app_title": "space-explorer",
+    "home_screen": "space-explorer 首頁",
+    "explorer": "space-explorer",
+    "enter_explorer": "進入 space-explorer",
     "spacecraft_selection": "太空站選擇",
-    "additional_content": "其他 Aero 內容",
+    "additional_content": "其他 space-explorer 內容",
     "expanded_image_controls": "展開圖片控制",
     "timeline_label": "世界航太歷史時間軸",
     "home_navigation": "首頁分頁導覽",

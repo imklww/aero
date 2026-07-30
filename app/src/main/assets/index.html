@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Aero web UI v0.68
+  space-explorer web UI v0.70
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -12,9 +12,9 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
-  <title>Aero — Tiangong Explorer</title>
+  <title>space-explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=68" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=70" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=68"></script>
+  <script type="module" src="./assets/js/aero.js?v=70"></script>
 </head>
 
 <body>
@@ -348,7 +348,7 @@
     <section
       id="home-screen"
       class="home-screen"
-      aria-label="Aero home screen"
+      aria-label="space-explorer home screen"
       data-i18n-aria="home_screen">
       <div id="home-pages" class="home-pages">
         <section
@@ -359,13 +359,13 @@
             id="home-title-overlay"
             class="home-title-overlay"
             type="button"
-            aria-label="Enter Explorer"
+            aria-label="Enter space-explorer"
             data-i18n-aria="enter_explorer">
             <span class="home-title-overlay__shade" aria-hidden="true"></span>
             <span
               class="home-title-overlay__word"
               aria-hidden="true"
-              data-i18n="explorer">EXPLORER</span>
+              data-i18n="explorer">space-explorer</span>
           </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
@@ -409,7 +409,7 @@
 
         <section
           class="home-page home-page--secondary"
-          aria-label="Additional Aero content"
+          aria-label="Additional space-explorer content"
           data-i18n-aria="additional_content">
           <div class="timeline-exhibit">
             <article class="timeline-event-card" aria-live="polite">
@@ -686,6 +686,14 @@
       aria-label="Spacecraft assembly game"
       aria-hidden="true">
       <div class="assembly-toolbar">
+        <button
+          id="assembly-language-button"
+          class="assembly-language-button"
+          type="button"
+          aria-label="切換至繁體中文"
+          title="繁體中文 / English">
+          <span id="assembly-language-button-text" aria-hidden="true">EN</span>
+        </button>
         <button
           id="assembly-back-button"
           class="assembly-back-button"

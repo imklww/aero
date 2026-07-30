@@ -34,6 +34,12 @@ sealed interface RefreshResult {
     data class Failure(val message: String) : RefreshResult
 }
 
+sealed interface LearningWriteResult {
+    data object Success : LearningWriteResult
+    data object Unauthorized : LearningWriteResult
+    data class Failure(val message: String) : LearningWriteResult
+}
+
 class AuthApi(baseUrl: String) {
     private val baseUrl = baseUrl.trimEnd('/')
 
@@ -174,4 +180,66 @@ class AuthApi(baseUrl: String) {
                 connection.disconnect()
             }
         }
+
+    suspend fun writeLearningEvent(
+        accessToken: String,
+        eventType: String,
+        payload: JSONObject
+    ): LearningWriteResult = withContext(Dispatchers.IO) {
+        if (eventType !in setOf("activity", "revision")) {
+            return@withContext LearningWriteResult.Failure(
+                "Unsupported learning event type."
+            )
+        }
+
+        val connection = try {
+            (
+                URL("$baseUrl/v1/learning/$eventType")
+                    .openConnection() as HttpURLConnection
+                ).apply {
+                requestMethod = "POST"
+                connectTimeout = 10_000
+                readTimeout = 15_000
+                doOutput = true
+                setRequestProperty("Content-Type", "application/json")
+                setRequestProperty("Accept", "application/json")
+                setRequestProperty("Authorization", "Bearer $accessToken")
+                useCaches = false
+            }
+        } catch (_: Exception) {
+            return@withContext LearningWriteResult.Failure(
+                "The learning service address is invalid."
+            )
+        }
+
+        try {
+            val request = payload.toString().toByteArray(Charsets.UTF_8)
+            connection.setFixedLengthStreamingMode(request.size)
+            connection.outputStream.use { it.write(request) }
+
+            val status = connection.responseCode
+            if (status == HttpURLConnection.HTTP_UNAUTHORIZED) {
+                return@withContext LearningWriteResult.Unauthorized
+            }
+            if (status !in 200..299) {
+                val responseText = connection.errorStream
+                    ?.bufferedReader(Charsets.UTF_8)
+                    ?.use { it.readText() }
+                    .orEmpty()
+                val response = runCatching { JSONObject(responseText) }.getOrNull()
+                return@withContext LearningWriteResult.Failure(
+                    response?.optString("error")
+                        ?.takeIf { it.isNotBlank() }
+                        ?: "The learning event could not be saved."
+                )
+            }
+            LearningWriteResult.Success
+        } catch (_: Exception) {
+            LearningWriteResult.Failure(
+                "Cannot save learning progress. Check the connection."
+            )
+        } finally {
+            connection.disconnect()
+        }
+    }
 }

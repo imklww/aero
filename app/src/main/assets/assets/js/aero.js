@@ -1,5 +1,5 @@
 /**
- * Aero web viewer v0.68.
+ * space-explorer web viewer v0.70.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -7,10 +7,10 @@ const CATALOG_URL = './data/catalog.json';
 const TIMELINE_URL = './data/timeline.json';
 const ZH_HANT_URL = './data/locales/zh-Hant.json';
 const ASSEMBLY_URLS = {
-  tiangong: './demos/tiangong-assembly/index.html?v=44',
-  iss: './demos/iss-assembly/index.html?v=3'
+  tiangong: './demos/tiangong-assembly/index.html?v=45',
+  iss: './demos/iss-assembly/index.html?v=4'
 };
-const PLANTING_URL = './demos/planting/index.html?v=7';
+const PLANTING_URL = './demos/planting/index.html?v=9';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -81,6 +81,8 @@ const creditPanelHeader = creditPanel?.querySelector('.credit-panel__header');
 const assemblyOverlay = document.getElementById('assembly-overlay');
 const assemblyFrame = document.getElementById('assembly-frame');
 const assemblyBackButton = document.getElementById('assembly-back-button');
+const assemblyLanguageButton = document.getElementById('assembly-language-button');
+const assemblyLanguageButtonText = document.getElementById('assembly-language-button-text');
 const languageButton = document.getElementById('language-button');
 const languageButtonText = document.getElementById('language-button-text');
 let resetSpacecraftPhotoView = () => {};
@@ -94,12 +96,12 @@ let homeIntroSequenceTimers = [];
 let lastPointerActivityAt = 0;
 
 const ENGLISH_UI = {
-  app_title: 'Aero — Spacecraft Explorer',
-  home_screen: 'Aero home screen',
-  explorer: 'EXPLORER',
-  enter_explorer: 'Enter Explorer',
+  app_title: 'space-explorer',
+  home_screen: 'space-explorer home screen',
+  explorer: 'space-explorer',
+  enter_explorer: 'Enter space-explorer',
   spacecraft_selection: 'Spacecraft selection',
-  additional_content: 'Additional Aero content',
+  additional_content: 'Additional space-explorer content',
   expanded_image_controls: 'Expanded image controls',
   timeline_label: 'World aerospace history timeline',
   home_navigation: 'Home page navigation',
@@ -518,6 +520,13 @@ function applyLocalization() {
       languageButtonText.textContent = activeLocale === 'zh-Hant' ? '中' : 'EN';
     }
   }
+  if (assemblyLanguageButton) {
+    assemblyLanguageButton.setAttribute('aria-label', uiText('switch_language'));
+    assemblyLanguageButton.setAttribute('aria-pressed', String(activeLocale === 'zh-Hant'));
+    if (assemblyLanguageButtonText) {
+      assemblyLanguageButtonText.textContent = activeLocale === 'zh-Hant' ? '中' : 'EN';
+    }
+  }
   modelZoomBar?.setAttribute('aria-label', uiText('model_zoom'));
   gameButton?.setAttribute('aria-label', uiText('open_activities'));
   gameButton?.setAttribute('title', uiText('spacecraft_activities'));
@@ -559,6 +568,12 @@ function setLocale(locale) {
     // Local storage can be unavailable in restricted WebView profiles.
   }
   applyLocalization();
+  if (activeEmbeddedActivity === 'planting') {
+    assemblyFrame?.contentWindow?.postMessage({
+      type: 'aero-set-locale',
+      locale: activeLocale
+    }, '*');
+  }
 }
 
 function setupLanguageToggle() {
@@ -570,8 +585,10 @@ function setupLanguageToggle() {
     activeLocale = 'en';
   }
 
-  languageButton?.addEventListener('click', () => {
-    setLocale(activeLocale === 'zh-Hant' ? 'en' : 'zh-Hant');
+  [languageButton, assemblyLanguageButton].forEach((button) => {
+    button?.addEventListener('click', () => {
+      setLocale(activeLocale === 'zh-Hant' ? 'en' : 'zh-Hant');
+    });
   });
 }
 

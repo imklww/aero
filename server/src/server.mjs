@@ -3,6 +3,7 @@ import { createAssetService } from "./asset-service.mjs";
 import { createAuthService } from "./auth-service.mjs";
 import { getConfig } from "./config.mjs";
 import { createDatabase } from "./database.mjs";
+import { createLearningService } from "./learning-service.mjs";
 
 const MAX_BODY_BYTES = 16 * 1024;
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
@@ -84,6 +85,7 @@ const config = getConfig();
 const database = createDatabase(config.databaseUrl);
 const auth = createAuthService(database, config);
 const assets = createAssetService(database);
+const learning = createLearningService(database);
 
 const server = http.createServer(async (request, response) => {
   try {
@@ -156,6 +158,48 @@ const server = http.createServer(async (request, response) => {
       json(response, 200, {
         assets: await assets.catalog(authenticated.account.id)
       });
+      return;
+    }
+
+    if (url.pathname === "/v1/learning") {
+      const authenticated = await auth.authenticate(bearerToken(request));
+      if (!authenticated) {
+        json(response, 401, { error: "Unauthorized." });
+        return;
+      }
+
+      if (request.method === "GET") {
+        json(
+          response,
+          200,
+          await learning.summary(authenticated.account.id)
+        );
+        return;
+      }
+    }
+
+    if (
+      request.method === "POST" &&
+      (
+        url.pathname === "/v1/learning/activity" ||
+        url.pathname === "/v1/learning/revision"
+      )
+    ) {
+      const authenticated = await auth.authenticate(bearerToken(request));
+      if (!authenticated) {
+        json(response, 401, { error: "Unauthorized." });
+        return;
+      }
+
+      const body = await readJson(request);
+      const result = url.pathname.endsWith("/activity")
+        ? await learning.recordActivity(authenticated.account.id, body)
+        : await learning.recordRevision(authenticated.account.id, body);
+      json(
+        response,
+        result.status,
+        result.ok ? result.value : { error: result.message }
+      );
       return;
     }
 

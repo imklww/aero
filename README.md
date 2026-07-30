@@ -1,6 +1,6 @@
-# Aero
+# space-explorer
 
-Aero is an offline-first Android space museum and viewer. The home screen
+space-explorer is an offline-first Android space museum and viewer. The home screen
 places spacecraft in orbit around Earth and opens interactive 3D detail views
 for Tiangong and the International Space Station.
 

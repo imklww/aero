@@ -2009,21 +2009,51 @@ model-viewer {
 }
 
 .assembly-toolbar {
-  position: relative;
+  position: absolute;
+  top: 0;
+  right: 0;
   z-index: 2;
   display: flex;
-  flex: 0 0 auto;
-  min-height: 64px;
+  gap: 10px;
   align-items: center;
   justify-content: flex-end;
-  border-bottom: 1px solid rgba(148, 203, 255, 0.18);
   padding:
     max(10px, env(safe-area-inset-top))
     max(18px, env(safe-area-inset-right))
     10px
-    max(18px, env(safe-area-inset-left));
-  background: linear-gradient(180deg, #08172f, #050e20);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    10px;
+}
+
+.assembly-language-button {
+  position: static;
+  display: inline-grid;
+  flex: 0 0 auto;
+  min-width: 54px;
+  min-height: 42px;
+  place-items: center;
+  border: 1px solid rgba(147, 197, 253, 0.58);
+  border-radius: 999px;
+  padding: 9px 12px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.assembly-language-button:hover,
+.assembly-language-button:focus-visible {
+  border-color: rgba(191, 219, 254, 0.94);
+  background: rgba(30, 64, 175, 0.94);
+  outline: none;
+}
+
+.assembly-language-button:active {
+  transform: scale(0.96);
 }
 
 .assembly-back-button {

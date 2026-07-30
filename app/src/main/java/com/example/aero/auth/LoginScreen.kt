@@ -178,7 +178,7 @@ private fun BrandPanel(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                text = "AERO",
+                text = "space-explorer",
                 color = AeroCyan,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -251,7 +251,7 @@ private fun LoginPanel(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Sign in to Aero",
+                    text = "Sign in to space-explorer",
                     color = Color.White,
                     fontSize = 27.sp,
                     fontWeight = FontWeight.SemiBold

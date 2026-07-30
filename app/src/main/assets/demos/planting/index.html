@@ -5,7 +5,7 @@
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Space Seed Lab</title>
+  <title>space-explorer</title>
   <style>
     :root {
       color-scheme: dark;
@@ -128,57 +128,15 @@
 
     .intro {
       max-width: 820px;
-      margin: 14px 0 20px;
+      margin: 14px 0 0;
       color: var(--muted);
       font-size: clamp(14px, 1.3vw, 17px);
       line-height: 1.55;
     }
 
-    .progress {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 16px;
-      padding: 9px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(2, 10, 28, .7);
-    }
-
-    .progress-step {
-      position: relative;
-      min-width: 0;
-      border-radius: 12px;
-      padding: 10px 8px;
-      color: #7f93af;
-      text-align: center;
-      transition: background .25s ease, color .25s ease;
-    }
-
-    .progress-step strong,
-    .progress-step small { display: block; }
-
-    .progress-step strong {
-      font-size: 12px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .progress-step small {
-      margin-bottom: 3px;
-      font-size: 10px;
-      font-weight: 900;
-    }
-
-    .progress-step.is-active {
-      color: #fff;
-      background: linear-gradient(135deg, rgba(37,99,235,.88), rgba(8,145,178,.74));
-    }
-
-    .progress-step.is-complete {
-      color: var(--green);
-      background: rgba(16, 185, 129, .11);
+    html.is-embedded .topbar .language-button,
+    html.is-embedded .notice .language-button {
+      display: none;
     }
 
     .game-grid {
@@ -1041,8 +999,6 @@
       .lab { padding: 17px 13px 34px; }
       .topbar { gap: 10px; }
       .topbar h1 { font-size: clamp(25px, 8.4vw, 32px); }
-      .progress-step { padding: 8px 3px; }
-      .progress-step strong { font-size: 9px; }
       .choice-grid,
       .light-grid { grid-template-columns: 1fr; }
       .action-row .action-button { width: 100%; }
@@ -1079,8 +1035,6 @@
       Build one complete crop cycle inside a sealed station chamber. Each successful
       decision changes the plant you can see.
     </p>
-
-    <nav id="progress" class="progress" aria-label="Growing mission progress"></nav>
 
     <div class="game-grid">
       <section class="panel chamber-panel">
@@ -1461,24 +1415,6 @@
         draggedCrewId = null;
       }
 
-      function progressKey(index) {
-        return ["progress_seed", "progress_water", "progress_air", "progress_light", "progress_finish"][index];
-      }
-
-      function renderProgress() {
-        var html = "";
-        for (var i = 0; i < 5; i += 1) {
-          var className = "progress-step";
-          if (i === state.step) className += " is-active";
-          if (i < state.step) className += " is-complete";
-          html += '<div class="' + className + '">' +
-            "<small>" + (i < state.step ? "✓" : t("step", { value: i + 1 })) + "</small>" +
-            "<strong>" + t(progressKey(i)) + "</strong></div>";
-        }
-        document.getElementById("progress").innerHTML = html;
-        document.getElementById("progress").setAttribute("aria-label", t("progress_label"));
-      }
-
       function growthKey() {
         if (!state.planted) return "growth_empty";
         return ["growth_seed", "growth_sprout", "growth_leaves", "growth_light", "growth_complete"][state.growth];
@@ -1777,14 +1713,13 @@
       }
 
       function renderAll() {
-        renderProgress();
         renderChamber();
         renderEncounter();
       }
 
       function applyLocale() {
         document.documentElement.lang = locale === "zh" ? "zh-Hant" : "en";
-        document.title = t("title");
+        document.title = "space-explorer";
         document.querySelectorAll("[data-i18n]").forEach(function (element) {
           element.textContent = t(element.dataset.i18n);
         });
@@ -1801,6 +1736,20 @@
         );
         renderAll();
         renderComparison();
+      }
+
+      if (window.parent !== window) {
+        document.documentElement.classList.add("is-embedded");
+        window.addEventListener("message", function (event) {
+          if (event.source !== window.parent || event.data?.type !== "aero-set-locale") {
+            return;
+          }
+          locale = event.data.locale === "zh-Hant" ? "zh" : "en";
+          try {
+            window.localStorage.setItem("aero-locale", locale === "zh" ? "zh-Hant" : "en");
+          } catch (_error) {}
+          applyLocale();
+        });
       }
 
       try {
