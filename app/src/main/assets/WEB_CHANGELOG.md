@@ -2,6 +2,29 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-07-30
+
+### v0.71 — Account learning, current timeline, localization, and mobile ISS
+
+- Completed the authenticated learning bridge and account-bound progress,
+  score, duration, achievement, and revision-item flow. Incorrect quiz answers
+  enter a revision queue and are marked mastered after a correct retry.
+- Expanded both spacecraft banks from 15 to 24 questions, randomized each
+  round, and randomized answer display order without changing answer keys.
+- Extended the sourced aerospace timeline through June 2026 and completed
+  Traditional Chinese coverage for the new events, questions, assembly labs,
+  and accessibility controls.
+- Added reusable image, video, caption, transcript, and narration data/render
+  hooks plus placeholder asset directories, leaving narration audio for later.
+- Added persistent reduced-motion, text-size, and high-contrast controls.
+- Activated the approved 8,619,196-byte mobile ISS protected asset and replaced
+  the process-only cache with account-scoped Android Keystore encryption,
+  online entitlement/version revalidation, and safe offline cache reuse.
+- Fixed Android Keystore AES-GCM encryption by using its generated IV, and
+  repaired three ISS materials that referenced texture entries without image
+  sources. Emulator verification now reaches `MODEL_VIEWER_LOAD_OK` for both
+  ISS protected asset version 3 and Tiangong.
+
 ## 2026-07-29
 
 ### v0.70 — Unified title and compact activity navigation
@@ -16,15 +39,10 @@ This file records conversation-requested changes. Future changes should add a sh
   an empty header band.
 - Removed the planting mission progress bar.
 
-### Manual-stop checkpoint — Learning progress groundwork
+### Learning progress groundwork checkpoint
 
-- Added database tables and authenticated server routes for per-account
-  activity progress and quiz revision records.
-- Added Android API and JavaScript-bridge groundwork for submitting learning
-  events and retrying once after an expired access token.
-- End-to-end event capture remains unfinished at this checkpoint: the bridge
-  is not yet attached to the WebView and the web activities do not emit the
-  new records.
+- Added the database and authenticated route groundwork later completed in
+  v0.71.
 
 ## 2026-07-28
 

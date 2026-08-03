@@ -1,5 +1,5 @@
 /**
- * space-explorer web viewer v0.70.
+ * space-explorer web viewer v0.71.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -85,6 +85,13 @@ const assemblyLanguageButton = document.getElementById('assembly-language-button
 const assemblyLanguageButtonText = document.getElementById('assembly-language-button-text');
 const languageButton = document.getElementById('language-button');
 const languageButtonText = document.getElementById('language-button-text');
+const accessibilityButton = document.getElementById('accessibility-button');
+const accessibilityPanel = document.getElementById('accessibility-panel');
+const accessibilityCloseButton = document.getElementById('accessibility-close');
+const reduceMotionButton = document.getElementById('reduce-motion-button');
+const textSizeButton = document.getElementById('text-size-button');
+const textSizeValue = document.getElementById('text-size-value');
+const contrastButton = document.getElementById('contrast-button');
 let resetSpacecraftPhotoView = () => {};
 let closeSpacecraftPhotoFullscreen = () => {};
 let refreshTimelineLocalization = () => {};
@@ -185,6 +192,24 @@ const ENGLISH_UI = {
   of_points: 'of {value} points',
   correct_summary: '{correct} of {total} correct · {percentage}%',
   try_again: 'Try this difficulty again',
+  revision_title: 'Revision',
+  revision_description: 'Retry questions previously answered incorrectly.',
+  revision_count: '{value} to review',
+  revision_empty: 'No questions need revision for this spacecraft.',
+  revision_challenge: 'Revision challenge',
+  transcript: 'Transcript',
+  accessibility: 'Accessibility',
+  open_accessibility: 'Open accessibility settings',
+  close_accessibility: 'Close accessibility settings',
+  reduce_motion: 'Reduce motion',
+  reduce_motion_description: 'Pause decorative movement and automatic rotation.',
+  text_size: 'Text size',
+  text_normal: 'Normal',
+  text_large: 'Large',
+  text_larger: 'Larger',
+  high_contrast: 'High contrast',
+  high_contrast_description: 'Strengthen text, borders, and control contrast.',
+  narration_pending: 'Narration controls are ready for audio files to be added later.',
   what_it_meant: 'What it meant in {year}',
   spacecraft_photo: 'Spacecraft photograph',
   photo_inspect: '{description}. Tap to expand; drag, scroll or pinch to inspect.',
@@ -325,6 +350,8 @@ function setupHomeIntro() {
       registerHomeActivity();
     } else if (event.data?.type === 'aero-locale-change') {
       setLocale(event.data.locale);
+    } else if (event.data?.type === 'aero-learning-event') {
+      sendLearningEvent('recordActivity', event.data.payload || {});
     }
   });
 
@@ -374,6 +401,7 @@ let activeSpacecraftId = null;
 let currentQuestion = null;
 let quizSession = null;
 let quizAnswerState = null;
+let learningSummary = { progress: [], revisions: [] };
 let activePanelView = null;
 let activeEmbeddedActivity = null;
 let activeCameraPartId = null;
@@ -384,7 +412,6 @@ let panelPointerStart = null;
 let earthLayoutResizeFrame = null;
 let defaultCameraRadius = null;
 const spacecraftRecords = new Map();
-const questionCursor = { easy: 0, medium: 0, hard: 0 };
 const QUIZ_POINTS = { easy: 100, medium: 200, hard: 300 };
 const QUIZ_ROUND_SIZE = 5;
 
@@ -442,7 +469,66 @@ function localizedTimelineValue(event, field) {
 }
 
 function localizedDifficulty(difficulty) {
+  if (difficulty === 'revision') return uiText('revision_title');
   return uiText(difficulty || 'easy');
+}
+
+function shuffle(values) {
+  const shuffled = [...values];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function sendLearningEvent(method, payload) {
+  const bridge = window.AeroLearning;
+  if (!bridge || typeof bridge[method] !== 'function') return false;
+  try {
+    bridge[method](JSON.stringify(payload));
+    return true;
+  } catch (error) {
+    console.warn('LEARNING_EVENT_FAILED', method, error);
+    return false;
+  }
+}
+
+function requestLearningSummary() {
+  try {
+    window.AeroLearning?.requestSummary?.();
+  } catch (error) {
+    console.warn('LEARNING_SUMMARY_REQUEST_FAILED', error);
+  }
+}
+
+window.aeroReceiveLearningSummary = (payload) => {
+  try {
+    const parsed = typeof payload === 'string' ? JSON.parse(payload) : payload;
+    learningSummary = {
+      progress: Array.isArray(parsed?.progress) ? parsed.progress : [],
+      revisions: Array.isArray(parsed?.revisions) ? parsed.revisions : []
+    };
+    if (activePanelView?.type === 'difficulty') renderQuizDifficulty();
+  } catch (error) {
+    console.warn('LEARNING_SUMMARY_INVALID', error);
+  }
+};
+
+function revisionQuestionsForActiveSpacecraft() {
+  const revisionIds = new Set(
+    learningSummary.revisions
+      .filter((item) => (
+        item.spacecraft_id === activeSpacecraftId
+        && item.status === 'needs_revision'
+      ))
+      .map((item) => item.question_id)
+  );
+  return Object.entries(questionBank?.difficulties || {}).flatMap(
+    ([difficulty, questions]) => questions
+      .filter((question) => revisionIds.has(question.id))
+      .map((question) => ({ ...question, difficulty }))
+  );
 }
 
 function updateHomeLocalization() {
@@ -532,6 +618,11 @@ function applyLocalization() {
   gameButton?.setAttribute('title', uiText('spacecraft_activities'));
   creditCloseButton?.setAttribute('aria-label', uiText('close_credit_panel'));
   assemblyBackButton?.setAttribute('aria-label', uiText('return_to_inspection'));
+  accessibilityButton?.setAttribute('aria-label', uiText('open_accessibility'));
+  accessibilityCloseButton?.setAttribute('aria-label', uiText('close_accessibility'));
+  if (textSizeValue) {
+    textSizeValue.textContent = uiText(`text_${app.dataset.textScale || 'normal'}`);
+  }
 
   updateHomeLocalization();
   updateHotspotLocalization();
@@ -568,7 +659,7 @@ function setLocale(locale) {
     // Local storage can be unavailable in restricted WebView profiles.
   }
   applyLocalization();
-  if (activeEmbeddedActivity === 'planting') {
+  if (activeEmbeddedActivity) {
     assemblyFrame?.contentWindow?.postMessage({
       type: 'aero-set-locale',
       locale: activeLocale
@@ -614,6 +705,7 @@ function reloadBackgroundVideo() {
 
 function resumeBackgroundVideoOnHome() {
   if (
+    app.dataset.motion === 'reduced' ||
     app.dataset.screen !== 'home' ||
     app.dataset.homePage !== '0' ||
     !earthBackgroundVideo
@@ -908,7 +1000,109 @@ function pauseAutoRotate() {
 }
 
 function resumeAutoRotate() {
+  if (app.dataset.motion === 'reduced') return;
   viewer.setAttribute('auto-rotate', '');
+}
+
+function setAccessibilityPanelOpen(open) {
+  if (!accessibilityPanel) return;
+  accessibilityPanel.hidden = !open;
+  accessibilityButton?.setAttribute('aria-expanded', String(open));
+  accessibilityPanel.setAttribute('aria-hidden', String(!open));
+}
+
+function applyMotionPreference(reduced, persist = true) {
+  app.dataset.motion = reduced ? 'reduced' : 'full';
+  reduceMotionButton?.setAttribute('aria-pressed', String(reduced));
+  if (reduced) {
+    pauseAutoRotate();
+    pauseBackgroundVideo();
+    setHomeOrbitRunning(false);
+  } else {
+    if (app.dataset.screen === 'detail') resumeAutoRotate();
+    if (app.dataset.screen === 'home') {
+      setHomeOrbitRunning(app.dataset.homeIntro === 'complete');
+      resumeBackgroundVideoOnHome();
+    }
+  }
+  if (persist) {
+    try {
+      window.localStorage.setItem('aero-reduce-motion', reduced ? 'true' : 'false');
+    } catch (_error) {
+      // Local storage can be unavailable in restricted WebView profiles.
+    }
+  }
+}
+
+function applyTextSize(size, persist = true) {
+  const supported = ['normal', 'large', 'larger'];
+  const selected = supported.includes(size) ? size : 'normal';
+  app.dataset.textScale = selected;
+  textSizeButton?.setAttribute('data-text-size', selected);
+  if (textSizeValue) textSizeValue.textContent = uiText(`text_${selected}`);
+  if (persist) {
+    try {
+      window.localStorage.setItem('aero-text-size', selected);
+    } catch (_error) {
+      // Local storage can be unavailable in restricted WebView profiles.
+    }
+  }
+}
+
+function applyContrastPreference(enabled, persist = true) {
+  app.dataset.contrast = enabled ? 'high' : 'standard';
+  contrastButton?.setAttribute('aria-pressed', String(enabled));
+  if (persist) {
+    try {
+      window.localStorage.setItem('aero-high-contrast', enabled ? 'true' : 'false');
+    } catch (_error) {
+      // Local storage can be unavailable in restricted WebView profiles.
+    }
+  }
+}
+
+function setupAccessibility() {
+  let storedMotion = null;
+  let storedTextSize = 'normal';
+  let storedContrast = false;
+  try {
+    storedMotion = window.localStorage.getItem('aero-reduce-motion');
+    storedTextSize = window.localStorage.getItem('aero-text-size') || 'normal';
+    storedContrast = window.localStorage.getItem('aero-high-contrast') === 'true';
+  } catch (_error) {
+    // Use platform and document defaults when storage is unavailable.
+  }
+
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  applyMotionPreference(storedMotion === null ? Boolean(prefersReduced) : storedMotion === 'true', false);
+  applyTextSize(storedTextSize, false);
+  applyContrastPreference(storedContrast, false);
+  setAccessibilityPanelOpen(false);
+
+  accessibilityButton?.addEventListener('click', () => {
+    setAccessibilityPanelOpen(accessibilityPanel?.hidden !== false);
+  });
+  accessibilityCloseButton?.addEventListener('click', () => {
+    setAccessibilityPanelOpen(false);
+    accessibilityButton?.focus();
+  });
+  reduceMotionButton?.addEventListener('click', () => {
+    applyMotionPreference(app.dataset.motion !== 'reduced');
+  });
+  textSizeButton?.addEventListener('click', () => {
+    const sizes = ['normal', 'large', 'larger'];
+    const currentIndex = sizes.indexOf(app.dataset.textScale || 'normal');
+    applyTextSize(sizes[(currentIndex + 1) % sizes.length]);
+  });
+  contrastButton?.addEventListener('click', () => {
+    applyContrastPreference(app.dataset.contrast !== 'high');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && accessibilityPanel?.hidden === false) {
+      setAccessibilityPanelOpen(false);
+      accessibilityButton?.focus();
+    }
+  });
 }
 
 function getDistanceLimit(cameraOrbitValue, fallback) {
@@ -1239,15 +1433,19 @@ function renderMedia(partId, part) {
   const media = part.media || {};
   const images = media.images || [];
   const videos = media.videos || [];
+  const narration = media.narration || [];
 
   const imageHtml = images.map((image, index) => {
     const fitClass = image.fit === 'contain' ? 'contain' : '';
     const title = localizedMediaTitle(partId, 'images', index, image.title);
+    const caption = image.caption || image.credit || '';
     return `
       <div class="panel-media">
         ${title ? `<div class="panel-media-title">${title}</div>` : ''}
         <img class="panel-image ${fitClass}" src="${image.src}"
-             alt="${title || localizedPartValue(partId, part, 'title')}" />
+             alt="${image.alt || title || localizedPartValue(partId, part, 'title')}"
+             loading="lazy" decoding="async" />
+        ${caption ? `<p class="panel-media-caption">${caption}</p>` : ''}
       </div>
     `;
   }).join('');
@@ -1255,17 +1453,50 @@ function renderMedia(partId, part) {
   const videoHtml = videos.map((video, index) => {
     const fitClass = video.fit === 'contain' ? 'contain' : '';
     const title = localizedMediaTitle(partId, 'videos', index, video.title);
+    const sources = Array.isArray(video.sources) && video.sources.length
+      ? video.sources
+      : [{ src: video.src, type: video.type || 'video/mp4' }];
+    const sourceHtml = sources
+      .filter((source) => source?.src)
+      .map((source) => `<source src="${source.src}" type="${source.type || 'video/mp4'}" />`)
+      .join('');
+    const trackHtml = video.captions?.src
+      ? `<track kind="captions" src="${video.captions.src}"
+               srclang="${video.captions.language || 'en'}"
+               label="${video.captions.label || 'Captions'}" default />`
+      : '';
     return `
       <div class="panel-media">
         ${title ? `<div class="panel-media-title">${title}</div>` : ''}
-        <video class="panel-video ${fitClass}" controls playsinline preload="metadata">
-          <source src="${video.src}" type="video/mp4" />
+        <video class="panel-video ${fitClass}" controls playsinline preload="metadata"
+               ${video.poster ? `poster="${video.poster}"` : ''}>
+          ${sourceHtml}
+          ${trackHtml}
         </video>
+        ${video.credit ? `<p class="panel-media-caption">${video.credit}</p>` : ''}
+        ${video.transcript ? `<details class="panel-media-transcript">
+          <summary>${uiText('transcript')}</summary>
+          <p>${video.transcript}</p>
+        </details>` : ''}
       </div>
     `;
   }).join('');
 
-  return imageHtml + videoHtml;
+  const narrationHtml = narration.map((audio, index) => {
+    const title = localizedMediaTitle(partId, 'narration', index, audio.title);
+    return `
+      <div class="panel-media panel-narration">
+        ${title ? `<div class="panel-media-title">${title}</div>` : ''}
+        <audio class="panel-audio" controls preload="none" src="${audio.src}"></audio>
+        ${audio.transcript ? `<details class="panel-media-transcript">
+          <summary>${uiText('transcript')}</summary>
+          <p>${audio.transcript}</p>
+        </details>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  return imageHtml + videoHtml + narrationHtml;
 }
 
 function focusCameraOnPart(partId) {
@@ -1458,6 +1689,12 @@ function openEmbeddedActivity(url, title, label, activityId) {
   pauseAutoRotate();
   app.dataset.assembly = 'open';
   assemblyOverlay.setAttribute('aria-hidden', 'false');
+  assemblyFrame.addEventListener('load', () => {
+    assemblyFrame.contentWindow?.postMessage({
+      type: 'aero-set-locale',
+      locale: activeLocale
+    }, '*');
+  }, { once: true });
 
   window.setTimeout(() => {
     assemblyBackButton?.focus();
@@ -1500,10 +1737,12 @@ function openQuizDifficulty() {
   quizAnswerState = null;
   clearActiveHotspots();
   renderQuizDifficulty();
+  requestLearningSummary();
 }
 
 function renderQuizDifficulty() {
   const title = localizedSpacecraftTitle();
+  const revisionCount = revisionQuestionsForActiveSpacecraft().length;
   activePanelView = { type: 'difficulty' };
   showPanel(`
     <section class="qa-screen">
@@ -1522,6 +1761,13 @@ function renderQuizDifficulty() {
         </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="hard">
           <strong>${uiText('points_each', { difficulty: localizedDifficulty('hard'), points: 300 })}</strong><span>${uiText('hard_description')}</span>
+        </button>
+        <button class="qa-difficulty-button qa-difficulty-button--revision" type="button"
+                data-revision-quiz ${revisionCount === 0 ? 'disabled' : ''}>
+          <strong>${uiText('revision_title')} · ${uiText('revision_count', { value: revisionCount })}</strong>
+          <span>${revisionCount === 0
+    ? uiText('revision_empty')
+    : uiText('revision_description')}</span>
         </button>
       </div>
     </section>
@@ -1575,9 +1821,15 @@ function renderQuizQuestion(refocus = true) {
     : localizedQuestionValue(currentQuestion, 'focus_label')
       || localizedPartValue(partId, part, 'title')
       || localizedSpacecraftTitle();
-  const options = localizedQuestionValue(currentQuestion, 'options').map((option, index) => `
-    <button class="qa-option-button" type="button" data-answer-index="${index}">
-      ${option}
+  const localizedOptions = localizedQuestionValue(currentQuestion, 'options');
+  if (refocus || !Array.isArray(quizSession.optionOrder)) {
+    quizSession.optionOrder = shuffle(
+      Array.from({ length: localizedOptions.length }, (_, index) => index)
+    );
+  }
+  const options = quizSession.optionOrder.map((originalIndex) => `
+    <button class="qa-option-button" type="button" data-answer-index="${originalIndex}">
+      ${localizedOptions[originalIndex]}
     </button>
   `).join('');
 
@@ -1604,12 +1856,7 @@ function startQuiz(difficulty) {
   }
 
   const roundSize = Math.min(QUIZ_ROUND_SIZE, availableQuestions.length);
-  const startIndex = questionCursor[difficulty] % availableQuestions.length;
-  const roundQuestions = Array.from(
-    { length: roundSize },
-    (_, index) => availableQuestions[(startIndex + index) % availableQuestions.length]
-  );
-  questionCursor[difficulty] = (startIndex + roundSize) % availableQuestions.length;
+  const roundQuestions = shuffle(availableQuestions).slice(0, roundSize);
   quizSession = {
     difficulty,
     questions: roundQuestions,
@@ -1617,7 +1864,33 @@ function startQuiz(difficulty) {
     score: 0,
     correctCount: 0,
     pointsPerQuestion: QUIZ_POINTS[difficulty] || 100,
-    answered: false
+    answered: false,
+    isRevision: false,
+    startedAt: Date.now(),
+    saved: false
+  };
+  renderQuizQuestion();
+}
+
+function startRevisionQuiz() {
+  const revisionQuestions = revisionQuestionsForActiveSpacecraft();
+  if (revisionQuestions.length === 0) {
+    showPanel(`<h2>${uiText('revision_title')}</h2><p>${uiText('revision_empty')}</p>`);
+    return;
+  }
+
+  const questions = shuffle(revisionQuestions).slice(0, QUIZ_ROUND_SIZE);
+  quizSession = {
+    difficulty: 'revision',
+    questions,
+    index: 0,
+    score: 0,
+    correctCount: 0,
+    pointsPerQuestion: 100,
+    answered: false,
+    isRevision: true,
+    startedAt: Date.now(),
+    saved: false
   };
   renderQuizQuestion();
 }
@@ -1630,6 +1903,18 @@ function answerQuizQuestion(answerIndex) {
   if (correct) {
     quizSession.correctCount += 1;
     quizSession.score += quizSession.pointsPerQuestion;
+  }
+  if (!correct || quizSession.isRevision) {
+    sendLearningEvent('recordRevision', {
+      spacecraftId: activeSpacecraftId,
+      questionId: currentQuestion.id,
+      difficulty: currentQuestion.difficulty || quizSession.difficulty,
+      correct,
+      selectedAnswer: currentQuestion.options?.[answerIndex] || null,
+      correctAnswer: currentQuestion.options?.[currentQuestion.correct_option] || null,
+      question: currentQuestion.question,
+      topicKey: currentQuestion.part_id || null
+    });
   }
   const finalQuestion = quizSession.index === quizSession.questions.length - 1;
   quizAnswerState = { correct, finalQuestion };
@@ -1668,6 +1953,25 @@ function renderQuizSummary() {
   clearActiveHotspots();
   const maximumScore = quizSession.questions.length * quizSession.pointsPerQuestion;
   const percentage = Math.round((quizSession.correctCount / quizSession.questions.length) * 100);
+  if (!quizSession.saved) {
+    quizSession.saved = true;
+    sendLearningEvent('recordActivity', {
+      activityKey: `quiz:${activeSpacecraftId}:${quizSession.difficulty}`,
+      activityType: 'quiz',
+      completed: true,
+      score: quizSession.score,
+      possibleScore: maximumScore,
+      durationMs: Math.max(0, Date.now() - quizSession.startedAt),
+      metadata: {
+        spacecraftId: activeSpacecraftId,
+        difficulty: quizSession.difficulty,
+        correctCount: quizSession.correctCount,
+        questionCount: quizSession.questions.length,
+        revision: quizSession.isRevision
+      }
+    });
+    requestLearningSummary();
+  }
 
   activePanelView = { type: 'summary' };
   showPanel(`
@@ -1675,7 +1979,9 @@ function renderQuizSummary() {
       <button class="qa-back-button" type="button" data-qa-back="difficulty">
         <span aria-hidden="true">←</span> ${uiText('difficulty_selection')}
       </button>
-      <p class="panel-kicker">${uiText('challenge_complete', { difficulty: localizedDifficulty(quizSession.difficulty) })}</p>
+      <p class="panel-kicker">${quizSession.isRevision
+    ? uiText('revision_challenge')
+    : uiText('challenge_complete', { difficulty: localizedDifficulty(quizSession.difficulty) })}</p>
       <h2>${uiText('round_complete')}</h2>
       <div class="qa-summary-score">
         <strong>${quizSession.score}</strong>
@@ -1686,7 +1992,9 @@ function renderQuizSummary() {
     total: quizSession.questions.length,
     percentage
   })}</p>
-      <button class="qa-next-button" type="button" data-quiz-restart="${quizSession.difficulty}">
+      <button class="qa-next-button" type="button" ${quizSession.isRevision
+    ? 'data-revision-quiz'
+    : `data-quiz-restart="${quizSession.difficulty}"`}>
         ${uiText('try_again')}
       </button>
     </section>
@@ -1737,6 +2045,12 @@ function setupPanelInteractions() {
     const difficultyButton = event.target.closest('[data-difficulty]');
     if (difficultyButton) {
       startQuiz(difficultyButton.dataset.difficulty);
+      return;
+    }
+
+    const revisionButton = event.target.closest('[data-revision-quiz]');
+    if (revisionButton) {
+      startRevisionQuiz();
       return;
     }
 
@@ -1832,13 +2146,14 @@ function unloadCurrentModel() {
 }
 
 function setHomeOrbitRunning(running, restart = false) {
+  const shouldRun = running && app.dataset.motion !== 'reduced';
   homeSpacecraftHotspots.forEach((hotspot) => {
     if (restart) {
       hotspot.style.animation = 'none';
       void hotspot.offsetWidth;
       hotspot.style.removeProperty('animation');
     }
-    hotspot.style.animationPlayState = running ? 'running' : 'paused';
+    hotspot.style.animationPlayState = shouldRun ? 'running' : 'paused';
   });
 }
 
@@ -2704,6 +3019,7 @@ async function fetchText(url) {
 
 async function init() {
   setupLanguageToggle();
+  setupAccessibility();
   setupHomeIntro();
   setupEarthOrbitScale();
   setupNativeViewportSynchronization();

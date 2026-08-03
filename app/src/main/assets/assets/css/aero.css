@@ -1799,6 +1799,25 @@ model-viewer {
 }
 .panel-image.contain,
 .panel-video.contain { object-fit: contain; }
+.panel-media-caption {
+  margin-top: 8px !important;
+  font-size: 12px;
+}
+.panel-audio {
+  width: 100%;
+}
+.panel-media-transcript {
+  margin-top: 10px;
+  color: var(--text-muted);
+}
+.panel-media-transcript summary {
+  color: #bfdbfe;
+  font-weight: 750;
+  cursor: pointer;
+}
+.panel-media-transcript p {
+  margin-top: 8px;
+}
 
 /* v0.9: Contextual Back controls preserve the Q&A/details navigation path. */
 .qa-back-button {
@@ -1866,6 +1885,15 @@ model-viewer {
   color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
+}
+
+.qa-difficulty-button--revision {
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.qa-difficulty-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .qa-part-label {
@@ -2390,9 +2418,147 @@ body.debug-collapsed #debug-output {
   transform: scale(0.96);
 }
 
-.app[data-assembly="open"] .language-button {
+.app[data-assembly="open"] .language-button,
+.app[data-assembly="open"] .accessibility-button,
+.app[data-assembly="open"] .accessibility-panel {
   opacity: 0;
   pointer-events: none;
+}
+
+.accessibility-button {
+  position: fixed;
+  top: 18px;
+  right: 84px;
+  top: max(18px, env(safe-area-inset-top));
+  z-index: 45;
+  display: grid;
+  width: 48px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(147, 197, 253, 0.58);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(12px);
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.accessibility-button:hover,
+.accessibility-button:focus-visible {
+  border-color: rgba(191, 219, 254, 0.94);
+  background: rgba(30, 64, 175, 0.94);
+  outline: none;
+}
+
+.accessibility-panel {
+  position: fixed;
+  top: 74px;
+  right: 18px;
+  z-index: 46;
+  width: min(340px, calc(100vw - 36px));
+  padding: 14px;
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  border-radius: 16px;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(16px);
+}
+
+.accessibility-panel[hidden] {
+  display: none;
+}
+
+.accessibility-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.accessibility-panel h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.accessibility-panel header button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.accessibility-panel > button {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  border-radius: 11px;
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.8);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.accessibility-panel > button[aria-pressed="true"] {
+  border-color: #67e8f9;
+  background: rgba(8, 145, 178, 0.32);
+}
+
+.accessibility-panel > button span,
+.accessibility-panel > p {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.accessibility-panel > p {
+  margin: 12px 2px 0;
+}
+
+.app[data-text-scale="large"] .info-panel,
+.app[data-text-scale="large"] .timeline-event-card,
+.app[data-text-scale="large"] .accessibility-panel {
+  font-size: 1.1em;
+}
+
+.app[data-text-scale="larger"] .info-panel,
+.app[data-text-scale="larger"] .timeline-event-card,
+.app[data-text-scale="larger"] .accessibility-panel {
+  font-size: 1.22em;
+}
+
+.app[data-contrast="high"] {
+  --panel-bg: rgba(0, 0, 0, 0.98);
+  --panel-text: #fff;
+}
+
+.app[data-contrast="high"] button,
+.app[data-contrast="high"] .info-panel,
+.app[data-contrast="high"] .timeline-event-card,
+.app[data-contrast="high"] .accessibility-panel,
+.app[data-contrast="high"] .credit-panel {
+  border-color: #fff;
+}
+
+.app[data-contrast="high"] .info-panel,
+.app[data-contrast="high"] .timeline-event-card,
+.app[data-contrast="high"] .accessibility-panel,
+.app[data-contrast="high"] .credit-panel {
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.97);
 }
 
 .credit-panel {
@@ -2558,4 +2724,29 @@ body.debug-collapsed #debug-output {
   #model-loading-text {
     animation: none;
   }
+}
+
+.app[data-motion="reduced"] *,
+.app[data-motion="reduced"] *::before,
+.app[data-motion="reduced"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
+
+.app[data-motion="reduced"] .home-spacecraft-hotspot {
+  animation: none !important;
+}
+
+.app[data-motion="reduced"] .home-spacecraft-hotspot--tiangong {
+  transform: translate(-50%, -50%) translateX(var(--orbit-radius));
+}
+
+.app[data-motion="reduced"] .home-spacecraft-hotspot--iss {
+  transform:
+    translate(-50%, -50%)
+    rotate(180deg)
+    translateX(var(--orbit-radius))
+    rotate(-180deg);
 }

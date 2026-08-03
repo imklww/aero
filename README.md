@@ -35,6 +35,9 @@ The GLB files are protected assets and are not packaged in the APK. A debug
 build expects the local API at `http://10.0.2.2:8787`, the Android emulator
 alias for the host machine.
 
+Downloaded models are stored in an account-scoped encrypted Android cache and
+revalidated against the protected-asset manifest before reuse.
+
 Before opening a spacecraft in the emulator:
 
 ```sh

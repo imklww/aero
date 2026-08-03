@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Flag of India">
+  <path fill="#ff9933" d="M0 0h36v8H0z"/>
+  <path fill="#fff" d="M0 8h36v8H0z"/>
+  <path fill="#138808" d="M0 16h36v8H0z"/>
+  <circle cx="18" cy="12" r="3.2" fill="none" stroke="#000080" stroke-width=".7"/>
+  <g stroke="#000080" stroke-width=".35">
+    <path d="M18 8.8v6.4M14.8 12h6.4M15.74 9.74l4.52 4.52M20.26 9.74l-4.52 4.52"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 {
   "spacecraft_id": "tiangong",
-  "version": 1,
+  "version": 2,
   "difficulties": {
     "easy": [
       {
@@ -47,6 +47,33 @@
         "correct_option": 1,
         "correct_message": "Correct — Mengtian is a laboratory module built for microgravity research.",
         "incorrect_message": "Not quite — Mengtian is the laboratory module focused on microgravity experiments."
+      },
+      {
+        "id": "easy-core-3",
+        "part_id": "core_module",
+        "question": "Which module contains Tiangong's main living quarters and command systems?",
+        "options": ["Tianhe", "Wentian", "Tianzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianhe combines command functions with the crew's main living area.",
+        "incorrect_message": "Not quite — Tianhe contains the main living quarters and command systems."
+      },
+      {
+        "id": "easy-arrays-1",
+        "part_id": "wentian_lab_module",
+        "question": "What do Tiangong's large solar arrays provide?",
+        "options": ["Electrical power", "Artificial gravity", "Landing control"],
+        "correct_option": 0,
+        "correct_message": "Correct — the arrays convert sunlight into electrical power.",
+        "incorrect_message": "Not quite — the large solar arrays supply electrical power."
+      },
+      {
+        "id": "easy-vehicle-role-1",
+        "part_id": "shenzhou_crewed_spacecraft",
+        "question": "Which visiting vehicle is designed for people rather than cargo?",
+        "options": ["Tianzhou", "Shenzhou", "Mengtian"],
+        "correct_option": 1,
+        "correct_message": "Correct — Shenzhou carries astronauts.",
+        "incorrect_message": "Not quite — Shenzhou is the crewed visiting spacecraft."
       }
     ],
     "medium": [
@@ -94,6 +121,33 @@
         "correct_option": 0,
         "correct_message": "Correct — the docked Shenzhou provides the crew's normal return and emergency escape route.",
         "incorrect_message": "Not quite — Shenzhou stays docked so the crew always has a return and emergency evacuation vehicle."
+      },
+      {
+        "id": "medium-tshape-2",
+        "part_id": "wentian_lab_module",
+        "question": "Which pair forms the two arms of Tiangong's T-shaped layout?",
+        "options": ["Wentian and Mengtian", "Shenzhou and Tianzhou", "Tianhe and Shenzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Wentian and Mengtian form the two laboratory arms.",
+        "incorrect_message": "Not quite — the laboratory modules Wentian and Mengtian form the arms."
+      },
+      {
+        "id": "medium-life-support-1",
+        "part_id": "core_module",
+        "question": "A crew needs the station's main life-support and command functions. Which module is essential?",
+        "options": ["Tianhe", "Mengtian", "Tianzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianhe is the core for command and crew support.",
+        "incorrect_message": "Not quite — those central functions are concentrated in Tianhe."
+      },
+      {
+        "id": "medium-airlock-1",
+        "part_id": "mengtian_lab_module",
+        "question": "Which laboratory module includes a cargo airlock for moving experiments outside?",
+        "options": ["Mengtian", "Tianhe", "Shenzhou"],
+        "correct_option": 0,
+        "correct_message": "Correct — Mengtian's cargo airlock supports external experiments.",
+        "incorrect_message": "Not quite — Mengtian includes the cargo airlock for external payload work."
       }
     ],
     "hard": [
@@ -141,6 +195,33 @@
         "correct_option": 0,
         "correct_message": "Correct — Tianhe's docking hub provides multiple ports for modules and visiting spacecraft.",
         "incorrect_message": "Not quite — a multi-directional docking hub at Tianhe's forward end supports several connections."
+      },
+      {
+        "id": "hard-resupply-order-1",
+        "part_id": "tianzhou_cargo_spacecraft",
+        "question": "A long crew rotation needs supplies and extra propellant waiting in orbit. Which spacecraft should dock for resupply?",
+        "options": ["Tianzhou", "Shenzhou", "Wentian"],
+        "correct_option": 0,
+        "correct_message": "Correct — Tianzhou carries supplies and transfers propellant.",
+        "incorrect_message": "Not quite — Tianzhou is the cargo and propellant resupply vehicle."
+      },
+      {
+        "id": "hard-crew-safety-1",
+        "part_id": "shenzhou_crewed_spacecraft",
+        "question": "Why must a crewed Shenzhou remain flight-ready while docked?",
+        "options": ["To provide a rapid return route in an emergency", "To rotate the station's solar arrays", "To control laboratory airlocks"],
+        "correct_option": 0,
+        "correct_message": "Correct — the docked spacecraft is the crew's emergency return route.",
+        "incorrect_message": "Not quite — Shenzhou remains ready so the crew can return during an emergency."
+      },
+      {
+        "id": "hard-external-research-1",
+        "part_id": "mengtian_lab_module",
+        "question": "Researchers need to expose a payload directly to space. Which Tiangong feature best supports the task?",
+        "options": ["Mengtian's cargo airlock", "Shenzhou's descent parachute", "Tianzhou's propellant tanks"],
+        "correct_option": 0,
+        "correct_message": "Correct — Mengtian's cargo airlock can transfer payloads to the exterior.",
+        "incorrect_message": "Not quite — Mengtian's cargo airlock supports external experiment deployment."
       }
     ]
   }

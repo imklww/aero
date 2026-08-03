@@ -26,6 +26,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.aero.auth.AuthApi
 import com.example.aero.auth.AuthenticatedSession
+import com.example.aero.auth.AuthenticatedTokenStore
+import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
 private const val LOCAL_WEB_ORIGIN = "https://aero.local"
@@ -40,20 +42,25 @@ fun ModelViewerScreen(
     apiBaseUrl: String
 ) {
     val context = LocalContext.current
-    val protectedAssets = remember(session.account.id, session.accessToken, apiBaseUrl) {
+    val tokenStore = remember(session.account.id, session.accessToken) {
+        AuthenticatedTokenStore(session)
+    }
+    val protectedAssets = remember(session.account.id, tokenStore, apiBaseUrl) {
         ProtectedAssetRepository(
             context = context,
             apiBaseUrl = apiBaseUrl,
             authApi = authApi,
-            session = session
+            accountId = session.account.id,
+            tokenStore = tokenStore
         )
     }
     val webView = remember(protectedAssets) {
-        createTiangongWebView(context, protectedAssets)
+        createTiangongWebView(context, protectedAssets, authApi, tokenStore)
     }
 
     DisposableEffect(webView) {
         onDispose {
+            webView.learningProgressBridge?.close()
             webView.stopLoading()
             webView.destroy()
         }
@@ -73,6 +80,8 @@ fun ModelViewerScreen(
  * wheel event by WebView. Forward it to the web viewer's shared zoom function.
  */
 private class AeroWebView(context: Context) : WebView(context) {
+    var learningProgressBridge: LearningProgressBridge? = null
+
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
         if (width <= 0 || height <= 0) return
@@ -114,8 +123,10 @@ private class AeroWebView(context: Context) : WebView(context) {
 @SuppressLint("SetJavaScriptEnabled")
 private fun createTiangongWebView(
     context: Context,
-    protectedAssets: ProtectedAssetRepository
-): WebView {
+    protectedAssets: ProtectedAssetRepository,
+    authApi: AuthApi,
+    tokenStore: AuthenticatedTokenStore
+): AeroWebView {
     // v0.11: Make debug APKs inspectable on boards whose older WebView does not
     // automatically enable chrome://inspect for debuggable applications.
     if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
@@ -123,11 +134,23 @@ private fun createTiangongWebView(
     }
 
     return AeroWebView(context).apply {
+        learningProgressBridge = LearningProgressBridge(
+            authApi = authApi,
+            tokenStore = tokenStore
+        ) { payload ->
+            post {
+                evaluateJavascript(
+                    "window.aeroReceiveLearningSummary?.(${JSONObject.quote(payload)});",
+                    null
+                )
+            }
+        }
+        addJavascriptInterface(learningProgressBridge!!, "AeroLearning")
         setBackgroundColor(android.graphics.Color.rgb(11, 16, 32))
 
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
-        settings.cacheMode = WebSettings.LOAD_NO_CACHE
+        settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.loadWithOverviewMode = false
         settings.mediaPlaybackRequiresUserGesture = false
         // Let the viewport meta tag define one stable CSS coordinate system.
@@ -156,7 +179,6 @@ private fun createTiangongWebView(
         isFocusable = true
         isFocusableInTouchMode = true
         requestFocus()
-        clearCache(true)
 
         webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
@@ -200,7 +222,7 @@ private class LocalAssetWebViewClient(
                     "OK",
                     mapOf(
                         "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
-                        "Cache-Control" to "private, no-store",
+                        "Cache-Control" to "private, max-age=0, must-revalidate",
                         "Content-Length" to asset.byteSize.toString(),
                         "X-Asset-SHA256" to asset.sha256,
                         "X-Content-Type-Options" to "nosniff"
@@ -240,7 +262,7 @@ private class LocalAssetWebViewClient(
                 "OK",
                 mapOf(
                     "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
-                    "Cache-Control" to "no-cache"
+                    "Cache-Control" to "public, max-age=86400"
                 ),
                 inputStream
             ).apply {

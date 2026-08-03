@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title description">
+  <title id="title">Timeline media placeholder</title>
+  <desc id="description">A reserved frame for a future licensed mission image or video.</desc>
+  <defs>
+    <radialGradient id="space" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#183f68"/>
+      <stop offset=".55" stop-color="#081a33"/>
+      <stop offset="1" stop-color="#020611"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#space)"/>
+  <g fill="#b8eaff" opacity=".55">
+    <circle cx="116" cy="112" r="2"/><circle cx="1040" cy="136" r="3"/>
+    <circle cx="1120" cy="548" r="2"/><circle cx="236" cy="574" r="2"/>
+    <circle cx="718" cy="92" r="1.8"/><circle cx="566" cy="626" r="2.2"/>
+  </g>
+  <g transform="translate(640 338)" fill="none" stroke="#70dfff">
+    <rect x="-142" y="-96" width="284" height="192" rx="24" stroke-width="6" opacity=".8"/>
+    <circle cx="-48" cy="-28" r="24" stroke-width="6" opacity=".8"/>
+    <path d="m-112 66 75-68 56 48 42-36 51 56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  </g>
+  <text x="640" y="510" fill="#d9f5ff" font-family="system-ui, sans-serif" font-size="34" text-anchor="middle">MEDIA SLOT READY</text>
+  <text x="640" y="558" fill="#8eb8cf" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Add a licensed mission image or video later</text>
+</svg>

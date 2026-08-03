@@ -1391,6 +1391,27 @@
         }
       }
 
+      function recordCompletion() {
+        if (window.parent === window) return;
+        window.parent.postMessage({
+          type: "aero-learning-event",
+          payload: {
+            activityKey: "planting:space-seed-lab",
+            activityType: "planting",
+            completed: true,
+            durationMs: Math.max(0, Date.now() - state.startedAt),
+            achievements: ["completed:space-seed-lab"],
+            metadata: {
+              seed: state.seed,
+              water: state.water,
+              crewCount: state.crewMoved.length,
+              co2: state.co2,
+              light: state.light
+            }
+          }
+        }, "*");
+      }
+
       function resetOpeningScroll() {
         window.setTimeout(function () {
           window.scrollTo(0, 0);
@@ -1401,6 +1422,7 @@
 
       function resetState() {
         state = {
+          startedAt: Date.now(),
           step: 0,
           seed: null,
           planted: false,
@@ -1687,6 +1709,7 @@
           state.growth = 4;
           renderAll();
           notifyActivity();
+          recordCompletion();
         });
       }
 

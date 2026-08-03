@@ -18,6 +18,8 @@ psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/004_account_usernames.sql
 psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
   -f ../database/migrations/005_username_password_policy.sql
+psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
+  -f ../database/migrations/006_account_learning_progress.sql
 ```
 
 Create a separate restricted login for the API. It needs:

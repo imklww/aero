@@ -1390,6 +1390,7 @@
     </section>
   </main>
 
+  <script src="../../assets/js/assembly-i18n.js?v=1"></script>
   <script>
     (function () {
       "use strict";
@@ -1426,6 +1427,7 @@
           hint: "Dock the international laboratories into the upper-right socket beside the central core."
         }
       };
+      var i18n = window.AeroAssemblyI18n.create("iss");
 
       var selectedPart = null;
       var placed = {};
@@ -1507,21 +1509,21 @@
       }
 
       function setStatus(message, tone) {
-        statusLine.textContent = message;
+        statusLine.textContent = i18n.translate(message);
         statusLine.setAttribute("data-tone", tone || "neutral");
       }
 
       function showPartInfo(partId) {
         var part = PARTS[partId];
         if (!part) return;
-        infoTitle.textContent = part.name;
-        infoText.textContent = part.text;
+        infoTitle.textContent = i18n.part(partId, "name", part.name);
+        infoText.textContent = i18n.part(partId, "text", part.text);
       }
 
       function showApproachPreview(partId) {
         var part = PARTS[partId];
         if (!part) return;
-        approachName.textContent = part.name;
+        approachName.textContent = i18n.part(partId, "name", part.name);
         approachImage.src = part.asset;
         approachPreview.hidden = false;
       }
@@ -1530,7 +1532,9 @@
         guideEnabled = enabled;
         workspace.classList.toggle("is-guide-off", !guideEnabled);
         guideButton.setAttribute("aria-pressed", String(guideEnabled));
-        guideButton.textContent = guideEnabled ? "Guide: on" : "Guide: expert";
+        guideButton.textContent = i18n.translate(
+          guideEnabled ? "Guide: on" : "Guide: expert"
+        );
 
         var index;
         for (index = 0; index < sockets.length; index += 1) {
@@ -1541,9 +1545,11 @@
         }
         if (announce) {
           setStatus(
-            guideEnabled
-              ? "Guided mode shows connection paths, labels and the selected docking target."
-              : "Expert mode hides docking paths and unplaced port labels. Use Show hint if needed.",
+            i18n.translate(
+              guideEnabled
+                ? "Guided mode shows connection paths, labels and the selected docking target."
+                : "Expert mode hides docking paths and unplaced port labels. Use Show hint if needed."
+            ),
             "neutral"
           );
         }
@@ -1592,9 +1598,11 @@
         showApproachPreview(partId);
         if (guideEnabled) getSocket(partId).classList.add("is-target");
         if (partId !== "central_core" && !placed.central_core) {
-          setStatus("The central core must be installed before " + PARTS[partId].name + ".", "error");
+          setStatus(i18n.message("core_before", {
+            part: i18n.part(partId, "name", PARTS[partId].name)
+          }, "The central core must be installed before " + PARTS[partId].name + "."), "error");
         } else {
-          setStatus(PARTS[partId].hint, "neutral");
+          setStatus(i18n.part(partId, "hint", PARTS[partId].hint), "neutral");
         }
       }
 
@@ -1618,12 +1626,31 @@
         updateTimer();
         var elapsed = Math.floor((completedAt - startedAt) / 1000);
         var score = Math.max(100, 1000 - mistakes * 75 - elapsed * 2);
-        completionCopy.textContent =
-          "All five components locked in " + missionTime.textContent +
-          " with " + mistakes + (mistakes === 1 ? " mistake." : " mistakes.");
-        completionScore.textContent = score.toLocaleString() + " pts";
+        completionCopy.textContent = i18n.message("completion", {
+          time: missionTime.textContent,
+          mistakes: mistakes
+        }, "All five components locked in " + missionTime.textContent +
+          " with " + mistakes + (mistakes === 1 ? " mistake." : " mistakes."));
+        completionScore.textContent = i18n.message("points", {
+          score: score.toLocaleString()
+        }, score.toLocaleString() + " pts");
         assemblyBoard.classList.add("is-complete");
         completion.hidden = false;
+        if (window.parent !== window) {
+          window.parent.postMessage({
+            type: "aero-learning-event",
+            payload: {
+              activityKey: "assembly:iss",
+              activityType: "assembly",
+              completed: true,
+              score: score,
+              possibleScore: 1000,
+              durationMs: Math.max(0, completedAt - startedAt),
+              achievements: mistakes === 0 ? ["assembly:iss:perfect"] : [],
+              metadata: { spacecraftId: "iss", mistakes: mistakes }
+            }
+          }, "*");
+        }
         playAgainButton.focus();
       }
 
@@ -1639,7 +1666,9 @@
 
         socket.classList.add("is-placed");
         socket.classList.remove("is-hinted", "is-locked", "is-target");
-        socket.setAttribute("aria-label", PARTS[partId].name + " installed");
+        socket.setAttribute("aria-label", i18n.message("installed", {
+          part: i18n.part(partId, "name", PARTS[partId].name)
+        }, PARTS[partId].name + " installed"));
         socket.blur();
 
         button.classList.add("is-used");
@@ -1655,9 +1684,15 @@
 
         if (partId === "central_core") {
           unlockSecondarySockets();
-          setStatus("Central core locked. Truss and orbital-segment sockets are now available.", "success");
+          setStatus(i18n.message(
+            "core_locked",
+            {},
+            "Central core locked. Truss and orbital-segment sockets are now available."
+          ), "success");
         } else {
-          setStatus(PARTS[partId].name + " locked into the correct docking position.", "success");
+          setStatus(i18n.message("locked", {
+            part: i18n.part(partId, "name", PARTS[partId].name)
+          }, PARTS[partId].name + " locked into the correct docking position."), "success");
         }
 
         if (placedCount === 5) completeMission();
@@ -1668,12 +1703,18 @@
         var socketId = socket.getAttribute("data-socket");
 
         if (partId !== "central_core" && !placed.central_core) {
-          registerMistake("Install the central core first. It connects every other ISS section.");
+          registerMistake(i18n.message(
+            "install_core_first",
+            {},
+            "Install the central core first. It connects every other ISS section."
+          ));
           return;
         }
 
         if (socketId !== partId) {
-          registerMistake(PARTS[partId].name + " does not match this port. Check the highlighted shape and label.");
+          registerMistake(i18n.message("wrong_port", {
+            part: i18n.part(partId, "name", PARTS[partId].name)
+          }, PARTS[partId].name + " does not match this port. Check the highlighted shape and label."));
           return;
         }
 
@@ -1729,7 +1770,9 @@
           if (destination) {
             attemptPlacement(activeDrag.partId, destination);
           } else {
-            setStatus("No docking socket detected. Move the component closer to a labeled port.", "error");
+            setStatus(i18n.translate(
+              "No docking socket detected. Move the component closer to a labeled port."
+            ), "error");
           }
         }
       }
@@ -1756,7 +1799,9 @@
           sockets[index].classList.remove("is-placed", "is-hinted");
           sockets[index].classList.remove("is-target");
           sockets[index].classList.toggle("is-locked", socketId !== "central_core");
-          sockets[index].setAttribute("aria-label", "Install " + PARTS[socketId].name);
+          sockets[index].setAttribute("aria-label", i18n.message("install", {
+            part: i18n.part(socketId, "name", PARTS[socketId].name)
+          }, "Install " + PARTS[socketId].name));
         }
 
         var layers = document.querySelectorAll(".station-layer");
@@ -1771,7 +1816,11 @@
 
         showPartInfo("central_core");
         approachPreview.hidden = true;
-        setStatus("Begin with the central core that connects the station's major sections.", "neutral");
+        setStatus(i18n.message(
+          "initial",
+          {},
+          "Begin with the central core that connects the station's major sections."
+        ), "neutral");
         updateProgress();
         updateTimer();
       }
@@ -1799,7 +1848,7 @@
         var socket = getSocket(nextPart);
         button.classList.add("is-hinted");
         socket.classList.add("is-hinted");
-        setStatus(PARTS[nextPart].hint, "neutral");
+        setStatus(i18n.part(nextPart, "hint", PARTS[nextPart].hint), "neutral");
 
         window.setTimeout(function () {
           button.classList.remove("is-hinted");
@@ -1837,7 +1886,9 @@
       for (index = 0; index < sockets.length; index += 1) {
         sockets[index].addEventListener("click", function (event) {
           if (!selectedPart) {
-            setStatus("Select a component from the hangar before choosing a docking socket.", "error");
+            setStatus(i18n.translate(
+              "Select a component from the hangar before choosing a docking socket."
+            ), "error");
             return;
           }
           attemptPlacement(selectedPart, event.currentTarget);
@@ -1921,6 +1972,18 @@
       window.addEventListener("resize", sizeAssemblyBoard);
       window.setInterval(updateTimer, 1000);
 
+      i18n.capture();
+      i18n.onChange(function () {
+        setGuideEnabled(guideEnabled, false);
+        if (selectedPart) {
+          showPartInfo(selectedPart);
+          showApproachPreview(selectedPart);
+        } else {
+          showPartInfo("central_core");
+        }
+        updateProgress();
+      });
+      i18n.apply();
       sizeAssemblyBoard();
       setGuideEnabled(true, false);
       resetGame();

@@ -53,6 +53,9 @@ The login request body is:
 - `GET /v1/catalog`
 - `GET /v1/assets/{logical-key}/manifest`
 - `GET /v1/assets/{logical-key}/content`
+- `GET /v1/learning`
+- `POST /v1/learning/activity`
+- `POST /v1/learning/revision`
 
 The Android debug build connects to `http://10.0.2.2:8787`, which reaches the
 host machine from the Android emulator. Override a debug endpoint with
@@ -63,6 +66,10 @@ cleartext traffic.
 Protected content is returned only to an active authenticated account with a
 current package entitlement. See `../protected-assets/README.md` for importing
 models and `DEPLOYMENT.md` for the production container and hosting checklist.
+
+Learning progress and revision items are also bound to the authenticated
+account. Apply migration `006_account_learning_progress.sql` before using the
+learning routes.
 
 If `npm start` reports `EADDRINUSE` for port 8787, check the existing process:
 

@@ -1,4 +1,5 @@
 {
+  "last_reviewed": "2026-06-30",
   "events": [
     {
       "year": "1957",
@@ -297,6 +298,121 @@
         "src": "./images/timeline/2022-tiangong.jpg",
         "alt": "Rear view of the completed Tiangong Space Station in orbit above Earth",
         "credit": "China Manned Space Engineering Office · CC BY 4.0"
+      }
+    },
+    {
+      "year": "2023",
+      "genre": "Moon Mission",
+      "origin": "India",
+      "flag": "./images/flags/india.svg",
+      "name": "Chandrayaan-3",
+      "name_meaning": "“Chandrayaan” means “Moon craft” in Sanskrit and Hindi.",
+      "title": "Chandrayaan-3 Soft-lands Near the Lunar South Pole",
+      "short_title": "Chandrayaan-3",
+      "description": "India's Vikram lander completed a successful soft landing in the Moon's south polar region on 23 August 2023 and deployed the Pragyan rover for surface science and mobility experiments.",
+      "effect_today": "The landing expanded international exploration of the lunar polar environment and provided engineering experience for later Indian lunar missions.",
+      "meaning": "India became the fourth country to soft-land on the Moon and the first to land in the lunar south polar region.",
+      "source": {
+        "title": "ISRO Chandrayaan-3 mission record",
+        "url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3.html",
+        "reviewed": "2026-06-30"
+      },
+      "image": {
+        "src": "./images/placeholders/timeline-media-placeholder.svg",
+        "alt": "Reserved image position for Chandrayaan-3",
+        "credit": "Media slot reserved · Add licensed image later"
+      }
+    },
+    {
+      "year": "2024",
+      "genre": "Sample Return",
+      "origin": "China",
+      "flag": "./images/flags/china.svg",
+      "name": "Chang'e 6",
+      "name_meaning": "Chang'e is the Moon goddess of Chinese mythology; the number identifies this mission in the programme.",
+      "title": "Chang'e 6 Returns the First Samples from the Moon's Far Side",
+      "short_title": "Chang'e 6",
+      "description": "Chang'e 6 landed in the South Pole-Aitken Basin, collected lunar material and returned 1,935.3 grams to Earth on 25 June 2024—the first sample return from the Moon's far side.",
+      "effect_today": "The samples allow laboratories to compare far-side material with better-known near-side rocks and investigate the Moon's early history.",
+      "meaning": "The mission completed an autonomous landing, sampling, ascent, lunar-orbit rendezvous and high-speed return chain from a location without direct Earth communication.",
+      "source": {
+        "title": "China National Space Administration Chang'e 6 result",
+        "url": "https://www.cnsa.gov.cn/english/n6465652/n6465653/c10573136/content.html",
+        "reviewed": "2026-06-30"
+      },
+      "image": {
+        "src": "./images/placeholders/timeline-media-placeholder.svg",
+        "alt": "Reserved image position for Chang'e 6",
+        "credit": "Media slot reserved · Add licensed image later"
+      }
+    },
+    {
+      "year": "2025",
+      "genre": "Moon Mission",
+      "origin": "United States",
+      "flag": "./images/flags/united-states.svg",
+      "name": "Blue Ghost 1",
+      "name_meaning": "Blue Ghost is Firefly Aerospace's name for its lunar-lander programme.",
+      "title": "Blue Ghost Delivers NASA Science to the Moon",
+      "short_title": "Blue Ghost",
+      "description": "Firefly Aerospace's Blue Ghost Mission 1 landed in Mare Crisium on 2 March 2025 carrying ten NASA science and technology instruments for a full lunar-day surface campaign.",
+      "effect_today": "The mission demonstrated a commercial delivery route for lunar science, drilling, dust mitigation, navigation and radiation-tolerant computing experiments.",
+      "meaning": "A commercial lander completed a stable lunar delivery and operated NASA payloads as part of the Commercial Lunar Payload Services programme.",
+      "source": {
+        "title": "NASA Blue Ghost landing record",
+        "url": "https://www.nasa.gov/blogs/missions/2025/03/02/nasa-science-touches-down-on-moon-aboard-firefly-aerospace-lander/",
+        "reviewed": "2026-06-30"
+      },
+      "image": {
+        "src": "./images/placeholders/timeline-media-placeholder.svg",
+        "alt": "Reserved image position for Blue Ghost Mission 1",
+        "credit": "Media slot reserved · Add licensed image later"
+      }
+    },
+    {
+      "year": "2026",
+      "genre": "Crewed Moon Mission",
+      "origin": "NASA and CSA",
+      "flag": "./images/flags/international.svg",
+      "name": "Artemis II",
+      "name_meaning": "Artemis is Apollo's twin in classical mythology, linking the programme with the earlier lunar missions.",
+      "title": "Artemis II Flies a Crew Around the Moon",
+      "short_title": "Artemis II",
+      "description": "Four astronauts launched aboard Orion on 1 April 2026, flew around the Moon and returned safely on 10 April, completing the first crewed lunar flyby in more than fifty years.",
+      "effect_today": "The flight tested Orion, life support, navigation, crew operations and recovery in deep space before later Artemis surface missions.",
+      "meaning": "Humans returned to the vicinity of the Moon with a new spacecraft and an international crew for the first time since Apollo.",
+      "source": {
+        "title": "NASA Artemis II mission record",
+        "url": "https://www.nasa.gov/mission/artemis-ii/",
+        "reviewed": "2026-06-30"
+      },
+      "image": {
+        "src": "./images/placeholders/timeline-media-placeholder.svg",
+        "alt": "Reserved image position for Artemis II",
+        "credit": "Media slot reserved · Add licensed image later"
+      }
+    },
+    {
+      "year": "2026",
+      "genre": "Earth Science",
+      "origin": "ESA and China",
+      "flag": "./images/flags/international.svg",
+      "name": "Smile",
+      "name_meaning": "Smile abbreviates Solar wind Magnetosphere Ionosphere Link Explorer.",
+      "title": "Smile Reaches Its Science Orbit",
+      "short_title": "Smile",
+      "description": "The joint European-Chinese Smile mission reached its highly elliptical science orbit on 20 June 2026 after twelve orbit-raising burns. It will image how the solar wind interacts with Earth's magnetic environment.",
+      "effect_today": "Smile is designed to connect large-scale views of the magnetosphere and aurora with measurements of incoming solar-wind particles.",
+      "meaning": "A joint mission established a new observing position for studying the changing boundary between Earth and space.",
+      "source": {
+        "title": "ESA Smile reaches science orbit",
+        "url": "https://www.esa.int/ESA_Multimedia/Images/2026/06/Smile_reaches_science_orbit",
+        "reviewed": "2026-06-30"
+      },
+      "image": {
+        "src": "./images/placeholders/timeline-media-placeholder.svg",
+        "alt": "Reserved image position for the Smile mission",
+        "credit": "Media slot reserved · Add licensed image later"
       }
     }
   ]

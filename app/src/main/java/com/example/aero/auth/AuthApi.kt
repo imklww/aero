@@ -40,6 +40,12 @@ sealed interface LearningWriteResult {
     data class Failure(val message: String) : LearningWriteResult
 }
 
+sealed interface LearningReadResult {
+    data class Success(val payload: String) : LearningReadResult
+    data object Unauthorized : LearningReadResult
+    data class Failure(val message: String) : LearningReadResult
+}
+
 class AuthApi(baseUrl: String) {
     private val baseUrl = baseUrl.trimEnd('/')
 
@@ -242,4 +248,55 @@ class AuthApi(baseUrl: String) {
             connection.disconnect()
         }
     }
+
+    suspend fun readLearningSummary(accessToken: String): LearningReadResult =
+        withContext(Dispatchers.IO) {
+            val connection = try {
+                (
+                    URL("$baseUrl/v1/learning")
+                        .openConnection() as HttpURLConnection
+                    ).apply {
+                        requestMethod = "GET"
+                        connectTimeout = 10_000
+                        readTimeout = 15_000
+                        setRequestProperty("Accept", "application/json")
+                        setRequestProperty("Authorization", "Bearer $accessToken")
+                        useCaches = false
+                    }
+            } catch (_: Exception) {
+                return@withContext LearningReadResult.Failure(
+                    "The learning service address is invalid."
+                )
+            }
+
+            try {
+                val status = connection.responseCode
+                if (status == HttpURLConnection.HTTP_UNAUTHORIZED) {
+                    return@withContext LearningReadResult.Unauthorized
+                }
+                val responseText = (
+                    if (status in 200..299) connection.inputStream
+                    else connection.errorStream
+                    )?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                    .orEmpty()
+                if (status !in 200..299 || runCatching {
+                        JSONObject(responseText)
+                    }.isFailure
+                ) {
+                    val response = runCatching { JSONObject(responseText) }.getOrNull()
+                    return@withContext LearningReadResult.Failure(
+                        response?.optString("error")
+                            ?.takeIf { it.isNotBlank() }
+                            ?: "Learning progress could not be loaded."
+                    )
+                }
+                LearningReadResult.Success(responseText)
+            } catch (_: Exception) {
+                LearningReadResult.Failure(
+                    "Cannot load learning progress. Check the connection."
+                )
+            } finally {
+                connection.disconnect()
+            }
+        }
 }

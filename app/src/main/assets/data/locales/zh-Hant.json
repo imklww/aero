@@ -89,6 +89,24 @@
     "of_points": "滿分 {value} 分",
     "correct_summary": "答對 {correct} / {total} 題 · {percentage}%",
     "try_again": "再挑戰此難度",
+    "revision_title": "重溫錯題",
+    "revision_description": "重試先前答錯的題目。",
+    "revision_count": "{value} 題待重溫",
+    "revision_empty": "這艘太空船目前沒有需要重溫的題目。",
+    "revision_challenge": "錯題重溫挑戰",
+    "transcript": "文字稿",
+    "accessibility": "無障礙設定",
+    "open_accessibility": "開啟無障礙設定",
+    "close_accessibility": "關閉無障礙設定",
+    "reduce_motion": "減少動態效果",
+    "reduce_motion_description": "暫停裝飾動畫及模型自動旋轉。",
+    "text_size": "文字大小",
+    "text_normal": "標準",
+    "text_large": "大",
+    "text_larger": "特大",
+    "high_contrast": "高對比",
+    "high_contrast_description": "加強文字、邊框及控制項的對比。",
+    "narration_pending": "旁白控制框架已備妥，稍後可加入音訊檔案。",
     "what_it_meant": "在 {year} 年的意義",
     "spacecraft_photo": "太空船照片",
     "photo_inspect": "{description}。點按放大；拖曳、滾動或雙指縮放檢視。",
@@ -223,6 +241,24 @@
         "correct_message": "答對了——夢天是為微重力研究而建的實驗艙。",
         "incorrect_message": "未答對——夢天實驗艙以微重力實驗為重點。"
       },
+      "easy-core-3": {
+        "question": "哪個艙段設有天宮主要生活區及指揮系統？",
+        "options": ["天和", "問天", "天舟"],
+        "correct_message": "答對了——天和結合指揮功能與太空人主要生活區。",
+        "incorrect_message": "未答對——天和設有主要生活區及指揮系統。"
+      },
+      "easy-arrays-1": {
+        "question": "天宮的大型太陽能板提供甚麼？",
+        "options": ["電力", "人工重力", "着陸控制"],
+        "correct_message": "答對了——太陽能板把陽光轉化為電力。",
+        "incorrect_message": "未答對——大型太陽能板供應電力。"
+      },
+      "easy-vehicle-role-1": {
+        "question": "哪艘到訪飛行器是載人而非運貨？",
+        "options": ["天舟", "神舟", "夢天"],
+        "correct_message": "答對了——神舟運送太空人。",
+        "incorrect_message": "未答對——神舟是載人到訪太空船。"
+      },
       "medium-wentian-1": {
         "question": "哪個實驗艙亦加入後備系統，以提升太空站可靠性？",
         "options": ["問天", "天舟", "神舟"],
@@ -253,6 +289,24 @@
         "correct_message": "答對了——對接的神舟提供正常返回及緊急逃生路徑。",
         "incorrect_message": "未答對——神舟保持對接，確保太空人隨時有返回及緊急撤離工具。"
       },
+      "medium-tshape-2": {
+        "question": "哪兩個艙段組成天宮 T 字形配置的兩翼？",
+        "options": ["問天與夢天", "神舟與天舟", "天和與神舟"],
+        "correct_message": "答對了——問天與夢天組成兩個實驗艙翼。",
+        "incorrect_message": "未答對——問天與夢天兩個實驗艙組成兩翼。"
+      },
+      "medium-life-support-1": {
+        "question": "太空人需要主要生命保障及指揮功能，哪個艙段不可或缺？",
+        "options": ["天和", "夢天", "天舟"],
+        "correct_message": "答對了——天和是指揮及太空人支援核心。",
+        "incorrect_message": "未答對——這些中央功能集中於天和。"
+      },
+      "medium-airlock-1": {
+        "question": "哪個實驗艙設有貨物氣閘艙，可把實驗移到艙外？",
+        "options": ["夢天", "天和", "神舟"],
+        "correct_message": "答對了——夢天的貨物氣閘艙支援艙外實驗。",
+        "incorrect_message": "未答對——夢天設有供艙外載荷使用的貨物氣閘艙。"
+      },
       "hard-cargo-1": {
         "question": "任務需要運送實驗樣本並補充太空站推進劑，應使用哪種飛行器？",
         "options": ["天舟", "神舟", "問天"],
@@ -282,6 +336,24 @@
         "options": ["多方向對接樞紐", "可展開着陸架", "隔熱罩分離環"],
         "correct_message": "答對了——天和的對接樞紐為艙段及到訪太空船提供多個接口。",
         "incorrect_message": "未答對——天和前端的多方向對接樞紐支援多個連接。"
+      },
+      "hard-resupply-order-1": {
+        "question": "長期輪替任務需要補給品及額外推進劑預先在軌待命，應對接哪艘太空船？",
+        "options": ["天舟", "神舟", "問天"],
+        "correct_message": "答對了——天舟運送補給品並可轉移推進劑。",
+        "incorrect_message": "未答對——天舟是貨運及推進劑補給飛行器。"
+      },
+      "hard-crew-safety-1": {
+        "question": "載人神舟對接期間為何必須保持可飛行狀態？",
+        "options": ["在緊急情況提供快速返回路徑", "轉動太空站太陽能板", "控制實驗艙氣閘"],
+        "correct_message": "答對了——對接太空船是太空人的緊急返回路徑。",
+        "incorrect_message": "未答對——神舟保持就緒，讓太空人在緊急情況下返回。"
+      },
+      "hard-external-research-1": {
+        "question": "研究人員需要把載荷直接暴露於太空環境，天宮哪項設施最合適？",
+        "options": ["夢天貨物氣閘艙", "神舟返回艙降落傘", "天舟推進劑貯箱"],
+        "correct_message": "答對了——夢天貨物氣閘艙可把載荷移送到艙外。",
+        "incorrect_message": "未答對——夢天貨物氣閘艙支援部署艙外實驗。"
       }
     },
     "iss": {
@@ -320,6 +392,27 @@
         "correct_message": "答對了——加拿大臂二號協助捕捉太空船及搬運設備。",
         "incorrect_message": "未答對——太空站的大型加拿大機械臂是加拿大臂二號。"
       },
+      "easy-quest-1": {
+        "focus_label": "探索號氣閘艙",
+        "question": "哪個國際太空站艙段用作太空漫步氣閘艙？",
+        "options": ["探索號", "穹頂艙", "命運號"],
+        "correct_message": "答對了——探索號支援太空人準備及開始太空漫步。",
+        "incorrect_message": "未答對——探索號是太空站主要太空漫步氣閘艙。"
+      },
+      "easy-cupola-2": {
+        "focus_label": "穹頂艙",
+        "question": "哪個國際太空站艙段以七扇觀景窗聞名？",
+        "options": ["穹頂艙", "曙光號", "哥倫布號"],
+        "correct_message": "答對了——穹頂艙透過七扇窗提供全景視野。",
+        "incorrect_message": "未答對——設有七扇觀景窗的是穹頂艙。"
+      },
+      "easy-radiator-1": {
+        "focus_label": "艙外散熱器",
+        "question": "哪些艙外結構把太空站多餘熱量排放到太空？",
+        "options": ["散熱器", "對接轉接器", "載人返回艙"],
+        "correct_message": "答對了——散熱器排走太空站系統的多餘熱量。",
+        "incorrect_message": "未答對——艙外散熱器負責移除多餘熱量。"
+      },
       "medium-columbus-1": {
         "focus_label": "哥倫布號實驗艙",
         "question": "哪個太空機構營運哥倫布號實驗艙？",
@@ -355,6 +448,27 @@
         "correct_message": "答對了——光伏電池把陽光轉化為太空站使用的電力。",
         "incorrect_message": "未答對——光伏太陽能板把陽光轉化為電能。"
       },
+      "medium-cargo-capture-1": {
+        "focus_label": "加拿大臂二號",
+        "question": "沒有自動對接系統的無人貨運飛行器如何連接國際太空站？",
+        "options": ["加拿大臂二號捕捉並繫泊", "穹頂艙以纜索拉入", "太陽能板以磁力引導"],
+        "correct_message": "答對了——加拿大臂二號可捕捉到訪飛行器並移至繫泊接口。",
+        "incorrect_message": "未答對——加拿大臂二號捕捉並繫泊相容的貨運飛行器。"
+      },
+      "medium-thermal-1": {
+        "focus_label": "熱控散熱器",
+        "question": "國際太空站桁架為何裝有大型散熱器？",
+        "options": ["排走設備及艙內熱量", "產生人工重力", "儲存飲用水"],
+        "correct_message": "答對了——熱控系統使用散熱器排放熱量。",
+        "incorrect_message": "未答對——桁架散熱器把多餘熱量排放到太空。"
+      },
+      "medium-reboost-1": {
+        "focus_label": "太空站軌道提升",
+        "question": "國際太空站為何間中需要提升軌道？",
+        "options": ["稀薄高層大氣阻力令軌道逐漸下降", "月光令太陽能板停止運作", "微重力消除其動量"],
+        "correct_message": "答對了——大氣阻力會逐漸降低太空站軌道。",
+        "incorrect_message": "未答對——軌道提升用以抵消近地軌道中微小但持續的阻力。"
+      },
       "hard-dextre-1": {
         "focus_label": "靈巧號機械操作器",
         "question": "靈巧號在國際太空站的設計用途是甚麼？",
@@ -389,6 +503,27 @@
         "options": ["太空站及內部所有物件持續環繞地球自由落體", "地球引力無法到達太空站", "太空站產生大小相等的向上磁力"],
         "correct_message": "答對了——國際太空站及其內部物件共同處於持續的軌道自由落體。",
         "incorrect_message": "未答對——引力仍然存在；看似失重是持續軌道自由落體造成的。"
+      },
+      "hard-assembly-why-1": {
+        "focus_label": "在軌組裝",
+        "question": "國際太空站為何分多次發射組裝，而非一次完整發射？",
+        "options": ["完整太空站的質量及尺寸超出單一運載火箭能力", "各艙段在地球附近無法同時運作", "太陽能板必須多年後才可展開"],
+        "correct_message": "答對了——模組化組裝把龐大太空站分配到多次發射。",
+        "incorrect_message": "未答對——沒有單一運載火箭可承載完整太空站。"
+      },
+      "hard-day-night-1": {
+        "focus_label": "軌道晝夜循環",
+        "question": "若每圈軌道約 90 分鐘，國際太空站太空人每天大約可看見多少次日出？",
+        "options": ["約 16 次", "約 2 次", "約 48 次"],
+        "correct_message": "答對了——每日約 16 圈軌道，因此大約有 16 次日出。",
+        "incorrect_message": "未答對——90 分鐘一圈的軌道每天約產生 16 次日出。"
+      },
+      "hard-research-control-1": {
+        "focus_label": "微重力實驗設計",
+        "question": "哪種比較最有助科學家分辨微重力造成的影響？",
+        "options": ["在國際太空站及地球進行配對實驗", "改變兩個軌道樣本的所有變數", "只使用一個樣本而不設基準"],
+        "correct_message": "答對了——配對的軌道及地面對照可顯示與微重力相關的影響。",
+        "incorrect_message": "未答對——配對地面對照提供所需比較。"
       }
     }
   },
@@ -622,6 +757,76 @@
       "image": {
         "alt": "在地球上空運行的完整天宮太空站後視圖",
         "credit": "中國載人航天工程辦公室 · CC BY 4.0"
+      }
+    },
+    "2023:Chandrayaan-3": {
+      "genre": "月球任務",
+      "origin": "印度",
+      "name": "月船三號",
+      "title": "月船三號在月球南極區附近軟着陸",
+      "name_meaning": "「Chandrayaan」在梵語及印地語中意指「月球飛行器」。",
+      "description": "印度的維克拉姆着陸器於 2023 年 8 月 23 日在月球南極區成功軟着陸，並部署智慧號月球車進行地面科學及移動實驗。",
+      "effect_today": "這次着陸擴闊國際對月球極區環境的探索，並為印度後續月球任務累積工程經驗。",
+      "meaning": "印度成為第四個在月球軟着陸的國家，亦是首個在月球南極區着陸的國家。",
+      "image": {
+        "alt": "月船三號的預留圖片位置",
+        "credit": "媒體位置已預留 · 稍後加入獲授權圖片"
+      }
+    },
+    "2024:Chang'e 6": {
+      "genre": "採樣返回",
+      "origin": "中國",
+      "name": "嫦娥六號",
+      "title": "嫦娥六號首次帶回月球背面樣本",
+      "name_meaning": "嫦娥是中國神話中的月神；數字代表計劃中的任務序號。",
+      "description": "嫦娥六號在南極－艾特肯盆地着陸，採集月球物質，並於 2024 年 6 月 25 日把 1,935.3 克樣本帶回地球，完成人類首次月球背面採樣返回。",
+      "effect_today": "這批樣本讓實驗室比較月球背面物質與較熟悉的正面岩石，研究月球早期歷史。",
+      "meaning": "任務在無法與地球直接通訊的位置，完成自主着陸、採樣、上升、月球軌道交會及高速返回。",
+      "image": {
+        "alt": "嫦娥六號的預留圖片位置",
+        "credit": "媒體位置已預留 · 稍後加入獲授權圖片"
+      }
+    },
+    "2025:Blue Ghost 1": {
+      "genre": "月球任務",
+      "origin": "美國",
+      "name": "藍幽靈一號",
+      "title": "藍幽靈把 NASA 科學儀器送抵月球",
+      "name_meaning": "Blue Ghost 是螢火蟲航太月球着陸器計劃的名稱。",
+      "description": "螢火蟲航太的藍幽靈一號任務於 2025 年 3 月 2 日在危海着陸，攜帶十件 NASA 科學與技術儀器，進行一個完整月晝的地面任務。",
+      "effect_today": "任務展示商業月球科學運送路徑，支援鑽探、除塵、導航及抗輻射運算實驗。",
+      "meaning": "商業着陸器在 NASA 商業月球載荷服務計劃下完成穩定月球運送並操作科學載荷。",
+      "image": {
+        "alt": "藍幽靈一號的預留圖片位置",
+        "credit": "媒體位置已預留 · 稍後加入獲授權圖片"
+      }
+    },
+    "2026:Artemis II": {
+      "genre": "載人月球任務",
+      "origin": "NASA 與 CSA",
+      "name": "阿提米絲二號",
+      "title": "阿提米絲二號載人繞月飛行",
+      "name_meaning": "阿提米絲在古典神話中是阿波羅的孿生姊妹，讓此計劃與早期登月任務相連。",
+      "description": "四名太空人於 2026 年 4 月 1 日乘獵戶座太空船升空，繞月飛行後在 4 月 10 日安全返回，完成超過五十年來首次載人繞月飛行。",
+      "effect_today": "任務在後續阿提米絲登月前，測試獵戶座、生命保障、導航、載人操作及深空回收。",
+      "meaning": "人類自阿波羅後首次使用新太空船及國際太空人團隊重返月球附近。",
+      "image": {
+        "alt": "阿提米絲二號的預留圖片位置",
+        "credit": "媒體位置已預留 · 稍後加入獲授權圖片"
+      }
+    },
+    "2026:Smile": {
+      "genre": "地球科學",
+      "origin": "歐洲太空總署與中國",
+      "name": "微笑衛星",
+      "title": "微笑衛星進入科學軌道",
+      "name_meaning": "Smile 是「太陽風－磁層－電離層聯繫探測器」英文名稱的縮寫。",
+      "description": "中歐聯合微笑衛星經十二次軌道提升後，於 2026 年 6 月 20 日進入高橢圓科學軌道，將觀測太陽風如何與地球磁場環境互動。",
+      "effect_today": "微笑衛星把磁層與極光的大尺度影像，連繫至入射太陽風粒子的實地量度。",
+      "meaning": "聯合任務建立新的觀測位置，研究地球與太空之間不斷變化的邊界。",
+      "image": {
+        "alt": "微笑衛星任務的預留圖片位置",
+        "credit": "媒體位置已預留 · 稍後加入獲授權圖片"
       }
     }
   }

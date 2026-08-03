@@ -1,6 +1,6 @@
 {
   "spacecraft_id": "iss",
-  "version": 1,
+  "version": 2,
   "difficulties": {
     "easy": [
       {
@@ -52,6 +52,36 @@
         "correct_option": 0,
         "correct_message": "Correct — Canadarm2 helps capture spacecraft and move equipment around the station.",
         "incorrect_message": "Not quite — the station's large Canadian robotic arm is Canadarm2."
+      },
+      {
+        "id": "easy-quest-1",
+        "part_id": "central_core",
+        "focus_label": "Quest Airlock",
+        "question": "Which ISS module is used as an airlock for spacewalks?",
+        "options": ["Quest", "Cupola", "Destiny"],
+        "correct_option": 0,
+        "correct_message": "Correct — Quest supports crew spacewalk preparations and exits.",
+        "incorrect_message": "Not quite — Quest is the station's primary spacewalk airlock."
+      },
+      {
+        "id": "easy-cupola-2",
+        "part_id": "central_core",
+        "focus_label": "Cupola",
+        "question": "Which ISS module is known for its seven observation windows?",
+        "options": ["Cupola", "Zarya", "Columbus"],
+        "correct_option": 0,
+        "correct_message": "Correct — the Cupola provides a panoramic view through seven windows.",
+        "incorrect_message": "Not quite — the seven-window observation module is the Cupola."
+      },
+      {
+        "id": "easy-radiator-1",
+        "part_id": "starboard_truss",
+        "focus_label": "External Radiators",
+        "question": "Which external structures release excess station heat into space?",
+        "options": ["Radiators", "Docking adapters", "Crew capsules"],
+        "correct_option": 0,
+        "correct_message": "Correct — radiators reject excess heat from station systems.",
+        "incorrect_message": "Not quite — the external radiators remove excess heat."
       }
     ],
     "medium": [
@@ -104,6 +134,36 @@
         "correct_option": 0,
         "correct_message": "Correct — photovoltaic cells convert sunlight into electrical power for the station.",
         "incorrect_message": "Not quite — the photovoltaic solar arrays convert sunlight into electrical energy."
+      },
+      {
+        "id": "medium-cargo-capture-1",
+        "part_id": "central_core",
+        "focus_label": "Canadarm2",
+        "question": "How can an uncrewed cargo vehicle without an automatic docking system be attached to the ISS?",
+        "options": ["Canadarm2 captures and berths it", "The Cupola pulls it in with cables", "Solar arrays guide it magnetically"],
+        "correct_option": 0,
+        "correct_message": "Correct — Canadarm2 can capture a visiting vehicle and move it to a berthing port.",
+        "incorrect_message": "Not quite — Canadarm2 captures and berths compatible cargo vehicles."
+      },
+      {
+        "id": "medium-thermal-1",
+        "part_id": "port_truss",
+        "focus_label": "Thermal-control Radiators",
+        "question": "Why are large radiators mounted on the ISS truss?",
+        "options": ["To reject heat from equipment and the cabin", "To create artificial gravity", "To store drinking water"],
+        "correct_option": 0,
+        "correct_message": "Correct — the thermal-control system uses radiators to release heat.",
+        "incorrect_message": "Not quite — the truss radiators reject unwanted heat into space."
+      },
+      {
+        "id": "medium-reboost-1",
+        "part_id": "russian_segment",
+        "focus_label": "Station Reboost",
+        "question": "Why does the ISS occasionally need a reboost?",
+        "options": ["Thin upper-atmosphere drag slowly lowers its orbit", "Moonlight stops its solar arrays", "Microgravity removes its momentum"],
+        "correct_option": 0,
+        "correct_message": "Correct — atmospheric drag gradually lowers the station's orbit.",
+        "incorrect_message": "Not quite — reboosts counter the small but persistent drag in low Earth orbit."
       }
     ],
     "hard": [
@@ -156,6 +216,36 @@
         "correct_option": 0,
         "correct_message": "Correct — the ISS and its contents share continuous orbital free fall around Earth.",
         "incorrect_message": "Not quite — gravity is still present; apparent weightlessness comes from continuous orbital free fall."
+      },
+      {
+        "id": "hard-assembly-why-1",
+        "part_id": "central_core",
+        "focus_label": "Orbital Assembly",
+        "question": "Why was the ISS assembled from many launches instead of launched as one complete spacecraft?",
+        "options": ["Its complete mass and size exceeded a single launch vehicle's capacity", "Its modules cannot operate near one another on Earth", "Solar arrays only unfold after multiple years"],
+        "correct_option": 0,
+        "correct_message": "Correct — modular assembly divided an enormous station across many launches.",
+        "incorrect_message": "Not quite — no single launch vehicle could carry the complete station."
+      },
+      {
+        "id": "hard-day-night-1",
+        "part_id": "starboard_truss",
+        "focus_label": "Orbital Day-night Cycle",
+        "question": "If one orbit takes about 90 minutes, roughly how many sunrises can the ISS crew see in one day?",
+        "options": ["About 16", "About 2", "About 48"],
+        "correct_option": 0,
+        "correct_message": "Correct — roughly 16 orbits per day produce about 16 sunrises.",
+        "incorrect_message": "Not quite — a 90-minute orbit produces roughly 16 sunrises each day."
+      },
+      {
+        "id": "hard-research-control-1",
+        "part_id": "international_labs",
+        "focus_label": "Microgravity Experiment Design",
+        "question": "Which comparison best helps scientists isolate the effect of microgravity?",
+        "options": ["Run matched experiments on the ISS and on Earth", "Change every variable between two orbital samples", "Use only one sample with no baseline"],
+        "correct_option": 0,
+        "correct_message": "Correct — matched orbital and ground controls reveal effects linked to microgravity.",
+        "incorrect_message": "Not quite — a matched Earth control provides the needed comparison."
       }
     ]
   }

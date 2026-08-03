@@ -59,6 +59,8 @@ KTX2 plus meshopt can reduce the same model to about 3.4 MB, but do not deploy
 that profile until the matching Basis transcoder is packaged locally and both
 viewer builds are tested offline.
 
-The ISS source is licensed CC BY-ND 4.0. Optimized ISS derivatives are for
-local evaluation only and must not replace the served asset without permission
-from the rights holder.
+The ISS source is licensed CC BY-ND 4.0. The project owner has confirmed
+permission to distribute the approved mobile derivative. The active protected
+version is 8,619,196 bytes, 129,958 triangles, and 29 meshes, with WebP
+textures compatible with the bundled viewer. Preserve the recorded
+attribution and permission evidence when promoting it to another environment.

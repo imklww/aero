@@ -14,7 +14,7 @@
   />
   <title>space-explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=70" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=71" />
 
   <script>
     (function () {
@@ -61,7 +61,7 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=70"></script>
+  <script type="module" src="./assets/js/aero.js?v=71"></script>
 </head>
 
 <body>
@@ -320,7 +320,10 @@
     data-assembly="closed"
     data-home-intro="waiting"
     data-home-orbit="hidden"
-    data-home-hotspots="hidden">
+    data-home-hotspots="hidden"
+    data-motion="full"
+    data-contrast="standard"
+    data-text-scale="normal">
     <video
       id="earth-background-video"
       class="earth-background-video"
@@ -344,6 +347,44 @@
       data-pause-background-video>
       <span id="language-button-text" aria-hidden="true">EN</span>
     </button>
+
+    <button
+      id="accessibility-button"
+      class="accessibility-button"
+      type="button"
+      aria-label="Accessibility settings"
+      aria-controls="accessibility-panel"
+      aria-expanded="false"
+      data-pause-background-video>
+      <span aria-hidden="true">Aa</span>
+    </button>
+
+    <section
+      id="accessibility-panel"
+      class="accessibility-panel"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="accessibility-title"
+      hidden
+      data-pause-background-video>
+      <header>
+        <h2 id="accessibility-title" data-i18n="accessibility">Accessibility</h2>
+        <button id="accessibility-close" type="button" aria-label="Close accessibility settings">×</button>
+      </header>
+      <button id="reduce-motion-button" type="button" aria-pressed="false">
+        <strong data-i18n="reduce_motion">Reduce motion</strong>
+        <span data-i18n="reduce_motion_description">Pause decorative movement and automatic rotation.</span>
+      </button>
+      <button id="text-size-button" type="button" data-text-size="normal">
+        <strong data-i18n="text_size">Text size</strong>
+        <span id="text-size-value">Normal</span>
+      </button>
+      <button id="contrast-button" type="button" aria-pressed="false">
+        <strong data-i18n="high_contrast">High contrast</strong>
+        <span data-i18n="high_contrast_description">Strengthen text, borders, and control contrast.</span>
+      </button>
+      <p data-i18n="narration_pending">Narration controls are ready for audio files to be added later.</p>
+    </section>
 
     <section
       id="home-screen"
