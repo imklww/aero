@@ -1,5 +1,5 @@
 {
-  "last_reviewed": "2026-06-30",
+  "last_reviewed": "2026-08-03",
   "events": [
     {
       "year": "1957",
@@ -318,9 +318,9 @@
         "reviewed": "2026-06-30"
       },
       "image": {
-        "src": "./images/placeholders/timeline-media-placeholder.svg",
-        "alt": "Reserved image position for Chandrayaan-3",
-        "credit": "Media slot reserved · Add licensed image later"
+        "src": "./images/timeline/2023-chandrayaan-3.webp",
+        "alt": "Vikram lander on the lunar surface in an ISRO image dated 30 August 2023",
+        "credit": "ISRO image · User-provided local asset"
       }
     },
     {
@@ -341,9 +341,9 @@
         "reviewed": "2026-06-30"
       },
       "image": {
-        "src": "./images/placeholders/timeline-media-placeholder.svg",
-        "alt": "Reserved image position for Chang'e 6",
-        "credit": "Media slot reserved · Add licensed image later"
+        "src": "./images/timeline/2024-change-6.jpg",
+        "alt": "Chang'e 6 lander on the Moon with its sampling arm extended",
+        "credit": "China Lunar Exploration Project image · User-provided local asset"
       }
     },
     {
@@ -387,9 +387,9 @@
         "reviewed": "2026-06-30"
       },
       "image": {
-        "src": "./images/placeholders/timeline-media-placeholder.svg",
-        "alt": "Reserved image position for Artemis II",
-        "credit": "Media slot reserved · Add licensed image later"
+        "src": "./images/timeline/2026-artemis-ii.jpg",
+        "alt": "Artemis II Space Launch System and Orion on the launch pad at night",
+        "credit": "NASA image · User-provided local asset"
       }
     },
     {
@@ -410,9 +410,9 @@
         "reviewed": "2026-06-30"
       },
       "image": {
-        "src": "./images/placeholders/timeline-media-placeholder.svg",
-        "alt": "Reserved image position for the Smile mission",
-        "credit": "Media slot reserved · Add licensed image later"
+        "src": "./images/timeline/2026-smile.jpg",
+        "alt": "Rendering of the gold Smile spacecraft in orbit with two solar arrays",
+        "credit": "ESA/CAS mission rendering · User-provided local asset"
       }
     }
   ]

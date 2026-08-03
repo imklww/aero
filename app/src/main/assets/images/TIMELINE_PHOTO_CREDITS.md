@@ -1,7 +1,10 @@
 # Page-two timeline photograph credits
 
-Every milestone uses one locally packaged photograph. Wikimedia Commons source
-pages record the creator and reuse license unless a NASA source is listed.
+Timeline milestones with supplied media use locally packaged photographs or
+mission renderings. Blue Ghost remains on the built-in placeholder until a
+source-cleared image is supplied. Wikimedia Commons source pages record the
+creator and reuse license unless a NASA source or user-provided local asset is
+listed.
 
 | Milestone | Local asset | Credit and license | Source |
 | --- | --- | --- | --- |
@@ -22,6 +25,10 @@ pages record the creator and reuse license unless a NASA source is listed.
 | Zhurong | `timeline/2021-zhurong.jpg` | China News Service; CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Zhurong-with-lander-selfie-flat.jpg |
 | James Webb Space Telescope | `timeline/2021-jwst.jpg` | NASA/MSFC, David Higginbotham and Emmett Given; public domain | https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg |
 | Tiangong | `timeline/2022-tiangong.jpg` | China Manned Space Engineering Office; CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Rear_view_of_Tiangong_Space_Station.jpg |
+| Chandrayaan-3 | `timeline/2023-chandrayaan-3.webp` | ISRO image; user-provided local asset; usage terms to confirm | User-provided local asset |
+| Chang'e 6 | `timeline/2024-change-6.jpg` | China Lunar Exploration Project image; user-provided local asset; usage terms to confirm | User-provided local asset |
+| Artemis II | `timeline/2026-artemis-ii.jpg` | NASA image; user-provided local asset | User-provided local asset |
+| Smile | `timeline/2026-smile.jpg` | ESA/CAS mission rendering; user-provided local asset; usage terms to confirm | User-provided local asset |
 
 The Creative Commons license texts are available at:
 

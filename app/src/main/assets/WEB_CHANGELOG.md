@@ -2,6 +2,17 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-08-03
+
+### v0.72 — Build-ready current-timeline media
+
+- Replaced the timeline placeholders for Chandrayaan-3, Chang'e 6, Artemis II,
+  and Smile with the newly supplied local mission images.
+- Normalized the app-facing filenames to the existing year-and-mission naming
+  convention and optimized the two largest 2026 sources for APK size.
+- Added accurate alt text and explicit user-provided-media credit records while
+  leaving Blue Ghost on the placeholder until source-cleared media is supplied.
+
 ## 2026-07-30
 
 ### v0.71 — Account learning, current timeline, localization, and mobile ISS
