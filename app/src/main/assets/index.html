@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  space-explorer web UI v0.70
+  space-explorer web UI v0.75
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,7 +14,8 @@
   />
   <title>space-explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=71" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=75" />
+  <link rel="stylesheet" href="./assets/css/primary-learning.css?v=75" />
 
   <script>
     (function () {
@@ -61,7 +62,8 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/aero.js?v=71"></script>
+  <script type="module" src="./assets/js/primary-learning.js?v=75"></script>
+  <script type="module" src="./assets/js/aero.js?v=75"></script>
 </head>
 
 <body>
@@ -317,13 +319,15 @@
     data-model="idle"
     data-resolution-preset="hd"
     data-home-page="0"
+    data-earth-info="closed"
     data-assembly="closed"
     data-home-intro="waiting"
     data-home-orbit="hidden"
     data-home-hotspots="hidden"
     data-motion="full"
     data-contrast="standard"
-    data-text-scale="normal">
+    data-text-scale="normal"
+    data-primary-overlay="closed">
     <video
       id="earth-background-video"
       class="earth-background-video"
@@ -357,6 +361,33 @@
       aria-expanded="false"
       data-pause-background-video>
       <span aria-hidden="true">Aa</span>
+    </button>
+
+    <button
+      id="primary-profile-button"
+      class="primary-profile-button"
+      type="button"
+      aria-label="Open Explorer Passport"
+      aria-controls="primary-learning-overlay"
+      aria-expanded="false"
+      data-pause-background-video>
+      <span id="primary-profile-avatar" class="primary-profile-button__avatar" aria-hidden="true">🧑‍🚀</span>
+      <span class="primary-profile-button__copy">
+        <strong id="primary-profile-name">Nova</strong>
+        <small id="primary-profile-level">Level 1</small>
+      </span>
+    </button>
+
+    <button
+      id="primary-classroom-button"
+      class="primary-classroom-button"
+      type="button"
+      aria-label="Open Teacher Mission Control"
+      aria-controls="primary-learning-overlay"
+      aria-expanded="false"
+      data-pause-background-video>
+      <span aria-hidden="true">⌂</span>
+      <span data-primary-label="classroom_short">Class</span>
     </button>
 
     <section
@@ -400,13 +431,13 @@
             id="home-title-overlay"
             class="home-title-overlay"
             type="button"
-            aria-label="Enter space-explorer"
+            aria-label="Enter explorer"
             data-i18n-aria="enter_explorer">
             <span class="home-title-overlay__shade" aria-hidden="true"></span>
             <span
               class="home-title-overlay__word"
               aria-hidden="true"
-              data-i18n="explorer">space-explorer</span>
+              data-i18n="explorer">explorer</span>
           </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
@@ -446,6 +477,78 @@
               <span class="home-spacecraft-hotspot__altitude">~420 km altitude</span>
             </span>
           </button>
+
+          <button
+            id="earth-info-hotspot"
+            class="earth-info-hotspot"
+            type="button"
+            aria-label="Explore Earth information"
+            aria-controls="earth-info-panel"
+            aria-expanded="false"
+            data-i18n-aria="open_earth_info"
+            data-pause-background-video>
+            <span class="earth-info-hotspot__ring" aria-hidden="true"></span>
+            <span class="earth-info-hotspot__label">
+              <strong data-i18n="earth">Earth</strong>
+              <small data-i18n="earth_hotspot_hint">Explore our home world</small>
+            </span>
+          </button>
+
+          <section
+            id="earth-info-panel"
+            class="earth-info-panel"
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="earth-info-title"
+            hidden
+            data-pause-background-video>
+            <header class="earth-info-panel__header">
+              <div>
+                <p class="earth-info-panel__eyebrow" data-i18n="earth_eyebrow">Our home world</p>
+                <h2 id="earth-info-title" data-i18n="earth">Earth</h2>
+              </div>
+              <button
+                id="earth-info-close"
+                type="button"
+                aria-label="Close Earth information"
+                data-i18n-aria="close_earth_info">×</button>
+            </header>
+
+            <p class="earth-info-panel__intro" data-i18n="earth_intro">
+              Earth is the only world known to support life. Liquid water, a protective atmosphere, and a magnetic field help make our planet habitable.
+            </p>
+
+            <div class="earth-info-panel__facts">
+              <article>
+                <strong data-i18n="earth_diameter">Diameter</strong>
+                <span>12,742 km</span>
+              </article>
+              <article>
+                <strong data-i18n="earth_water">Surface covered by water</strong>
+                <span data-i18n="earth_water_value">About 71%</span>
+              </article>
+              <article>
+                <strong data-i18n="earth_day">One rotation</strong>
+                <span data-i18n="earth_day_value">About 24 hours</span>
+              </article>
+              <article>
+                <strong data-i18n="earth_year">One orbit of the Sun</strong>
+                <span data-i18n="earth_year_value">365.25 days</span>
+              </article>
+              <article>
+                <strong data-i18n="earth_atmosphere">Atmosphere</strong>
+                <span data-i18n="earth_atmosphere_value">78% nitrogen · 21% oxygen</span>
+              </article>
+              <article>
+                <strong data-i18n="earth_moon">Natural satellites</strong>
+                <span data-i18n="earth_moon_value">1 Moon</span>
+              </article>
+            </div>
+
+            <p class="earth-info-panel__observe" data-i18n="earth_observe">
+              Look closely: blue regions are oceans, white swirls are clouds, and the thin glowing edge is Earth's atmosphere.
+            </p>
+          </section>
         </section>
 
         <section
@@ -720,6 +823,32 @@
       hidden>
       <span aria-hidden="true">i</span>
     </button>
+
+    <section
+      id="primary-learning-overlay"
+      class="primary-learning-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="primary-learning-title"
+      hidden>
+      <div class="primary-learning-overlay__backdrop" data-primary-close aria-hidden="true"></div>
+      <div class="primary-learning-shell">
+        <header class="primary-learning-shell__header">
+          <div>
+            <p id="primary-learning-eyebrow" class="primary-learning-shell__eyebrow">Explorer programme</p>
+            <h2 id="primary-learning-title">Explorer Passport</h2>
+          </div>
+          <button
+            id="primary-learning-close"
+            class="primary-learning-shell__close"
+            type="button"
+            aria-label="Close Explorer Passport">×</button>
+        </header>
+        <div id="primary-learning-content" class="primary-learning-content"></div>
+      </div>
+    </section>
+
+    <div id="primary-learning-toast" class="primary-learning-toast" role="status" aria-live="polite" hidden></div>
 
     <section
       id="assembly-overlay"

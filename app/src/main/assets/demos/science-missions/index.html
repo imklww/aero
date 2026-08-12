@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Primary Science Mission Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7fbff;
+      --muted: #b9c9dc;
+      --panel: rgba(8, 25, 48, .88);
+      --line: rgba(151, 211, 255, .25);
+      --blue: #62c8ff;
+      --cyan: #68f0df;
+      --gold: #ffd36a;
+      --good: #7ae6a4;
+      --danger: #ff9b9b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(45, 153, 255, .26), transparent 34%),
+        radial-gradient(circle at 88% 70%, rgba(66, 232, 197, .15), transparent 30%),
+        #030d1f;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    button:disabled { cursor: not-allowed; opacity: .48; }
+    .lab { width: min(1160px, 100%); margin: 0 auto; padding: 22px clamp(16px, 4vw, 42px) 44px; }
+    .lab-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .lab-brand p, .eyebrow { margin: 0; color: var(--cyan); font-size: .77rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .lab-brand h1 { margin: 3px 0 0; font-size: clamp(1.45rem, 3vw, 2.25rem); }
+    .language-button, .quiet-button {
+      min-height: 44px; padding: 8px 16px; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 999px; background: rgba(15, 47, 82, .8); font-weight: 750;
+    }
+    .hero { margin: 26px 0 22px; padding: clamp(20px, 4vw, 38px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(135deg, rgba(20, 68, 111, .8), rgba(7, 25, 50, .92)); }
+    .hero h2 { margin: 6px 0 10px; font-size: clamp(1.8rem, 5vw, 3.5rem); line-height: 1.05; }
+    .hero p { max-width: 720px; color: var(--muted); }
+    .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .mission-card {
+      min-height: 226px; padding: 22px; color: var(--ink); text-align: left; border: 1px solid var(--line);
+      border-radius: 22px; background: var(--panel); box-shadow: 0 16px 38px rgba(0, 0, 0, .22);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .mission-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .mission-card__icon { display: block; font-size: 2.5rem; }
+    .mission-card strong { display: block; margin: 12px 0 7px; font-size: 1.18rem; }
+    .mission-card span:last-child { color: var(--muted); }
+    .mission-topbar { display: flex; align-items: start; justify-content: space-between; gap: 16px; margin: 25px 0 15px; }
+    .mission-topbar h2 { margin: 3px 0 4px; font-size: clamp(1.65rem, 4vw, 2.6rem); }
+    .mission-topbar p { margin: 0; color: var(--muted); }
+    .stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin: 18px 0; padding: 0; list-style: none; }
+    .stepper li { padding: 10px 6px; color: #91a7be; text-align: center; border: 1px solid var(--line); border-radius: 12px; font-size: .76rem; font-weight: 800; }
+    .stepper li.is-active { color: #031021; border-color: var(--cyan); background: var(--cyan); }
+    .stepper li.is-done { color: var(--good); border-color: rgba(122, 230, 164, .5); background: rgba(122, 230, 164, .09); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 18px; }
+    .card { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 24px; background: var(--panel); box-shadow: 0 18px 44px rgba(0, 0, 0, .24); }
+    .card h3 { margin: 0 0 8px; font-size: 1.28rem; }
+    .card p { color: var(--muted); }
+    .choice-list { display: grid; gap: 10px; }
+    .choice {
+      width: 100%; min-height: 52px; padding: 12px 15px; color: var(--ink); text-align: left;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(14, 51, 85, .72);
+    }
+    .choice[aria-pressed="true"] { border-color: var(--gold); background: rgba(255, 211, 106, .16); }
+    .controls { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .range-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; }
+    .range-row label { font-weight: 800; }
+    .range-row output { color: var(--gold); font-weight: 850; }
+    input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--cyan); }
+    .action-button {
+      width: 100%; min-height: 52px; margin-top: 16px; padding: 12px 18px; color: #02121f;
+      border: 0; border-radius: 15px; background: linear-gradient(110deg, var(--cyan), var(--blue)); font-weight: 900;
+    }
+    .simulator { position: relative; min-height: 365px; overflow: hidden; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(165deg, rgba(20, 72, 113, .58), rgba(3, 13, 31, .92)); }
+    .simulator::before { content: ""; position: absolute; inset: 0; opacity: .25; background-image: radial-gradient(circle, #fff 0 1px, transparent 1.5px); background-size: 42px 42px; }
+    .drop { position: relative; z-index: 1; width: 112px; height: 150px; border-radius: 55% 45% 58% 42% / 65% 55% 45% 35%; background: radial-gradient(circle at 32% 28%, #eaffff, #64dcff 26%, #1871d1 72%); box-shadow: 0 0 45px rgba(94, 218, 255, .55); transition: all .6s ease; }
+    .drop.is-floating { width: 142px; height: 142px; border-radius: 50%; transform: translateY(-28px); animation: float 2.8s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translate(16px, -48px) rotate(8deg); } }
+    .solar-scene { position: relative; z-index: 1; width: 86%; height: 270px; }
+    .sun { position: absolute; left: 4%; top: 35%; width: 82px; height: 82px; border-radius: 50%; background: #fff2a1; box-shadow: 0 0 52px #ffd452; }
+    .sun-rays { position: absolute; left: 14%; right: 20%; top: 50%; height: 4px; background: linear-gradient(90deg, rgba(255, 232, 120, .8), transparent); }
+    .solar-panel { position: absolute; right: 8%; top: 27%; width: 155px; height: 112px; border: 5px solid #91b9d8; background: repeating-linear-gradient(90deg, #104c8a 0 22px, #55b7ed 23px 25px); transform-origin: center; transition: transform .25s ease; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+    .power-readout { position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 15px; color: var(--gold); border: 1px solid var(--line); border-radius: 99px; background: rgba(3,13,31,.82); font-weight: 900; }
+    .health-scene { position: relative; z-index: 1; width: min(430px, 90%); }
+    .crew { text-align: center; font-size: 5rem; }
+    .meter { display: grid; grid-template-columns: 76px 1fr 42px; gap: 9px; align-items: center; margin: 13px 0; }
+    .meter span:first-child { font-weight: 800; }
+    .meter-track { height: 13px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.1); }
+    .meter-track i { display: block; height: 100%; width: var(--meter); background: linear-gradient(90deg, var(--blue), var(--good)); transition: width .35s ease; }
+    .exercise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .exercise { min-height: 95px; padding: 10px; color: var(--ink); border: 1px solid var(--line); border-radius: 13px; background: rgba(14, 51, 85, .72); }
+    .exercise[aria-pressed="true"] { border-color: var(--good); background: rgba(122, 230, 164, .14); }
+    .observation { min-height: 74px; margin: 18px 0; padding: 14px; border-left: 4px solid var(--blue); border-radius: 8px 14px 14px 8px; background: rgba(74, 174, 255, .11); }
+    .observation strong { display: block; color: var(--blue); }
+    .feedback { min-height: 28px; margin: 12px 0 0; font-weight: 800; }
+    .feedback.is-good { color: var(--good); }
+    .feedback.is-try { color: var(--danger); }
+    .reward { text-align: center; }
+    .reward-icon { font-size: 5rem; filter: drop-shadow(0 0 22px rgba(255, 211, 106, .55)); }
+    .reward h3 { font-size: 1.8rem; }
+    .reward ul { display: inline-block; color: var(--muted); text-align: left; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) {
+      .mission-grid, .workspace { grid-template-columns: 1fr; }
+      .simulator { min-height: 290px; }
+      .stepper { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .lab-header { align-items: flex-start; }
+      .mission-topbar { display: block; }
+      .mission-topbar .quiet-button { margin-top: 12px; }
+      .exercise-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="lab">
+    <header class="lab-header">
+      <div class="lab-brand"><p data-text="programme">Explorer programme</p><h1 data-text="labTitle">Science Mission Lab</h1></div>
+    </header>
+    <section id="hub"></section>
+    <section id="mission" hidden></section>
+  </main>
+  <script>
+    const COPY = {
+      en: {
+        programme: 'Explorer programme', labTitle: 'Science Mission Lab', hubEyebrow: 'Choose an investigation',
+        hubTitle: 'Think like a scientist', hubBody: 'Make a prediction, change one thing, observe the evidence and explain what happened.',
+        launch: 'Begin mission', back: 'All missions', wonder: 'Wonder', predict: 'Predict', try: 'Try', observe: 'Observe', explain: 'Explain', reward: 'Reward',
+        prediction: '1. Make your prediction', test: '2. Run a fair test', evidence: 'Evidence collected', explanation: '3. Explain the evidence',
+        choosePrediction: 'Choose a prediction before testing.', chooseExplanation: 'Choose the explanation that best matches your evidence.',
+        testAgain: 'Change the control and test again.', complete: 'Complete mission', tryAgain: 'Not quite yet. Use the evidence and try again.',
+        success: 'Excellent investigation! Your evidence and explanation agree.', collected: 'Collected for your Explorer Passport', another: 'Try another mission'
+      },
+      'zh-Hant': {
+        programme: '小小科學家計劃', labTitle: '科學任務實驗室', hubEyebrow: '選擇探究任務',
+        hubTitle: '像科學家一樣思考', hubBody: '先作預測，每次改變一項條件，觀察證據，再解釋發生了甚麼事。',
+        launch: '開始任務', back: '所有任務', wonder: '提問', predict: '預測', try: '測試', observe: '觀察', explain: '解釋', reward: '獎勵',
+        prediction: '1. 作出預測', test: '2. 進行公平測試', evidence: '收集到的證據', explanation: '3. 解釋證據',
+        choosePrediction: '測試前先選擇一項預測。', chooseExplanation: '選出最符合證據的解釋。',
+        testAgain: '改變控制項，再測試一次。', complete: '完成任務', tryAgain: '還差一點。細看證據再試一次。',
+        success: '探究成功！你的證據和解釋互相吻合。', collected: '已加入探索者護照', another: '挑戰另一項任務'
+      }
+    };
+
+    const MISSIONS = {
+      microgravity: {
+        icon: '💧', id: 'microgravity-lab', xp: 100,
+        en: {
+          title: 'Floating Water', card: 'How does water behave when gravity becomes very weak?',
+          question: 'Will a loose drop of water keep falling in microgravity?',
+          predictions: ['It will spread into a flat puddle.', 'It will gather into a floating sphere.', 'It will disappear.'],
+          control: 'Gravity strength', unit: '% of Earth gravity', run: 'Release the water drop',
+          explanations: ['Surface tension pulls the water into a sphere when gravity is weak.', 'The water has no mass in space.', 'Cold air turns every drop into a ball.'],
+          observeLow: 'At {value}% gravity, the drop floats and becomes round.', observeHigh: 'At {value}% gravity, the drop is still stretched downward. Try below 20%.',
+          badge: 'Microgravity Investigator', words: ['microgravity', 'surface tension'], discovery: 'Surface tension makes floating water gather into a sphere.'
+        },
+        zh: {
+          title: '漂浮的水', card: '重力變得很弱時，水會怎樣移動？',
+          question: '在微重力環境中，水滴會一直向下掉嗎？',
+          predictions: ['它會攤成扁平水灘。', '它會聚成漂浮的球體。', '它會消失。'],
+          control: '重力強度', unit: '地球重力的百分比', run: '放開水滴',
+          explanations: ['重力很弱時，表面張力把水拉成球體。', '水在太空中沒有質量。', '冷空氣把所有水滴變成球。'],
+          observeLow: '重力為{value}%時，水滴漂浮並變得圓潤。', observeHigh: '重力為{value}%時，水滴仍向下拉長。試試低於20%。',
+          badge: '微重力探究員', words: ['微重力', '表面張力'], discovery: '表面張力令漂浮的水聚成球體。'
+        }
+      },
+      solar: {
+        icon: '☀️', id: 'solar-power-lab', xp: 110,
+        en: {
+          title: 'Power the Station', card: 'Which solar-panel angle collects the most light energy?',
+          question: 'When will a solar panel make the most electricity?',
+          predictions: ['When its face points toward the light.', 'When its thin edge points toward the light.', 'The angle makes no difference.'],
+          control: 'Panel angle', unit: 'degrees', run: 'Measure power',
+          explanations: ['A panel makes more power when light hits more of its surface directly.', 'Tilting always creates extra sunlight.', 'Solar panels make power from darkness.'],
+          observeGood: 'At {value}°, the panel produces {power}% power. The target is reached.', observeLow: 'At {value}°, the panel produces only {power}% power. Aim its face more directly at the light.',
+          badge: 'Solar Power Engineer', words: ['solar energy', 'angle'], discovery: 'A panel collects more light when its face points directly toward the source.'
+        },
+        zh: {
+          title: '為太空站供電', card: '哪一個太陽能板角度能收集最多光能？',
+          question: '太陽能板在甚麼情況下產生最多電力？',
+          predictions: ['板面朝向光源時。', '薄邊朝向光源時。', '角度完全沒有影響。'],
+          control: '太陽能板角度', unit: '度', run: '量度電力',
+          explanations: ['光線更直接照到較大板面時，太陽能板產生更多電力。', '傾斜總會製造額外陽光。', '太陽能板從黑暗產生電力。'],
+          observeGood: '角度為{value}°時，電力為{power}%，已達目標。', observeLow: '角度為{value}°時，電力只有{power}%。把板面更直接朝向光源。',
+          badge: '太陽能工程師', words: ['太陽能', '角度'], discovery: '板面直接朝向光源時能收集更多光能。'
+        }
+      },
+      health: {
+        icon: '🏃', id: 'astronaut-health-lab', xp: 120,
+        en: {
+          title: 'Keep the Crew Strong', card: 'Can you design exercise that protects the whole body in space?',
+          question: 'What can become weaker when astronauts do not exercise in microgravity?',
+          predictions: ['Only their hair.', 'Muscles, bones and the heart.', 'Nothing changes.'],
+          control: 'Choose two exercises', run: 'Check the training plan',
+          exercises: [['🚲', 'Cycle', 'Heart'], ['🏋️', 'Resistance bands', 'Muscles + bones'], ['🏃', 'Treadmill', 'Bones + heart']],
+          explanations: ['Regular exercise makes the body work against force and helps protect muscles, bones and the heart.', 'One stretch prevents every change forever.', 'Astronauts only exercise to pass time.'],
+          observeGood: 'This balanced plan supports muscles, bones and the heart.', observeLow: 'One or more body systems needs more support. Try a different pair.',
+          muscles: 'Muscles', bones: 'Bones', heart: 'Heart',
+          badge: 'Crew Health Planner', words: ['muscles', 'bones', 'microgravity'], discovery: 'Astronauts use several kinds of exercise to protect their whole body.'
+        },
+        zh: {
+          title: '保持太空人強健', card: '你能設計保護太空人全身的運動嗎？',
+          question: '太空人在微重力中不運動，身體哪些部分可能變弱？',
+          predictions: ['只有頭髮。', '肌肉、骨骼和心臟。', '身體完全不會改變。'],
+          control: '選擇兩項運動', run: '檢查訓練計劃',
+          exercises: [['🚲', '單車', '心臟'], ['🏋️', '阻力帶', '肌肉＋骨骼'], ['🏃', '跑步機', '骨骼＋心臟']],
+          explanations: ['恆常運動讓身體對抗力量，有助保護肌肉、骨骼和心臟。', '伸展一次便能永遠防止所有改變。', '太空人運動只是為了消磨時間。'],
+          observeGood: '這個均衡計劃能支援肌肉、骨骼和心臟。', observeLow: '一個或多個身體系統仍需要支援。試試另一個組合。',
+          muscles: '肌肉', bones: '骨骼', heart: '心臟',
+          badge: '太空人健康策劃員', words: ['肌肉', '骨骼', '微重力'], discovery: '太空人使用多種運動保護全身。'
+        }
+      }
+    };
+
+    let language = localStorage.getItem('aero-locale') === 'zh-Hant' ? 'zh-Hant' : 'en';
+    let activeMission = null;
+    let state = {};
+    const hub = document.getElementById('hub');
+    const missionRoot = document.getElementById('mission');
+
+    function t(key, values = {}) {
+      return String(COPY[language][key] || COPY.en[key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? `{${name}}`);
+    }
+    function missionText(mission) { return language === 'zh-Hant' ? mission.zh : mission.en; }
+    function tellParentActivity() { parent.postMessage({ type: 'aero-user-activity' }, '*'); }
+
+    function renderStaticText() {
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-text]').forEach((element) => { element.textContent = t(element.dataset.text); });
+    }
+
+    function renderHub() {
+      activeMission = null;
+      hub.hidden = false;
+      missionRoot.hidden = true;
+      history.replaceState(null, '', location.pathname);
+      hub.innerHTML = `
+        <div class="hero"><p class="eyebrow">${t('hubEyebrow')}</p><h2>${t('hubTitle')}</h2><p>${t('hubBody')}</p></div>
+        <div class="mission-grid">${Object.entries(MISSIONS).map(([key, mission]) => {
+          const copy = missionText(mission);
+          return `<button class="mission-card" type="button" data-mission="${key}"><span class="mission-card__icon" aria-hidden="true">${mission.icon}</span><strong>${copy.title}</strong><span>${copy.card}</span></button>`;
+        }).join('')}</div>`;
+    }
+
+    function openMission(key) {
+      if (!MISSIONS[key]) return;
+      activeMission = key;
+      state = { prediction: null, tested: false, explanation: null, complete: false, value: key === 'microgravity' ? 100 : 45, exercises: [] };
+      hub.hidden = true;
+      missionRoot.hidden = false;
+      history.replaceState(null, '', `${location.pathname}?mission=${encodeURIComponent(key)}`);
+      renderMission();
+      tellParentActivity();
+    }
+
+    function phase() {
+      if (state.complete) return 5;
+      if (state.explanation !== null) return 4;
+      if (state.tested) return 3;
+      if (state.prediction !== null) return 2;
+      return 1;
+    }
+
+    function stepper() {
+      const current = phase();
+      return `<ol class="stepper">${['wonder', 'predict', 'try', 'observe', 'explain', 'reward'].map((key, index) => `<li class="${index === current ? 'is-active' : index < current ? 'is-done' : ''}">${index < current ? '✓ ' : ''}${t(key)}</li>`).join('')}</ol>`;
+    }
+
+    function simulator(key, copy) {
+      if (key === 'microgravity') {
+        return `<div class="simulator" aria-label="Water-drop simulator"><div class="drop ${state.tested && state.value <= 20 ? 'is-floating' : ''}"></div></div>`;
+      }
+      if (key === 'solar') {
+        const power = Math.max(0, Math.round(Math.cos(state.value * Math.PI / 180) * 100));
+        return `<div class="simulator" aria-label="Solar-panel simulator"><div class="solar-scene"><div class="sun"></div><div class="sun-rays"></div><div class="solar-panel" style="transform:rotateY(${state.value}deg)"></div></div><div class="power-readout">⚡ ${power}%</div></div>`;
+      }
+      const scores = healthScores();
+      return `<div class="simulator"><div class="health-scene"><div class="crew" aria-hidden="true">🧑‍🚀</div>${[['muscles', scores.muscles], ['bones', scores.bones], ['heart', scores.heart]].map(([label, value]) => `<div class="meter"><span>${copy[label]}</span><div class="meter-track"><i style="--meter:${value}%"></i></div><strong>${value}</strong></div>`).join('')}</div></div>`;
+    }
+
+    function controls(key, copy) {
+      if (key === 'health') {
+        return `<div class="controls"><h3>${copy.control}</h3><div class="exercise-grid">${copy.exercises.map((exercise, index) => `<button class="exercise" type="button" data-exercise="${index}" aria-pressed="${state.exercises.includes(index)}"><span aria-hidden="true">${exercise[0]}</span><br><strong>${exercise[1]}</strong><br><small>${exercise[2]}</small></button>`).join('')}</div><button class="action-button" type="button" data-test ${state.prediction === null ? 'disabled' : ''}>${copy.run}</button></div>`;
+      }
+      const suffix = key === 'microgravity' ? '%' : '°';
+      return `<div class="controls"><div class="range-row"><label for="mission-range">${copy.control}</label><output>${state.value}${suffix}</output><input id="mission-range" type="range" min="0" max="${key === 'microgravity' ? 100 : 90}" value="${state.value}" data-control aria-label="${copy.control}"></div><button class="action-button" type="button" data-test ${state.prediction === null ? 'disabled' : ''}>${copy.run}</button></div>`;
+    }
+
+    function healthScores() {
+      const impacts = [{ muscles: 15, bones: 5, heart: 50 }, { muscles: 45, bones: 40, heart: 10 }, { muscles: 25, bones: 35, heart: 40 }];
+      return state.exercises.reduce((scores, index) => ({ muscles: scores.muscles + impacts[index].muscles, bones: scores.bones + impacts[index].bones, heart: scores.heart + impacts[index].heart }), { muscles: 0, bones: 0, heart: 0 });
+    }
+
+    function testSucceeded(key) {
+      if (key === 'microgravity') return state.value <= 20;
+      if (key === 'solar') return Math.round(Math.cos(state.value * Math.PI / 180) * 100) >= 80;
+      const scores = healthScores();
+      return state.exercises.length === 2 && scores.muscles >= 50 && scores.bones >= 50 && scores.heart >= 50;
+    }
+
+    function observation(key, copy) {
+      if (!state.tested) return t('testAgain');
+      if (key === 'microgravity') return (state.value <= 20 ? copy.observeLow : copy.observeHigh).replace('{value}', state.value);
+      if (key === 'solar') {
+        const power = Math.round(Math.cos(state.value * Math.PI / 180) * 100);
+        return (power >= 80 ? copy.observeGood : copy.observeLow).replace('{value}', state.value).replace('{power}', power);
+      }
+      return testSucceeded(key) ? copy.observeGood : copy.observeLow;
+    }
+
+    function renderMission() {
+      const mission = MISSIONS[activeMission];
+      const copy = missionText(mission);
+      if (state.complete) {
+        missionRoot.innerHTML = `<div class="mission-topbar"><div><p class="eyebrow">${t('reward')}</p><h2>${mission.icon} ${copy.title}</h2></div><button class="quiet-button" type="button" data-back>${t('back')}</button></div>${stepper()}<section class="card reward"><div class="reward-icon">🏅</div><h3>${t('success')}</h3><p>${t('collected')}</p><ul><li>${copy.badge}</li><li>${copy.words.join(' · ')}</li><li>${copy.discovery}</li></ul><button class="action-button" type="button" data-back>${t('another')}</button></section>`;
+        return;
+      }
+      missionRoot.innerHTML = `
+        <div class="mission-topbar"><div><p class="eyebrow">${t('wonder')}</p><h2>${mission.icon} ${copy.title}</h2><p>${copy.question}</p></div><button class="quiet-button" type="button" data-back>${t('back')}</button></div>
+        ${stepper()}
+        <div class="workspace">
+          <section class="card">${simulator(activeMission, copy)}${controls(activeMission, copy)}</section>
+          <aside class="card">
+            <h3>${t('prediction')}</h3><p>${copy.question}</p>
+            <div class="choice-list">${copy.predictions.map((value, index) => `<button class="choice" type="button" data-prediction="${index}" aria-pressed="${state.prediction === index}">${value}</button>`).join('')}</div>
+            <div class="observation"><strong>${t('evidence')}</strong><span>${observation(activeMission, copy)}</span></div>
+            <h3>${t('explanation')}</h3>
+            <div class="choice-list">${copy.explanations.map((value, index) => `<button class="choice" type="button" data-explanation="${index}" aria-pressed="${state.explanation === index}" ${state.tested ? '' : 'disabled'}>${value}</button>`).join('')}</div>
+            <p class="feedback ${state.explanation !== null ? (state.explanation === 0 && testSucceeded(activeMission) ? 'is-good' : 'is-try') : ''}" role="status">${state.explanation === null ? t('chooseExplanation') : state.explanation === 0 && testSucceeded(activeMission) ? t('success') : t('tryAgain')}</p>
+            <button class="action-button" type="button" data-complete ${state.explanation === 0 && testSucceeded(activeMission) ? '' : 'disabled'}>${t('complete')}</button>
+          </aside>
+        </div>`;
+    }
+
+    function completeMission() {
+      const mission = MISSIONS[activeMission];
+      const copy = missionText(mission);
+      state.complete = true;
+      const payload = {
+        missionId: mission.id, xp: mission.xp, score: 100, badge: copy.badge,
+        vocabulary: copy.words, discoveries: [copy.discovery], evidence: observation(activeMission, copy),
+        explanation: copy.explanations[0]
+      };
+      parent.postMessage({ type: 'aero-primary-event', kind: 'mission-complete', payload }, '*');
+      parent.postMessage({ type: 'aero-learning-event', payload: {
+        activityKey: `science:${activeMission}`, activityType: 'science-mission', completed: true,
+        score: 100, possibleScore: 100, metadata: { missionId: mission.id, evidence: payload.evidence }
+      } }, '*');
+      renderMission();
+    }
+
+    document.addEventListener('click', (event) => {
+      const missionButton = event.target.closest('[data-mission]');
+      if (missionButton) openMission(missionButton.dataset.mission);
+      if (event.target.closest('[data-back]')) renderHub();
+      const prediction = event.target.closest('[data-prediction]');
+      if (prediction) { state.prediction = Number(prediction.dataset.prediction); renderMission(); tellParentActivity(); }
+      const exercise = event.target.closest('[data-exercise]');
+      if (exercise) {
+        const index = Number(exercise.dataset.exercise);
+        state.exercises = state.exercises.includes(index) ? state.exercises.filter((item) => item !== index) : state.exercises.length < 2 ? [...state.exercises, index] : state.exercises;
+        state.tested = false; state.explanation = null; renderMission(); tellParentActivity();
+      }
+      if (event.target.closest('[data-test]')) { state.tested = true; state.explanation = null; renderMission(); tellParentActivity(); }
+      const explanation = event.target.closest('[data-explanation]');
+      if (explanation) { state.explanation = Number(explanation.dataset.explanation); renderMission(); tellParentActivity(); }
+      if (event.target.closest('[data-complete]')) completeMission();
+    });
+
+    document.addEventListener('input', (event) => {
+      if (!event.target.matches('[data-control]')) return;
+      state.value = Number(event.target.value);
+      state.tested = false; state.explanation = null; renderMission(); tellParentActivity();
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.data?.type !== 'aero-set-locale') return;
+      language = event.data.locale === 'zh-Hant' ? 'zh-Hant' : 'en';
+      renderStaticText();
+      activeMission ? renderMission() : renderHub();
+    });
+
+    renderStaticText();
+    const requested = new URLSearchParams(location.search).get('mission');
+    if (requested && MISSIONS[requested]) openMission(requested); else renderHub();
+  </script>
+</body>
+</html>

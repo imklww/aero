@@ -135,6 +135,7 @@ private fun createTiangongWebView(
 
     return AeroWebView(context).apply {
         learningProgressBridge = LearningProgressBridge(
+            context = context,
             authApi = authApi,
             tokenStore = tokenStore
         ) { payload ->

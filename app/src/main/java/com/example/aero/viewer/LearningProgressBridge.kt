@@ -1,5 +1,9 @@
 package com.example.aero.viewer
 
+import android.content.Context
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.webkit.JavascriptInterface
 import com.example.aero.auth.AuthApi
@@ -15,6 +19,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 class LearningProgressBridge(
+    private val context: Context,
     private val authApi: AuthApi,
     private val tokenStore: AuthenticatedTokenStore,
     private val deliverSummary: (String) -> Unit
@@ -41,6 +46,26 @@ class LearningProgressBridge(
                 is LearningReadResult.Failure ->
                     Log.w(TAG, "Learning summary was not loaded: ${result.message}")
             }
+        }
+    }
+
+    @JavascriptInterface
+    fun exportReport(payload: String) {
+        if (payload.length !in 2..MAX_EXPORT_CHARS) {
+            Log.w(TAG, "Rejected oversized or empty classroom report")
+            return
+        }
+        Handler(Looper.getMainLooper()).post {
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/csv"
+                putExtra(Intent.EXTRA_SUBJECT, "space-explorer classroom report")
+                putExtra(Intent.EXTRA_TEXT, payload)
+            }
+            val chooser = Intent.createChooser(sendIntent, "Export classroom report").apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            runCatching { context.startActivity(chooser) }
+                .onFailure { Log.w(TAG, "Classroom report export failed", it) }
         }
     }
 
@@ -131,5 +156,6 @@ class LearningProgressBridge(
     private companion object {
         const val TAG = "AeroLearning"
         const val MAX_PAYLOAD_CHARS = 12_000
+        const val MAX_EXPORT_CHARS = 120_000
     }
 }

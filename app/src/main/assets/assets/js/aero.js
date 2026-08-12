@@ -1,5 +1,5 @@
 /**
- * space-explorer web viewer v0.71.
+ * space-explorer web viewer v0.75.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -11,6 +11,7 @@ const ASSEMBLY_URLS = {
   iss: './demos/iss-assembly/index.html?v=4'
 };
 const PLANTING_URL = './demos/planting/index.html?v=9';
+const SCIENCE_MISSIONS_URL = './demos/science-missions/index.html?v=2';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -35,6 +36,9 @@ const homeTitleOverlay = document.getElementById('home-title-overlay');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
 const homeOrbitRings = document.querySelectorAll('[data-orbit-for]');
+const earthInfoHotspot = document.getElementById('earth-info-hotspot');
+const earthInfoPanel = document.getElementById('earth-info-panel');
+const earthInfoCloseButton = document.getElementById('earth-info-close');
 const homePageDownButton = document.getElementById('home-page-down');
 const homePageUpButton = document.getElementById('home-page-up');
 const timelineSlider = document.getElementById('timeline-slider');
@@ -105,8 +109,8 @@ let lastPointerActivityAt = 0;
 const ENGLISH_UI = {
   app_title: 'space-explorer',
   home_screen: 'space-explorer home screen',
-  explorer: 'space-explorer',
-  enter_explorer: 'Enter space-explorer',
+  explorer: 'explorer',
+  enter_explorer: 'Enter explorer',
   spacecraft_selection: 'Spacecraft selection',
   additional_content: 'Additional space-explorer content',
   expanded_image_controls: 'Expanded image controls',
@@ -114,6 +118,24 @@ const ENGLISH_UI = {
   home_navigation: 'Home page navigation',
   show_next_page: 'Show next page',
   return_spacecraft_page: 'Return to spacecraft page',
+  earth: 'Earth',
+  earth_hotspot_hint: 'Explore our home world',
+  earth_eyebrow: 'Our home world',
+  open_earth_info: 'Explore Earth information',
+  close_earth_info: 'Close Earth information',
+  earth_intro: 'Earth is the only world known to support life. Liquid water, a protective atmosphere, and a magnetic field help make our planet habitable.',
+  earth_diameter: 'Diameter',
+  earth_water: 'Surface covered by water',
+  earth_water_value: 'About 71%',
+  earth_day: 'One rotation',
+  earth_day_value: 'About 24 hours',
+  earth_year: 'One orbit of the Sun',
+  earth_year_value: '365.25 days',
+  earth_atmosphere: 'Atmosphere',
+  earth_atmosphere_value: '78% nitrogen · 21% oxygen',
+  earth_moon: 'Natural satellites',
+  earth_moon_value: '1 Moon',
+  earth_observe: 'Look closely: blue regions are oceans, white swirls are clouds, and the thin glowing edge is Earth\'s atmosphere.',
   spacecraft_viewer: '3D spacecraft viewer',
   viewer_controls: 'Viewer controls',
   home: 'Home',
@@ -149,7 +171,7 @@ const ENGLISH_UI = {
   spacecraft_details: 'Spacecraft details',
   spacecraft_activities: 'Spacecraft activities',
   choose_activity: 'Choose an activity',
-  activity_summary_quiz: 'Build {name}, grow a space crop, or test your spacecraft knowledge.',
+  activity_summary_quiz: 'Investigate science, build {name}, grow a space crop, or test your knowledge.',
   activity_summary_assembly: 'Assemble the five major sections of {name}.',
   assemble: 'Assemble',
   assemble_description: 'Dock five components to complete the station.',
@@ -157,6 +179,10 @@ const ENGLISH_UI = {
   planting_description: 'Guide a seed through water, CO₂, and light challenges in orbit.',
   planting_lab: 'Space Seed Lab',
   planting_game: 'Space planting game',
+  science_missions: 'Science missions',
+  science_missions_description: 'Predict, test, observe and explain in three guided investigations.',
+  science_mission_lab: 'Primary Science Mission Lab',
+  science_mission_game: 'Guided primary science investigations',
   qa: 'Q&A',
   qa_description: 'Take a five-question scored spacecraft challenge.',
   assembly_lab: '{name} Assembly Lab',
@@ -167,6 +193,11 @@ const ENGLISH_UI = {
   easy: 'Easy',
   medium: 'Medium',
   hard: 'Hard',
+  adaptive: 'Adaptive',
+  adaptive_description: 'A personal mix based on age band, recent answers and topics to revisit.',
+  age_band_current: 'Learning band: {value}',
+  learning_band_junior: 'Junior Explorer · P1–P3',
+  learning_band_senior: 'Mission Scientist · P4–P6',
   points_each: '{difficulty} · {points} points each',
   easy_description: 'Identify major modules and spacecraft.',
   medium_description: 'Connect systems with their functions.',
@@ -197,6 +228,12 @@ const ENGLISH_UI = {
   revision_count: '{value} to review',
   revision_empty: 'No questions need revision for this spacecraft.',
   revision_challenge: 'Revision challenge',
+  evidence_prompt: 'What evidence helped you decide?',
+  explain_thinking: 'Explain your thinking',
+  explanation_placeholder: 'I think this because…',
+  voice_response: 'Speak my explanation',
+  voice_listening: 'Listening…',
+  voice_unavailable: 'Voice input is unavailable here. You can type your explanation.',
   transcript: 'Transcript',
   accessibility: 'Accessibility',
   open_accessibility: 'Open accessibility settings',
@@ -351,7 +388,11 @@ function setupHomeIntro() {
     } else if (event.data?.type === 'aero-locale-change') {
       setLocale(event.data.locale);
     } else if (event.data?.type === 'aero-learning-event') {
-      sendLearningEvent('recordActivity', event.data.payload || {});
+      const payload = event.data.payload || {};
+      sendLearningEvent('recordActivity', payload);
+      if (payload.activityType !== 'science-mission') {
+        window.AeroPrimary?.recordActivity?.(payload);
+      }
     }
   });
 
@@ -524,6 +565,8 @@ function revisionQuestionsForActiveSpacecraft() {
       ))
       .map((item) => item.question_id)
   );
+  (window.AeroPrimary?.getRevisionQuestionIds?.(activeSpacecraftId) || [])
+    .forEach((questionId) => revisionIds.add(questionId));
   return Object.entries(questionBank?.difficulties || {}).flatMap(
     ([difficulty, questions]) => questions
       .filter((question) => revisionIds.has(question.id))
@@ -546,6 +589,52 @@ function updateHomeLocalization() {
       altitudeElement.textContent = uiText('altitude', { value: altitude });
     }
     hotspot.setAttribute('aria-label', uiText('load_spacecraft', { name: title }));
+  });
+}
+
+function setEarthInfoOpen(open) {
+  if (!earthInfoHotspot || !earthInfoPanel) return;
+
+  const shouldOpen = Boolean(open)
+    && app.dataset.screen === 'home'
+    && app.dataset.homePage === '0'
+    && app.dataset.homeIntro === 'complete';
+
+  app.dataset.earthInfo = shouldOpen ? 'open' : 'closed';
+  earthInfoPanel.hidden = !shouldOpen;
+  earthInfoHotspot.setAttribute('aria-expanded', String(shouldOpen));
+
+  if (shouldOpen) {
+    window.AeroPrimary?.recordEarthObservation?.();
+    setHomeOrbitRunning(false);
+    pauseBackgroundVideo();
+  } else if (
+    app.dataset.screen === 'home'
+    && app.dataset.homePage === '0'
+    && app.dataset.homeIntro === 'complete'
+  ) {
+    setHomeOrbitRunning(true);
+    resumeBackgroundVideoOnHome();
+  }
+}
+
+function setupEarthInfo() {
+  if (!earthInfoHotspot || !earthInfoPanel) return;
+
+  earthInfoHotspot.addEventListener('click', () => {
+    setEarthInfoOpen(app.dataset.earthInfo !== 'open');
+  });
+
+  earthInfoCloseButton?.addEventListener('click', () => {
+    setEarthInfoOpen(false);
+    earthInfoHotspot.focus();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || app.dataset.earthInfo !== 'open') return;
+    event.preventDefault();
+    setEarthInfoOpen(false);
+    earthInfoHotspot.focus();
   });
 }
 
@@ -640,6 +729,9 @@ function applyLocalization() {
     if (activeEmbeddedActivity === 'planting') {
       if (assemblyFrame) assemblyFrame.title = uiText('planting_lab');
       assemblyOverlay?.setAttribute('aria-label', uiText('planting_game'));
+    } else if (activeEmbeddedActivity === 'science') {
+      if (assemblyFrame) assemblyFrame.title = uiText('science_mission_lab');
+      assemblyOverlay?.setAttribute('aria-label', uiText('science_mission_game'));
     } else if (assemblyFrame) {
       assemblyFrame.title = uiText('assembly_lab', { name: title });
       assemblyOverlay?.setAttribute('aria-label', uiText('assembly_game', { name: title }));
@@ -647,8 +739,15 @@ function applyLocalization() {
   } else {
     viewer.setAttribute('aria-label', uiText('viewer_default_label'));
   }
+  if (activeEmbeddedActivity === 'science') {
+    if (assemblyFrame) assemblyFrame.title = uiText('science_mission_lab');
+    assemblyOverlay?.setAttribute('aria-label', uiText('science_mission_game'));
+  }
 
   setCreditPanelOpen(app.dataset.creditPanel === 'open');
+  window.dispatchEvent(new CustomEvent('aero-locale-change', {
+    detail: { locale: activeLocale }
+  }));
 }
 
 function setLocale(locale) {
@@ -1659,6 +1758,9 @@ function renderActivityEntrance() {
       <h2>${uiText('choose_activity')}</h2>
       <p>${activitySummary}</p>
       <div class="activity-choice-grid">
+        <button class="activity-choice-button" type="button" data-activity="science">
+          <strong>${uiText('science_missions')}</strong><span>${uiText('science_missions_description')}</span>
+        </button>
         ${assemblyAvailable ? `<button class="activity-choice-button" type="button" data-activity="assemble">
           <strong>${uiText('assemble')}</strong><span>${uiText('assemble_description')}</span>
         </button>` : ''}
@@ -1720,6 +1822,17 @@ function openPlantingGame() {
   );
 }
 
+function openScienceMissions(missionId = '') {
+  const url = new URL(SCIENCE_MISSIONS_URL, window.location.href);
+  if (missionId) url.searchParams.set('mission', missionId);
+  openEmbeddedActivity(
+    url.href,
+    uiText('science_mission_lab'),
+    uiText('science_mission_game'),
+    'science'
+  );
+}
+
 function closeAssemblyGame(restoreFocus = true) {
   if (!assemblyOverlay) return;
 
@@ -1753,6 +1866,15 @@ function renderQuizDifficulty() {
       <h2>${uiText('choose_difficulty')}</h2>
       <p>${uiText('difficulty_intro')}</p>
       <div class="qa-difficulty-grid">
+        <button class="qa-difficulty-button qa-difficulty-button--adaptive" type="button" data-adaptive-quiz>
+          <strong>${uiText('points_each', { difficulty: uiText('adaptive'), points: 150 })}</strong>
+          <span>${uiText('adaptive_description')}</span>
+          <small>${uiText('age_band_current', {
+    value: window.AeroPrimary?.getAgeBand?.() === 'senior'
+      ? uiText('learning_band_senior')
+      : uiText('learning_band_junior')
+  })}</small>
+        </button>
         <button class="qa-difficulty-button" type="button" data-difficulty="easy">
           <strong>${uiText('points_each', { difficulty: localizedDifficulty('easy'), points: 100 })}</strong><span>${uiText('easy_description')}</span>
         </button>
@@ -1841,14 +1963,20 @@ function renderQuizQuestion(refocus = true) {
       </button>
       <p class="panel-kicker">${uiText('challenge', { difficulty: localizedDifficulty(quizSession.difficulty) })}</p>
       ${renderQuizScoreboard()}
+      ${quizSession.difficulty === 'adaptive' ? `<div class="qa-adaptive-callout">${uiText('adaptive_description')}</div>` : ''}
       <p class="qa-part-label">${uiText('focus', { name: focusLabel })}</p>
       <h2>${localizedQuestionValue(currentQuestion, 'question')}</h2>
+      ${quizSession.difficulty === 'adaptive' ? `<p class="qa-evidence-prompt">${uiText('evidence_prompt')}</p>` : ''}
       <div class="qa-option-list">${options}</div>
     </section>
   `);
 }
 
 function startQuiz(difficulty) {
+  if (difficulty === 'adaptive') {
+    startAdaptiveQuiz();
+    return;
+  }
   const availableQuestions = questionBank?.difficulties?.[difficulty] || [];
   if (availableQuestions.length === 0) {
     showPanel(`<h2>${uiText('no_questions')}</h2><p>${uiText('no_questions_description')}</p>`);
@@ -1864,6 +1992,50 @@ function startQuiz(difficulty) {
     score: 0,
     correctCount: 0,
     pointsPerQuestion: QUIZ_POINTS[difficulty] || 100,
+    answered: false,
+    isRevision: false,
+    startedAt: Date.now(),
+    saved: false
+  };
+  renderQuizQuestion();
+}
+
+function startAdaptiveQuiz() {
+  const adaptive = window.AeroPrimary?.getAdaptiveProfile?.(activeSpacecraftId) || {
+    ageBand: 'junior',
+    revisionIds: [],
+    focusTopics: []
+  };
+  const revisionIds = new Set(adaptive.revisionIds || []);
+  const focusTopics = new Set(adaptive.focusTopics || []);
+  const preferred = adaptive.ageBand === 'senior'
+    ? new Set(['medium', 'hard'])
+    : new Set(['easy', 'medium']);
+  const difficultyWeight = adaptive.ageBand === 'senior'
+    ? { hard: 22, medium: 18, easy: 4 }
+    : { easy: 22, medium: 14, hard: 2 };
+  const questions = shuffle(Object.entries(questionBank?.difficulties || {}).flatMap(
+    ([difficulty, values]) => values.map((question) => ({ ...question, difficulty }))
+  )).sort((left, right) => {
+    const score = (question) => (
+      (revisionIds.has(question.id) ? 100 : 0)
+      + (focusTopics.has(question.part_id) ? 40 : 0)
+      + (preferred.has(question.difficulty) ? difficultyWeight[question.difficulty] || 0 : 0)
+    );
+    return score(right) - score(left);
+  }).slice(0, QUIZ_ROUND_SIZE);
+
+  if (questions.length === 0) {
+    showPanel(`<h2>${uiText('no_questions')}</h2><p>${uiText('no_questions_description')}</p>`);
+    return;
+  }
+  quizSession = {
+    difficulty: 'adaptive',
+    questions,
+    index: 0,
+    score: 0,
+    correctCount: 0,
+    pointsPerQuestion: 150,
     answered: false,
     isRevision: false,
     startedAt: Date.now(),
@@ -1916,6 +2088,16 @@ function answerQuizQuestion(answerIndex) {
       topicKey: currentQuestion.part_id || null
     });
   }
+  window.AeroPrimary?.recordQuizAnswer?.({
+    spacecraftId: activeSpacecraftId,
+    questionId: currentQuestion.id,
+    difficulty: currentQuestion.difficulty || quizSession.difficulty,
+    correct,
+    selectedAnswer: currentQuestion.options?.[answerIndex] || '',
+    correctAnswer: currentQuestion.options?.[currentQuestion.correct_option] || '',
+    question: currentQuestion.question,
+    topicKey: currentQuestion.part_id || ''
+  });
   const finalQuestion = quizSession.index === quizSession.questions.length - 1;
   quizAnswerState = { correct, finalQuestion };
   renderQuizAnswerResult();
@@ -1939,6 +2121,14 @@ function renderQuizAnswerResult() {
     : uiText('answer_checked')}</p>
       ${renderQuizScoreboard()}
       <div class="qa-result-message ${correct ? 'is-correct' : 'is-incorrect'}" role="status">${message}</div>
+      <div class="qa-explanation-box">
+        <label for="quiz-explanation"><strong>${uiText('explain_thinking')}</strong><span>${uiText('evidence_prompt')}</span></label>
+        <textarea id="quiz-explanation" data-quiz-explanation rows="3" maxlength="500" placeholder="${uiText('explanation_placeholder')}"></textarea>
+        <div class="qa-explanation-actions">
+          <button type="button" data-voice-response>${uiText('voice_response')}</button>
+          <span class="qa-voice-status" data-voice-status aria-live="polite"></span>
+        </div>
+      </div>
       <button class="qa-next-button" type="button" data-quiz-next>
         ${finalQuestion ? uiText('view_results') : uiText('next_question')}
       </button>
@@ -1969,6 +2159,14 @@ function renderQuizSummary() {
         questionCount: quizSession.questions.length,
         revision: quizSession.isRevision
       }
+    });
+    window.AeroPrimary?.recordQuizSummary?.({
+      spacecraftId: activeSpacecraftId,
+      difficulty: quizSession.difficulty,
+      score: quizSession.score,
+      possibleScore: maximumScore,
+      correct: quizSession.correctCount,
+      total: quizSession.questions.length
     });
     requestLearningSummary();
   }
@@ -2004,11 +2202,47 @@ function renderQuizSummary() {
 function advanceQuiz() {
   if (!quizSession?.answered) return;
 
+  const explanation = infoPanel.querySelector('[data-quiz-explanation]')?.value || '';
+  window.AeroPrimary?.attachQuizExplanation?.(currentQuestion?.id, explanation);
+
   if (quizSession.index < quizSession.questions.length - 1) {
     quizSession.index += 1;
     renderQuizQuestion();
   } else {
     renderQuizSummary();
+  }
+}
+
+function startVoiceResponse(button) {
+  const status = infoPanel.querySelector('[data-voice-status]');
+  const textarea = infoPanel.querySelector('[data-quiz-explanation]');
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition || !textarea) {
+    if (status) status.textContent = uiText('voice_unavailable');
+    return;
+  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = activeLocale === 'zh-Hant' ? 'zh-HK' : 'en-US';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  button.disabled = true;
+  if (status) status.textContent = uiText('voice_listening');
+  recognition.onresult = (event) => {
+    const transcript = event.results?.[0]?.[0]?.transcript || '';
+    textarea.value = [textarea.value.trim(), transcript.trim()].filter(Boolean).join(' ');
+  };
+  recognition.onerror = () => {
+    if (status) status.textContent = uiText('voice_unavailable');
+  };
+  recognition.onend = () => {
+    button.disabled = false;
+    if (status?.textContent === uiText('voice_listening')) status.textContent = '';
+  };
+  try {
+    recognition.start();
+  } catch (_error) {
+    button.disabled = false;
+    if (status) status.textContent = uiText('voice_unavailable');
   }
 }
 
@@ -2036,9 +2270,17 @@ function setupPanelInteractions() {
         openAssemblyGame();
       } else if (activityButton.dataset.activity === 'planting') {
         openPlantingGame();
+      } else if (activityButton.dataset.activity === 'science') {
+        openScienceMissions();
       } else {
         openQuizDifficulty();
       }
+      return;
+    }
+
+    const adaptiveButton = event.target.closest('[data-adaptive-quiz]');
+    if (adaptiveButton) {
+      startAdaptiveQuiz();
       return;
     }
 
@@ -2063,6 +2305,12 @@ function setupPanelInteractions() {
     const nextButton = event.target.closest('[data-quiz-next]');
     if (nextButton) {
       advanceQuiz();
+      return;
+    }
+
+    const voiceButton = event.target.closest('[data-voice-response]');
+    if (voiceButton) {
+      startVoiceResponse(voiceButton);
       return;
     }
 
@@ -2180,6 +2428,7 @@ function refreshHomeVideoSurface() {
 // v0.15: Home always tears down the active model before exposing another
 // selector. model-viewer's internal model cache is disabled in index.html.
 function returnToHome() {
+  setEarthInfoOpen(false);
   unloadCurrentModel();
 
   activeSpacecraftId = null;
@@ -2202,6 +2451,7 @@ function returnToHome() {
 function setHomePage(pageIndex, forceRefresh = false) {
   const safePageIndex = Math.max(0, Math.min(1, pageIndex));
   const previousPageIndex = Number(app.dataset.homePage || 0);
+  if (safePageIndex !== 0) setEarthInfoOpen(false);
   if (safePageIndex !== previousPageIndex) closeSpacecraftPhotoFullscreen();
   app.dataset.homePage = String(safePageIndex);
 
@@ -2790,6 +3040,8 @@ function openSpacecraftFromHome(spacecraftId) {
     return;
   }
 
+  setEarthInfoOpen(false);
+
   const modelViewerReady = Boolean(
     window.customElements && window.customElements.get('model-viewer')
   );
@@ -2851,6 +3103,49 @@ function openSpacecraftFromHome(spacecraftId) {
     auditDetailControlHitTargets('model-selected');
   }, 120);
 }
+
+function launchPrimarySpacecraftActivity(spacecraftId, launch) {
+  if (activeSpacecraftId === spacecraftId && spacecraft) {
+    launch();
+    return;
+  }
+  returnToHome();
+  openSpacecraftFromHome(spacecraftId);
+  window.setTimeout(() => {
+    if (activeSpacecraftId === spacecraftId) launch();
+  }, 650);
+}
+
+window.aeroLaunchPrimaryActivity = (action) => {
+  const requested = String(action || '');
+  if (requested.startsWith('science:')) {
+    openScienceMissions(requested.slice('science:'.length));
+    return;
+  }
+  if (requested === 'earth') {
+    returnToHome();
+    if (app.dataset.homeIntro === 'waiting') enterHomeIntro();
+    window.setTimeout(() => setEarthInfoOpen(true),
+      app.dataset.homeIntro === 'complete' ? 80 : HOME_INTRO_COMPLETE_DELAY_MS + 120);
+    return;
+  }
+  if (requested === 'planting') {
+    launchPrimarySpacecraftActivity(activeSpacecraftId || 'tiangong', openPlantingGame);
+    return;
+  }
+  if (requested === 'assembly') {
+    launchPrimarySpacecraftActivity(activeSpacecraftId || 'tiangong', openAssemblyGame);
+    return;
+  }
+  if (requested.startsWith('quiz:')) {
+    const [, spacecraftId = 'tiangong', difficulty = 'adaptive'] = requested.split(':');
+    launchPrimarySpacecraftActivity(spacecraftId, () => {
+      openQuizDifficulty();
+      if (difficulty === 'adaptive') startAdaptiveQuiz();
+      else startQuiz(difficulty);
+    });
+  }
+};
 
 function describeHitTarget(element) {
   if (!(element instanceof Element)) return 'none';
@@ -3021,6 +3316,7 @@ async function init() {
   setupLanguageToggle();
   setupAccessibility();
   setupHomeIntro();
+  setupEarthInfo();
   setupEarthOrbitScale();
   setupNativeViewportSynchronization();
   setupOrbitHoverSpeedControls();

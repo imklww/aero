@@ -71,8 +71,6 @@ android {
         ignoreAssetsPatterns += listOf(
             "*.blend",
             "*.glb",
-            // earth.mp4 is the canonical background video.
-            "earth-orbit-loop.mp4",
         )
     }
 }

@@ -2,6 +2,46 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-08-10
+
+### v0.75 — Primary science missions, adaptive learning, and classroom tools
+
+- Added an offline-first Explorer Passport with child profiles, two primary
+  age bands, teams, XP levels, badges, science vocabulary, discoveries, a
+  six-chapter mission story, and teacher-assigned shortcuts through locked
+  chapters.
+- Added three bilingual guided science investigations for microgravity water,
+  solar-panel angle, and astronaut health. Each mission follows a
+  wonder–predict–test–observe–explain–reward sequence and records evidence in
+  the active pupil profile.
+- Added adaptive five-question quizzes based on age band, recent mistakes and
+  recurring weak topics, plus typed or spoken explanations and device-local
+  personalized revision.
+- Added Teacher Mission Control for creating and switching pupil profiles,
+  assigning work to a pupil, team or whole class, tracking completion and
+  misconceptions, and exporting CSV reports through Android's share sheet or
+  a browser download.
+- Connected the existing Earth observation, Space Seed Lab, station assembly,
+  quizzes, accessibility settings, and authenticated account-learning bridge
+  to the new primary learning layer without requiring a classroom network.
+
+## 2026-08-07
+
+### v0.74 — Interactive Earth information
+
+- Made the Earth at the centre of the home screen selectable after the opening
+  title completes.
+- Added a bilingual, digital-board-friendly Earth panel covering diameter,
+  surface water, rotation, orbit, atmosphere, the Moon, and a guided visual
+  observation prompt.
+- Paused the decorative Earth loop and station orbits while the panel is open,
+  with keyboard, touch, reduced-motion, text-size, and high-contrast support.
+
+### v0.73 — Shorter opening title
+
+- Changed the full-screen opening wordmark from `space-explorer` to `explorer`
+  so it remains fully visible on digital-board displays in both languages.
+
 ## 2026-08-03
 
 ### v0.72 — Build-ready current-timeline media
