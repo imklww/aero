@@ -44,14 +44,24 @@ try {
   const result = await database.transaction(async (client) => {
     const administrator = await client.query(
       `
-        UPDATE aero.accounts
-        SET username = $2
-        WHERE lower(email) = $1
+        INSERT INTO aero.accounts (
+          username,
+          email,
+          display_name,
+          identity_subject,
+          status
+        )
+        VALUES ($2, $1, 'Aero Administrator', $3, 'active')
+        ON CONFLICT (lower(email)) DO UPDATE
+        SET
+          username = EXCLUDED.username,
+          display_name = EXCLUDED.display_name,
+          identity_subject = EXCLUDED.identity_subject,
+          status = EXCLUDED.status
         RETURNING id
       `,
-      [email, username]
+      [email, username, `development:${email}`]
     );
-    if (administrator.rowCount !== 1) return administrator;
 
     await client.query(
       `
@@ -146,7 +156,7 @@ try {
   });
 
   if (result.rowCount !== 2) {
-    throw new Error(`No account exists for ${email}`);
+    throw new Error("Could not initialize both Aero accounts");
   }
 
   console.log(`Password initialized for ${username} and ${studentUsername}`);

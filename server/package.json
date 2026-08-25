@@ -8,7 +8,10 @@
   },
   "scripts": {
     "start": "node src/server.mjs",
+    "migrate": "node scripts/migrate.mjs",
     "bootstrap-admin": "node scripts/bootstrap-admin.mjs",
+    "provision-api-role": "node scripts/provision-api-role.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs",
     "import-glb": "node scripts/import-glb.mjs",
     "grant-package": "node scripts/grant-package.mjs",
     "test": "node --test"

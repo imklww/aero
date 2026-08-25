@@ -5,31 +5,34 @@ PostgreSQL database and an HTTPS public hostname.
 
 ## 1. Provision PostgreSQL
 
-Create a production database and run, in order:
+Install the server dependencies, provide the database-owner URL only to the
+administration shell, and apply every migration in numeric order:
 
 ```sh
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/001_initial_schema.sql
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/002_seed_content_packages.sql
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/003_authentication_credentials.sql
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/004_account_usernames.sql
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/005_username_password_policy.sql
-psql "$ADMIN_DATABASE_URL" -v ON_ERROR_STOP=1 \
-  -f ../database/migrations/006_account_learning_progress.sql
+cd server
+npm ci
+AERO_DATABASE_URL="$ADMIN_DATABASE_URL" npm run migrate
 ```
 
-Create a separate restricted login for the API. It needs:
+Create a separate restricted login and a mode-600 runtime environment file:
+
+```sh
+AERO_DATABASE_URL="$ADMIN_DATABASE_URL" \
+AERO_RUNTIME_ENV_OUTPUT="$PWD/.env.staging.local" \
+npm run provision-api-role
+```
+
+The generated login has only the permissions needed by the API:
 
 - `CONNECT` on the Aero database;
 - `USAGE` on schema `aero`;
 - `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on tables in `aero`;
 - `USAGE` and `SELECT` on sequences in `aero`.
 
-Do not give the running API the database-owner credential.
+Copy the generated values into the hosting provider's secret manager, then
+remove the local file. Do not give the running API the database-owner
+credential. The provisioning command refuses to overwrite an existing output
+file.
 
 ## 2. Deploy the container
 
