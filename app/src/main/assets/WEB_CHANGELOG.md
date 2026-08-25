@@ -2,6 +2,169 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-08-24
+
+### v0.88 — Earth exit and direct timeline navigation
+
+- Added a bilingual, 48 px touch-target “Exit to Solar System” control to the
+  rotating-Earth screen.
+- Changed Earth’s down arrow to open the aerospace timeline directly instead
+  of incorrectly stepping through the newly inserted Solar System page.
+- Attached the home navigation handlers before asynchronous content loading so
+  Earth, Solar System, and timeline controls remain responsive while other
+  app data is still preparing.
+
+### v0.87 — Student access and narration replay policy
+
+- Added a `student01` login that uses the configured bootstrap password while
+  retaining a non-privileged `viewer` role and the same active learning-content
+  entitlements as the administrator.
+- Made the student account the default sign-in name and moved Teacher Mission
+  Control behind the server-issued Android admin capability. Student sessions
+  neither render the classroom-management button nor open it programmatically.
+- Replaced the secondary local Teacher PIN with the authenticated admin login.
+- Added manifest-driven per-clip replay rules with session persistence. The
+  welcome clip `APP-001` is consumed when it starts and cannot be replayed;
+  other clips remain replayable unless their manifest opts out.
+
+### v0.86 — Unified Explorer interface system
+
+- Added shared typography, spacing, radius, colour, shadow, control-height,
+  and icon-size tokens across the navigator and all four learning labs.
+- Enlarged undersized assembly labels, component descriptions, controls,
+  checklist copy, and status messages while preserving internal scrolling on
+  compact landscape boards.
+- Aligned Passport, classroom, accessibility, language, quiz, card, and modal
+  controls to consistent 44–48 px touch targets and a clearer text hierarchy.
+- Reworked the Space Seed briefing and native Android sign-in card into the
+  same bright learning-surface style used by the Science Mission Lab, while
+  retaining coloured dark-space backgrounds for navigation and scenes.
+
+### v0.85 — Reversible landscape, immersive display, and narration remaster
+
+- Locked the Android activity to sensor-controlled landscape so the app can
+  rotate between both horizontal directions while never entering portrait.
+- Added sticky immersive display handling that hides status, navigation, and
+  gesture bars, with temporary swipe-to-reveal behavior.
+- Rebuilt and audited all 47 English narration clips from the lossless master:
+  pitch-preserving pace matching, two-pass -18 LUFS mastering, -2 dBTP peak
+  headroom, click repair, speech-safe filtering, short edge fades, and a
+  cache-busted narration manifest.
+
+### v0.84 — Navigator title dissolve and narration readiness
+
+- Renamed the opening wordmark to “Explorer” and matched its full-screen
+  background to the Solar System navigator's deep-indigo, coloured-galaxy,
+  and layered-star treatment.
+- Moved the title overlay above the home-page stack so the destination map is
+  revealed underneath while the wordmark and tint fade away after tapping.
+- Queued Tiangong and ISS narration while a model is loading or aligning, then
+  starts the latest requested clip only after model-viewer confirms the model
+  is loaded, centered, and ready for interaction.
+
+### v0.83 — Recorded English narration
+
+- Split and post-processed the supplied English master into 47 mono AAC clips,
+  with a five-percent pace reduction, short clean boundary handles, retained
+  natural pitch, and approximately -18 LUFS programme loudness.
+- Added a transcript-backed narration manifest covering the app introduction,
+  Earth, timeline, Tiangong, ISS, science, planting, assembly, quizzes, and
+  motivational feedback.
+- Connected first-entry English guidance and the existing read-aloud replay/
+  stop control to recorded clips. Traditional Chinese retains its device
+  `zh-HK` speech fallback until a Cantonese master is supplied.
+
+### v0.82 — Legacy-board navigator and lazy Earth scene
+
+- Added explicit top/right/bottom/left fallbacks for the Solar System map,
+  canvas, star layers, and planet lighting because WebView 83 does not support
+  the CSS `inset` shorthand used by the API 35 board.
+- Kept Earth video, orbital animation, and hotspots dormant through startup and
+  title dismissal; the media source and scene are now initialized only after
+  Earth (or the Earth/spacecraft navigation route) is selected.
+- Preserved the navigator as the first post-title surface and removed the
+  legacy video compositor entirely while Solar System or timeline pages show.
+
+### v0.81 — Solar navigator launch route
+
+- Raised the home navigator above scene and Android video surfaces, and fully
+  removes the promoted Earth-video layer while destination pages are active.
+- Made the Solar System map the first screen revealed after the opening title.
+- Made Earth the only active destination: selecting it opens the existing
+  rotating-Earth orbital scene, while future worlds remain visible as dark,
+  non-interactive map context with accessible “coming soon” labels.
+
+### v0.80 — Dark-space and bright-learning colour balance
+
+- Restored a deep indigo space atmosphere across the scene backgrounds while
+  keeping cards, labels, facts, controls, and classroom surfaces bright.
+- Added layered cyan, violet, aqua, coral, and warm-gold galaxy glows plus a
+  denser coloured star field to the Solar System destination map.
+- Retuned orbit guides, navigation, selected destinations, captions, and page
+  arrows for clear contrast against the darker space without losing the
+  playful primary-school palette.
+
+### v0.79 — Interactive Solar System destination map
+
+- Added a bright, game-map-inspired Solar System page between the spacecraft
+  home and aerospace timeline, with the Sun and all eight planets presented as
+  large, accessible destinations.
+- Built original CSS-rendered planet surfaces with directional lighting,
+  craters, oceans, cloud bands, storms, ice-giant colour, and planetary rings
+  without introducing external image dependencies.
+- Added bilingual English and Traditional Chinese planet facts, measurements,
+  primary-science observation prompts, keyboard support, read-aloud coverage,
+  reduced-motion behavior, and compact-landscape layouts.
+- Extended the home controls to a three-page navigation model with next,
+  previous, and direct section controls.
+
+## 2026-08-20
+
+### v0.78 — Bright primary-school colour system
+
+- Replaced deep-blue learning surfaces with a light science-museum palette of
+  sky blue, aqua, warm yellow, coral, green, and soft lavender.
+- Retained darker space imagery only where it supports the orbital scene,
+  while making navigation, Earth facts, timelines, quizzes, accessibility,
+  Explorer Passport, Teacher Mission Control, and reports bright and readable.
+- Applied matching colour-coded activity cards to the Science Mission Lab,
+  Space Seed Lab, and both station assembly missions, including their draggable
+  component trays, feedback states, progress indicators, and completion panels.
+
+## 2026-08-17
+
+### v0.77 — Local teacher security, private backups, and curriculum alignment
+
+- Added a local 4–6 digit Teacher PIN protected with a salted PBKDF2-SHA-256
+  hash, a ten-minute unlock session, manual lock, and in-app PIN change.
+- Made the device-only boundary explicit for pupil names and written evidence,
+  removed written investigation responses from account activity events, and
+  added teacher-controlled JSON backup and restore that excludes the PIN.
+- Mapped all nine story missions to the four strands of Hong Kong's Science
+  (Primary 1–6) Curriculum Guide (2025), with themes and inquiry skills shown
+  in mission cards, Science Notebooks, reports, CSV exports, and a dedicated
+  teacher curriculum view.
+- Added a production-ready English and spoken Hong Kong Cantonese narration
+  master with 47 matched clip IDs, silence-splitting directions, classroom
+  placement guidance, and audio implementation notes.
+
+### v0.76 — Science notebooks, six investigations, and device read-aloud
+
+- Added a per-pupil Science Notebook that preserves each investigation's
+  prediction, fair-test setting, observation, explanation and optional pupil
+  reflection in the offline Explorer profile.
+- Added Passport notebook review, a seven-day two-investigation personal goal,
+  evidence-focused milestone badges, a Teacher Mission Control notebook tab,
+  and richer CSV reports with the latest pupil evidence.
+- Expanded the guided Science Mission Lab from three to six investigations
+  with Rocket Forces, Crater Detectives, and Sun and Shadows in English and
+  Traditional Chinese.
+- Added device-voice read-aloud controls to the main accessibility panel and
+  the Science Mission Lab while retaining the future recorded-narration asset
+  hooks.
+- Added a build-time primary-learning contract that checks mission routing,
+  notebook evidence capture, and Traditional Chinese read-aloud copy.
+
 ## 2026-08-10
 
 ### v0.75 — Primary science missions, adaptive learning, and classroom tools

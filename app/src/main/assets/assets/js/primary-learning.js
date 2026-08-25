@@ -1,11 +1,36 @@
 /**
- * space-explorer primary learning and classroom layer v0.75.
- * Device-local profiles keep the classroom experience offline-first. The
- * existing AeroLearning bridge continues to sync account-level activity.
+ * space-explorer primary learning and classroom layer v0.87.
+ * Pupil profiles, names, written evidence, and teacher controls stay on this
+ * device. The AeroLearning bridge receives aggregate activity only.
  */
 const PRIMARY_STORAGE_KEY = 'aero-primary-classroom-v1';
 const PRIMARY_LEVEL_XP = 300;
 const PRIMARY_MAX_LOG = 240;
+
+const HK_CURRICULUM_STRANDS = {
+  life: { en: 'Life and Environment', zh: '生命與環境' },
+  matter: { en: 'Matter, Energy and Changes', zh: '物質、能量和變化' },
+  earth: { en: 'Earth and Space', zh: '地球與太空' },
+  stes: { en: 'Science, Technology, Engineering and Society', zh: '科學、科技、工程與社會' }
+};
+
+const HK_SKILL_LABELS = {
+  observe: ['observe', '觀察'],
+  'identify patterns': ['identify patterns', '找出規律'],
+  'use models': ['use models', '運用模型'],
+  predict: ['predict', '預測'],
+  'conduct a fair test': ['conduct a fair test', '進行公平測試'],
+  'explain with evidence': ['explain with evidence', '以證據解釋'],
+  'design a solution': ['design a solution', '設計方案'],
+  'record evidence': ['record evidence', '記錄證據'],
+  measure: ['measure', '量度'],
+  'interpret evidence': ['interpret evidence', '分析證據'],
+  compare: ['compare', '比較'],
+  'design a plan': ['design a plan', '設計計劃'],
+  design: ['design', '設計'],
+  test: ['test', '測試'],
+  improve: ['improve', '改良']
+};
 
 const PRIMARY_TEXT = {
   en: {
@@ -23,6 +48,19 @@ const PRIMARY_TEXT = {
     missions: 'Missions',
     badges: 'Badges',
     science_words: 'Science words',
+    notebook: 'Science notebook',
+    notebook_entries: 'Notebook entries',
+    notebook_help: 'Predictions, fair-test settings, observations and explanations saved from investigations.',
+    no_notebook: 'Complete a guided investigation to add the first science note.',
+    prediction: 'Prediction',
+    fair_test: 'Fair test',
+    observation: 'Observation',
+    explanation: 'Explanation',
+    pupil_note: 'Pupil note',
+    completed_on: 'Completed {value}',
+    weekly_goal: 'Weekly science goal',
+    weekly_goal_help: 'Complete two evidence-based investigations in seven days.',
+    weekly_goal_progress: '{complete}/{total} investigations',
     mission_map: 'Mission map',
     story_progression: 'Story progression',
     mission_map_help: 'Follow the story or open a mission assigned by your teacher.',
@@ -38,6 +76,7 @@ const PRIMARY_TEXT = {
     profiles: 'Profiles',
     assignment_tab: 'Assignments',
     reports: 'Reports',
+    curriculum: 'Curriculum',
     add_profile: 'Add pupil profile',
     pupil_name: 'Pupil display name',
     avatar: 'Explorer avatar',
@@ -57,6 +96,21 @@ const PRIMARY_TEXT = {
     completion_summary: '{complete}/{total} pupils complete',
     report_help: 'Device-local progress highlights completion, quiz accuracy and recurring misconceptions.',
     export_csv: 'Export CSV',
+    export_backup: 'Export local backup',
+    restore_backup: 'Restore local backup',
+    backup_help: 'The JSON backup contains pupil names and learning evidence. Keep it secure and share it only with authorised school staff.',
+    restore_warning: 'Restoring replaces every local pupil profile, assignment and notebook on this device. Continue?',
+    backup_ready: 'Local classroom backup prepared.',
+    backup_restored: 'Local classroom backup restored.',
+    backup_invalid: 'This is not a valid space-explorer classroom backup.',
+    local_only_title: 'Stored only on this device',
+    local_only_help: 'Pupil names, profiles, notebook evidence and classroom settings are not synced to an online classroom. Export a secure backup before clearing app data or changing devices.',
+    curriculum_title: 'Hong Kong Primary Science alignment',
+    curriculum_help: 'Mission links use the four strands in the Hong Kong Science (Primary 1–6) Curriculum Guide (2025), with inquiry, evidence and engineering practice across the programme.',
+    linked_missions: '{value} linked missions',
+    curriculum_strand: 'Curriculum strand',
+    curriculum_theme: 'Theme',
+    inquiry_skills: 'Inquiry skills',
     pupil: 'Pupil',
     accuracy: 'Quiz accuracy',
     top_misconception: 'Focus topic',
@@ -87,6 +141,19 @@ const PRIMARY_TEXT = {
     missions: '任務',
     badges: '徽章',
     science_words: '科學詞彙',
+    notebook: '科學筆記',
+    notebook_entries: '筆記數目',
+    notebook_help: '保存探究任務中的預測、公平測試設定、觀察及解釋。',
+    no_notebook: '完成一項引導探究，建立第一篇科學筆記。',
+    prediction: '預測',
+    fair_test: '公平測試',
+    observation: '觀察',
+    explanation: '解釋',
+    pupil_note: '學生筆記',
+    completed_on: '完成於 {value}',
+    weekly_goal: '每週科學目標',
+    weekly_goal_help: '七天內完成兩項以證據為本的探究。',
+    weekly_goal_progress: '已完成 {complete}/{total} 項探究',
     mission_map: '任務地圖',
     story_progression: '故事進程',
     mission_map_help: '沿故事路線探索，或開啟老師指派的任務。',
@@ -102,6 +169,7 @@ const PRIMARY_TEXT = {
     profiles: '學生檔案',
     assignment_tab: '任務指派',
     reports: '進度報告',
+    curriculum: '課程對照',
     add_profile: '新增學生檔案',
     pupil_name: '學生顯示名稱',
     avatar: '探索者頭像',
@@ -121,6 +189,21 @@ const PRIMARY_TEXT = {
     completion_summary: '{complete}/{total} 位學生已完成',
     report_help: '本機進度顯示完成情況、問答準確率及常見概念弱點。',
     export_csv: '匯出 CSV',
+    export_backup: '匯出本機備份',
+    restore_backup: '還原本機備份',
+    backup_help: 'JSON 備份包含學生姓名及學習證據。請妥善保管，只與獲授權的學校職員分享。',
+    restore_warning: '還原後會取代此裝置上的所有學生檔案、任務及科學筆記。是否繼續？',
+    backup_ready: '本機課堂備份已準備好。',
+    backup_restored: '已還原本機課堂備份。',
+    backup_invalid: '這不是有效的 space-explorer 課堂備份。',
+    local_only_title: '只儲存在此裝置',
+    local_only_help: '學生姓名、檔案、筆記證據及課堂設定不會同步至網上課堂。清除應用程式資料或更換裝置前，請先匯出安全備份。',
+    curriculum_title: '香港小學科學課程對照',
+    curriculum_help: '任務按照《科學（小一至小六）課程指引（2025）》四個學習範疇編排，並貫穿科學探究、證據運用及工程實踐。',
+    linked_missions: '連結 {value} 項任務',
+    curriculum_strand: '課程範疇',
+    curriculum_theme: '主題',
+    inquiry_skills: '探究技能',
     pupil: '學生',
     accuracy: '問答準確率',
     top_misconception: '重點概念',
@@ -144,42 +227,72 @@ const PRIMARY_MISSIONS = [
     icon: '🌍',
     action: 'earth',
     en: ['Chapter 1 · Earth Observer', 'Find the oceans, clouds and thin atmosphere around our home world.'],
-    zh: ['第一章 · 地球觀察員', '尋找海洋、雲層和包圍家園的薄薄大氣層。']
+    zh: ['第一章 · 地球觀察員', '尋找海洋、雲層和包圍家園的薄薄大氣層。'],
+    curriculum: { strand: 'earth', theme: ['Characteristics of the Earth', '地球的特徵'], skills: ['observe', 'identify patterns', 'use models'] }
   },
   {
     id: 'microgravity-lab',
     icon: '💧',
     action: 'science:microgravity',
     en: ['Chapter 2 · Floating Water', 'Predict and test how water behaves when gravity becomes very weak.'],
-    zh: ['第二章 · 漂浮的水', '預測並測試重力很弱時水會怎樣移動。']
+    zh: ['第二章 · 漂浮的水', '預測並測試重力很弱時水會怎樣移動。'],
+    curriculum: { strand: 'matter', theme: ['Force and Motion', '力和運動'], skills: ['predict', 'conduct a fair test', 'explain with evidence'] }
   },
   {
     id: 'space-seed-lab',
     icon: '🌱',
     action: 'planting',
     en: ['Chapter 3 · Space Seed Lab', 'Help roots receive water, carbon dioxide and light in orbit.'],
-    zh: ['第三章 · 太空種子實驗室', '協助根部在軌道上取得水、二氧化碳和光。']
+    zh: ['第三章 · 太空種子實驗室', '協助根部在軌道上取得水、二氧化碳和光。'],
+    curriculum: { strand: 'life', theme: ['Living things and their environment', '生物與環境'], skills: ['observe', 'design a solution', 'record evidence'] }
   },
   {
     id: 'solar-power-lab',
     icon: '☀️',
     action: 'science:solar',
     en: ['Chapter 4 · Power the Station', 'Change the solar-panel angle and collect evidence about light energy.'],
-    zh: ['第四章 · 為太空站供電', '改變太陽能板角度，收集光能的證據。']
+    zh: ['第四章 · 為太空站供電', '改變太陽能板角度，收集光能的證據。'],
+    curriculum: { strand: 'matter', theme: ['Forms of Energy and Energy Transfer', '能量的形式和能量轉移'], skills: ['conduct a fair test', 'measure', 'interpret evidence'] }
   },
   {
     id: 'astronaut-health-lab',
     icon: '🏃',
     action: 'science:health',
     en: ['Chapter 5 · Keep the Crew Strong', 'Design an exercise plan for muscles, bones and the heart.'],
-    zh: ['第五章 · 保持太空人強健', '為肌肉、骨骼和心臟設計運動計劃。']
+    zh: ['第五章 · 保持太空人強健', '為肌肉、骨骼和心臟設計運動計劃。'],
+    curriculum: { strand: 'life', theme: ['Human Health', '人類健康'], skills: ['interpret evidence', 'compare', 'design a plan'] }
+  },
+  {
+    id: 'rocket-forces-lab',
+    icon: '🚀',
+    action: 'science:rocket',
+    en: ['Chapter 6 · Rocket Forces', 'Change thrust and collect evidence about unbalanced forces.'],
+    zh: ['第六章 · 火箭力量', '改變推力，收集不平衡力的證據。'],
+    curriculum: { strand: 'matter', theme: ['Force and Motion', '力和運動'], skills: ['predict', 'conduct a fair test', 'explain with evidence'] }
+  },
+  {
+    id: 'crater-impact-lab',
+    icon: '☄️',
+    action: 'science:crater',
+    en: ['Chapter 7 · Crater Detectives', 'Test how impact speed changes the size of a crater.'],
+    zh: ['第七章 · 隕石坑偵探', '測試撞擊速度如何改變隕石坑大小。'],
+    curriculum: { strand: 'earth', theme: ['Changes on the Earth', '地球的變化'], skills: ['use models', 'measure', 'identify patterns'] }
+  },
+  {
+    id: 'shadow-lab',
+    icon: '🌗',
+    action: 'science:shadow',
+    en: ['Chapter 8 · Sun and Shadows', 'Investigate how the Sun’s angle changes a shadow.'],
+    zh: ['第八章 · 太陽與影子', '探究太陽角度如何改變影子。'],
+    curriculum: { strand: 'matter', theme: ['Light and Energy', '光與能量'], skills: ['conduct a fair test', 'measure', 'identify patterns'] }
   },
   {
     id: 'station-engineer',
     icon: '🛰️',
     action: 'assembly',
     en: ['Finale · Station Engineer', 'Use everything you learned to assemble a working space station.'],
-    zh: ['最終章 · 太空站工程師', '運用所學，組裝一座能夠運作的太空站。']
+    zh: ['最終章 · 太空站工程師', '運用所學，組裝一座能夠運作的太空站。'],
+    curriculum: { strand: 'stes', theme: ['Engineering Practice and Innovation', '工程實踐與創新'], skills: ['design', 'test', 'improve'] }
   }
 ];
 
@@ -188,6 +301,9 @@ const ACTIVITY_OPTIONS = [
   ['science:microgravity', 'Floating Water / 漂浮的水'],
   ['science:solar', 'Power the Station / 為太空站供電'],
   ['science:health', 'Keep the Crew Strong / 保持太空人強健'],
+  ['science:rocket', 'Rocket Forces / 火箭力量'],
+  ['science:crater', 'Crater Detectives / 隕石坑偵探'],
+  ['science:shadow', 'Sun and Shadows / 太陽與影子'],
   ['planting', 'Space Seed Lab / 太空種子實驗室'],
   ['assembly', 'Station Assembly / 太空站組裝'],
   ['quiz:tiangong:adaptive', 'Adaptive Tiangong Quiz / 天宮適應式問答'],
@@ -220,6 +336,19 @@ const overlayContent = document.getElementById('primary-learning-content');
 const toast = document.getElementById('primary-learning-toast');
 const appRoot = document.querySelector('.app');
 
+function administratorSession() {
+  try {
+    return window.AeroLearning?.isAdministrator?.() === true;
+  } catch (_error) {
+    return false;
+  }
+}
+
+// Teacher capability comes only from the authenticated Android bridge. The
+// page defaults to student access in a standalone browser or if the bridge is
+// unavailable, so local storage and query parameters cannot unlock controls.
+const teacherAccessAllowed = administratorSession();
+
 let primaryState = loadPrimaryState();
 let primaryOverlayMode = 'passport';
 let teacherTab = 'profiles';
@@ -248,6 +377,19 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+function strandText(strand) {
+  const value = HK_CURRICULUM_STRANDS[strand];
+  return value ? value[locale() === 'zh-Hant' ? 'zh' : 'en'] : strand;
+}
+
+function curriculumTheme(mission) {
+  return mission?.curriculum?.theme?.[locale() === 'zh-Hant' ? 1 : 0] || text('none');
+}
+
+function skillText(skill) {
+  return HK_SKILL_LABELS[skill]?.[locale() === 'zh-Hant' ? 1 : 0] || skill;
+}
+
 function defaultProfile() {
   return {
     id: 'explorer-nova',
@@ -260,6 +402,7 @@ function defaultProfile() {
     discoveries: [],
     vocabulary: [],
     missionProgress: {},
+    notebookEntries: [],
     quizHistory: [],
     activityLog: []
   };
@@ -286,6 +429,7 @@ function normalizeProfile(profile) {
     missionProgress: profile?.missionProgress && typeof profile.missionProgress === 'object'
       ? profile.missionProgress
       : {},
+    notebookEntries: Array.isArray(profile?.notebookEntries) ? profile.notebookEntries : [],
     quizHistory: Array.isArray(profile?.quizHistory) ? profile.quizHistory : [],
     activityLog: Array.isArray(profile?.activityLog) ? profile.activityLog : []
   };
@@ -341,6 +485,35 @@ function uniquePush(target, value) {
   if (value && !target.includes(value)) target.push(value);
 }
 
+function cleanNotebookValue(value, maximum = 1200) {
+  return String(value || '').trim().slice(0, maximum);
+}
+
+function formatPrimaryDate(timestamp) {
+  const date = new Date(Number(timestamp) || Date.now());
+  return new Intl.DateTimeFormat(locale() === 'zh-Hant' ? 'zh-HK' : 'en-GB', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  }).format(date);
+}
+
+function weeklyInvestigationCount(profile) {
+  const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  return profile.notebookEntries.filter((entry) => Number(entry.completedAt) >= sevenDaysAgo).length;
+}
+
+function awardScienceMilestones(profile) {
+  const notebookCount = profile.notebookEntries.length;
+  const completedMissionCount = Object.values(profile.missionProgress)
+    .filter((item) => item?.completedAt).length;
+  const language = locale();
+  if (notebookCount >= 1) uniquePush(profile.badges, language === 'zh-Hant' ? '第一篇科學筆記' : 'First Science Note');
+  if (notebookCount >= 3) uniquePush(profile.badges, language === 'zh-Hant' ? '證據收集員' : 'Evidence Collector');
+  if (notebookCount >= 6) uniquePush(profile.badges, language === 'zh-Hant' ? '探究專家' : 'Investigation Specialist');
+  if (completedMissionCount >= 6) uniquePush(profile.badges, language === 'zh-Hant' ? '任務堅毅章' : 'Mission Perseverance');
+}
+
 function updateProfileChip() {
   const profile = activeProfile();
   if (!profile) return;
@@ -348,7 +521,10 @@ function updateProfileChip() {
   profileName.textContent = profile.name;
   profileLevel.textContent = text('level', { value: profileLevelValue(profile) });
   profileButton.setAttribute('aria-label', text('open_passport'));
-  classroomButton.setAttribute('aria-label', text('open_teacher'));
+  if (classroomButton) {
+    classroomButton.hidden = !teacherAccessAllowed;
+    classroomButton.setAttribute('aria-label', text('open_teacher'));
+  }
   document.querySelectorAll('[data-primary-label]').forEach((element) => {
     element.textContent = text(element.dataset.primaryLabel);
   });
@@ -402,7 +578,7 @@ function assignmentMatchesActivity(assignment, activityKey, metadata) {
   if (assignmentActivity === activityKey) return true;
   if (assignmentActivity === 'earth' && missionId === 'earth-observer') return true;
   if (assignmentActivity.startsWith('science:') && missionId) {
-    return assignmentActivity.slice('science:'.length) === missionId.replace(/-lab$/u, '');
+    return PRIMARY_MISSIONS.find((mission) => mission.id === missionId)?.action === assignmentActivity;
   }
   if (assignmentActivity === 'planting' && activityKey.includes('planting')) return true;
   if (assignmentActivity === 'assembly' && activityKey.includes('assembly')) return true;
@@ -430,13 +606,32 @@ function completeMission(payload) {
   profile.missionProgress[mission.id] = {
     completedAt: Date.now(),
     score: payload.score ?? null,
+    prediction: cleanNotebookValue(payload.prediction),
+    control: cleanNotebookValue(payload.control),
     evidence: payload.evidence || '',
     explanation: payload.explanation || '',
+    reflection: cleanNotebookValue(payload.reflection),
     attempts: (profile.missionProgress[mission.id]?.attempts || 0) + 1
   };
+  profile.notebookEntries.unshift({
+    id: `note-${Date.now().toString(36)}-${mission.id}`,
+    missionId: mission.id,
+    title: cleanNotebookValue(payload.title || missionTitle(mission), 160),
+    prediction: cleanNotebookValue(payload.prediction),
+    control: cleanNotebookValue(payload.control),
+    observation: cleanNotebookValue(payload.evidence),
+    explanation: cleanNotebookValue(payload.explanation),
+    reflection: cleanNotebookValue(payload.reflection),
+    curriculumStrand: mission.curriculum.strand,
+    curriculumTheme: mission.curriculum.theme,
+    inquirySkills: mission.curriculum.skills,
+    completedAt: Date.now()
+  });
+  profile.notebookEntries = profile.notebookEntries.slice(0, 80);
   (payload.vocabulary || []).forEach((word) => uniquePush(profile.vocabulary, word));
   (payload.discoveries || []).forEach((item) => uniquePush(profile.discoveries, item));
   if (payload.badge) uniquePush(profile.badges, payload.badge);
+  awardScienceMilestones(profile);
   logActivity(profile, {
     type: 'mission',
     activityKey: `science:${mission.id}`,
@@ -504,7 +699,11 @@ function recordEarthObservation() {
       : ['atmosphere', 'ocean', 'rotation'],
     discoveries: [locale() === 'zh-Hant'
       ? '從太空可看到海洋、雲層和薄薄的大氣層。'
-      : 'Oceans, clouds and the thin atmosphere are visible from space.']
+      : 'Oceans, clouds and the thin atmosphere are visible from space.'],
+    prediction: locale() === 'zh-Hant' ? '我預測從太空可看到地球表面的不同特徵。' : 'I predicted that different features of Earth would be visible from space.',
+    control: locale() === 'zh-Hant' ? '觀察海洋、雲層和地球邊緣。' : 'Observe the oceans, clouds and edge of Earth.',
+    evidence: locale() === 'zh-Hant' ? '我看到藍色海洋、白色雲層和薄薄的大氣層。' : 'I saw blue oceans, white clouds and a thin atmosphere.',
+    explanation: locale() === 'zh-Hant' ? '顏色和形狀讓我們分辨地球表面及大氣層。' : 'Colours and shapes help us identify Earth’s surface and atmosphere.'
   });
 }
 
@@ -608,6 +807,7 @@ function renderMissionCard(profile, mission, index) {
       <span class="primary-mission-card__copy">
         <strong>${escapeHtml(missionTitle(mission))}</strong>
         <span>${escapeHtml(missionDescription(mission))}</span>
+        <span class="primary-curriculum-chip">${escapeHtml(strandText(mission.curriculum.strand))}</span>
       </span>
       <span class="primary-status-chip">${complete ? '✓ ' : ''}${escapeHtml(status)}</span>
     </button>`;
@@ -618,6 +818,34 @@ function collectionItems(profile) {
   const words = profile.vocabulary.map((value) => ({ icon: '🔤', title: value, type: text('science_words') }));
   const discoveries = profile.discoveries.map((value) => ({ icon: '🔎', title: value, type: text('collections') }));
   return badges.concat(words, discoveries).slice(0, 12);
+}
+
+function renderNotebookEntry(entry, pupilName = '') {
+  const title = entry.title || entry.missionId || text('notebook');
+  const mission = PRIMARY_MISSIONS.find((item) => item.id === entry.missionId);
+  const strand = entry.curriculumStrand || mission?.curriculum?.strand;
+  const theme = Array.isArray(entry.curriculumTheme)
+    ? entry.curriculumTheme[locale() === 'zh-Hant' ? 1 : 0]
+    : curriculumTheme(mission);
+  const skills = Array.isArray(entry.inquirySkills) ? entry.inquirySkills : mission?.curriculum?.skills || [];
+  const reflection = entry.reflection
+    ? `<div><strong>${text('pupil_note')}</strong><p>${escapeHtml(entry.reflection)}</p></div>`
+    : '';
+  return `
+    <details class="primary-notebook-entry">
+      <summary>
+        <span aria-hidden="true">📓</span>
+        <span><strong>${escapeHtml(title)}</strong>${pupilName ? `<small>${escapeHtml(pupilName)}</small>` : ''}<small>${escapeHtml(text('completed_on', { value: formatPrimaryDate(entry.completedAt) }))}</small></span>
+      </summary>
+      <div class="primary-notebook-entry__body">
+        ${strand ? `<div class="primary-notebook-entry__curriculum"><strong>${text('curriculum_strand')}</strong><p>${escapeHtml(strandText(strand))} · ${escapeHtml(theme)}</p><small>${text('inquiry_skills')}: ${escapeHtml(skills.map(skillText).join(' · '))}</small></div>` : ''}
+        <div><strong>${text('prediction')}</strong><p>${escapeHtml(entry.prediction || text('none'))}</p></div>
+        <div><strong>${text('fair_test')}</strong><p>${escapeHtml(entry.control || text('none'))}</p></div>
+        <div><strong>${text('observation')}</strong><p>${escapeHtml(entry.observation || text('none'))}</p></div>
+        <div><strong>${text('explanation')}</strong><p>${escapeHtml(entry.explanation || text('none'))}</p></div>
+        ${reflection}
+      </div>
+    </details>`;
 }
 
 function renderAssignmentTile(assignment, profile, allowLaunch) {
@@ -656,6 +884,7 @@ function renderPassport() {
   const completedMissions = Object.values(profile.missionProgress).filter((item) => item?.completedAt).length;
   const collection = collectionItems(profile);
   const assignments = matchingAssignments(profile);
+  const weeklyComplete = Math.min(2, weeklyInvestigationCount(profile));
   return `
     <div class="primary-passport-grid">
       <div class="primary-card primary-profile-hero">
@@ -674,6 +903,12 @@ function renderPassport() {
           <article><strong>${completedMissions}</strong><span>${text('missions')}</span></article>
           <article><strong>${profile.badges.length}</strong><span>${text('badges')}</span></article>
           <article><strong>${profile.vocabulary.length}</strong><span>${text('science_words')}</span></article>
+          <article><strong>${profile.notebookEntries.length}</strong><span>${text('notebook_entries')}</span></article>
+        </div>
+        <div class="primary-weekly-goal" role="button" tabindex="0" data-primary-narration="APP-006">
+          <div><strong>${text('weekly_goal')}</strong><span>${text('weekly_goal_progress', { complete: weeklyComplete, total: 2 })}</span></div>
+          <div class="primary-xp-track" style="--primary-xp:${weeklyComplete / 2 * 100}%"><span></span></div>
+          <small>${text('weekly_goal_help')}</small>
         </div>
         <div class="primary-section-heading"><div><h3>${text('assignments')}</h3></div></div>
         <div class="primary-assignment-list">
@@ -693,6 +928,12 @@ function renderPassport() {
           </div>
         </section>
         <section class="primary-card" style="margin-top:18px">
+          <div class="primary-section-heading"><div><h3>${text('notebook')}</h3><p>${text('notebook_help')}</p></div></div>
+          <div class="primary-notebook-list">${profile.notebookEntries.length
+            ? profile.notebookEntries.slice(0, 6).map((entry) => renderNotebookEntry(entry)).join('')
+            : `<div class="primary-empty">${text('no_notebook')}</div>`}</div>
+        </section>
+        <section class="primary-card" style="margin-top:18px">
           <div class="primary-section-heading"><div><h3>${text('collections')}</h3></div></div>
           ${collection.length ? `<div class="primary-collection-grid">${collection.map((item) => `
             <article class="primary-collection-item"><span class="primary-collection-item__icon" aria-hidden="true">${item.icon}</span><div><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.type)}</span></div></article>
@@ -707,7 +948,9 @@ function teacherTabs() {
     <nav class="primary-tabs" aria-label="${text('teacher_title')}">
       <button type="button" data-primary-tab="profiles" aria-selected="${teacherTab === 'profiles'}">${text('profiles')}</button>
       <button type="button" data-primary-tab="assignments" aria-selected="${teacherTab === 'assignments'}">${text('assignment_tab')}</button>
+      <button type="button" data-primary-tab="notebooks" aria-selected="${teacherTab === 'notebooks'}">${text('notebook')}</button>
       <button type="button" data-primary-tab="reports" aria-selected="${teacherTab === 'reports'}">${text('reports')}</button>
+      <button type="button" data-primary-tab="curriculum" aria-selected="${teacherTab === 'curriculum'}">${text('curriculum')}</button>
     </nav>`;
 }
 
@@ -733,7 +976,30 @@ function renderProfilesTab() {
             <button class="primary-button ${profile.id === primaryState.activeProfileId ? 'primary-button--accent' : 'primary-button--quiet'}" type="button" data-primary-switch="${escapeHtml(profile.id)}" ${profile.id === primaryState.activeProfileId ? 'disabled' : ''}>${profile.id === primaryState.activeProfileId ? text('active') : text('switch')}</button>
           </article>`).join('')}</div>
       </section>
+      <section class="primary-card primary-dashboard-grid__wide primary-local-data-card">
+        <div>
+          <p class="primary-kicker">${text('local_only_title')}</p>
+          <h3>${text('local_only_title')}</h3>
+          <p>${text('local_only_help')}</p>
+          <p><small>${text('backup_help')}</small></p>
+        </div>
+        <div class="primary-button-row">
+          <button class="primary-button primary-button--accent" type="button" data-primary-backup>${text('export_backup')}</button>
+          <label class="primary-button primary-button--quiet primary-file-button">${text('restore_backup')}<input type="file" accept="application/json,.json" data-primary-restore></label>
+        </div>
+      </section>
     </div>`;
+}
+
+function renderCurriculumTab() {
+  return `
+    <section class="primary-card">
+      <div class="primary-section-heading"><div><p class="primary-kicker">Hong Kong Science (Primary 1–6) · 2025</p><h3>${text('curriculum_title')}</h3><p>${text('curriculum_help')}</p></div></div>
+      <div class="primary-curriculum-grid">${Object.entries(HK_CURRICULUM_STRANDS).map(([key]) => {
+        const missions = PRIMARY_MISSIONS.filter((mission) => mission.curriculum.strand === key);
+        return `<article class="primary-curriculum-card"><span class="primary-curriculum-card__icon" aria-hidden="true">${key === 'life' ? '🌱' : key === 'matter' ? '⚡' : key === 'earth' ? '🌍' : '🛠️'}</span><h4>${escapeHtml(strandText(key))}</h4><p>${text('linked_missions', { value: missions.length })}</p><ul>${missions.map((mission) => `<li><strong>${escapeHtml(missionTitle(mission))}</strong><span>${escapeHtml(curriculumTheme(mission))}</span></li>`).join('')}</ul></article>`;
+      }).join('')}</div>
+    </section>`;
 }
 
 function assignmentTargetOptions() {
@@ -776,22 +1042,48 @@ function profileReport(profile) {
     topics[answer.topicKey] = (topics[answer.topicKey] || 0) + 1;
   });
   const topTopicKey = Object.entries(topics).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+  const completedMissionIds = Object.entries(profile.missionProgress)
+    .filter(([, progress]) => progress?.completedAt)
+    .map(([missionId]) => missionId);
+  const completedStrands = [...new Set(completedMissionIds.map((missionId) => (
+    PRIMARY_MISSIONS.find((mission) => mission.id === missionId)?.curriculum?.strand
+  )).filter(Boolean))];
   return {
     profile,
     level: profileLevelValue(profile),
     missions: Object.values(profile.missionProgress).filter((item) => item?.completedAt).length,
+    notebookEntries: profile.notebookEntries.length,
     accuracy: answers.length ? Math.round(correct / answers.length * 100) : 0,
-    topTopic: topicLabel(topTopicKey)
+    topTopic: topicLabel(topTopicKey),
+    completedStrands
   };
+}
+
+function renderNotebooksTab() {
+  const entries = primaryState.profiles.flatMap((profile) => (
+    profile.notebookEntries.map((entry) => ({ profile, entry }))
+  )).sort((a, b) => Number(b.entry.completedAt) - Number(a.entry.completedAt));
+  return `
+    <section class="primary-card">
+      <div class="primary-section-heading"><div><h3>${text('notebook')}</h3><p>${text('notebook_help')}</p></div></div>
+      <div class="primary-notebook-list">${entries.length
+        ? entries.map(({ profile, entry }) => renderNotebookEntry(entry, `${profile.avatar} ${profile.name}`)).join('')
+        : `<div class="primary-empty">${text('no_notebook')}</div>`}</div>
+    </section>`;
 }
 
 function renderReportsTab() {
   const reports = primaryState.profiles.map(profileReport);
+  const strandCounts = Object.keys(HK_CURRICULUM_STRANDS).map((strand) => ({
+    strand,
+    count: reports.filter((report) => report.completedStrands.includes(strand)).length
+  }));
   return `
     <section class="primary-card">
-      <div class="primary-section-heading"><div><h3>${text('reports')}</h3><p>${text('report_help')}</p></div><button class="primary-button primary-button--accent" type="button" data-primary-export>${text('export_csv')}</button></div>
-      <div class="primary-report-table-wrap"><table class="primary-report-table"><thead><tr><th>${text('pupil')}</th><th>${text('level', { value: '' })}</th><th>XP</th><th>${text('missions')}</th><th>${text('accuracy')}</th><th>${text('top_misconception')}</th></tr></thead><tbody>
-        ${reports.map((report) => `<tr><td>${report.profile.avatar} ${escapeHtml(report.profile.name)}</td><td>${report.level}</td><td>${report.profile.xp}</td><td>${report.missions}</td><td>${report.accuracy}%</td><td>${escapeHtml(report.topTopic)}</td></tr>`).join('')}
+      <div class="primary-section-heading"><div><h3>${text('reports')}</h3><p>${text('report_help')}</p><p class="primary-local-status">🔒 ${text('local_only_title')}</p></div><button class="primary-button primary-button--accent" type="button" data-primary-export>${text('export_csv')}</button></div>
+      <div class="primary-strand-summary">${strandCounts.map(({ strand, count }) => `<article><strong>${count}/${reports.length}</strong><span>${escapeHtml(strandText(strand))}</span></article>`).join('')}</div>
+      <div class="primary-report-table-wrap"><table class="primary-report-table"><thead><tr><th>${text('pupil')}</th><th>${text('level', { value: '' })}</th><th>XP</th><th>${text('missions')}</th><th>${text('curriculum')}</th><th>${text('notebook_entries')}</th><th>${text('accuracy')}</th><th>${text('top_misconception')}</th></tr></thead><tbody>
+        ${reports.map((report) => `<tr><td>${report.profile.avatar} ${escapeHtml(report.profile.name)}</td><td>${report.level}</td><td>${report.profile.xp}</td><td>${report.missions}</td><td>${escapeHtml(report.completedStrands.map(strandText).join(' · ') || text('none'))}</td><td>${report.notebookEntries}</td><td>${report.accuracy}%</td><td>${escapeHtml(report.topTopic)}</td></tr>`).join('')}
       </tbody></table></div>
     </section>`;
 }
@@ -799,28 +1091,44 @@ function renderReportsTab() {
 function renderTeacher() {
   const body = teacherTab === 'assignments'
     ? renderAssignmentsTab()
+    : teacherTab === 'notebooks'
+      ? renderNotebooksTab()
     : teacherTab === 'reports'
       ? renderReportsTab()
+    : teacherTab === 'curriculum'
+      ? renderCurriculumTab()
       : renderProfilesTab();
   return teacherTabs() + body;
 }
 
 function rerenderOpenOverlay() {
   if (!overlay || overlay.hidden) return;
-  overlayContent.innerHTML = primaryOverlayMode === 'teacher' ? renderTeacher() : renderPassport();
+  overlayContent.innerHTML = primaryOverlayMode === 'teacher'
+    ? renderTeacher()
+    : renderPassport();
 }
 
 function openOverlay(mode) {
-  primaryOverlayMode = mode === 'teacher' ? 'teacher' : 'passport';
-  overlayTitle.textContent = text(primaryOverlayMode === 'teacher' ? 'teacher_title' : 'passport_title');
-  overlayEyebrow.textContent = text(primaryOverlayMode === 'teacher' ? 'teacher_eyebrow' : 'passport_eyebrow');
+  const teacherMode = mode === 'teacher';
+  if (teacherMode && !teacherAccessAllowed) {
+    console.warn('TEACHER_ACCESS_DENIED');
+    return false;
+  }
+  primaryOverlayMode = teacherMode ? 'teacher' : 'passport';
+  overlayTitle.textContent = text(teacherMode ? 'teacher_title' : 'passport_title');
+  overlayEyebrow.textContent = text(teacherMode ? 'teacher_eyebrow' : 'passport_eyebrow');
   overlayClose.setAttribute('aria-label', text('close'));
-  overlayContent.innerHTML = primaryOverlayMode === 'teacher' ? renderTeacher() : renderPassport();
+  overlayContent.innerHTML = primaryOverlayMode === 'teacher'
+    ? renderTeacher()
+    : renderPassport();
   overlay.hidden = false;
   appRoot.dataset.primaryOverlay = 'open';
   profileButton.setAttribute('aria-expanded', String(primaryOverlayMode === 'passport'));
-  classroomButton.setAttribute('aria-expanded', String(primaryOverlayMode === 'teacher'));
-  window.setTimeout(() => overlayClose.focus(), 50);
+  classroomButton.setAttribute('aria-expanded', String(teacherMode));
+  window.setTimeout(() => {
+    overlayClose?.focus();
+  }, 50);
+  return true;
 }
 
 function closeOverlay() {
@@ -872,10 +1180,30 @@ function createAssignment(form) {
 
 function exportReports() {
   const rows = [
-    ['Pupil', 'Team', 'Age band', 'Level', 'XP', 'Missions', 'Quiz accuracy', 'Focus topic'],
+    ['Pupil', 'Team', 'Age band', 'Level', 'XP', 'Missions', 'Curriculum strands', 'Notebook entries', 'Quiz accuracy', 'Focus topic', 'Latest investigation', 'Latest curriculum strand', 'Latest curriculum theme', 'Latest prediction', 'Latest fair test', 'Latest observation', 'Latest explanation', 'Latest pupil note'],
     ...primaryState.profiles.map((profile) => {
       const report = profileReport(profile);
-      return [profile.name, profile.team, profile.ageBand, report.level, profile.xp, report.missions, `${report.accuracy}%`, report.topTopic];
+      const latest = profile.notebookEntries[0] || {};
+      return [
+        profile.name,
+        profile.team,
+        profile.ageBand,
+        report.level,
+        profile.xp,
+        report.missions,
+        report.completedStrands.map(strandText).join(' | '),
+        report.notebookEntries,
+        `${report.accuracy}%`,
+        report.topTopic,
+        latest.title || '',
+        latest.curriculumStrand ? strandText(latest.curriculumStrand) : '',
+        Array.isArray(latest.curriculumTheme) ? latest.curriculumTheme[locale() === 'zh-Hant' ? 1 : 0] : '',
+        latest.prediction || '',
+        latest.control || '',
+        latest.observation || '',
+        latest.explanation || '',
+        latest.reflection || ''
+      ];
     })
   ];
   const csv = rows.map((row) => row.map((value) => `"${String(value).replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -892,6 +1220,61 @@ function exportReports() {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function exportLocalBackup() {
+  const payload = JSON.stringify({
+    product: 'space-explorer',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    classroom: primaryState
+  }, null, 2);
+  if (typeof window.AeroLearning?.exportBackup === 'function') {
+    window.AeroLearning.exportBackup(payload);
+  } else {
+    const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `space-explorer-local-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  showToast(text('backup_ready'));
+}
+
+function restoreLocalBackup(file) {
+  if (!file || file.size > 2_000_000) {
+    showToast(text('backup_invalid'));
+    return;
+  }
+  const reader = new FileReader();
+  reader.addEventListener('load', () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ''));
+      const classroom = parsed?.product === 'space-explorer' && parsed?.schemaVersion === 1
+        ? parsed.classroom
+        : null;
+      if (!classroom || !Array.isArray(classroom.profiles) || classroom.profiles.length === 0) throw new Error('INVALID_BACKUP');
+      if (!window.confirm(text('restore_warning'))) return;
+      const profiles = classroom.profiles.map(normalizeProfile);
+      primaryState = {
+        version: 1,
+        activeProfileId: profiles.some((profile) => profile.id === classroom.activeProfileId)
+          ? classroom.activeProfileId
+          : profiles[0].id,
+        profiles,
+        assignments: Array.isArray(classroom.assignments) ? classroom.assignments : []
+      };
+      savePrimaryState();
+      showToast(text('backup_restored'));
+      rerenderOpenOverlay();
+    } catch (_error) {
+      showToast(text('backup_invalid'));
+    }
+  });
+  reader.addEventListener('error', () => showToast(text('backup_invalid')));
+  reader.readAsText(file);
+}
+
 function launchActivity(action) {
   closeOverlay();
   if (typeof window.aeroLaunchPrimaryActivity === 'function') {
@@ -901,19 +1284,35 @@ function launchActivity(action) {
   }
 }
 
-profileButton?.addEventListener('click', () => openOverlay('passport'));
-classroomButton?.addEventListener('click', () => openOverlay('teacher'));
+profileButton?.addEventListener('click', () => {
+  openOverlay('passport');
+  window.dispatchEvent(new CustomEvent('aero-narration-request', {
+    detail: { clipId: 'APP-005' }
+  }));
+});
+classroomButton?.addEventListener('click', () => {
+  if (teacherAccessAllowed) openOverlay('teacher');
+});
 overlayClose?.addEventListener('click', closeOverlay);
 overlay?.addEventListener('click', (event) => {
   if (event.target.closest('[data-primary-close]')) closeOverlay();
+  const narrationTarget = event.target.closest('[data-primary-narration]');
+  if (narrationTarget) {
+    window.dispatchEvent(new CustomEvent('aero-narration-request', {
+      detail: { clipId: narrationTarget.dataset.primaryNarration }
+    }));
+    return;
+  }
   const tabButton = event.target.closest('[data-primary-tab]');
   if (tabButton) {
+    if (!teacherAccessAllowed) return;
     teacherTab = tabButton.dataset.primaryTab;
     rerenderOpenOverlay();
     return;
   }
   const profileSwitch = event.target.closest('[data-primary-switch]');
   if (profileSwitch) {
+    if (!teacherAccessAllowed) return;
     const selected = primaryState.profiles.find((profile) => profile.id === profileSwitch.dataset.primarySwitch);
     if (!selected) return;
     primaryState.activeProfileId = selected.id;
@@ -927,10 +1326,27 @@ overlay?.addEventListener('click', (event) => {
     launchActivity(launchButton.dataset.primaryLaunch);
     return;
   }
-  if (event.target.closest('[data-primary-export]')) exportReports();
+  if (event.target.closest('[data-primary-export]') && teacherAccessAllowed) exportReports();
+  if (event.target.closest('[data-primary-backup]') && teacherAccessAllowed) exportLocalBackup();
+});
+
+overlay?.addEventListener('change', (event) => {
+  if (event.target.matches('[data-primary-restore]')) {
+    if (teacherAccessAllowed) restoreLocalBackup(event.target.files?.[0]);
+    event.target.value = '';
+  }
 });
 
 overlay?.addEventListener('submit', (event) => {
+  const teacherForm = event.target.matches(
+    '[data-primary-add-profile], [data-primary-add-assignment]'
+  );
+  if (teacherForm && !teacherAccessAllowed) {
+    event.preventDefault();
+    closeOverlay();
+    console.warn('TEACHER_ACTION_DENIED');
+    return;
+  }
   if (event.target.matches('[data-primary-add-profile]')) {
     event.preventDefault();
     createProfile(event.target);
@@ -941,6 +1357,14 @@ overlay?.addEventListener('submit', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
+  const narrationTarget = event.target.closest?.('[data-primary-narration]');
+  if (narrationTarget && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent('aero-narration-request', {
+      detail: { clipId: narrationTarget.dataset.primaryNarration }
+    }));
+    return;
+  }
   if (event.key === 'Escape' && overlay && !overlay.hidden) closeOverlay();
 });
 

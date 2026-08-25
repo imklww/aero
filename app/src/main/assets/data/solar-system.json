@@ -1,0 +1,157 @@
+{
+  "bodies": [
+    {
+      "id": "sun",
+      "name": { "en": "Sun", "zh-Hant": "太陽" },
+      "type": { "en": "Star", "zh-Hant": "恆星" },
+      "summary": {
+        "en": "The Sun is the star at the centre of our solar system. Its light and heat power almost every environment on Earth.",
+        "zh-Hant": "太陽是太陽系中心的恆星。它的光和熱為地球上幾乎所有環境提供能量。"
+      },
+      "diameter": "1,392,700 km",
+      "rotation": { "en": "About 27 Earth days", "zh-Hant": "約 27 個地球日" },
+      "orbit": { "en": "Centre of our system", "zh-Hant": "位於太陽系中心" },
+      "distance": { "en": "0 km", "zh-Hant": "0 公里" },
+      "question": {
+        "en": "Observe: which side of every planet is brightest, and what does that tell you about the light source?",
+        "zh-Hant": "觀察：每顆行星哪一面最明亮？這告訴你光源在哪裏？"
+      }
+    },
+    {
+      "id": "mercury",
+      "name": { "en": "Mercury", "zh-Hant": "水星" },
+      "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
+      "summary": {
+        "en": "Mercury is the smallest planet and the closest to the Sun. Its airless, cratered surface changes from extremely hot to extremely cold.",
+        "zh-Hant": "水星是最小、最接近太陽的行星。它幾乎沒有大氣，滿布隕石坑，地表溫差極大。"
+      },
+      "diameter": "4,879 km",
+      "rotation": { "en": "59 Earth days", "zh-Hant": "59 個地球日" },
+      "orbit": { "en": "88 Earth days", "zh-Hant": "88 個地球日" },
+      "distance": { "en": "57.9 million km", "zh-Hant": "5,790 萬公里" },
+      "question": {
+        "en": "Predict: why does Mercury complete a year much faster than Earth?",
+        "zh-Hant": "預測：為甚麼水星的一年比地球短得多？"
+      }
+    },
+    {
+      "id": "venus",
+      "name": { "en": "Venus", "zh-Hant": "金星" },
+      "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
+      "summary": {
+        "en": "Venus is wrapped in thick carbon-dioxide clouds. Its powerful greenhouse effect makes it the hottest planet, even hotter than Mercury.",
+        "zh-Hant": "金星被濃厚的二氧化碳雲層包圍。強烈的溫室效應令它成為最熱的行星，甚至比水星更熱。"
+      },
+      "diameter": "12,104 km",
+      "rotation": { "en": "243 Earth days, backwards", "zh-Hant": "243 個地球日，方向相反" },
+      "orbit": { "en": "225 Earth days", "zh-Hant": "225 個地球日" },
+      "distance": { "en": "108.2 million km", "zh-Hant": "1.082 億公里" },
+      "question": {
+        "en": "Explain: why is Venus hotter than the planet that is closest to the Sun?",
+        "zh-Hant": "解釋：為甚麼金星比最接近太陽的水星更熱？"
+      }
+    },
+    {
+      "id": "earth",
+      "name": { "en": "Earth", "zh-Hant": "地球" },
+      "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
+      "summary": {
+        "en": "Earth has liquid surface water, a protective atmosphere and the only life we currently know. Its Moon helps stabilise Earth’s tilt.",
+        "zh-Hant": "地球擁有液態地表水和保護性大氣，也是目前唯一已知有生命的世界。月球有助穩定地球的傾斜角度。"
+      },
+      "diameter": "12,742 km",
+      "rotation": { "en": "23 hours 56 minutes", "zh-Hant": "23 小時 56 分鐘" },
+      "orbit": { "en": "365.25 days", "zh-Hant": "365.25 日" },
+      "distance": { "en": "149.6 million km", "zh-Hant": "1.496 億公里" },
+      "question": {
+        "en": "Observe: identify the oceans, land, clouds and thin atmosphere on Earth’s model.",
+        "zh-Hant": "觀察：在地球模型上找出海洋、陸地、雲層和薄薄的大氣。"
+      }
+    },
+    {
+      "id": "mars",
+      "name": { "en": "Mars", "zh-Hant": "火星" },
+      "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
+      "summary": {
+        "en": "Iron minerals give Mars its rusty colour. It has polar ice, giant volcanoes and evidence that liquid water flowed there long ago.",
+        "zh-Hant": "含鐵礦物令火星呈鐵鏽紅色。它有極地冰冠、巨大火山，也有證據顯示很久以前曾有液態水流動。"
+      },
+      "diameter": "6,779 km",
+      "rotation": { "en": "24 hours 37 minutes", "zh-Hant": "24 小時 37 分鐘" },
+      "orbit": { "en": "687 Earth days", "zh-Hant": "687 個地球日" },
+      "distance": { "en": "227.9 million km", "zh-Hant": "2.279 億公里" },
+      "question": {
+        "en": "Compare: how is a day on Mars similar to a day on Earth?",
+        "zh-Hant": "比較：火星的一日和地球的一日有甚麼相似？"
+      }
+    },
+    {
+      "id": "jupiter",
+      "name": { "en": "Jupiter", "zh-Hant": "木星" },
+      "type": { "en": "Gas giant", "zh-Hant": "氣態巨行星" },
+      "summary": {
+        "en": "Jupiter is the largest planet. Its colourful bands are fast-moving clouds, and the Great Red Spot is a storm wider than Earth.",
+        "zh-Hant": "木星是最大的行星。彩色條紋是高速移動的雲層，大紅斑則是一個比地球更寬的風暴。"
+      },
+      "diameter": "139,820 km",
+      "rotation": { "en": "9 hours 56 minutes", "zh-Hant": "9 小時 56 分鐘" },
+      "orbit": { "en": "11.86 Earth years", "zh-Hant": "11.86 個地球年" },
+      "distance": { "en": "778.5 million km", "zh-Hant": "7.785 億公里" },
+      "question": {
+        "en": "Infer: what do Jupiter’s stretched cloud bands suggest about its winds?",
+        "zh-Hant": "推斷：木星拉長的雲帶反映它的風有甚麼特點？"
+      }
+    },
+    {
+      "id": "saturn",
+      "name": { "en": "Saturn", "zh-Hant": "土星" },
+      "type": { "en": "Gas giant", "zh-Hant": "氣態巨行星" },
+      "summary": {
+        "en": "Saturn’s broad rings are made of countless pieces of ice and rock. The planet itself is mostly hydrogen and helium.",
+        "zh-Hant": "土星寬闊的環由無數冰塊和岩石碎片組成。行星本身主要由氫和氦構成。"
+      },
+      "diameter": "116,460 km",
+      "rotation": { "en": "About 10.7 hours", "zh-Hant": "約 10.7 小時" },
+      "orbit": { "en": "29.45 Earth years", "zh-Hant": "29.45 個地球年" },
+      "distance": { "en": "1.43 billion km", "zh-Hant": "14.3 億公里" },
+      "question": {
+        "en": "Model: if each ring particle orbited Saturn, would the rings be one solid sheet?",
+        "zh-Hant": "建模：如果每顆環粒子都繞土星運行，行星環會是一整塊固體嗎？"
+      }
+    },
+    {
+      "id": "uranus",
+      "name": { "en": "Uranus", "zh-Hant": "天王星" },
+      "type": { "en": "Ice giant", "zh-Hant": "冰巨行星" },
+      "summary": {
+        "en": "Uranus is an ice giant that rotates on its side. Methane in its atmosphere absorbs red light and helps give the planet its blue-green colour.",
+        "zh-Hant": "天王星是一顆側身自轉的冰巨行星。大氣中的甲烷吸收紅光，令行星呈現藍綠色。"
+      },
+      "diameter": "50,724 km",
+      "rotation": { "en": "17 hours 14 minutes, backwards", "zh-Hant": "17 小時 14 分鐘，方向相反" },
+      "orbit": { "en": "84 Earth years", "zh-Hant": "84 個地球年" },
+      "distance": { "en": "2.87 billion km", "zh-Hant": "28.7 億公里" },
+      "question": {
+        "en": "Imagine: how might seasons differ on a planet that rolls around the Sun on its side?",
+        "zh-Hant": "想像：一顆側身繞太陽滾動的行星，季節會有甚麼不同？"
+      }
+    },
+    {
+      "id": "neptune",
+      "name": { "en": "Neptune", "zh-Hant": "海王星" },
+      "type": { "en": "Ice giant", "zh-Hant": "冰巨行星" },
+      "summary": {
+        "en": "Neptune is the farthest major planet from the Sun. It is a cold, blue ice giant with the fastest winds measured in the solar system.",
+        "zh-Hant": "海王星是距離太陽最遠的主要行星。它是一顆寒冷的藍色冰巨行星，擁有太陽系中量得最快的風。"
+      },
+      "diameter": "49,244 km",
+      "rotation": { "en": "16 hours 6 minutes", "zh-Hant": "16 小時 6 分鐘" },
+      "orbit": { "en": "164.8 Earth years", "zh-Hant": "164.8 個地球年" },
+      "distance": { "en": "4.50 billion km", "zh-Hant": "45.0 億公里" },
+      "question": {
+        "en": "Reason: why does Neptune take much longer than Earth to complete one orbit?",
+        "zh-Hant": "推理：為甚麼海王星繞太陽一周所需的時間比地球長得多？"
+      }
+    }
+  ]
+}

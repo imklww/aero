@@ -56,9 +56,9 @@ credentials or place them in the image.
 ## 3. Bootstrap content from a trusted machine
 
 With the production database URL supplied temporarily to the administration
-shell, create the first account, set a 6-64 character alphanumeric username and
-an 8-256 character password containing a letter, number, and symbol, then
-import each `.glb` and grant packages:
+shell, create the administrator and student accounts, set their 6-64 character
+alphanumeric usernames and shared 8-256 character password containing a
+letter, number, and symbol, then import each `.glb` and grant packages:
 
 ```sh
 npm ci
@@ -75,7 +75,8 @@ npm run grant-package -- tiangong
 Repeat the import and grant commands for other packages. The original files
 remain on the trusted machine; the API stores and serves the current database
 version only after authentication and entitlement checks. `grant-package`
-uses `AERO_BOOTSTRAP_EMAIL` from `.env.bootstrap.local`.
+uses `AERO_BOOTSTRAP_EMAIL` and `AERO_BOOTSTRAP_STUDENT_EMAIL` from
+`.env.bootstrap.local`, granting each package to both accounts.
 
 ## 4. Point the release app at HTTPS
 

@@ -1,17 +1,20 @@
 /**
- * space-explorer web viewer v0.75.
+ * space-explorer web viewer v0.88.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
 const CATALOG_URL = './data/catalog.json';
 const TIMELINE_URL = './data/timeline.json';
+const SOLAR_SYSTEM_URL = './data/solar-system.json';
+const NARRATION_URL = './data/narration.json';
+const NARRATION_SESSION_KEY = 'aero-narration-played-v1';
 const ZH_HANT_URL = './data/locales/zh-Hant.json';
 const ASSEMBLY_URLS = {
-  tiangong: './demos/tiangong-assembly/index.html?v=45',
-  iss: './demos/iss-assembly/index.html?v=4'
+  tiangong: './demos/tiangong-assembly/index.html?v=46',
+  iss: './demos/iss-assembly/index.html?v=5'
 };
-const PLANTING_URL = './demos/planting/index.html?v=9';
-const SCIENCE_MISSIONS_URL = './demos/science-missions/index.html?v=2';
+const PLANTING_URL = './demos/planting/index.html?v=10';
+const SCIENCE_MISSIONS_URL = './demos/science-missions/index.html?v=4';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -21,8 +24,6 @@ const EARTH_LAYOUT_MAX_SCALE = 1.5;
 const ORBIT_VIEWPORT_PADDING = 28;
 const BACKGROUND_VIDEO_RELOAD_LIMIT = 2;
 const HOME_INTRO_INACTIVITY_MS = 5 * 60 * 1000;
-const HOME_INTRO_ORBIT_REVEAL_DELAY_MS = 140;
-const HOME_INTRO_HOTSPOT_REVEAL_DELAY_MS = 360;
 const HOME_INTRO_COMPLETE_DELAY_MS = 1050;
 const ORBIT_REFERENCE_RADII = {
   tiangong: 259,
@@ -34,13 +35,28 @@ const viewerSection = document.querySelector('.viewer-section');
 const app = document.querySelector('.app');
 const homeTitleOverlay = document.getElementById('home-title-overlay');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
+const earthBackgroundSource = earthBackgroundVideo?.querySelector('source');
 const homeSpacecraftHotspots = document.querySelectorAll('[data-spacecraft-id]');
 const homeOrbitRings = document.querySelectorAll('[data-orbit-for]');
 const earthInfoHotspot = document.getElementById('earth-info-hotspot');
 const earthInfoPanel = document.getElementById('earth-info-panel');
 const earthInfoCloseButton = document.getElementById('earth-info-close');
+const earthSolarExitButton = document.getElementById('earth-solar-exit');
 const homePageDownButton = document.getElementById('home-page-down');
 const homePageUpButton = document.getElementById('home-page-up');
+const homePageTargetButtons = document.querySelectorAll('[data-home-page-target]');
+const solarMap = document.querySelector('.solar-map');
+const solarDestinations = document.querySelectorAll('[data-solar-body]');
+const solarDetail = document.getElementById('solar-detail');
+const solarDetailCloseButton = document.getElementById('solar-detail-close');
+const solarDetailTitle = document.getElementById('solar-detail-title');
+const solarDetailType = document.getElementById('solar-detail-type');
+const solarDetailSummary = document.getElementById('solar-detail-summary');
+const solarDetailDiameter = document.getElementById('solar-detail-diameter');
+const solarDetailRotation = document.getElementById('solar-detail-rotation');
+const solarDetailOrbit = document.getElementById('solar-detail-orbit');
+const solarDetailDistance = document.getElementById('solar-detail-distance');
+const solarDetailQuestion = document.getElementById('solar-detail-question');
 const timelineSlider = document.getElementById('timeline-slider');
 const timelineTicks = document.getElementById('timeline-ticks');
 const timelineEventYear = document.getElementById('timeline-event-year');
@@ -96,11 +112,13 @@ const reduceMotionButton = document.getElementById('reduce-motion-button');
 const textSizeButton = document.getElementById('text-size-button');
 const textSizeValue = document.getElementById('text-size-value');
 const contrastButton = document.getElementById('contrast-button');
+const readAloudButton = document.getElementById('read-aloud-button');
 let resetSpacecraftPhotoView = () => {};
 let closeSpacecraftPhotoFullscreen = () => {};
 let refreshTimelineLocalization = () => {};
 let backgroundVideoNeedsReload = false;
 let backgroundVideoReloadAttempts = 0;
+let earthSceneActivated = false;
 let homeIntroIdleTimer = null;
 let homeIntroLastActivityAt = Date.now();
 let homeIntroSequenceTimers = [];
@@ -109,10 +127,35 @@ let lastPointerActivityAt = 0;
 const ENGLISH_UI = {
   app_title: 'space-explorer',
   home_screen: 'space-explorer home screen',
-  explorer: 'explorer',
-  enter_explorer: 'Enter explorer',
+  explorer: 'Explorer',
+  enter_explorer: 'Enter Explorer',
   spacecraft_selection: 'Spacecraft selection',
   additional_content: 'Additional space-explorer content',
+  solar_system_map: 'Interactive Solar System destination map',
+  destination_map: 'Destination map',
+  explore_solar_system: 'Explore the Solar System',
+  solar_system_intro: 'Choose a world, compare its scale and discover the science behind what you see.',
+  explorer_sections: 'Explorer sections',
+  solar_system: 'Solar System',
+  timeline_short: 'Timeline',
+  select_solar_destination: 'Select a Solar System destination',
+  planet_groups: 'Planet groups',
+  rocky_worlds: 'Rocky worlds',
+  giant_planets: 'Giant planets',
+  solar_not_to_scale: 'Learning map · Planet sizes and distances are not to scale',
+  close_planet_info: 'Close planet information',
+  diameter: 'Diameter',
+  rotation_period: 'One rotation',
+  orbital_period: 'One orbit',
+  distance_from_sun: 'Distance from Sun',
+  science_mission_prompt: 'Science mission',
+  explore_body: 'Explore {name}',
+  open_spinning_earth: 'Open the spinning Earth',
+  body_coming_soon: '{name} mission coming soon',
+  show_solar_system: 'Show Solar System map',
+  show_timeline: 'Show aerospace timeline',
+  return_solar_system: 'Return to Solar System map',
+  exit_to_solar_system: 'Exit to Solar System',
   expanded_image_controls: 'Expanded image controls',
   timeline_label: 'World aerospace history timeline',
   home_navigation: 'Home page navigation',
@@ -180,7 +223,7 @@ const ENGLISH_UI = {
   planting_lab: 'Space Seed Lab',
   planting_game: 'Space planting game',
   science_missions: 'Science missions',
-  science_missions_description: 'Predict, test, observe and explain in three guided investigations.',
+  science_missions_description: 'Predict, test, observe and explain in six guided investigations.',
   science_mission_lab: 'Primary Science Mission Lab',
   science_mission_game: 'Guided primary science investigations',
   qa: 'Q&A',
@@ -246,6 +289,11 @@ const ENGLISH_UI = {
   text_larger: 'Larger',
   high_contrast: 'High contrast',
   high_contrast_description: 'Strengthen text, borders, and control contrast.',
+  read_aloud: 'Read visible text aloud',
+  read_aloud_description: 'Use the device voice for the current Earth, timeline, spacecraft or activity text.',
+  stop_reading: 'Stop reading',
+  read_aloud_unavailable: 'Read aloud is unavailable on this device.',
+  narration_played_once: 'The welcome narration plays only once per app session.',
   narration_pending: 'Narration controls are ready for audio files to be added later.',
   what_it_meant: 'What it meant in {year}',
   spacecraft_photo: 'Spacecraft photograph',
@@ -334,7 +382,6 @@ function playHomeIntro(reason = 'idle') {
   }
 
   setHomeOrbitRunning(false);
-  resumeBackgroundVideoOnHome();
   console.log('HOME_INTRO_WAITING', reason);
 }
 
@@ -344,17 +391,14 @@ function enterHomeIntro() {
   clearHomeIntroSequenceTimers();
   app.dataset.homeIntro = 'fading';
   homeTitleOverlay.disabled = true;
+  playNarrationOnce(narrationContext('home', 'intro'));
+  // Reveal the navigator under the fixed title layer immediately; the text
+  // and matching galaxy tint then dissolve without sliding with page zero.
+  setHomePage(1);
 
   homeIntroSequenceTimers.push(window.setTimeout(() => {
-    app.dataset.homeOrbit = 'visible';
-  }, HOME_INTRO_ORBIT_REVEAL_DELAY_MS));
-
-  homeIntroSequenceTimers.push(window.setTimeout(() => {
-    app.dataset.homeHotspots = 'visible';
-    setHomeOrbitRunning(true, true);
-  }, HOME_INTRO_HOTSPOT_REVEAL_DELAY_MS));
-
-  homeIntroSequenceTimers.push(window.setTimeout(() => {
+    // v0.81: The destination navigator is now the first screen revealed after
+    // the title. Earth leads back to the live rotating-Earth scene.
     app.dataset.homeIntro = 'complete';
     homeTitleOverlay.hidden = true;
     homeIntroLastActivityAt = Date.now();
@@ -387,12 +431,16 @@ function setupHomeIntro() {
       registerHomeActivity();
     } else if (event.data?.type === 'aero-locale-change') {
       setLocale(event.data.locale);
+    } else if (event.data?.type === 'aero-narration-request') {
+      activeEmbeddedNarrationId = event.data.clipId || activeEmbeddedNarrationId;
+      playNarrationOnce(event.data.clipId);
     } else if (event.data?.type === 'aero-learning-event') {
       const payload = event.data.payload || {};
       sendLearningEvent('recordActivity', payload);
       if (payload.activityType !== 'science-mission') {
         window.AeroPrimary?.recordActivity?.(payload);
       }
+      if (payload.completed) playNarrationOnce(narrationContext('reward', 'complete'));
     }
   });
 
@@ -437,14 +485,21 @@ let spacecraft = null;
 let cameraConfig = null;
 let questionBank = null;
 let zhHantContent = null;
+let solarSystemData = null;
+let narrationData = null;
 let activeLocale = 'en';
 let activeSpacecraftId = null;
+let activeSolarBodyId = '';
 let currentQuestion = null;
 let quizSession = null;
 let quizAnswerState = null;
 let learningSummary = { progress: [], revisions: [] };
 let activePanelView = null;
 let activeEmbeddedActivity = null;
+let activeEmbeddedNarrationId = '';
+let activeTimelineNarrationId = 'TIME-001';
+let pendingNarrationId = '';
+let pendingModelNarration = null;
 let activeCameraPartId = null;
 let lastSelectedPartId = null;
 let rotateResumeTimer = null;
@@ -453,6 +508,9 @@ let panelPointerStart = null;
 let earthLayoutResizeFrame = null;
 let defaultCameraRadius = null;
 const spacecraftRecords = new Map();
+const narratedClipIds = loadNarratedClipIds();
+const recordedNarrationAudio = new Audio();
+recordedNarrationAudio.preload = 'none';
 const QUIZ_POINTS = { easy: 100, medium: 200, hard: 300 };
 const QUIZ_ROUND_SIZE = 5;
 
@@ -507,6 +565,15 @@ function localizedTimelineValue(event, field) {
     ? zhHantContent?.timeline?.[timelineTranslationKey(event)]?.[field]
     : null;
   return translated || event[field] || '';
+}
+
+function localizedSolarValue(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return value || '';
+  return value[activeLocale] || value.en || '';
+}
+
+function solarBodyById(bodyId) {
+  return solarSystemData?.bodies?.find((body) => body.id === bodyId) || null;
 }
 
 function localizedDifficulty(difficulty) {
@@ -590,6 +657,112 @@ function updateHomeLocalization() {
     }
     hotspot.setAttribute('aria-label', uiText('load_spacecraft', { name: title }));
   });
+}
+
+function updateHomePageControls() {
+  const pageIndex = Number(app.dataset.homePage || 0);
+  homePageTargetButtons.forEach((button) => {
+    const targetPage = Number(button.dataset.homePageTarget);
+    if (targetPage === pageIndex) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+
+  if (homePageDownButton) {
+    homePageDownButton.setAttribute('aria-label', uiText('show_timeline'));
+  }
+  if (homePageUpButton) {
+    const previousLabelKey = pageIndex === 2 ? 'return_solar_system' : 'return_spacecraft_page';
+    homePageUpButton.setAttribute('aria-label', uiText(previousLabelKey));
+  }
+}
+
+function renderSolarBody(bodyId) {
+  const body = solarBodyById(bodyId);
+  if (!body || !solarDetail) return;
+
+  activeSolarBodyId = bodyId;
+  const name = localizedSolarValue(body.name);
+  if (solarDetailTitle) solarDetailTitle.textContent = name;
+  if (solarDetailType) solarDetailType.textContent = localizedSolarValue(body.type);
+  if (solarDetailSummary) solarDetailSummary.textContent = localizedSolarValue(body.summary);
+  if (solarDetailDiameter) solarDetailDiameter.textContent = localizedSolarValue(body.diameter);
+  if (solarDetailRotation) solarDetailRotation.textContent = localizedSolarValue(body.rotation);
+  if (solarDetailOrbit) solarDetailOrbit.textContent = localizedSolarValue(body.orbit);
+  if (solarDetailDistance) solarDetailDistance.textContent = localizedSolarValue(body.distance);
+  if (solarDetailQuestion) solarDetailQuestion.textContent = localizedSolarValue(body.question);
+
+  solarDestinations.forEach((button) => {
+    const selected = button.dataset.solarBody === bodyId;
+    button.classList.toggle('is-selected', selected);
+    button.setAttribute('aria-expanded', String(selected));
+  });
+  solarDetail.hidden = false;
+  solarDetail.scrollTop = 0;
+  if (solarMap) solarMap.scrollTop = 0;
+}
+
+function closeSolarDetail(restoreFocus = true) {
+  const previousBodyId = activeSolarBodyId;
+  activeSolarBodyId = '';
+  if (solarDetail) solarDetail.hidden = true;
+  solarDestinations.forEach((button) => {
+    button.classList.remove('is-selected');
+    button.setAttribute('aria-expanded', 'false');
+  });
+  if (restoreFocus && previousBodyId && app.dataset.homePage === '1') {
+    const previousButton = document.querySelector(`[data-solar-body="${previousBodyId}"]`);
+    try {
+      previousButton?.focus({ preventScroll: true });
+    } catch (_error) {
+      previousButton?.focus();
+    }
+  }
+  if (solarMap) solarMap.scrollTop = 0;
+}
+
+function updateSolarSystemLocalization() {
+  solarDestinations.forEach((button) => {
+    const body = solarBodyById(button.dataset.solarBody);
+    if (!body) return;
+    const name = localizedSolarValue(body.name);
+    const label = button.querySelector('[data-solar-name]');
+    if (label) label.textContent = name;
+    const isEarth = button.dataset.solarBody === 'earth';
+    button.setAttribute(
+      'aria-label',
+      uiText(isEarth ? 'open_spinning_earth' : 'body_coming_soon', { name })
+    );
+  });
+  if (activeSolarBodyId) renderSolarBody(activeSolarBodyId);
+}
+
+function openSpinningEarth() {
+  closeSolarDetail(false);
+  activateEarthSceneMedia();
+  app.dataset.homeOrbit = 'visible';
+  app.dataset.homeHotspots = 'visible';
+  setHomePage(0, true);
+  playNarrationOnce(narrationContext('home', 'earth'));
+  console.log('SOLAR_DESTINATION_OPENED', 'earth');
+}
+
+function setupSolarSystem(data) {
+  solarSystemData = data;
+  solarDestinations.forEach((button) => {
+    const isEarth = button.dataset.solarBody === 'earth';
+    button.dataset.solarState = isEarth ? 'available' : 'unavailable';
+    button.setAttribute('aria-disabled', String(!isEarth));
+    button.removeAttribute('aria-controls');
+    button.removeAttribute('aria-expanded');
+    if (isEarth) button.addEventListener('click', openSpinningEarth);
+  });
+  solarDetailCloseButton?.addEventListener('click', () => closeSolarDetail(true));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || solarDetail?.hidden) return;
+    event.preventDefault();
+    closeSolarDetail(true);
+  });
+  updateSolarSystemLocalization();
 }
 
 function setEarthInfoOpen(open) {
@@ -714,6 +887,8 @@ function applyLocalization() {
   }
 
   updateHomeLocalization();
+  updateHomePageControls();
+  updateSolarSystemLocalization();
   updateHotspotLocalization();
   refreshTimelineLocalization();
   refreshActivePanelLocalization();
@@ -782,13 +957,31 @@ function setupLanguageToggle() {
   });
 }
 
+// v0.82: Do not create the legacy WebView video/compositor surface until the
+// learner selects Earth from the destination navigator.
+function activateEarthSceneMedia() {
+  if (!earthBackgroundVideo || !earthBackgroundSource || earthSceneActivated) return;
+
+  const sourceUrl = earthBackgroundSource.dataset.src;
+  if (!sourceUrl) return;
+
+  earthSceneActivated = true;
+  earthBackgroundSource.setAttribute('src', sourceUrl);
+  earthBackgroundVideo.load();
+  console.log('EARTH_SCENE_MEDIA_ATTACHED');
+}
+
 // v0.7: Pause the decorative Earth loop while interactive UI is hovered/focused.
 function pauseBackgroundVideo() {
   earthBackgroundVideo?.pause();
 }
 
 function reloadBackgroundVideo() {
-  if (!earthBackgroundVideo || backgroundVideoReloadAttempts >= BACKGROUND_VIDEO_RELOAD_LIMIT) {
+  if (
+    !earthSceneActivated
+    || !earthBackgroundVideo
+    || backgroundVideoReloadAttempts >= BACKGROUND_VIDEO_RELOAD_LIMIT
+  ) {
     return false;
   }
 
@@ -807,6 +1000,7 @@ function resumeBackgroundVideoOnHome() {
     app.dataset.motion === 'reduced' ||
     app.dataset.screen !== 'home' ||
     app.dataset.homePage !== '0' ||
+    !earthSceneActivated ||
     !earthBackgroundVideo
   ) {
     return;
@@ -1160,6 +1354,230 @@ function applyContrastPreference(enabled, persist = true) {
   }
 }
 
+let readAloudActive = false;
+let activeRecordedNarrationId = '';
+
+function narrationClip(clipId) {
+  if (activeLocale !== 'en' || !clipId) return null;
+  return narrationData?.clips?.en?.[clipId] || null;
+}
+
+function loadNarratedClipIds() {
+  try {
+    const values = JSON.parse(window.sessionStorage.getItem(NARRATION_SESSION_KEY) || '[]');
+    return new Set(Array.isArray(values) ? values.filter((value) => typeof value === 'string') : []);
+  } catch (_error) {
+    return new Set();
+  }
+}
+
+function rememberNarratedClip(clipId) {
+  if (!clipId) return;
+  narratedClipIds.add(clipId);
+  try {
+    window.sessionStorage.setItem(NARRATION_SESSION_KEY, JSON.stringify([...narratedClipIds]));
+  } catch (_error) {
+    // In-memory replay policy still applies if session storage is unavailable.
+  }
+}
+
+function narrationReplayBlocked(clipId, clip = narrationClip(clipId)) {
+  return Boolean(clip && clip.replayable === false && narratedClipIds.has(clipId));
+}
+
+function narrationContext(...path) {
+  let value = narrationData?.contexts;
+  for (const key of path) value = value?.[key];
+  return typeof value === 'string' ? value : '';
+}
+
+function spacecraftNarrationClipId(partId = '') {
+  if (!activeSpacecraftId) return '';
+  return narrationContext('spacecraft', activeSpacecraftId, partId || 'overview');
+}
+
+function currentNarrationClipId() {
+  if (app.dataset.assembly === 'open' && activeEmbeddedNarrationId) {
+    return activeEmbeddedNarrationId;
+  }
+
+  if (app.dataset.screen === 'detail') {
+    if (activePanelView?.type === 'part') {
+      return spacecraftNarrationClipId(activePanelView.partId);
+    }
+    if (['difficulty', 'question'].includes(activePanelView?.type)) {
+      return narrationContext('quiz', 'launch');
+    }
+    if (activePanelView?.type === 'answer') {
+      return narrationContext('quiz', 'review');
+    }
+    if (activePanelView?.type === 'summary') {
+      return narrationContext('quiz', 'explain');
+    }
+    return spacecraftNarrationClipId();
+  }
+
+  const homePage = Number(app.dataset.homePage || 0);
+  if (homePage === 2) return activeTimelineNarrationId || narrationContext('timeline', 'launch');
+  if (homePage === 1) return narrationContext('home', 'navigator');
+  return narrationContext('home', 'earth');
+}
+
+function visibleReadableText() {
+  const candidates = [
+    earthInfoPanel,
+    infoPanel,
+    solarDetail,
+    document.querySelector('.home-page--solar-system'),
+    document.querySelector('.timeline-event-card'),
+    document.querySelector('.home-page--orbit')
+  ].filter(Boolean);
+  for (const target of candidates) {
+    if (target.getClientRects().length === 0 || target.hidden || target.getAttribute('aria-hidden') === 'true') continue;
+    const readable = Array.from(target.querySelectorAll('h1, h2, h3, p, dt, dd, figcaption'))
+      .filter((element) => element.getClientRects().length > 0)
+      .map((element) => element.textContent.trim())
+      .filter(Boolean);
+    if (readable.length) return Array.from(new Set(readable)).join('. ');
+  }
+  return '';
+}
+
+function updateReadAloudControl(statusMessage = '') {
+  const label = readAloudButton?.querySelector('strong');
+  const description = readAloudButton?.querySelector('span');
+  if (label) label.textContent = uiText(readAloudActive ? 'stop_reading' : 'read_aloud');
+  const recordedTitle = narrationClip(activeRecordedNarrationId)?.title;
+  if (description) {
+    description.textContent = statusMessage
+      || (readAloudActive && recordedTitle ? recordedTitle : uiText('read_aloud_description'));
+  }
+  readAloudButton?.setAttribute('aria-pressed', String(readAloudActive));
+  if (readAloudButton) {
+    const replayBlocked = narrationReplayBlocked(currentNarrationClipId());
+    readAloudButton.disabled = !readAloudActive && replayBlocked;
+    if (replayBlocked) {
+      readAloudButton.setAttribute('title', uiText('narration_played_once'));
+    } else {
+      readAloudButton.removeAttribute('title');
+    }
+  }
+}
+
+function stopReadAloud() {
+  window.speechSynthesis?.cancel();
+  pendingModelNarration = null;
+  recordedNarrationAudio.pause();
+  recordedNarrationAudio.currentTime = 0;
+  activeRecordedNarrationId = '';
+  readAloudActive = false;
+  updateReadAloudControl();
+}
+
+function finishRecordedNarration(statusMessage = '') {
+  activeRecordedNarrationId = '';
+  readAloudActive = false;
+  updateReadAloudControl(statusMessage);
+}
+
+function narrationRequiresLoadedModel(clipId) {
+  return /^(TG|ISS)-/.test(String(clipId || ''));
+}
+
+function playRecordedNarration(clipId, { once = false } = {}) {
+  const clip = narrationClip(clipId);
+  if (!clip) {
+    if (!narrationData && clipId) pendingNarrationId = clipId;
+    return false;
+  }
+  if (narrationReplayBlocked(clipId, clip)) {
+    updateReadAloudControl(uiText('narration_played_once'));
+    return false;
+  }
+  if (once && narratedClipIds.has(clipId)) return false;
+  if (narrationRequiresLoadedModel(clipId) && app.dataset.model !== 'loaded') {
+    pendingModelNarration = { clipId, once };
+    activeRecordedNarrationId = clipId;
+    readAloudActive = true;
+    updateReadAloudControl(uiText('preparing_spacecraft'));
+    console.log('RECORDED_NARRATION_WAITING_FOR_MODEL', clipId, app.dataset.model);
+    return true;
+  }
+
+  pendingModelNarration = null;
+  window.speechSynthesis?.cancel();
+  recordedNarrationAudio.pause();
+  recordedNarrationAudio.src = clip.src;
+  recordedNarrationAudio.currentTime = 0;
+  activeRecordedNarrationId = clipId;
+  readAloudActive = true;
+  updateReadAloudControl(clip.title);
+
+  const playback = recordedNarrationAudio.play();
+  if (playback?.then) {
+    playback
+      .then(() => {
+        if (once || clip.replayable === false) rememberNarratedClip(clipId);
+      })
+      .catch(() => finishRecordedNarration(uiText('read_aloud_unavailable')));
+  } else if (once || clip.replayable === false) {
+    rememberNarratedClip(clipId);
+  }
+  console.log('RECORDED_NARRATION_PLAYING', clipId);
+  return true;
+}
+
+function playNarrationOnce(clipId) {
+  return playRecordedNarration(clipId, { once: true });
+}
+
+recordedNarrationAudio.addEventListener('ended', () => finishRecordedNarration());
+recordedNarrationAudio.addEventListener('error', () => {
+  console.error('RECORDED_NARRATION_ERROR', activeRecordedNarrationId);
+  finishRecordedNarration(uiText('read_aloud_unavailable'));
+});
+
+function speakVisibleText() {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    updateReadAloudControl(uiText('read_aloud_unavailable'));
+    return;
+  }
+  const content = visibleReadableText();
+  if (!content) {
+    updateReadAloudControl(uiText('read_aloud_unavailable'));
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(content.slice(0, 7000));
+  utterance.lang = activeLocale === 'zh-Hant' ? 'zh-HK' : 'en-GB';
+  utterance.rate = 0.9;
+  utterance.onend = () => {
+    readAloudActive = false;
+    updateReadAloudControl();
+  };
+  utterance.onerror = () => {
+    readAloudActive = false;
+    updateReadAloudControl(uiText('read_aloud_unavailable'));
+  };
+  readAloudActive = true;
+  updateReadAloudControl();
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utterance);
+}
+
+function toggleReadAloud() {
+  if (readAloudActive) {
+    stopReadAloud();
+    return;
+  }
+  const clipId = currentNarrationClipId();
+  if (narrationReplayBlocked(clipId)) {
+    updateReadAloudControl(uiText('narration_played_once'));
+    return;
+  }
+  if (playRecordedNarration(clipId)) return;
+  speakVisibleText();
+}
+
 function setupAccessibility() {
   let storedMotion = null;
   let storedTextSize = 'normal';
@@ -1176,6 +1594,7 @@ function setupAccessibility() {
   applyMotionPreference(storedMotion === null ? Boolean(prefersReduced) : storedMotion === 'true', false);
   applyTextSize(storedTextSize, false);
   applyContrastPreference(storedContrast, false);
+  updateReadAloudControl();
   setAccessibilityPanelOpen(false);
 
   accessibilityButton?.addEventListener('click', () => {
@@ -1195,6 +1614,12 @@ function setupAccessibility() {
   });
   contrastButton?.addEventListener('click', () => {
     applyContrastPreference(app.dataset.contrast !== 'high');
+  });
+  readAloudButton?.addEventListener('click', toggleReadAloud);
+  window.addEventListener('aero-locale-change', stopReadAloud);
+  window.addEventListener('aero-narration-request', (event) => {
+    const clipId = event.detail?.clipId;
+    if (clipId) playNarrationOnce(clipId);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && accessibilityPanel?.hidden === false) {
@@ -1696,6 +2121,7 @@ function showPartInfo(partId) {
   setActiveHotspot(partId);
   focusCameraOnPart(partId);
   renderPartInfoPanel(partId);
+  playNarrationOnce(spacecraftNarrationClipId(partId));
 }
 
 function renderSpacecraftOverview() {
@@ -1738,6 +2164,7 @@ function openActivityEntrance() {
   quizAnswerState = null;
   clearActiveHotspots();
   renderActivityEntrance();
+  playNarrationOnce(narrationContext('home', 'missionScientist'));
 }
 
 function renderActivityEntrance() {
@@ -1775,10 +2202,11 @@ function renderActivityEntrance() {
   `);
 }
 
-function openEmbeddedActivity(url, title, label, activityId) {
+function openEmbeddedActivity(url, title, label, activityId, narrationId = '') {
   if (!assemblyOverlay || !assemblyFrame || !url) return;
 
   activeEmbeddedActivity = activityId;
+  activeEmbeddedNarrationId = narrationId;
   if (assemblyFrame.getAttribute('src') !== url) {
     assemblyFrame.setAttribute('src', url);
   }
@@ -1791,6 +2219,7 @@ function openEmbeddedActivity(url, title, label, activityId) {
   pauseAutoRotate();
   app.dataset.assembly = 'open';
   assemblyOverlay.setAttribute('aria-hidden', 'false');
+  playNarrationOnce(narrationId);
   assemblyFrame.addEventListener('load', () => {
     assemblyFrame.contentWindow?.postMessage({
       type: 'aero-set-locale',
@@ -1809,7 +2238,8 @@ function openAssemblyGame() {
     ASSEMBLY_URLS[activeSpacecraftId],
     uiText('assembly_lab', { name: title }),
     uiText('assembly_game', { name: title }),
-    'assembly'
+    'assembly',
+    narrationContext('assembly', 'launch')
   );
 }
 
@@ -1818,7 +2248,8 @@ function openPlantingGame() {
     PLANTING_URL,
     uiText('planting_lab'),
     uiText('planting_game'),
-    'planting'
+    'planting',
+    narrationContext('planting', 'launch')
   );
 }
 
@@ -1829,7 +2260,8 @@ function openScienceMissions(missionId = '') {
     url.href,
     uiText('science_mission_lab'),
     uiText('science_mission_game'),
-    'science'
+    'science',
+    narrationContext('science', missionId || 'launch')
   );
 }
 
@@ -1839,6 +2271,8 @@ function closeAssemblyGame(restoreFocus = true) {
   app.dataset.assembly = 'closed';
   assemblyOverlay.setAttribute('aria-hidden', 'true');
   activeEmbeddedActivity = null;
+  activeEmbeddedNarrationId = '';
+  stopReadAloud();
   if (app.dataset.screen === 'detail') resumeAutoRotate();
   if (restoreFocus && !gameButton?.hidden) gameButton.focus();
 }
@@ -1851,6 +2285,7 @@ function openQuizDifficulty() {
   clearActiveHotspots();
   renderQuizDifficulty();
   requestLearningSummary();
+  playNarrationOnce(narrationContext('quiz', 'launch'));
 }
 
 function renderQuizDifficulty() {
@@ -2065,6 +2500,7 @@ function startRevisionQuiz() {
     saved: false
   };
   renderQuizQuestion();
+  playNarrationOnce(narrationContext('quiz', 'revision'));
 }
 
 function answerQuizQuestion(answerIndex) {
@@ -2134,6 +2570,7 @@ function renderQuizAnswerResult() {
       </button>
     </section>
   `);
+  playNarrationOnce(narrationContext('quiz', correct ? 'explain' : 'review'));
 }
 
 function renderQuizSummary() {
@@ -2197,6 +2634,7 @@ function renderQuizSummary() {
       </button>
     </section>
   `);
+  playNarrationOnce(narrationContext('reward', 'evidence'));
 }
 
 function advanceQuiz() {
@@ -2406,7 +2844,7 @@ function setHomeOrbitRunning(running, restart = false) {
 }
 
 function refreshHomeVideoSurface() {
-  if (!earthBackgroundVideo) return;
+  if (!earthSceneActivated || !earthBackgroundVideo) return;
 
   // Recreate the promoted video layer after page two is removed. Some Android
   // WebView GPU compositors otherwise reuse the opaque page-two surface and
@@ -2449,13 +2887,16 @@ function returnToHome() {
 }
 
 function setHomePage(pageIndex, forceRefresh = false) {
-  const safePageIndex = Math.max(0, Math.min(1, pageIndex));
+  const safePageIndex = Math.max(0, Math.min(2, pageIndex));
   const previousPageIndex = Number(app.dataset.homePage || 0);
   if (safePageIndex !== 0) setEarthInfoOpen(false);
   if (safePageIndex !== previousPageIndex) closeSpacecraftPhotoFullscreen();
   app.dataset.homePage = String(safePageIndex);
+  // Keep focus/automation scroll-to-view from shifting the fixed page stack.
+  app.scrollTop = 0;
+  updateHomePageControls();
 
-  if (safePageIndex === 1) {
+  if (safePageIndex !== 0) {
     setHomeOrbitRunning(false);
     pauseBackgroundVideo();
   } else {
@@ -2465,7 +2906,40 @@ function setHomePage(pageIndex, forceRefresh = false) {
     else resumeBackgroundVideoOnHome();
   }
 
+  if (safePageIndex === 2 && previousPageIndex !== 2) {
+    playNarrationOnce(narrationContext('timeline', 'launch'));
+  }
+
   console.log('HOME_PAGE_CHANGED', safePageIndex);
+}
+
+function navigateHomePage(pageIndex) {
+  const safePageIndex = Math.max(0, Math.min(2, Number(pageIndex) || 0));
+  if (
+    safePageIndex === 0
+    && app.dataset.homeIntro === 'complete'
+    && !earthSceneActivated
+  ) {
+    openSpinningEarth();
+    return;
+  }
+  setHomePage(safePageIndex);
+}
+
+function setupHomePageNavigation() {
+  homePageDownButton?.addEventListener('click', () => {
+    const currentPage = Number(app.dataset.homePage || 0);
+    // The Earth screen is an inspection destination, so its down arrow goes
+    // directly to the timeline. Solar System has its own explicit exit button.
+    navigateHomePage(currentPage === 0 ? 2 : currentPage + 1);
+  });
+  homePageUpButton?.addEventListener('click', () => {
+    navigateHomePage(Number(app.dataset.homePage || 0) - 1);
+  });
+  homePageTargetButtons.forEach((button) => {
+    button.addEventListener('click', () => navigateHomePage(Number(button.dataset.homePageTarget)));
+  });
+  earthSolarExitButton?.addEventListener('click', () => navigateHomePage(1));
 }
 
 function setupSpacecraftPhotoViewer() {
@@ -2678,6 +3152,15 @@ function setupSpacecraftPhotoViewer() {
   console.log('SPACECRAFT_PHOTO_VIEWER_READY');
 }
 
+function timelineNarrationClipId(event) {
+  const year = Number.parseInt(event?.year, 10);
+  if (year === 1957 || year === 1961) return narrationContext('timeline', '1957-1961');
+  if (year === 1969) return narrationContext('timeline', '1969');
+  if (year === 1970 || year === 2003) return narrationContext('timeline', '1970-2003');
+  if (Number.isFinite(year) && year >= 2019) return narrationContext('timeline', '2019-present');
+  return narrationContext('timeline', '1990-2015');
+}
+
 function setupTimeline(timelineData) {
   const events = Array.isArray(timelineData?.events) ? timelineData.events : [];
   if (!events.length || !timelineSlider || !timelineTicks) return;
@@ -2828,6 +3311,7 @@ function setupTimeline(timelineData) {
   function selectEvent(eventIndex, animate = true) {
     const safeIndex = Math.max(0, Math.min(events.length - 1, eventIndex));
     const event = events[safeIndex];
+    activeTimelineNarrationId = timelineNarrationClipId(event);
     const previousEventIndex = activeEventIndex;
 
     timelineSlider.setAttribute(
@@ -2903,6 +3387,7 @@ function setupTimeline(timelineData) {
         timelineSlider.classList.remove('is-snapping');
         setTimelinePosition(targetValue);
         selectEvent(eventIndex, false);
+        playNarrationOnce(activeTimelineNarrationId);
         console.log('TIMELINE_CHAPTER_SNAPPED', eventIndex);
       }
     }
@@ -3079,6 +3564,7 @@ function openSpacecraftFromHome(spacecraftId) {
   app.dataset.screen = 'detail';
   app.dataset.model = 'loading';
   app.dataset.spacecraft = spacecraftId;
+  playNarrationOnce(spacecraftNarrationClipId());
   pauseBackgroundVideo();
   gameButton.hidden = !questionBank && !ASSEMBLY_URLS[spacecraftId];
   const title = localizedSpacecraftTitle();
@@ -3271,6 +3757,11 @@ viewer.addEventListener('load', () => {
         }
         resumeAutoRotate();
         auditDetailControlHitTargets('model-loaded');
+        if (pendingModelNarration) {
+          const queuedNarration = pendingModelNarration;
+          pendingModelNarration = null;
+          playRecordedNarration(queuedNarration.clipId, { once: queuedNarration.once });
+        }
         console.log('MODEL_VIEWER_CENTERED', activeSpacecraftId);
       });
     });
@@ -3293,6 +3784,10 @@ viewer.addEventListener('progress', (event) => {
 viewer.addEventListener('error', (event) => {
   console.error('MODEL_VIEWER_ERROR', event);
   app.dataset.model = 'error';
+  if (pendingModelNarration) {
+    pendingModelNarration = null;
+    finishRecordedNarration(uiText('read_aloud_unavailable'));
+  }
   if (modelLoadingText) {
     modelLoadingText.textContent = uiText('model_failed', {
       name: localizedSpacecraftTitle() || uiText('spacecraft')
@@ -3316,16 +3811,26 @@ async function init() {
   setupLanguageToggle();
   setupAccessibility();
   setupHomeIntro();
+  setupHomePageNavigation();
   setupEarthInfo();
   setupEarthOrbitScale();
   setupNativeViewportSynchronization();
   setupOrbitHoverSpeedControls();
-  const [catalog, timelineData, selectedZhHantContent] = await Promise.all([
+  const [catalog, timelineData, solarData, selectedZhHantContent, selectedNarrationData] = await Promise.all([
     fetchJson(CATALOG_URL),
     fetchJson(TIMELINE_URL),
-    fetchJson(ZH_HANT_URL)
+    fetchJson(SOLAR_SYSTEM_URL),
+    fetchJson(ZH_HANT_URL),
+    fetchJson(NARRATION_URL)
   ]);
   zhHantContent = selectedZhHantContent;
+  narrationData = selectedNarrationData;
+  if (pendingNarrationId) {
+    const clipId = pendingNarrationId;
+    pendingNarrationId = '';
+    playNarrationOnce(clipId);
+  }
+  setupSolarSystem(solarData);
 
   await Promise.all(catalog.spacecraft.map(async (entry) => {
     const [spacecraftData, selectedCameraConfig, selectedQuestionBank, selectedCredit] = await Promise.all([
@@ -3350,8 +3855,6 @@ async function init() {
     });
   });
 
-  homePageDownButton?.addEventListener('click', () => setHomePage(1));
-  homePageUpButton?.addEventListener('click', () => setHomePage(0));
   setupTimeline(timelineData);
   setupSpacecraftPhotoViewer();
 

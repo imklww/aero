@@ -8,19 +8,19 @@
   <title>space-explorer</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #020617;
-      --panel: rgba(10, 23, 46, 0.94);
-      --panel-soft: rgba(17, 38, 68, 0.78);
-      --line: rgba(148, 203, 255, 0.24);
-      --text: #f8fbff;
-      --muted: #a9bad3;
-      --blue: #60a5fa;
-      --cyan: #67e8f9;
-      --green: #6ee7a0;
-      --yellow: #fde68a;
-      --red: #fb7185;
-      --orange: #fdba74;
+      color-scheme: light;
+      --bg: #dff5ff;
+      --panel: rgba(255, 255, 255, 0.94);
+      --panel-soft: rgba(242, 251, 255, 0.9);
+      --line: rgba(35, 136, 209, 0.22);
+      --text: #183153;
+      --muted: #536b82;
+      --blue: #2388d1;
+      --cyan: #18a5a2;
+      --green: #198754;
+      --yellow: #d88900;
+      --red: #c23c52;
+      --orange: #d96b25;
     }
 
     * { box-sizing: border-box; }
@@ -41,9 +41,9 @@
       overflow-y: visible;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 5%, rgba(37, 99, 235, 0.25), transparent 31%),
-        radial-gradient(circle at 90% 18%, rgba(8, 145, 178, 0.15), transparent 29%),
-        linear-gradient(145deg, #020617 0%, #07152f 50%, #03111f 100%);
+        radial-gradient(circle at 15% 5%, rgba(255, 212, 90, 0.42), transparent 31%),
+        radial-gradient(circle at 90% 18%, rgba(155, 125, 227, 0.24), transparent 29%),
+        linear-gradient(145deg, #dff5ff 0%, #f4fbff 50%, #fff5c9 100%);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
       touch-action: pan-y;
@@ -84,8 +84,8 @@
       border: 1px solid rgba(147, 197, 253, .56);
       border-radius: 999px;
       padding: 0 12px;
-      color: #fff;
-      background: rgba(15, 23, 42, .94);
+      color: #183153;
+      background: rgba(255, 255, 255, .94);
       font-size: 14px;
       font-weight: 900;
       letter-spacing: .06em;
@@ -1018,7 +1018,157 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* v0.78: Bright garden-lab palette for primary pupils. */
+    .stars,
+    .stars::before {
+      opacity: .16;
+      background-image:
+        radial-gradient(circle, rgba(35,136,209,.42) 0 1px, transparent 1.3px),
+        radial-gradient(circle, rgba(155,125,227,.36) 0 1px, transparent 1.3px);
+    }
+
+    .topbar {
+      border-color: var(--line);
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 10px 28px rgba(41,103,142,.1);
+    }
+
+    .panel {
+      border-color: var(--line);
+      background: var(--panel);
+      box-shadow: 0 16px 38px rgba(41,103,142,.14);
+    }
+
+    .chamber {
+      border-color: rgba(35,136,209,.24);
+      background:
+        radial-gradient(circle at 50% 86%, rgba(82,199,132,.22), transparent 34%),
+        linear-gradient(155deg, #e8f8ff, #f4fff4 62%, #fff4c7);
+    }
+
+    .chamber::before,
+    .chamber::after {
+      opacity: .42;
+      background: linear-gradient(90deg, #9fc4d5, #e9f5fa, #8eb7cb);
+    }
+
+    .chamber-label,
+    .chamber-caption,
+    .encounter-lead,
+    .choice-button small,
+    .feedback {
+      color: var(--muted);
+    }
+
+    .growth-readout {
+      border-color: rgba(52,177,126,.28);
+      color: #176b46;
+      background: #e6f8ed;
+    }
+
+    .choice-button {
+      border-color: var(--line);
+      color: var(--text);
+      background: #f3fbff;
+      box-shadow: 0 8px 20px rgba(41,103,142,.08);
+    }
+
+    .choice-button:nth-child(3n + 2) { background: #fff8d8; }
+    .choice-button:nth-child(3n + 3) { background: #f4efff; }
+
+    .choice-button:hover,
+    .choice-button:focus-visible {
+      border-color: #2388d1;
+      background: #dff5ff;
+    }
+
+    .choice-button[aria-pressed="true"] {
+      border-color: #2ca775;
+      background: #e3f8eb;
+    }
+
+    .choice-button.is-failed {
+      border-color: rgba(194,60,82,.5);
+      background: #ffedf0;
+    }
+
+    .choice-icon {
+      background: rgba(255,255,255,.82);
+    }
+
+    .feedback {
+      border-color: var(--line);
+      background: #f6fbfe;
+    }
+
+    .feedback.is-success {
+      border-color: rgba(52,177,126,.34);
+      color: #176b46;
+      background: #e5f8ec;
+    }
+
+    .feedback.is-failure {
+      border-color: rgba(194,60,82,.36);
+      color: #9e2940;
+      background: #ffedf0;
+    }
+
+    .action-button {
+      border-color: #197fb8;
+      color: #fff;
+      background: linear-gradient(135deg, #2388d1, #18a5a2);
+      box-shadow: 0 10px 24px rgba(35,136,209,.22);
+    }
+
+    .secondary-button {
+      border-color: rgba(35,136,209,.3);
+      color: #183153;
+      background: #fff;
+    }
+
+    .crew-zone,
+    .co2-meter,
+    .light-option,
+    .mission-summary,
+    .briefing-item {
+      border-color: var(--line);
+      color: var(--text);
+      background: #f5fbff;
+    }
+
+    .light-option:nth-child(2n),
+    .briefing-item:nth-child(2n) { background: #fff8d8; }
+
+    .environment-toggle {
+      border-color: rgba(35,136,209,.22);
+      background: #edf8fd;
+    }
+
+    .environment-toggle button {
+      color: #536b82;
+    }
+
+    .environment-toggle button[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, #2388d1, #18a5a2);
+      box-shadow: 0 7px 20px rgba(35,136,209,.2);
+    }
+
+    .environment-comparison {
+      border-color: rgba(35,136,209,.22);
+      background: #f4fbff;
+    }
+
+    .environment-comparison__heading {
+      color: #183153;
+    }
+
+    .environment-comparison__heading span {
+      background: #e5f5ff;
+    }
   </style>
+  <link rel="stylesheet" href="../../assets/css/ui-system.css?v=86" />
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
@@ -1382,6 +1532,12 @@
         }
       }
 
+      function requestNarration(clipId) {
+        if (window.parent !== window && locale === "en" && clipId) {
+          window.parent.postMessage({ type: "aero-narration-request", clipId: clipId }, "*");
+        }
+      }
+
       function notifyLocale() {
         if (window.parent !== window) {
           window.parent.postMessage({
@@ -1529,6 +1685,7 @@
           state.step = 1;
           renderAll();
           notifyActivity();
+          requestNarration("GROW-002");
         });
       }
 
@@ -1583,6 +1740,7 @@
           state.step = 2;
           renderAll();
           notifyActivity();
+          requestNarration("GROW-003");
         });
       }
 
@@ -1653,6 +1811,7 @@
           state.step = 3;
           renderAll();
           notifyActivity();
+          requestNarration("GROW-004");
         });
       }
 
@@ -1710,6 +1869,7 @@
           renderAll();
           notifyActivity();
           recordCompletion();
+          requestNarration("GROW-005");
         });
       }
 

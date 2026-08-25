@@ -22,9 +22,17 @@ class LearningProgressBridge(
     private val context: Context,
     private val authApi: AuthApi,
     private val tokenStore: AuthenticatedTokenStore,
+    private val isAdministrator: Boolean,
     private val deliverSummary: (String) -> Unit
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    /**
+     * Exposes only the server-issued administrator capability to local app
+     * content. No token, username, or mutable client-side role is revealed.
+     */
+    @JavascriptInterface
+    fun isAdministrator(): Boolean = isAdministrator
 
     @JavascriptInterface
     fun recordActivity(payload: String) {
@@ -51,6 +59,10 @@ class LearningProgressBridge(
 
     @JavascriptInterface
     fun exportReport(payload: String) {
+        if (!isAdministrator) {
+            Log.w(TAG, "Rejected classroom report export from non-admin session")
+            return
+        }
         if (payload.length !in 2..MAX_EXPORT_CHARS) {
             Log.w(TAG, "Rejected oversized or empty classroom report")
             return
@@ -66,6 +78,40 @@ class LearningProgressBridge(
             }
             runCatching { context.startActivity(chooser) }
                 .onFailure { Log.w(TAG, "Classroom report export failed", it) }
+        }
+    }
+
+    @JavascriptInterface
+    fun exportBackup(payload: String) {
+        if (!isAdministrator) {
+            Log.w(TAG, "Rejected classroom backup export from non-admin session")
+            return
+        }
+        if (payload.length !in 2..MAX_BACKUP_CHARS) {
+            Log.w(TAG, "Rejected oversized or empty classroom backup")
+            return
+        }
+        val validBackup = runCatching {
+            val value = JSONObject(payload)
+            value.optString("product") == "space-explorer" &&
+                value.optInt("schemaVersion") == 1 &&
+                value.has("classroom")
+        }.getOrDefault(false)
+        if (!validBackup) {
+            Log.w(TAG, "Rejected invalid classroom backup")
+            return
+        }
+        Handler(Looper.getMainLooper()).post {
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "application/json"
+                putExtra(Intent.EXTRA_SUBJECT, "space-explorer local classroom backup")
+                putExtra(Intent.EXTRA_TEXT, payload)
+            }
+            val chooser = Intent.createChooser(sendIntent, "Export local classroom backup").apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            runCatching { context.startActivity(chooser) }
+                .onFailure { Log.w(TAG, "Classroom backup export failed", it) }
         }
     }
 
@@ -157,5 +203,6 @@ class LearningProgressBridge(
         const val TAG = "AeroLearning"
         const val MAX_PAYLOAD_CHARS = 12_000
         const val MAX_EXPORT_CHARS = 120_000
+        const val MAX_BACKUP_CHARS = 500_000
     }
 }

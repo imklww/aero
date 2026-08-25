@@ -1,11 +1,11 @@
 # Tiangong 2.5D assembly assets
 
-Prepared from `/Users/komac./Downloads/13614/tiangong-space-station.blend` without modifying the source file.
+Prepared from the original `tiangong-space-station.blend` source without modifying it.
 
 ## Blender setup
 
 - Working file: `tiangong-assembly-2.5d.blend`
-- Repository archive: `tiangong-assembly-2.5d.blend.zip` (extract before editing)
+- Editable archive: retained outside Git; restore `tiangong-assembly-2.5d.blend.zip` from private project storage before editing
 - Camera: fixed orthographic 2.5D view
 - Background: transparent
 - Lighting: one shared three-area-light setup for every render
@@ -23,12 +23,12 @@ The renders contain no text, glow, ground plane, or UI interaction effects. Hove
 
 ## Regeneration
 
-The scripts in `/Users/komac./Documents/Codex/tools/blender` prepare and render the assets:
+The scripts in `tools/blender` prepare and render the assets:
 
 - `prepare_tiangong_2_5d.py`
 - `render_tiangong_game_assets.py`
 - `inspect_tiangong.py`
 
-The uncompressed working file and Blender's automatic `.blend1` backup remain
-local because each exceeds GitHub's per-file limit. The lossless ZIP contains
-the complete editable working file.
+The uncompressed working file, Blender's automatic `.blend1` backup, and the
+lossless ZIP remain outside Git because the editable files exceed GitHub's
+per-file limit.

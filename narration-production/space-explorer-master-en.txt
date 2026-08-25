@@ -1,0 +1,93 @@
+Welcome, explorer. <#0.5#> Today, Earth is your launch pad, and curiosity is your fuel. <#0.5#> Look closely, ask questions, and get ready to investigate our amazing universe. <#4#>
+
+Two space stations are orbiting our home planet. <#0.5#> Choose Tiangong or the International Space Station, then turn, zoom, and explore it from every angle. <#4#>
+
+You will make predictions, test ideas, collect evidence, and build working systems. <#0.5#> Every careful observation helps you think like a mission scientist. <#4#>
+
+This is Earth, our shared home. <#0.5#> Find the blue oceans, moving clouds, bright land, and the thin atmosphere around the planet. <#1.5#> What patterns can you see from space? <#4#>
+
+Your Explorer Passport keeps your missions, science words, discoveries, badges, and notebook evidence together. <#0.5#> Open it whenever you want to choose your next challenge or review what you learned. <#4#>
+
+Your weekly science goal is to complete two evidence-based investigations. <#0.5#> Work carefully. <#0.5#> A strong explanation is more valuable than a fast guess. <#4#>
+
+Travel through the space timeline. <#0.5#> Each mission began with a difficult question, and every answer created a new question for the next explorers. <#4#>
+
+In nineteen fifty-seven, Sputnik One opened the Space Age. <#0.5#> Four years later, Yuri Gagarin became the first human to orbit Earth. <#0.5#> Small spacecraft had started a very big journey. <#4#>
+
+In nineteen sixty-nine, Apollo Eleven carried humans to the Moon. <#0.5#> The landing proved that thousands of people, machines, calculations, and careful tests could work together across an enormous distance. <#4#>
+
+Dongfanghong One became China's first satellite in nineteen seventy. <#0.5#> In two thousand and three, Shenzhou Five carried Yang Liwei into orbit, beginning a new chapter of crewed spaceflight. <#4#>
+
+Hubble observed deep space. <#0.5#> The International Space Station became a laboratory shared by many nations. <#0.5#> Robotic explorers reached Mars, a comet, and Pluto. <#0.5#> Different tools reveal different parts of the universe. <#4#>
+
+Chang'e Four reached the Moon's far side. <#0.5#> Chang'e Five and Six returned lunar samples. <#0.5#> Chandrayaan Three explored near the lunar south pole, while Artemis Two and SMILE continue the story of exploration. <#1.5#> Which question should humans investigate next? <#4#>
+
+Tiangong means Heavenly Palace. <#0.5#> It is a modular space station where crews live, work, exercise, maintain equipment, and carry out science in microgravity. <#4#>
+
+Tianhe is the core of Tiangong. <#0.5#> It provides living space, guidance, control, power management, and docking ports. <#0.5#> Think of it as the station's central body and command centre. <#4#>
+
+Wentian is a laboratory module. <#0.5#> It adds experiment space, backup control systems, and an airlock for work outside the station. <#0.5#> Its name can be understood as asking the heavens. <#4#>
+
+Mengtian is another laboratory module. <#0.5#> It supports scientific experiments and can move experiment equipment between the protected cabin and the space environment outside. <#4#>
+
+Tianzhou is the cargo spacecraft. <#0.5#> It delivers food, water, equipment, experiment supplies, and propellant. <#0.5#> A station can stay in orbit only when a reliable supply system supports it. <#4#>
+
+Shenzhou carries astronauts between Earth and Tiangong. <#0.5#> While docked, it also remains available as the crew's return spacecraft. <#0.5#> Safety requires a route home. <#4#>
+
+The International Space Station, or I S S, is a large research station assembled in orbit. <#0.5#> Its modules, laboratories, trusses, solar arrays, radiators, and visiting spacecraft work as one connected system. <#4#>
+
+The Russian orbital segment includes modules for propulsion, guidance, docking, living, and research. <#0.5#> Zarya was the first I S S element launched, and Zvezda later added important service systems. <#4#>
+
+The central core connects many pressurised modules. <#0.5#> Unity, Harmony, Tranquility, and other nodes act like junctions, giving people and equipment safe paths through the station. <#4#>
+
+Destiny, Columbus, and Kibo are major laboratory areas from the United States, Europe, and Japan. <#0.5#> Astronauts use them to study living things, materials, fluids, Earth, and technology in microgravity. <#4#>
+
+The port side of the truss supports solar arrays, power equipment, and cooling systems. <#0.5#> The wide structure keeps these systems away from the crowded central modules. <#4#>
+
+The starboard side balances the station with more solar arrays, radiators, and support equipment. <#0.5#> Together, both sides collect sunlight and release unwanted heat. <#4#>
+
+Begin with a question. <#0.5#> Make a prediction before you test. <#0.5#> Change one important variable, keep the other conditions fair, observe what happens, and explain your evidence. <#4#>
+
+Will a loose drop of water keep falling when gravity becomes very weak? <#1.5#> In microgravity, surface tension pulls floating water together, so the drop tends to form a sphere. <#4#>
+
+Which solar-panel angle collects the most light energy? <#1.5#> Change only the angle and compare the evidence. <#0.5#> A panel usually collects more light when its face points directly toward the source. <#4#>
+
+Without regular exercise in microgravity, muscles and bones can become weaker. <#0.5#> Build a balanced plan that challenges the heart, muscles, and bones in different ways. <#4#>
+
+What happens when upward thrust becomes greater than the forces pulling the rocket down? <#1.5#> Unbalanced forces make the rocket accelerate. <#0.5#> Test different thrust values and look for the pattern. <#4#>
+
+How does impact speed change a crater? <#1.5#> Keep the surface and object the same, then change the speed. <#0.5#> Faster impacts can transfer more energy and make larger craters. <#4#>
+
+Observe how the angle of light changes a shadow. <#0.5#> When the light is higher, the same object makes a shorter shadow. <#1.5#> Can your measurements reveal a clear pattern? <#4#>
+
+Your mission is to grow a crop inside a sealed station chamber. <#0.5#> In orbit, water, air, soil, and light must all be contained and carefully controlled. <#4#>
+
+Open pouring does not work well in microgravity because water forms floating blobs. <#0.5#> Choose root tubes, a sealed syringe, or a small pump to deliver a measured amount directly to the roots. <#4#>
+
+Plants need carbon dioxide for photosynthesis. <#0.5#> Move crew into the chamber to raise the level through their breathing, then use ventilation to mix the air around the leaves. <#4#>
+
+Station sunlight is interrupted, so the crop needs a controlled plant day. <#0.5#> Red, blue, mixed, or full-spectrum L E D light can support different parts of healthy growth. <#4#>
+
+Mission complete. <#0.5#> You contained the roots, delivered water safely, controlled carbon dioxide, and supplied reliable light. <#0.5#> Your crop now has the systems it needs to grow. <#4#>
+
+A space station is not one single object. <#0.5#> It is a system of connected components. <#0.5#> Study the target map, identify each part, and decide where it belongs before you move it. <#4#>
+
+Choose a component from the tray. <#0.5#> Drag it to the matching target on the station map, then release it. <#0.5#> Look at shape, position, and connection points instead of guessing quickly. <#4#>
+
+The I S S is wider than the screen. <#0.5#> Scroll the component tray to find more parts. <#0.5#> Drag the empty area of the station map to move your view, then place each component on its correct highlighted location. <#4#>
+
+Check your station. <#0.5#> A correct component will lock into place. <#0.5#> If a part returns to the tray, compare it with the target again, adjust your plan, and try once more. <#0.5#> Engineers improve designs through testing. <#4#>
+
+Mission check. <#0.5#> Read the whole question, study every option, and choose the answer supported by the strongest evidence. <#4#>
+
+After choosing, explain why. <#0.5#> You can type or speak a short reason. <#0.5#> Use a science word and one piece of evidence whenever you can. <#4#>
+
+Your revision questions change with your recent answers. <#0.5#> A difficult question is not a punishment. <#0.5#> It is a clue showing where your next discovery can happen. <#4#>
+
+If the answer is not correct yet, pause and compare the explanation with what you observed in the model or investigation. <#0.5#> Change your idea when new evidence gives a better explanation. <#4#>
+
+Good scientists do not hide an unexpected result. <#0.5#> Look again, change one thing, and retest. <#0.5#> A careful retry is progress. <#4#>
+
+Evidence collected. <#0.5#> Your prediction, fair-test setting, observation, and explanation are now saved in your Science Notebook on this device. <#4#>
+
+Mission complete, explorer. <#0.5#> You used curiosity, evidence, and persistence. <#0.5#> Take a moment to say what changed in your thinking, then choose your next question.

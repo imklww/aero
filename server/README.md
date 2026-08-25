@@ -14,8 +14,9 @@ stored in the database.
    - `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on the schema's tables;
    - `USAGE` and `SELECT` on the schema's sequences.
 3. Copy `.env.example` to `.env.local` and set the restricted database URL.
-4. Copy `.env.bootstrap.example` to `.env.bootstrap.local`, set a temporary
-   administrator username and password, and run:
+4. Copy `.env.bootstrap.example` to `.env.bootstrap.local`, set the
+   administrator and student usernames plus their shared temporary password,
+   and run:
 
    ```sh
    npm install
@@ -25,6 +26,12 @@ stored in the database.
 
 The bootstrap file and local environment file are ignored by Git. Do not put
 the PostgreSQL administrator account in `.env.local`.
+
+Bootstrap creates or updates `admin01` with the `admin` role and `student01`
+with the non-privileged `viewer` role. Both credentials use the one configured
+bootstrap password hash; the plaintext password is never duplicated. Active
+content entitlements held by the administrator are also granted to the student.
+`npm run grant-package` grants each requested package to both accounts.
 
 User authentication is username-only:
 

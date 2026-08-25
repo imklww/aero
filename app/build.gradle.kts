@@ -142,8 +142,71 @@ val verifyDebugRuntimeAssets by tasks.registering {
     }
 }
 
+val verifyPrimaryLearningContent by tasks.registering {
+    group = "verification"
+    description = "Checks primary mission routing, bilingual copy, and notebook/read-aloud contracts."
+
+    val primaryLearning = layout.projectDirectory.file("src/main/assets/assets/js/primary-learning.js")
+    val scienceMissions = layout.projectDirectory.file("src/main/assets/demos/science-missions/index.html")
+    val zhHantLocale = layout.projectDirectory.file("src/main/assets/data/locales/zh-Hant.json")
+
+    inputs.files(primaryLearning, scienceMissions, zhHantLocale)
+
+    doLast {
+        val primaryText = primaryLearning.asFile.readText()
+        val scienceText = scienceMissions.asFile.readText()
+        val localeText = zhHantLocale.asFile.readText()
+        val scienceObject = scienceText
+            .substringAfter("const MISSIONS = {")
+            .substringBefore("\n    };\n")
+
+        val routedMissions = Regex("action: 'science:([^']+)'")
+            .findAll(primaryText)
+            .map { it.groupValues[1] }
+            .toSet()
+        val implementedMissions = Regex("(?m)^      ([a-z][a-z0-9-]*): \\{")
+            .findAll(scienceObject)
+            .map { it.groupValues[1] }
+            .toSet()
+
+        check(routedMissions == implementedMissions) {
+            "Primary mission routes do not match implemented science missions. " +
+                "Routes=$routedMissions implementations=$implementedMissions"
+        }
+        check("notebookEntries" in primaryText && "data-science-note" in scienceText) {
+            "Science Notebook storage and evidence capture must remain connected."
+        }
+        check("read_aloud" in localeText && "stop_reading" in localeText) {
+            "Traditional Chinese read-aloud controls are incomplete."
+        }
+        val primaryMissionsObject = primaryText
+            .substringAfter("const PRIMARY_MISSIONS = [")
+            .substringBefore("\n];\n\nconst ACTIVITY_OPTIONS")
+        val curriculumStrands = Regex("curriculum: \\{ strand: '([^']+)'")
+            .findAll(primaryMissionsObject)
+            .map { it.groupValues[1] }
+            .toList()
+        check(curriculumStrands.size == 9 && curriculumStrands.toSet() == setOf("life", "matter", "earth", "stes")) {
+            "Every primary story mission must map to one of the four Hong Kong Primary Science strands."
+        }
+        check(
+            "administratorSession" in primaryText &&
+                "teacherAccessAllowed" in primaryText &&
+                "exportLocalBackup" in primaryText &&
+                "restoreLocalBackup" in primaryText
+        ) {
+            "Admin-only teacher access and classroom backup contracts are incomplete."
+        }
+        check("metadata: { missionId: mission.id }" in scienceText) {
+            "Science activity sync must exclude pupil-written evidence."
+        }
+
+        logger.lifecycle("Verified ${implementedMissions.size} bilingual science missions, 9 curriculum links, and local classroom contracts")
+    }
+}
+
 tasks.matching { it.name == "assembleDebug" }.configureEach {
-    dependsOn(verifyDebugRuntimeAssets)
+    dependsOn(verifyDebugRuntimeAssets, verifyPrimaryLearningContent)
 }
 
 dependencies {

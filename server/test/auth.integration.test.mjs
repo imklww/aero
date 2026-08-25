@@ -17,6 +17,10 @@ const email = process.env.AERO_BOOTSTRAP_EMAIL;
 const username = normalizeUsername(
   process.env.AERO_BOOTSTRAP_USERNAME ?? "admin01"
 );
+const studentEmail = process.env.AERO_BOOTSTRAP_STUDENT_EMAIL ?? "student@aero.local";
+const studentUsername = normalizeUsername(
+  process.env.AERO_BOOTSTRAP_STUDENT_USERNAME ?? "student01"
+);
 const password = process.env.AERO_BOOTSTRAP_PASSWORD;
 
 async function jsonRequest(path, options = {}) {
@@ -76,6 +80,16 @@ test("password login, refresh, identity and logout", async () => {
   assert.ok(login.body.accessToken);
   assert.ok(login.body.refreshToken);
 
+  const studentLogin = await jsonRequest("/v1/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username: studentUsername, password })
+  });
+  assert.equal(studentLogin.response.status, 200);
+  assert.equal(studentLogin.body.account.email, studentEmail);
+  assert.equal(studentLogin.body.account.username, studentUsername);
+  assert.deepEqual(studentLogin.body.account.roles, ["viewer"]);
+
   const identity = await jsonRequest("/v1/me", {
     headers: { Authorization: `Bearer ${login.body.accessToken}` }
   });
@@ -94,6 +108,15 @@ test("password login, refresh, identity and logout", async () => {
   assert.equal(catalog.response.status, 200);
   assert.deepEqual(
     catalog.body.assets.map((asset) => asset.key).sort(),
+    ["iss-model", "tiangong-model"]
+  );
+
+  const studentCatalog = await jsonRequest("/v1/catalog", {
+    headers: { Authorization: `Bearer ${studentLogin.body.accessToken}` }
+  });
+  assert.equal(studentCatalog.response.status, 200);
+  assert.deepEqual(
+    studentCatalog.body.assets.map((asset) => asset.key).sort(),
     ["iss-model", "tiangong-model"]
   );
 

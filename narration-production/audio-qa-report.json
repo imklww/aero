@@ -1,0 +1,1347 @@
+{
+  "source": "MiniMax_2026-08-24_13_36_26_Friendly_Neighbor.wav",
+  "target_wpm": 136.0,
+  "tempo_limits": [
+    0.82,
+    1.18
+  ],
+  "mastering": {
+    "integrated_lufs": -18,
+    "true_peak_dbtp": -2,
+    "codec": "AAC-LC mono 48 kHz 128 kbps",
+    "click_repair": "FFmpeg adeclick",
+    "speech_low_pass_hz": 9500,
+    "edge_fade_ms": 40
+  },
+  "clips": {
+    "APP-001": {
+      "index": 1,
+      "filename": "APP-001-opening-invitation.m4a",
+      "words": 25,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        0.0,
+        12.959
+      ],
+      "source_lead_silence_seconds": 0.24,
+      "source_trail_silence_seconds": 0.299,
+      "source_adjusted_wpm": 120.8,
+      "tempo_factor": 1.1261,
+      "audit": {
+        "duration_seconds": 11.499,
+        "active_seconds": 11.05,
+        "lead_silence_seconds": 0.21,
+        "trail_silence_seconds": 0.239,
+        "adjusted_wpm": 135.7,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79165,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.05,
+        "true_peak_dbtp": -2.02,
+        "loudness_range_lu": 3.5
+      }
+    },
+    "APP-002": {
+      "index": 2,
+      "filename": "APP-002-choose-destination.m4a",
+      "words": 24,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        16.79,
+        26.501
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.29,
+      "source_adjusted_wpm": 157.9,
+      "tempo_factor": 0.8613,
+      "audit": {
+        "duration_seconds": 11.264,
+        "active_seconds": 10.58,
+        "lead_silence_seconds": 0.35,
+        "trail_silence_seconds": 0.334,
+        "adjusted_wpm": 136.1,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.70063,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.02,
+        "true_peak_dbtp": -3.05,
+        "loudness_range_lu": 1.5
+      }
+    },
+    "APP-003": {
+      "index": 3,
+      "filename": "APP-003-mission-scientist.m4a",
+      "words": 22,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        30.253,
+        40.674
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.301,
+      "source_adjusted_wpm": 134.4,
+      "tempo_factor": 1.0118,
+      "audit": {
+        "duration_seconds": 10.283,
+        "active_seconds": 9.72,
+        "lead_silence_seconds": 0.29,
+        "trail_silence_seconds": 0.273,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79492,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.46,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 2.8
+      }
+    },
+    "APP-004": {
+      "index": 4,
+      "filename": "APP-004-earth-observer.m4a",
+      "words": 28,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        44.599,
+        57.537
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.297,
+      "source_adjusted_wpm": 148.1,
+      "tempo_factor": 0.918,
+      "audit": {
+        "duration_seconds": 14.059,
+        "active_seconds": 13.45,
+        "lead_silence_seconds": 0.32,
+        "trail_silence_seconds": 0.289,
+        "adjusted_wpm": 134.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79459,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.07,
+        "true_peak_dbtp": -1.98,
+        "loudness_range_lu": 3.4
+      }
+    },
+    "APP-005": {
+      "index": 5,
+      "filename": "APP-005-explorer-passport.m4a",
+      "words": 29,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        61.442,
+        72.776
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.304,
+      "source_adjusted_wpm": 162.2,
+      "tempo_factor": 0.8387,
+      "audit": {
+        "duration_seconds": 13.504,
+        "active_seconds": 12.8,
+        "lead_silence_seconds": 0.35,
+        "trail_silence_seconds": 0.354,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79261,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.35,
+        "true_peak_dbtp": -2.01,
+        "loudness_range_lu": 2.3
+      }
+    },
+    "APP-006": {
+      "index": 6,
+      "filename": "APP-006-weekly-goal.m4a",
+      "words": 22,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        76.737,
+        87.828
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.302,
+      "source_adjusted_wpm": 125.8,
+      "tempo_factor": 1.0808,
+      "audit": {
+        "duration_seconds": 10.24,
+        "active_seconds": 9.72,
+        "lead_silence_seconds": 0.28,
+        "trail_silence_seconds": 0.24,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.78407,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.99,
+        "true_peak_dbtp": -2.11,
+        "loudness_range_lu": 3.0
+      }
+    },
+    "TIME-001": {
+      "index": 7,
+      "filename": "TIME-001-timeline-launch.m4a",
+      "words": 23,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        91.593,
+        100.389
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.306,
+      "source_adjusted_wpm": 168.5,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 10.709,
+        "active_seconds": 10.01,
+        "lead_silence_seconds": 0.35,
+        "trail_silence_seconds": 0.349,
+        "adjusted_wpm": 137.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79499,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.38,
+        "true_peak_dbtp": -1.97,
+        "loudness_range_lu": 2.2
+      }
+    },
+    "TIME-002": {
+      "index": 8,
+      "filename": "TIME-002-first-satellites-and-human.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        104.25,
+        117.728
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.298,
+      "source_adjusted_wpm": 130.4,
+      "tempo_factor": 1.0427,
+      "audit": {
+        "duration_seconds": 12.928,
+        "active_seconds": 12.36,
+        "lead_silence_seconds": 0.29,
+        "trail_silence_seconds": 0.278,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.73882,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.02,
+        "true_peak_dbtp": -2.6,
+        "loudness_range_lu": 1.4
+      }
+    },
+    "TIME-003": {
+      "index": 9,
+      "filename": "TIME-003-moon-landing.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        121.651,
+        134.575
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.294,
+      "source_adjusted_wpm": 136.3,
+      "tempo_factor": 0.9981,
+      "audit": {
+        "duration_seconds": 12.949,
+        "active_seconds": 12.35,
+        "lead_silence_seconds": 0.3,
+        "trail_silence_seconds": 0.299,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.7959,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.14,
+        "true_peak_dbtp": -1.97,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "TIME-004": {
+      "index": 10,
+      "filename": "TIME-004-china-reaches-space.m4a",
+      "words": 24,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        138.531,
+        150.416
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.305,
+      "source_adjusted_wpm": 127.7,
+      "tempo_factor": 1.0653,
+      "audit": {
+        "duration_seconds": 11.157,
+        "active_seconds": 10.61,
+        "lead_silence_seconds": 0.28,
+        "trail_silence_seconds": 0.267,
+        "adjusted_wpm": 135.7,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79022,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.42,
+        "true_peak_dbtp": -2.05,
+        "loudness_range_lu": 4.6
+      }
+    },
+    "TIME-005": {
+      "index": 11,
+      "filename": "TIME-005-stations-and-distant-worlds.m4a",
+      "words": 31,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        154.249,
+        169.881
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.302,
+      "source_adjusted_wpm": 123.8,
+      "tempo_factor": 1.099,
+      "audit": {
+        "duration_seconds": 14.208,
+        "active_seconds": 13.71,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.228,
+        "adjusted_wpm": 135.7,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79509,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.01,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 2.7
+      }
+    },
+    "TIME-006": {
+      "index": 12,
+      "filename": "TIME-006-new-missions.m4a",
+      "words": 38,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        173.823,
+        191.223
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.3,
+      "source_adjusted_wpm": 144.3,
+      "tempo_factor": 0.9425,
+      "audit": {
+        "duration_seconds": 18.453,
+        "active_seconds": 17.83,
+        "lead_silence_seconds": 0.32,
+        "trail_silence_seconds": 0.303,
+        "adjusted_wpm": 135.5,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79639,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.69,
+        "true_peak_dbtp": -1.98,
+        "loudness_range_lu": 3.7
+      }
+    },
+    "TG-001": {
+      "index": 13,
+      "filename": "TG-001-meet-tiangong.m4a",
+      "words": 23,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        195.157,
+        207.196
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.299,
+      "source_adjusted_wpm": 120.6,
+      "tempo_factor": 1.1274,
+      "audit": {
+        "duration_seconds": 10.667,
+        "active_seconds": 10.15,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.247,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79567,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.95,
+        "true_peak_dbtp": -1.98,
+        "loudness_range_lu": 1.6
+      }
+    },
+    "TG-002": {
+      "index": 14,
+      "filename": "TG-002-tianhe-core.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        211.065,
+        225.233
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.298,
+      "source_adjusted_wpm": 123.8,
+      "tempo_factor": 1.0985,
+      "audit": {
+        "duration_seconds": 12.885,
+        "active_seconds": 12.39,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.225,
+        "adjusted_wpm": 135.6,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79741,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.99,
+        "true_peak_dbtp": -1.97,
+        "loudness_range_lu": 2.3
+      }
+    },
+    "TG-003": {
+      "index": 15,
+      "filename": "TG-003-wentian-laboratory.m4a",
+      "words": 29,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        229.091,
+        240.788
+      ],
+      "source_lead_silence_seconds": 0.29,
+      "source_trail_silence_seconds": 0.297,
+      "source_adjusted_wpm": 156.6,
+      "tempo_factor": 0.8684,
+      "audit": {
+        "duration_seconds": 13.461,
+        "active_seconds": 12.78,
+        "lead_silence_seconds": 0.34,
+        "trail_silence_seconds": 0.341,
+        "adjusted_wpm": 136.2,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.76861,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.03,
+        "true_peak_dbtp": -2.28,
+        "loudness_range_lu": 2.8
+      }
+    },
+    "TG-004": {
+      "index": 16,
+      "filename": "TG-004-mengtian-laboratory.m4a",
+      "words": 23,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        244.767,
+        255.05
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.293,
+      "source_adjusted_wpm": 142.4,
+      "tempo_factor": 0.955,
+      "audit": {
+        "duration_seconds": 10.773,
+        "active_seconds": 10.15,
+        "lead_silence_seconds": 0.31,
+        "trail_silence_seconds": 0.313,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79409,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.4,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 2.9
+      }
+    },
+    "TG-005": {
+      "index": 17,
+      "filename": "TG-005-tianzhou-cargo.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        258.95,
+        272.204
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.304,
+      "source_adjusted_wpm": 132.8,
+      "tempo_factor": 1.024,
+      "audit": {
+        "duration_seconds": 12.928,
+        "active_seconds": 12.36,
+        "lead_silence_seconds": 0.29,
+        "trail_silence_seconds": 0.278,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79092,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.13,
+        "true_peak_dbtp": -2.02,
+        "loudness_range_lu": 2.1
+      }
+    },
+    "TG-006": {
+      "index": 18,
+      "filename": "TG-006-shenzhou-crewed.m4a",
+      "words": 23,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        276.1,
+        287.893
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.293,
+      "source_adjusted_wpm": 123.2,
+      "tempo_factor": 1.1038,
+      "audit": {
+        "duration_seconds": 10.667,
+        "active_seconds": 10.16,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.237,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.77479,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.02,
+        "true_peak_dbtp": -2.18,
+        "loudness_range_lu": 2.0
+      }
+    },
+    "ISS-001": {
+      "index": 19,
+      "filename": "ISS-001-meet-iss.m4a",
+      "words": 31,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        291.761,
+        305.876
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.295,
+      "source_adjusted_wpm": 137.6,
+      "tempo_factor": 0.9886,
+      "audit": {
+        "duration_seconds": 14.272,
+        "active_seconds": 13.68,
+        "lead_silence_seconds": 0.3,
+        "trail_silence_seconds": 0.292,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79439,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.33,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 2.5
+      }
+    },
+    "ISS-002": {
+      "index": 20,
+      "filename": "ISS-002-russian-segment.m4a",
+      "words": 27,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        309.808,
+        322.42
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.302,
+      "source_adjusted_wpm": 134.9,
+      "tempo_factor": 1.0082,
+      "audit": {
+        "duration_seconds": 12.48,
+        "active_seconds": 11.93,
+        "lead_silence_seconds": 0.29,
+        "trail_silence_seconds": 0.26,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.75288,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.96,
+        "true_peak_dbtp": -2.47,
+        "loudness_range_lu": 2.5
+      }
+    },
+    "ISS-003": {
+      "index": 21,
+      "filename": "ISS-003-central-core.m4a",
+      "words": 25,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        326.283,
+        337.284
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.291,
+      "source_adjusted_wpm": 144.1,
+      "tempo_factor": 0.9438,
+      "audit": {
+        "duration_seconds": 11.669,
+        "active_seconds": 11.04,
+        "lead_silence_seconds": 0.32,
+        "trail_silence_seconds": 0.309,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79331,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.52,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 3.7
+      }
+    },
+    "ISS-004": {
+      "index": 22,
+      "filename": "ISS-004-international-labs.m4a",
+      "words": 29,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        341.166,
+        356.162
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.296,
+      "source_adjusted_wpm": 120.8,
+      "tempo_factor": 1.1255,
+      "audit": {
+        "duration_seconds": 13.312,
+        "active_seconds": 12.8,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.242,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79369,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.9,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 2.1
+      }
+    },
+    "ISS-005": {
+      "index": 23,
+      "filename": "ISS-005-port-truss.m4a",
+      "words": 26,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        360.052,
+        370.192
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.3,
+      "source_adjusted_wpm": 163.5,
+      "tempo_factor": 0.8317,
+      "audit": {
+        "duration_seconds": 12.181,
+        "active_seconds": 11.48,
+        "lead_silence_seconds": 0.35,
+        "trail_silence_seconds": 0.351,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.80131,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.06,
+        "true_peak_dbtp": -1.91,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "ISS-006": {
+      "index": 24,
+      "filename": "ISS-006-starboard-truss.m4a",
+      "words": 23,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        374.163,
+        384.117
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.304,
+      "source_adjusted_wpm": 147.6,
+      "tempo_factor": 0.9214,
+      "audit": {
+        "duration_seconds": 10.795,
+        "active_seconds": 10.16,
+        "lead_silence_seconds": 0.32,
+        "trail_silence_seconds": 0.315,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79741,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.31,
+        "true_peak_dbtp": -1.94,
+        "loudness_range_lu": 1.9
+      }
+    },
+    "SCI-001": {
+      "index": 25,
+      "filename": "SCI-001-how-to-investigate.m4a",
+      "words": 26,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        388.055,
+        400.326
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.301,
+      "source_adjusted_wpm": 133.7,
+      "tempo_factor": 1.0174,
+      "audit": {
+        "duration_seconds": 12.032,
+        "active_seconds": 11.49,
+        "lead_silence_seconds": 0.29,
+        "trail_silence_seconds": 0.252,
+        "adjusted_wpm": 135.8,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.78249,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.04,
+        "true_peak_dbtp": -2.13,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "SCI-002": {
+      "index": 26,
+      "filename": "SCI-002-floating-water.m4a",
+      "words": 29,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        404.289,
+        415.242
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.313,
+      "source_adjusted_wpm": 186.3,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 13.355,
+        "active_seconds": 12.67,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.325,
+        "adjusted_wpm": 149.1,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79503,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.31,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 5.4
+      }
+    },
+    "SCI-003": {
+      "index": 27,
+      "filename": "SCI-003-solar-panel-angle.m4a",
+      "words": 30,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        419.072,
+        432.242
+      ],
+      "source_lead_silence_seconds": 0.29,
+      "source_trail_silence_seconds": 0.3,
+      "source_adjusted_wpm": 155.4,
+      "tempo_factor": 0.8749,
+      "audit": {
+        "duration_seconds": 15.04,
+        "active_seconds": 14.38,
+        "lead_silence_seconds": 0.33,
+        "trail_silence_seconds": 0.33,
+        "adjusted_wpm": 134.5,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79502,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.52,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 4.4
+      }
+    },
+    "SCI-004": {
+      "index": 28,
+      "filename": "SCI-004-astronaut-health.m4a",
+      "words": 25,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        436.19,
+        447.127
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.297,
+      "source_adjusted_wpm": 145.1,
+      "tempo_factor": 0.9375,
+      "audit": {
+        "duration_seconds": 11.669,
+        "active_seconds": 11.03,
+        "lead_silence_seconds": 0.31,
+        "trail_silence_seconds": 0.329,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79178,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.97,
+        "true_peak_dbtp": -2.03,
+        "loudness_range_lu": 2.8
+      }
+    },
+    "SCI-005": {
+      "index": 29,
+      "filename": "SCI-005-rocket-forces.m4a",
+      "words": 29,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        451.124,
+        463.768
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.294,
+      "source_adjusted_wpm": 157.5,
+      "tempo_factor": 0.8637,
+      "audit": {
+        "duration_seconds": 14.635,
+        "active_seconds": 13.96,
+        "lead_silence_seconds": 0.34,
+        "trail_silence_seconds": 0.335,
+        "adjusted_wpm": 134.3,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79318,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.85,
+        "true_peak_dbtp": -2.01,
+        "loudness_range_lu": 4.7
+      }
+    },
+    "SCI-006": {
+      "index": 30,
+      "filename": "SCI-006-crater-detectives.m4a",
+      "words": 28,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        467.568,
+        480.196
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.298,
+      "source_adjusted_wpm": 152.3,
+      "tempo_factor": 0.8929,
+      "audit": {
+        "duration_seconds": 14.123,
+        "active_seconds": 13.48,
+        "lead_silence_seconds": 0.32,
+        "trail_silence_seconds": 0.323,
+        "adjusted_wpm": 134.6,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79342,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.13,
+        "true_peak_dbtp": -1.98,
+        "loudness_range_lu": 4.4
+      }
+    },
+    "SCI-007": {
+      "index": 31,
+      "filename": "SCI-007-sun-and-shadows.m4a",
+      "words": 28,
+      "has_think_pause": true,
+      "source_range_seconds": [
+        484.131,
+        495.41
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.299,
+      "source_adjusted_wpm": 173.6,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 13.717,
+        "active_seconds": 13.03,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.327,
+        "adjusted_wpm": 139.7,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.76918,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.77,
+        "true_peak_dbtp": -2.22,
+        "loudness_range_lu": 6.3
+      }
+    },
+    "GROW-001": {
+      "index": 32,
+      "filename": "GROW-001-space-seed-lab.m4a",
+      "words": 26,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        499.32,
+        510.125
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.305,
+      "source_adjusted_wpm": 152.9,
+      "tempo_factor": 0.8892,
+      "audit": {
+        "duration_seconds": 12.139,
+        "active_seconds": 11.48,
+        "lead_silence_seconds": 0.33,
+        "trail_silence_seconds": 0.329,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.73069,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.03,
+        "true_peak_dbtp": -2.72,
+        "loudness_range_lu": 2.2
+      }
+    },
+    "GROW-002": {
+      "index": 33,
+      "filename": "GROW-002-deliver-water.m4a",
+      "words": 32,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        514.1,
+        526.636
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.296,
+      "source_adjusted_wpm": 160.8,
+      "tempo_factor": 0.8457,
+      "audit": {
+        "duration_seconds": 14.805,
+        "active_seconds": 14.11,
+        "lead_silence_seconds": 0.35,
+        "trail_silence_seconds": 0.345,
+        "adjusted_wpm": 136.1,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79766,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.89,
+        "true_peak_dbtp": -1.96,
+        "loudness_range_lu": 4.8
+      }
+    },
+    "GROW-003": {
+      "index": 34,
+      "filename": "GROW-003-control-air.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        530.575,
+        540.861
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.296,
+      "source_adjusted_wpm": 173.4,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 12.523,
+        "active_seconds": 11.81,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.353,
+        "adjusted_wpm": 142.3,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79146,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.29,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 3.1
+      }
+    },
+    "GROW-004": {
+      "index": 35,
+      "filename": "GROW-004-choose-light.m4a",
+      "words": 28,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        544.772,
+        556.423
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.431,
+      "source_adjusted_wpm": 153.8,
+      "tempo_factor": 0.884,
+      "audit": {
+        "duration_seconds": 13.163,
+        "active_seconds": 12.35,
+        "lead_silence_seconds": 0.34,
+        "trail_silence_seconds": 0.473,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79178,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.21,
+        "true_peak_dbtp": -2.01,
+        "loudness_range_lu": 2.2
+      }
+    },
+    "GROW-005": {
+      "index": 36,
+      "filename": "GROW-005-crop-established.m4a",
+      "words": 26,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        560.223,
+        573.343
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.3,
+      "source_adjusted_wpm": 124.6,
+      "tempo_factor": 1.0915,
+      "audit": {
+        "duration_seconds": 12.032,
+        "active_seconds": 11.53,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.232,
+        "adjusted_wpm": 135.3,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.71547,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.08,
+        "true_peak_dbtp": -2.86,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "ASM-001": {
+      "index": 37,
+      "filename": "ASM-001-mission-briefing.m4a",
+      "words": 31,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        577.309,
+        589.154
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.375,
+      "source_adjusted_wpm": 166.5,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 14.421,
+        "active_seconds": 13.74,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.321,
+        "adjusted_wpm": 135.4,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79426,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.15,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 2.5
+      }
+    },
+    "ASM-002": {
+      "index": 38,
+      "filename": "ASM-002-drag-component.m4a",
+      "words": 30,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        593.052,
+        604.864
+      ],
+      "source_lead_silence_seconds": 0.31,
+      "source_trail_silence_seconds": 0.292,
+      "source_adjusted_wpm": 160.6,
+      "tempo_factor": 0.847,
+      "audit": {
+        "duration_seconds": 13.931,
+        "active_seconds": 13.24,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.331,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.78925,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.1,
+        "true_peak_dbtp": -2.03,
+        "loudness_range_lu": 3.6
+      }
+    },
+    "ASM-003": {
+      "index": 39,
+      "filename": "ASM-003-scroll-and-pan-iss.m4a",
+      "words": 38,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        608.803,
+        623.47
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.297,
+      "source_adjusted_wpm": 162.0,
+      "tempo_factor": 0.8393,
+      "audit": {
+        "duration_seconds": 17.451,
+        "active_seconds": 16.78,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.311,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.7942,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.11,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "ASM-004": {
+      "index": 40,
+      "filename": "ASM-004-check-and-improve.m4a",
+      "words": 35,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        627.3,
+        640.81
+      ],
+      "source_lead_silence_seconds": 0.33,
+      "source_trail_silence_seconds": 0.32,
+      "source_adjusted_wpm": 163.3,
+      "tempo_factor": 0.8328,
+      "audit": {
+        "duration_seconds": 16.213,
+        "active_seconds": 15.5,
+        "lead_silence_seconds": 0.37,
+        "trail_silence_seconds": 0.343,
+        "adjusted_wpm": 135.5,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79422,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.85,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 1.9
+      }
+    },
+    "QUIZ-001": {
+      "index": 41,
+      "filename": "QUIZ-001-quiz-launch.m4a",
+      "words": 18,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        644.759,
+        652.83
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.301,
+      "source_adjusted_wpm": 144.6,
+      "tempo_factor": 0.9407,
+      "audit": {
+        "duration_seconds": 8.576,
+        "active_seconds": 7.94,
+        "lead_silence_seconds": 0.31,
+        "trail_silence_seconds": 0.326,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.71113,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.05,
+        "true_peak_dbtp": -2.93,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "QUIZ-002": {
+      "index": 42,
+      "filename": "QUIZ-002-explain-thinking.m4a",
+      "words": 24,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        656.773,
+        666.049
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.296,
+      "source_adjusted_wpm": 165.9,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 11.285,
+        "active_seconds": 10.59,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.335,
+        "adjusted_wpm": 136.0,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79425,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.22,
+        "true_peak_dbtp": -2.0,
+        "loudness_range_lu": 1.9
+      }
+    },
+    "QUIZ-003": {
+      "index": 43,
+      "filename": "QUIZ-003-adaptive-revision.m4a",
+      "words": 26,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        669.982,
+        680.683
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.291,
+      "source_adjusted_wpm": 154.3,
+      "tempo_factor": 0.8814,
+      "audit": {
+        "duration_seconds": 12.117,
+        "active_seconds": 11.48,
+        "lead_silence_seconds": 0.34,
+        "trail_silence_seconds": 0.297,
+        "adjusted_wpm": 135.9,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.68053,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.0,
+        "true_peak_dbtp": -3.31,
+        "loudness_range_lu": 4.4
+      }
+    },
+    "QUIZ-004": {
+      "index": 44,
+      "filename": "QUIZ-004-review-answer.m4a",
+      "words": 31,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        684.626,
+        696.059
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.293,
+      "source_adjusted_wpm": 171.6,
+      "tempo_factor": 0.82,
+      "audit": {
+        "duration_seconds": 13.931,
+        "active_seconds": 13.25,
+        "lead_silence_seconds": 0.36,
+        "trail_silence_seconds": 0.321,
+        "adjusted_wpm": 140.4,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.79439,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.1,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 3.0
+      }
+    },
+    "REWARD-001": {
+      "index": 45,
+      "filename": "REWARD-001-productive-retry.m4a",
+      "words": 20,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        700.038,
+        710.571
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.293,
+      "source_adjusted_wpm": 120.7,
+      "tempo_factor": 1.1265,
+      "audit": {
+        "duration_seconds": 9.323,
+        "active_seconds": 8.84,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.213,
+        "adjusted_wpm": 135.7,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.7345,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.95,
+        "true_peak_dbtp": -2.68,
+        "loudness_range_lu": 2.4
+      }
+    },
+    "REWARD-002": {
+      "index": 46,
+      "filename": "REWARD-002-evidence-collected.m4a",
+      "words": 19,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        714.479,
+        725.466
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.307,
+      "source_adjusted_wpm": 109.8,
+      "tempo_factor": 1.18,
+      "audit": {
+        "duration_seconds": 9.301,
+        "active_seconds": 8.83,
+        "lead_silence_seconds": 0.25,
+        "trail_silence_seconds": 0.221,
+        "adjusted_wpm": 129.1,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.7943,
+        "passed_signal_checks": true,
+        "integrated_lufs": -17.92,
+        "true_peak_dbtp": -1.99,
+        "loudness_range_lu": 2.0
+      }
+    },
+    "REWARD-003": {
+      "index": 47,
+      "filename": "REWARD-003-mission-complete.m4a",
+      "words": 24,
+      "has_think_pause": false,
+      "source_range_seconds": [
+        729.427,
+        741.127
+      ],
+      "source_lead_silence_seconds": 0.3,
+      "source_trail_silence_seconds": 0.25,
+      "source_adjusted_wpm": 129.1,
+      "tempo_factor": 1.0531,
+      "audit": {
+        "duration_seconds": 11.115,
+        "active_seconds": 10.62,
+        "lead_silence_seconds": 0.27,
+        "trail_silence_seconds": 0.225,
+        "adjusted_wpm": 135.6,
+        "clipped_samples": 0,
+        "abrupt_sample_jumps": 0,
+        "max_sample": 0.80175,
+        "passed_signal_checks": true,
+        "integrated_lufs": -18.41,
+        "true_peak_dbtp": -1.9,
+        "loudness_range_lu": 3.0
+      }
+    }
+  },
+  "summary": {
+    "clip_count": 47,
+    "adjusted_wpm_min": 129.1,
+    "adjusted_wpm_median": 135.9,
+    "adjusted_wpm_max": 149.1,
+    "adjusted_wpm_sd": 2.54,
+    "integrated_lufs_min": -18.52,
+    "integrated_lufs_max": -17.69,
+    "true_peak_dbtp_max": -1.9,
+    "clipped_samples": 0,
+    "abrupt_sample_jumps": 0,
+    "all_signal_checks_passed": true
+  }
+}

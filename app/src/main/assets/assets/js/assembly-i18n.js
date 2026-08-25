@@ -11,6 +11,9 @@
     "Tap a module, then its matching socket—or drag it directly into position.": "點按艙段後再點按相符接口，或直接拖曳到正確位置。",
     "Docking guidance online · Drag map to move": "對接引導已啟用 · 拖曳地圖移動",
     "Fixed orbital perspective": "固定軌道視角",
+    "Drag map to inspect": "拖曳地圖查看各區",
+    "Reset map": "重設地圖",
+    "Assembly map centered.": "組裝地圖已置中。",
     "Guide: on": "引導：開啟",
     "Guide: expert": "引導：專家",
     "Selected module": "已選艙段",
@@ -64,22 +67,22 @@
         port_truss: {
           name: "左舷桁架與太陽能板",
           text: "左舷桁架承載大型太陽能板、散熱器、後勤設備及配電硬件。",
-          hint: "把左舷桁架連接到中央核心左側的寬闊接口。"
+          hint: "在此相機視角，把左舷桁架放到右下方的大型太陽能板目標。"
         },
         starboard_truss: {
           name: "右舷桁架與太陽能板",
           text: "右舷桁架以相配的太陽能板及艙外載荷完成太空站的發電骨架。",
-          hint: "把右舷桁架連接到中央核心右側的寬闊接口。"
+          hint: "在此相機視角，把右舷桁架放到左上方的大型太陽能板目標。"
         },
         russian_segment: {
           name: "俄羅斯軌道艙段",
           text: "曙光號、星辰號及其對接艙提供推進、生命保障、導航及生活空間。",
-          hint: "把俄羅斯艙段對接到中央核心左下方延伸的接口。"
+          hint: "把俄羅斯艙段對接到中央核心正右方的橫向目標。"
         },
         international_labs: {
           name: "國際實驗艙段",
           text: "和諧號、哥倫布號與希望號增加實驗室、後勤空間及艙外實驗平台。",
-          hint: "把國際實驗艙對接到中央核心右上方的接口。"
+          hint: "把國際實驗艙對接到中央核心正下方的目標。"
         }
       },
       messages: {

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  space-explorer web UI v0.75
+  space-explorer web UI v0.88
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -14,8 +14,9 @@
   />
   <title>space-explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/aero.css?v=75" />
-  <link rel="stylesheet" href="./assets/css/primary-learning.css?v=75" />
+  <link rel="stylesheet" href="./assets/css/ui-system.css?v=88" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=88" />
+  <link rel="stylesheet" href="./assets/css/primary-learning.css?v=88" />
 
   <script>
     (function () {
@@ -62,8 +63,8 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/primary-learning.js?v=75"></script>
-  <script type="module" src="./assets/js/aero.js?v=75"></script>
+  <script type="module" src="./assets/js/primary-learning.js?v=88"></script>
+  <script type="module" src="./assets/js/aero.js?v=88"></script>
 </head>
 
 <body>
@@ -331,13 +332,12 @@
     <video
       id="earth-background-video"
       class="earth-background-video"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       aria-hidden="true">
-      <source src="./videos/backgrounds/earth.mp4" type="video/mp4" />
+      <source data-src="./videos/backgrounds/earth.mp4" type="video/mp4" />
     </video>
 
     <div class="space-background-overlay" aria-hidden="true"></div>
@@ -385,6 +385,7 @@
       aria-label="Open Teacher Mission Control"
       aria-controls="primary-learning-overlay"
       aria-expanded="false"
+      hidden
       data-pause-background-video>
       <span aria-hidden="true">⌂</span>
       <span data-primary-label="classroom_short">Class</span>
@@ -414,7 +415,10 @@
         <strong data-i18n="high_contrast">High contrast</strong>
         <span data-i18n="high_contrast_description">Strengthen text, borders, and control contrast.</span>
       </button>
-      <p data-i18n="narration_pending">Narration controls are ready for audio files to be added later.</p>
+      <button id="read-aloud-button" type="button" aria-pressed="false">
+        <strong data-i18n="read_aloud">Read visible text aloud</strong>
+        <span data-i18n="read_aloud_description">Use the device voice for the current Earth, timeline, spacecraft or activity text.</span>
+      </button>
     </section>
 
     <section
@@ -422,22 +426,32 @@
       class="home-screen"
       aria-label="space-explorer home screen"
       data-i18n-aria="home_screen">
+      <button
+        id="home-title-overlay"
+        class="home-title-overlay"
+        type="button"
+        aria-label="Enter Explorer"
+        data-i18n-aria="enter_explorer">
+        <span class="home-title-overlay__shade" aria-hidden="true"></span>
+        <span
+          class="home-title-overlay__word"
+          aria-hidden="true"
+          data-i18n="explorer">Explorer</span>
+      </button>
       <div id="home-pages" class="home-pages">
         <section
           class="home-page home-page--orbit"
           aria-label="Spacecraft selection"
           data-i18n-aria="spacecraft_selection">
           <button
-            id="home-title-overlay"
-            class="home-title-overlay"
+            id="earth-solar-exit"
+            class="earth-solar-exit"
             type="button"
-            aria-label="Enter explorer"
-            data-i18n-aria="enter_explorer">
-            <span class="home-title-overlay__shade" aria-hidden="true"></span>
-            <span
-              class="home-title-overlay__word"
-              aria-hidden="true"
-              data-i18n="explorer">explorer</span>
+            aria-label="Exit to Solar System"
+            data-i18n-aria="exit_to_solar_system"
+            data-pause-background-video>
+            <span class="earth-solar-exit__icon" aria-hidden="true">←</span>
+            <span data-i18n="exit_to_solar_system">Exit to Solar System</span>
           </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
@@ -549,6 +563,180 @@
               Look closely: blue regions are oceans, white swirls are clouds, and the thin glowing edge is Earth's atmosphere.
             </p>
           </section>
+        </section>
+
+        <section
+          class="home-page home-page--solar-system"
+          aria-label="Interactive Solar System destination map"
+          data-i18n-aria="solar_system_map">
+          <div class="solar-map">
+            <header class="solar-map__header">
+              <div class="solar-map__heading">
+                <p class="solar-map__kicker" data-i18n="destination_map">Destination map</p>
+                <h1 data-i18n="explore_solar_system">Explore the Solar System</h1>
+                <p data-i18n="solar_system_intro">
+                  Choose a world, compare its scale and discover the science behind what you see.
+                </p>
+              </div>
+
+              <nav
+                class="solar-map__section-nav"
+                aria-label="Explorer sections"
+                data-i18n-aria="explorer_sections">
+                <button type="button" data-home-page-target="0" data-i18n="spacecraft">Spacecraft</button>
+                <button type="button" data-home-page-target="1" data-i18n="solar_system">Solar System</button>
+                <button type="button" data-home-page-target="2" data-i18n="timeline_short">Timeline</button>
+              </nav>
+            </header>
+
+            <div
+              class="solar-map__canvas"
+              aria-label="Select a Solar System destination"
+              data-i18n-aria="select_solar_destination">
+              <span class="solar-orbit solar-orbit--1" aria-hidden="true"></span>
+              <span class="solar-orbit solar-orbit--2" aria-hidden="true"></span>
+              <span class="solar-orbit solar-orbit--3" aria-hidden="true"></span>
+              <span class="solar-orbit solar-orbit--4" aria-hidden="true"></span>
+              <span class="solar-map__asteroids" aria-hidden="true"></span>
+
+              <button
+                class="solar-destination solar-destination--sun"
+                type="button"
+                data-solar-body="sun"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--sun" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Sun</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--mercury"
+                type="button"
+                data-solar-body="mercury"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--mercury" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Mercury</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--venus"
+                type="button"
+                data-solar-body="venus"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--venus" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Venus</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--earth"
+                type="button"
+                data-solar-body="earth"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--earth" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Earth</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--mars"
+                type="button"
+                data-solar-body="mars"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--mars" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Mars</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--jupiter"
+                type="button"
+                data-solar-body="jupiter"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--jupiter" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Jupiter</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--saturn"
+                type="button"
+                data-solar-body="saturn"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--saturn" aria-hidden="true">
+                  <span class="solar-planet__rings"></span>
+                </span>
+                <span class="solar-destination__label" data-solar-name>Saturn</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--uranus"
+                type="button"
+                data-solar-body="uranus"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--uranus" aria-hidden="true">
+                  <span class="solar-planet__rings"></span>
+                </span>
+                <span class="solar-destination__label" data-solar-name>Uranus</span>
+              </button>
+              <button
+                class="solar-destination solar-destination--neptune"
+                type="button"
+                data-solar-body="neptune"
+                aria-controls="solar-detail"
+                aria-expanded="false">
+                <span class="solar-planet solar-planet--neptune" aria-hidden="true"></span>
+                <span class="solar-destination__label" data-solar-name>Neptune</span>
+              </button>
+            </div>
+
+            <div class="solar-map__legend" aria-label="Planet groups" data-i18n-aria="planet_groups">
+              <span><i class="solar-map__legend-dot solar-map__legend-dot--rocky"></i><span data-i18n="rocky_worlds">Rocky worlds</span></span>
+              <span><i class="solar-map__legend-dot solar-map__legend-dot--giant"></i><span data-i18n="giant_planets">Giant planets</span></span>
+            </div>
+
+            <p class="solar-map__scale-note" data-i18n="solar_not_to_scale">
+              Learning map · Planet sizes and distances are not to scale
+            </p>
+
+            <aside
+              id="solar-detail"
+              class="solar-detail"
+              aria-labelledby="solar-detail-title"
+              aria-live="polite"
+              hidden>
+              <header class="solar-detail__header">
+                <div>
+                  <p id="solar-detail-type" class="solar-detail__type">Rocky planet</p>
+                  <h2 id="solar-detail-title">Earth</h2>
+                </div>
+                <button
+                  id="solar-detail-close"
+                  type="button"
+                  aria-label="Close planet information"
+                  data-i18n-aria="close_planet_info">×</button>
+              </header>
+              <p id="solar-detail-summary" class="solar-detail__summary"></p>
+              <dl class="solar-detail__stats">
+                <div>
+                  <dt data-i18n="diameter">Diameter</dt>
+                  <dd id="solar-detail-diameter"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="rotation_period">One rotation</dt>
+                  <dd id="solar-detail-rotation"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="orbital_period">One orbit</dt>
+                  <dd id="solar-detail-orbit"></dd>
+                </div>
+                <div>
+                  <dt data-i18n="distance_from_sun">Distance from Sun</dt>
+                  <dd id="solar-detail-distance"></dd>
+                </div>
+              </dl>
+              <div class="solar-detail__mission">
+                <strong data-i18n="science_mission_prompt">Science mission</strong>
+                <p id="solar-detail-question"></p>
+              </div>
+            </aside>
+          </div>
         </section>
 
         <section

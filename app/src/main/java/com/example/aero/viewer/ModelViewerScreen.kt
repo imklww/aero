@@ -55,7 +55,15 @@ fun ModelViewerScreen(
         )
     }
     val webView = remember(protectedAssets) {
-        createTiangongWebView(context, protectedAssets, authApi, tokenStore)
+        createTiangongWebView(
+            context = context,
+            protectedAssets = protectedAssets,
+            authApi = authApi,
+            tokenStore = tokenStore,
+            isAdministrator = session.account.roles.any {
+                it.equals("admin", ignoreCase = true)
+            }
+        )
     }
 
     DisposableEffect(webView) {
@@ -125,7 +133,8 @@ private fun createTiangongWebView(
     context: Context,
     protectedAssets: ProtectedAssetRepository,
     authApi: AuthApi,
-    tokenStore: AuthenticatedTokenStore
+    tokenStore: AuthenticatedTokenStore,
+    isAdministrator: Boolean
 ): AeroWebView {
     // v0.11: Make debug APKs inspectable on boards whose older WebView does not
     // automatically enable chrome://inspect for debuggable applications.
@@ -137,7 +146,8 @@ private fun createTiangongWebView(
         learningProgressBridge = LearningProgressBridge(
             context = context,
             authApi = authApi,
-            tokenStore = tokenStore
+            tokenStore = tokenStore,
+            isAdministrator = isAdministrator
         ) { payload ->
             post {
                 evaluateJavascript(

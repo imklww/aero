@@ -49,6 +49,11 @@ coverage/
 tmp/
 *.log
 *.pid
+__pycache__/
+*.py[cod]
+
+# Regenerated narration outputs (deployable copies live under app assets)
+narration-production/processed/
 
 # Original protected content stays outside the Android package and Git.
 protected-assets/source/

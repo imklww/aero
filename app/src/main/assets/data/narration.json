@@ -1,0 +1,313 @@
+{
+  "version": 3,
+  "defaultLanguage": "en",
+  "clips": {
+    "en": {
+      "APP-001": {
+        "src": "./narration/en/APP-001-opening-invitation.m4a?v=2",
+        "title": "Opening invitation",
+        "replayable": false,
+        "transcript": "Welcome, explorer. Today, Earth is your launch pad, and curiosity is your fuel. Look closely, ask questions, and get ready to investigate our amazing universe."
+      },
+      "APP-002": {
+        "src": "./narration/en/APP-002-choose-destination.m4a?v=2",
+        "title": "Choose a destination",
+        "transcript": "Two space stations are orbiting our home planet. Choose Tiangong or the International Space Station, then turn, zoom, and explore it from every angle."
+      },
+      "APP-003": {
+        "src": "./narration/en/APP-003-mission-scientist.m4a?v=2",
+        "title": "Become a mission scientist",
+        "transcript": "You will make predictions, test ideas, collect evidence, and build working systems. Every careful observation helps you think like a mission scientist."
+      },
+      "APP-004": {
+        "src": "./narration/en/APP-004-earth-observer.m4a?v=2",
+        "title": "Earth observer",
+        "transcript": "This is Earth, our shared home. Find the blue oceans, moving clouds, bright land, and the thin atmosphere around the planet. What patterns can you see from space?"
+      },
+      "APP-005": {
+        "src": "./narration/en/APP-005-explorer-passport.m4a?v=2",
+        "title": "Explorer Passport",
+        "transcript": "Your Explorer Passport keeps your missions, science words, discoveries, badges, and notebook evidence together. Open it whenever you want to choose your next challenge or review what you learned."
+      },
+      "APP-006": {
+        "src": "./narration/en/APP-006-weekly-goal.m4a?v=2",
+        "title": "Weekly goal",
+        "transcript": "Your weekly science goal is to complete two evidence-based investigations. Work carefully. A strong explanation is more valuable than a fast guess."
+      },
+      "TIME-001": {
+        "src": "./narration/en/TIME-001-timeline-launch.m4a?v=2",
+        "title": "Timeline launch",
+        "transcript": "Travel through the space timeline. Each mission began with a difficult question, and every answer created a new question for the next explorers."
+      },
+      "TIME-002": {
+        "src": "./narration/en/TIME-002-first-satellites-and-human.m4a?v=2",
+        "title": "First satellites and first human",
+        "transcript": "In 1957, Sputnik One opened the Space Age. Four years later, Yuri Gagarin became the first human to orbit Earth. Small spacecraft had started a very big journey."
+      },
+      "TIME-003": {
+        "src": "./narration/en/TIME-003-moon-landing.m4a?v=2",
+        "title": "Moon landing",
+        "transcript": "In 1969, Apollo Eleven carried humans to the Moon. The landing proved that thousands of people, machines, calculations, and careful tests could work together across an enormous distance."
+      },
+      "TIME-004": {
+        "src": "./narration/en/TIME-004-china-reaches-space.m4a?v=2",
+        "title": "China reaches space",
+        "transcript": "Dongfanghong One became China’s first satellite in 1970. In 2003, Shenzhou Five carried Yang Liwei into orbit, beginning a new chapter of crewed spaceflight."
+      },
+      "TIME-005": {
+        "src": "./narration/en/TIME-005-stations-and-distant-worlds.m4a?v=2",
+        "title": "Telescopes, stations, and distant worlds",
+        "transcript": "Hubble observed deep space. The International Space Station became a laboratory shared by many nations. Robotic explorers reached Mars, a comet, and Pluto. Different tools reveal different parts of the universe."
+      },
+      "TIME-006": {
+        "src": "./narration/en/TIME-006-new-missions.m4a?v=2",
+        "title": "New lunar and Earth missions",
+        "transcript": "Chang’e Four reached the Moon’s far side. Chang’e Five and Six returned lunar samples. Chandrayaan Three explored near the lunar south pole, while Artemis Two and SMILE continue the story of exploration. Which question should humans investigate next?"
+      },
+      "TG-001": {
+        "src": "./narration/en/TG-001-meet-tiangong.m4a?v=2",
+        "title": "Meet Tiangong",
+        "transcript": "Tiangong means Heavenly Palace. It is a modular space station where crews live, work, exercise, maintain equipment, and carry out science in microgravity."
+      },
+      "TG-002": {
+        "src": "./narration/en/TG-002-tianhe-core.m4a?v=2",
+        "title": "Tianhe core module",
+        "transcript": "Tianhe is the core of Tiangong. It provides living space, guidance, control, power management, and docking ports. Think of it as the station’s central body and command centre."
+      },
+      "TG-003": {
+        "src": "./narration/en/TG-003-wentian-laboratory.m4a?v=2",
+        "title": "Wentian laboratory",
+        "transcript": "Wentian is a laboratory module. It adds experiment space, backup control systems, and an airlock for work outside the station. Its name can be understood as asking the heavens."
+      },
+      "TG-004": {
+        "src": "./narration/en/TG-004-mengtian-laboratory.m4a?v=2",
+        "title": "Mengtian laboratory",
+        "transcript": "Mengtian is another laboratory module. It supports scientific experiments and can move experiment equipment between the protected cabin and the space environment outside."
+      },
+      "TG-005": {
+        "src": "./narration/en/TG-005-tianzhou-cargo.m4a?v=2",
+        "title": "Tianzhou cargo spacecraft",
+        "transcript": "Tianzhou is the cargo spacecraft. It delivers food, water, equipment, experiment supplies, and propellant. A station can stay in orbit only when a reliable supply system supports it."
+      },
+      "TG-006": {
+        "src": "./narration/en/TG-006-shenzhou-crewed.m4a?v=2",
+        "title": "Shenzhou crewed spacecraft",
+        "transcript": "Shenzhou carries astronauts between Earth and Tiangong. While docked, it also remains available as the crew’s return spacecraft. Safety requires a route home."
+      },
+      "ISS-001": {
+        "src": "./narration/en/ISS-001-meet-iss.m4a?v=2",
+        "title": "Meet the International Space Station",
+        "transcript": "The International Space Station, or I S S, is a large research station assembled in orbit. Its modules, laboratories, trusses, solar arrays, radiators, and visiting spacecraft work as one connected system."
+      },
+      "ISS-002": {
+        "src": "./narration/en/ISS-002-russian-segment.m4a?v=2",
+        "title": "Russian orbital segment",
+        "transcript": "The Russian orbital segment includes modules for propulsion, guidance, docking, living, and research. Zarya was the first ISS element launched, and Zvezda later added important service systems."
+      },
+      "ISS-003": {
+        "src": "./narration/en/ISS-003-central-core.m4a?v=2",
+        "title": "Central core",
+        "transcript": "The central core connects many pressurised modules. Unity, Harmony, Tranquility, and other nodes act like junctions, giving people and equipment safe paths through the station."
+      },
+      "ISS-004": {
+        "src": "./narration/en/ISS-004-international-labs.m4a?v=2",
+        "title": "International laboratories",
+        "transcript": "Destiny, Columbus, and Kibo are major laboratory areas from the United States, Europe, and Japan. Astronauts use them to study living things, materials, fluids, Earth, and technology in microgravity."
+      },
+      "ISS-005": {
+        "src": "./narration/en/ISS-005-port-truss.m4a?v=2",
+        "title": "Port truss and solar arrays",
+        "transcript": "The port side of the truss supports solar arrays, power equipment, and cooling systems. The wide structure keeps these systems away from the crowded central modules."
+      },
+      "ISS-006": {
+        "src": "./narration/en/ISS-006-starboard-truss.m4a?v=2",
+        "title": "Starboard truss and solar arrays",
+        "transcript": "The starboard side balances the station with more solar arrays, radiators, and support equipment. Together, both sides collect sunlight and release unwanted heat."
+      },
+      "SCI-001": {
+        "src": "./narration/en/SCI-001-how-to-investigate.m4a?v=2",
+        "title": "How to investigate",
+        "transcript": "Begin with a question. Make a prediction before you test. Change one important variable, keep the other conditions fair, observe what happens, and explain your evidence."
+      },
+      "SCI-002": {
+        "src": "./narration/en/SCI-002-floating-water.m4a?v=2",
+        "title": "Floating water",
+        "transcript": "Will a loose drop of water keep falling when gravity becomes very weak? In microgravity, surface tension pulls floating water together, so the drop tends to form a sphere."
+      },
+      "SCI-003": {
+        "src": "./narration/en/SCI-003-solar-panel-angle.m4a?v=2",
+        "title": "Solar-panel angle",
+        "transcript": "Which solar-panel angle collects the most light energy? Change only the angle and compare the evidence. A panel usually collects more light when its face points directly toward the source."
+      },
+      "SCI-004": {
+        "src": "./narration/en/SCI-004-astronaut-health.m4a?v=2",
+        "title": "Astronaut health",
+        "transcript": "Without regular exercise in microgravity, muscles and bones can become weaker. Build a balanced plan that challenges the heart, muscles, and bones in different ways."
+      },
+      "SCI-005": {
+        "src": "./narration/en/SCI-005-rocket-forces.m4a?v=2",
+        "title": "Rocket forces",
+        "transcript": "What happens when upward thrust becomes greater than the forces pulling the rocket down? Unbalanced forces make the rocket accelerate. Test different thrust values and look for the pattern."
+      },
+      "SCI-006": {
+        "src": "./narration/en/SCI-006-crater-detectives.m4a?v=2",
+        "title": "Crater detectives",
+        "transcript": "How does impact speed change a crater? Keep the surface and object the same, then change the speed. Faster impacts can transfer more energy and make larger craters."
+      },
+      "SCI-007": {
+        "src": "./narration/en/SCI-007-sun-and-shadows.m4a?v=2",
+        "title": "Sun and shadows",
+        "transcript": "Observe how the angle of light changes a shadow. When the light is higher, the same object makes a shorter shadow. Can your measurements reveal a clear pattern?"
+      },
+      "GROW-001": {
+        "src": "./narration/en/GROW-001-space-seed-lab.m4a?v=2",
+        "title": "Space Seed Lab",
+        "transcript": "Your mission is to grow a crop inside a sealed station chamber. In orbit, water, air, soil, and light must all be contained and carefully controlled."
+      },
+      "GROW-002": {
+        "src": "./narration/en/GROW-002-deliver-water.m4a?v=2",
+        "title": "Deliver water",
+        "transcript": "Open pouring does not work well in microgravity because water forms floating blobs. Choose root tubes, a sealed syringe, or a small pump to deliver a measured amount directly to the roots."
+      },
+      "GROW-003": {
+        "src": "./narration/en/GROW-003-control-air.m4a?v=2",
+        "title": "Control the air",
+        "transcript": "Plants need carbon dioxide for photosynthesis. Move crew into the chamber to raise the level through their breathing, then use ventilation to mix the air around the leaves."
+      },
+      "GROW-004": {
+        "src": "./narration/en/GROW-004-choose-light.m4a?v=2",
+        "title": "Choose the light",
+        "transcript": "Station sunlight is interrupted, so the crop needs a controlled plant day. Red, blue, mixed, or full-spectrum L E D light can support different parts of healthy growth."
+      },
+      "GROW-005": {
+        "src": "./narration/en/GROW-005-crop-established.m4a?v=2",
+        "title": "Crop established",
+        "transcript": "Mission complete. You contained the roots, delivered water safely, controlled carbon dioxide, and supplied reliable light. Your crop now has the systems it needs to grow."
+      },
+      "ASM-001": {
+        "src": "./narration/en/ASM-001-mission-briefing.m4a?v=2",
+        "title": "Assembly mission briefing",
+        "transcript": "A space station is not one single object. It is a system of connected components. Study the target map, identify each part, and decide where it belongs before you move it."
+      },
+      "ASM-002": {
+        "src": "./narration/en/ASM-002-drag-component.m4a?v=2",
+        "title": "Drag a component",
+        "transcript": "Choose a component from the tray. Drag it to the matching target on the station map, then release it. Look at shape, position, and connection points instead of guessing quickly."
+      },
+      "ASM-003": {
+        "src": "./narration/en/ASM-003-scroll-and-pan-iss.m4a?v=2",
+        "title": "Scroll and move the ISS map",
+        "transcript": "The I S S is wider than the screen. Scroll the component tray to find more parts. Drag the empty area of the station map to move your view, then place each component on its correct highlighted location."
+      },
+      "ASM-004": {
+        "src": "./narration/en/ASM-004-check-and-improve.m4a?v=2",
+        "title": "Check and improve",
+        "transcript": "Check your station. A correct component will lock into place. If a part returns to the tray, compare it with the target again, adjust your plan, and try once more. Engineers improve designs through testing."
+      },
+      "QUIZ-001": {
+        "src": "./narration/en/QUIZ-001-quiz-launch.m4a?v=2",
+        "title": "Quiz launch",
+        "transcript": "Mission check. Read the whole question, study every option, and choose the answer supported by the strongest evidence."
+      },
+      "QUIZ-002": {
+        "src": "./narration/en/QUIZ-002-explain-thinking.m4a?v=2",
+        "title": "Explain your thinking",
+        "transcript": "After choosing, explain why. You can type or speak a short reason. Use a science word and one piece of evidence whenever you can."
+      },
+      "QUIZ-003": {
+        "src": "./narration/en/QUIZ-003-adaptive-revision.m4a?v=2",
+        "title": "Adaptive revision",
+        "transcript": "Your revision questions change with your recent answers. A difficult question is not a punishment. It is a clue showing where your next discovery can happen."
+      },
+      "QUIZ-004": {
+        "src": "./narration/en/QUIZ-004-review-answer.m4a?v=2",
+        "title": "Review an answer",
+        "transcript": "If the answer is not correct yet, pause and compare the explanation with what you observed in the model or investigation. Change your idea when new evidence gives a better explanation."
+      },
+      "REWARD-001": {
+        "src": "./narration/en/REWARD-001-productive-retry.m4a?v=2",
+        "title": "Productive retry",
+        "transcript": "Good scientists do not hide an unexpected result. Look again, change one thing, and retest. A careful retry is progress."
+      },
+      "REWARD-002": {
+        "src": "./narration/en/REWARD-002-evidence-collected.m4a?v=2",
+        "title": "Evidence collected",
+        "transcript": "Evidence collected. Your prediction, fair-test setting, observation, and explanation are now saved in your Science Notebook on this device."
+      },
+      "REWARD-003": {
+        "src": "./narration/en/REWARD-003-mission-complete.m4a?v=2",
+        "title": "Mission complete",
+        "transcript": "Mission complete, explorer. You used curiosity, evidence, and persistence. Take a moment to say what changed in your thinking, then choose your next question."
+      }
+    }
+  },
+  "contexts": {
+    "home": {
+      "intro": "APP-001",
+      "navigator": "APP-002",
+      "missionScientist": "APP-003",
+      "earth": "APP-004",
+      "passport": "APP-005",
+      "weeklyGoal": "APP-006"
+    },
+    "timeline": {
+      "launch": "TIME-001",
+      "1957-1961": "TIME-002",
+      "1969": "TIME-003",
+      "1970-2003": "TIME-004",
+      "1990-2015": "TIME-005",
+      "2019-present": "TIME-006"
+    },
+    "spacecraft": {
+      "tiangong": {
+        "overview": "TG-001",
+        "core_module": "TG-002",
+        "wentian_lab_module": "TG-003",
+        "mengtian_lab_module": "TG-004",
+        "tianzhou_cargo_spacecraft": "TG-005",
+        "shenzhou_crewed_spacecraft": "TG-006"
+      },
+      "iss": {
+        "overview": "ISS-001",
+        "russian_segment": "ISS-002",
+        "central_core": "ISS-003",
+        "international_labs": "ISS-004",
+        "port_truss": "ISS-005",
+        "starboard_truss": "ISS-006"
+      }
+    },
+    "science": {
+      "launch": "SCI-001",
+      "microgravity": "SCI-002",
+      "solar": "SCI-003",
+      "health": "SCI-004",
+      "rocket": "SCI-005",
+      "crater": "SCI-006",
+      "shadow": "SCI-007"
+    },
+    "planting": {
+      "launch": "GROW-001",
+      "water": "GROW-002",
+      "air": "GROW-003",
+      "light": "GROW-004",
+      "complete": "GROW-005"
+    },
+    "assembly": {
+      "launch": "ASM-001",
+      "drag": "ASM-002",
+      "issMap": "ASM-003",
+      "check": "ASM-004"
+    },
+    "quiz": {
+      "launch": "QUIZ-001",
+      "explain": "QUIZ-002",
+      "revision": "QUIZ-003",
+      "review": "QUIZ-004"
+    },
+    "reward": {
+      "retry": "REWARD-001",
+      "evidence": "REWARD-002",
+      "complete": "REWARD-003"
+    }
+  }
+}

@@ -47,11 +47,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private val AeroBackground = Color(0xFF050B19)
-private val AeroPanel = Color(0xF20B1930)
+private val AeroPanel = Color(0xFAF8FDFF)
+private val AeroInk = Color(0xFF183153)
 private val AeroCyan = Color(0xFF5DE7FF)
-private val AeroBlue = Color(0xFF2D7BFF)
+private val AeroTeal = Color(0xFF087B87)
+private val AeroBlue = Color(0xFF2388D1)
 private val AeroMuted = Color(0xFF9CB1CC)
-private val AeroError = Color(0xFFFF9B9B)
+private val AeroPanelMuted = Color(0xFF536B82)
+private val AeroError = Color(0xFFB8324B)
 
 @Composable
 fun AeroLoginScreen(
@@ -61,7 +64,7 @@ fun AeroLoginScreen(
     onPreviewExhibit: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    var username by rememberSaveable { mutableStateOf("admin01") }
+    var username by rememberSaveable { mutableStateOf("student01") }
     var password by rememberSaveable { mutableStateOf("") }
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     var validationMessage by rememberSaveable { mutableStateOf<String?>(null) }
@@ -72,7 +75,8 @@ fun AeroLoginScreen(
             .background(
                 Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFF12315C),
+                        Color(0xFF173D71),
+                        Color(0xFF17153D),
                         AeroBackground
                     ),
                     radius = 1300f
@@ -232,19 +236,19 @@ private fun LoginPanel(
                 .fillMaxWidth()
                 .border(
                     width = 1.dp,
-                    color = AeroCyan.copy(alpha = 0.25f),
+                    color = AeroBlue.copy(alpha = 0.42f),
                     shape = RoundedCornerShape(24.dp)
                 )
         ) {
             Column(
                 modifier = Modifier
-                    .padding(horizontal = 34.dp, vertical = 32.dp)
+                    .padding(horizontal = 34.dp, vertical = 24.dp)
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = "AUTHORIZED ACCESS",
-                    color = AeroCyan,
+                    color = AeroTeal,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 2.sp
@@ -252,19 +256,19 @@ private fun LoginPanel(
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = "Sign in to space-explorer",
-                    color = Color.White,
+                    color = AeroInk,
                     fontSize = 27.sp,
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = "Sign in with your approved username.",
-                    color = AeroMuted,
+                    color = AeroPanelMuted,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
                     textAlign = TextAlign.Center
                 )
-                Spacer(Modifier.height(28.dp))
+                Spacer(Modifier.height(22.dp))
                 OutlinedTextField(
                     value = username,
                     onValueChange = onUsernameChange,
@@ -277,7 +281,7 @@ private fun LoginPanel(
                     colors = loginFieldColors(),
                     modifier = Modifier.fillMaxWidth()
                 )
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(12.dp))
                 OutlinedTextField(
                     value = password,
                     onValueChange = onPasswordChange,
@@ -296,7 +300,7 @@ private fun LoginPanel(
                         TextButton(onClick = onTogglePassword) {
                             Text(
                                 text = if (passwordVisible) "HIDE" else "SHOW",
-                                color = AeroCyan,
+                                color = AeroTeal,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -309,7 +313,7 @@ private fun LoginPanel(
                 Text(
                     text = "Username: 6+ letters or numbers. " +
                         "Password: 8+ characters with a letter, number and symbol.",
-                    color = AeroMuted,
+                    color = AeroPanelMuted,
                     fontSize = 12.sp,
                     lineHeight = 17.sp,
                     modifier = Modifier.fillMaxWidth()
@@ -324,7 +328,7 @@ private fun LoginPanel(
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(18.dp))
                 Button(
                     onClick = onSubmit,
                     enabled = !isSigningIn,
@@ -352,14 +356,14 @@ private fun LoginPanel(
                     ) {
                         Text(
                             text = "Preview exhibit — debug build",
-                            color = AeroMuted
+                            color = AeroPanelMuted
                         )
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(10.dp))
                 Text(
                     text = "Access is recorded for security and licence compliance.",
-                    color = AeroMuted.copy(alpha = 0.78f),
+                    color = AeroPanelMuted.copy(alpha = 0.82f),
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
                     textAlign = TextAlign.Center
@@ -371,13 +375,15 @@ private fun LoginPanel(
 
 @Composable
 private fun loginFieldColors() = OutlinedTextFieldDefaults.colors(
-    focusedTextColor = Color.White,
-    unfocusedTextColor = Color.White,
-    focusedBorderColor = AeroCyan,
-    unfocusedBorderColor = AeroMuted.copy(alpha = 0.45f),
-    focusedLabelColor = AeroCyan,
-    unfocusedLabelColor = AeroMuted,
-    cursorColor = AeroCyan
+    focusedTextColor = AeroInk,
+    unfocusedTextColor = AeroInk,
+    focusedBorderColor = AeroBlue,
+    unfocusedBorderColor = AeroPanelMuted.copy(alpha = 0.48f),
+    focusedLabelColor = AeroTeal,
+    unfocusedLabelColor = AeroPanelMuted,
+    cursorColor = AeroBlue,
+    focusedContainerColor = Color.White,
+    unfocusedContainerColor = Color.White.copy(alpha = 0.76f)
 )
 
 @Composable

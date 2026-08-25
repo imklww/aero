@@ -1,0 +1,479 @@
+/* Explorer UI system v0.86
+ * Shared typography, spacing, shape, control, and learning-surface rules.
+ * Space scenes remain dark; pupil-facing reading and activity surfaces stay bright. */
+:root {
+  --ui-font-body: "Avenir Next", Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ui-ink: #183153;
+  --ui-muted: #536b82;
+  --ui-blue: #2388d1;
+  --ui-teal: #18a5a2;
+  --ui-gold: #d88900;
+  --ui-green: #198754;
+  --ui-red: #c23c52;
+  --ui-sky: #dff5ff;
+  --ui-surface: rgba(255, 255, 255, 0.95);
+  --ui-surface-soft: #f4fbff;
+  --ui-line: rgba(35, 136, 209, 0.22);
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 20px;
+  --ui-space-6: 24px;
+  --ui-radius-sm: 12px;
+  --ui-radius-md: 18px;
+  --ui-radius-lg: 24px;
+  --ui-radius-pill: 999px;
+  --ui-control-height: 46px;
+  --ui-icon-sm: 22px;
+  --ui-icon-md: 34px;
+  --ui-icon-lg: 48px;
+  --ui-body-size: clamp(14px, 0.92vw, 17px);
+  --ui-small-size: clamp(12px, 0.76vw, 14px);
+  --ui-label-size: clamp(11px, 0.7vw, 13px);
+  --ui-title-size: clamp(28px, 3vw, 44px);
+  --ui-shadow-card: 0 14px 34px rgba(41, 103, 142, 0.13);
+  --ui-shadow-float: 0 22px 60px rgba(41, 103, 142, 0.2);
+}
+
+html,
+body {
+  font-family: var(--ui-font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ffbf3f;
+  outline-offset: 3px;
+}
+
+/* Shared pupil-facing activity rhythm. */
+.lab-header h1,
+.lab > .topbar h1,
+.brand h1 {
+  color: var(--ui-ink);
+  letter-spacing: -0.035em;
+}
+
+.lab-brand p,
+.eyebrow,
+.section-kicker,
+.brand__eyebrow,
+.panel__kicker {
+  color: #087b87;
+  font-size: var(--ui-label-size);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.quiet-button,
+.language-button,
+.action-button,
+.secondary-button,
+.workspace__control-button {
+  min-height: var(--ui-control-height);
+  border-radius: var(--ui-radius-sm);
+  font-size: var(--ui-small-size);
+  font-weight: 850;
+}
+
+.quiet-button,
+.language-button,
+.secondary-button {
+  border-color: var(--ui-line);
+  color: var(--ui-ink);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 20px rgba(41, 103, 142, 0.1);
+}
+
+.action-button--primary {
+  border-color: #197fb8;
+  color: #fff;
+  background: linear-gradient(135deg, var(--ui-blue), var(--ui-teal));
+  box-shadow: 0 10px 24px rgba(35, 136, 209, 0.22);
+}
+
+/* Science Mission Lab. */
+body > .lab .lab-header {
+  min-height: 58px;
+}
+
+body > .lab .lab-brand h1 {
+  font-size: clamp(28px, 2.4vw, 38px);
+}
+
+body > .lab .hero {
+  margin: var(--ui-space-5) 0 var(--ui-space-5);
+  border-radius: var(--ui-radius-lg);
+  padding: clamp(24px, 3.2vw, 38px);
+}
+
+body > .lab .hero h2 {
+  font-size: clamp(34px, 4vw, 56px);
+}
+
+body > .lab .hero p,
+body > .lab .mission-card span:last-child,
+body > .lab .mission-topbar p,
+body > .lab .card p {
+  font-size: var(--ui-body-size);
+}
+
+body > .lab .mission-grid {
+  gap: var(--ui-space-4);
+}
+
+body > .lab .mission-card {
+  min-height: 218px;
+  border-radius: var(--ui-radius-lg);
+  padding: var(--ui-space-6);
+}
+
+body > .lab .mission-card__icon {
+  min-height: var(--ui-icon-lg);
+  font-size: 2.65rem;
+  line-height: 1;
+}
+
+body > .lab .mission-card strong {
+  margin: var(--ui-space-3) 0 var(--ui-space-2);
+  font-size: clamp(18px, 1.25vw, 21px);
+}
+
+/* Space Seed Lab, including the first-use briefing. */
+body > .stars + .lab {
+  width: min(1360px, 100%);
+  padding: var(--ui-space-6) clamp(20px, 3vw, 44px) 44px;
+}
+
+body > .stars + .lab .topbar h1 {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+body > .stars + .lab .intro,
+body > .stars + .lab .encounter-lead,
+body > .stars + .lab .chamber-caption {
+  font-size: var(--ui-body-size);
+}
+
+body > .stars + .lab .panel {
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-card);
+}
+
+body > .stars + .lab .choice-button {
+  min-height: 90px;
+  border-radius: var(--ui-radius-md);
+  padding: var(--ui-space-4);
+}
+
+body > .stars + .lab .choice-icon {
+  width: var(--ui-icon-lg);
+  height: var(--ui-icon-lg);
+  font-size: 28px;
+}
+
+body > .stars + .lab .choice-button strong {
+  font-size: 16px;
+}
+
+body > .stars + .lab .choice-button small {
+  font-size: 13px;
+}
+
+.notice {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 212, 90, 0.25), transparent 31%),
+    radial-gradient(circle at 88% 78%, rgba(155, 125, 227, 0.24), transparent 33%),
+    rgba(8, 19, 42, 0.7);
+}
+
+.notice .notice__card {
+  border-color: rgba(35, 136, 209, 0.35);
+  color: var(--ui-ink);
+  background:
+    radial-gradient(circle at 92% 0%, rgba(155, 125, 227, 0.2), transparent 36%),
+    linear-gradient(145deg, #f8fdff, #eef9ff 58%, #fff7d2);
+  box-shadow: 0 28px 80px rgba(4, 18, 42, 0.35);
+}
+
+.notice .notice__card h2 {
+  color: var(--ui-ink);
+}
+
+.notice .notice__card > p:not(.section-kicker) {
+  color: var(--ui-muted);
+  font-size: var(--ui-body-size);
+}
+
+.notice .environment-toggle {
+  border-color: var(--ui-line);
+  background: #edf8fd;
+}
+
+.notice .environment-toggle button {
+  color: var(--ui-muted);
+  font-size: 15px;
+}
+
+.notice .environment-toggle button[aria-pressed="true"] {
+  color: #fff;
+}
+
+.notice .environment-comparison {
+  border-color: var(--ui-line);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.notice .environment-comparison__heading,
+.notice .briefing-item {
+  color: var(--ui-ink);
+}
+
+.notice .briefing-item {
+  border-color: var(--ui-line);
+  background: #f5fbff;
+}
+
+.notice .briefing-item:nth-child(2n) {
+  background: #fff8d8;
+}
+
+.notice .briefing-item small {
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+
+/* ISS and Tiangong assembly labs: larger text and common card/control sizing. */
+body > .game {
+  grid-template-rows: 88px minmax(0, 1fr);
+}
+
+body > .game > .topbar {
+  gap: var(--ui-space-5);
+  padding: 14px var(--ui-space-6);
+}
+
+body > .game .brand__eyebrow {
+  margin-bottom: var(--ui-space-1);
+}
+
+body > .game .brand h1 {
+  font-size: clamp(26px, 2.1vw, 34px);
+}
+
+body > .game .telemetry__item {
+  min-width: 92px;
+  border-radius: var(--ui-radius-sm);
+  padding: var(--ui-space-2) var(--ui-space-3);
+}
+
+body > .game .telemetry__label {
+  font-size: 11px;
+}
+
+body > .game .telemetry__value {
+  font-size: 19px;
+}
+
+body > .game > .layout {
+  grid-template-columns: 252px minmax(0, 1fr) 298px;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-4);
+}
+
+body > .game .panel {
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-card);
+}
+
+body > .game .panel__header {
+  padding: var(--ui-space-5) var(--ui-space-5) var(--ui-space-4);
+}
+
+body > .game .panel__header h2 {
+  font-size: 21px;
+}
+
+body > .game .panel__header p {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+body > .game .parts {
+  padding: var(--ui-space-4);
+}
+
+body > .game .parts li + li {
+  margin-top: var(--ui-space-3);
+}
+
+body > .game .part-card {
+  grid-template-columns: 68px minmax(0, 1fr);
+  min-height: 84px;
+  border-radius: var(--ui-radius-md);
+  padding: 10px var(--ui-space-3);
+}
+
+body > .game .part-image {
+  width: 64px;
+  height: 60px;
+}
+
+body > .game .part-card__copy strong {
+  font-size: 15px;
+}
+
+body > .game .part-card__copy small {
+  font-size: 12px;
+}
+
+body > .game .part-card.is-selected::after,
+body > .game .part-card.is-used::after {
+  font-size: 9px;
+}
+
+body > .game .workspace__label {
+  font-size: 11px;
+}
+
+body > .game .workspace__mode,
+body > .game .workspace__control-button {
+  min-height: 38px;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  font-size: 11px;
+}
+
+body > .game .socket__name {
+  font-size: 10px;
+}
+
+body > .game .status-line {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+body > .game .mission__content {
+  padding: var(--ui-space-4);
+}
+
+body > .game .mission__content > * + * {
+  margin-top: var(--ui-space-4);
+}
+
+body > .game .progress__copy,
+body > .game .briefing__label {
+  font-size: 11px;
+}
+
+body > .game .briefing {
+  border-radius: var(--ui-radius-md);
+  padding: var(--ui-space-4);
+}
+
+body > .game .briefing h3 {
+  font-size: 18px;
+}
+
+body > .game .briefing p {
+  font-size: 13px;
+}
+
+body > .game .checklist li {
+  min-height: 36px;
+  padding: 9px 10px 9px 32px;
+  font-size: 12px;
+}
+
+body > .game .mission__note,
+body > .game .reference-note span {
+  font-size: 11.5px;
+}
+
+body > .game .reference-note strong {
+  font-size: 10px;
+}
+
+body > .game .action-button {
+  min-height: var(--ui-control-height);
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  body > .game > .layout {
+    grid-template-columns: 205px minmax(0, 1fr) 250px;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  body > .game .panel__header {
+    padding: 14px;
+  }
+
+  body > .game .parts,
+  body > .game .mission__content {
+    padding: 12px;
+  }
+
+  body > .game .part-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+    min-height: 72px;
+    padding: 7px 9px;
+  }
+
+  body > .game .part-image {
+    width: 54px;
+    height: 50px;
+  }
+
+  body > .game .workspace__mode {
+    display: none;
+  }
+
+  body > .game .workspace__label {
+    max-width: calc(100% - 220px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-height: 720px) and (orientation: landscape) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body > .game {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: 76px minmax(0, 1fr);
+  }
+
+  body > .game > .topbar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  body > .game .parts li + li {
+    margin-top: 8px;
+  }
+
+  body > .game .part-card {
+    min-height: 66px;
+  }
+}

@@ -11,7 +11,7 @@
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="theme-color" content="#07111f" />
+  <meta name="theme-color" content="#dff5ff" />
   <title>space-explorer</title>
   <script>
     if (window.self !== window.top) {
@@ -25,16 +25,17 @@
   </script>
   <style>
     :root {
-      --ink: #eff8ff;
-      --muted: #9bb2c7;
-      --panel: rgba(9, 25, 42, 0.92);
-      --panel-soft: rgba(13, 35, 57, 0.82);
-      --line: rgba(142, 198, 233, 0.2);
-      --cyan: #59d8ff;
-      --cyan-bright: #b8f0ff;
-      --orange: #ffae57;
-      --green: #73e0aa;
-      --red: #ff7e78;
+      color-scheme: light;
+      --ink: #183153;
+      --muted: #536b82;
+      --panel: rgba(255, 255, 255, 0.94);
+      --panel-soft: rgba(242, 251, 255, 0.92);
+      --line: rgba(35, 136, 209, 0.22);
+      --cyan: #1789bd;
+      --cyan-bright: #087b87;
+      --orange: #c86d16;
+      --green: #198754;
+      --red: #c23c52;
       --radius: 20px;
     }
 
@@ -49,7 +50,7 @@
       height: 100%;
       margin: 0;
       color: var(--ink);
-      background: #050b14;
+      background: #dff5ff;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
     }
@@ -239,7 +240,26 @@
       margin: 0;
       padding: 13px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: rgba(89, 216, 255, 0.68) rgba(8, 27, 44, 0.72);
+      scrollbar-width: thin;
+      touch-action: pan-y;
       list-style: none;
+    }
+
+    .parts::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .parts::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: rgba(8, 27, 44, 0.72);
+    }
+
+    .parts::-webkit-scrollbar-thumb {
+      border: 2px solid rgba(8, 27, 44, 0.72);
+      border-radius: 999px;
+      background: rgba(89, 216, 255, 0.68);
     }
 
     .parts li + li {
@@ -259,7 +279,7 @@
       color: var(--ink);
       background: linear-gradient(145deg, rgba(21, 52, 78, 0.84), rgba(9, 27, 46, 0.92));
       cursor: grab;
-      touch-action: none;
+      touch-action: pan-y;
       transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
     }
 
@@ -403,7 +423,7 @@
     }
 
     .workspace__mode,
-    .workspace__guide {
+    .workspace__control-button {
       border: 1px solid rgba(142, 198, 233, 0.2);
       border-radius: 999px;
       padding: 6px 9px;
@@ -415,13 +435,13 @@
       text-transform: uppercase;
     }
 
-    .workspace__guide {
+    .workspace__control-button {
       margin-left: 7px;
       color: var(--cyan-bright);
       cursor: pointer;
     }
 
-    .workspace__guide[aria-pressed="false"] {
+    .workspace__control-button[aria-pressed="false"] {
       color: #8096a7;
       background: rgba(4, 15, 26, 0.76);
     }
@@ -499,10 +519,8 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 96%;
-      max-width: 800px;
-      height: 62.5%;
-      max-height: 500px;
+      width: 980px;
+      height: 612px;
       min-height: 0;
       aspect-ratio: 8 / 5;
       cursor: grab;
@@ -578,42 +596,12 @@
       position: absolute;
       z-index: 3;
       display: block;
-      border-color: rgba(89, 216, 255, 0.34);
-      border-style: dashed;
-      pointer-events: none;
-      transition: opacity 180ms ease;
-    }
-
-    .connector--port-truss,
-    .connector--starboard-truss {
-      top: 49.5%;
-      width: 26%;
-      height: 0;
-      border-width: 1px 0 0;
-    }
-
-    .connector--port-truss {
-      left: 22%;
-    }
-
-    .connector--starboard-truss {
-      left: 52%;
-    }
-
-    .connector--russian-segment,
-    .connector--international-labs {
-      left: 50%;
       width: 0;
-      height: 20%;
-      border-width: 0 0 0 1px;
-    }
-
-    .connector--international-labs {
-      top: 24%;
-    }
-
-    .connector--russian-segment {
-      top: 56%;
+      height: 0;
+      border-top: 1px dashed rgba(89, 216, 255, 0.42);
+      pointer-events: none;
+      transform-origin: 0 50%;
+      transition: opacity 180ms ease;
     }
 
     .assembly-node {
@@ -688,6 +676,7 @@
     .socket:hover,
     .socket.is-hinted,
     .socket.is-target {
+      z-index: 6;
       border-color: var(--cyan);
       color: var(--cyan-bright);
       background: rgba(31, 107, 140, 0.38);
@@ -734,45 +723,17 @@
     }
 
     .socket--central-core {
-      top: 40%;
-      left: 43%;
-      width: 14%;
-      height: 19%;
       border-radius: 12px;
     }
 
     .socket--port-truss,
     .socket--starboard-truss {
-      width: 22%;
-      height: 34%;
       border-radius: 12px;
-    }
-
-    .socket--port-truss {
-      top: 28%;
-      left: 18%;
-    }
-
-    .socket--starboard-truss {
-      top: 38%;
-      left: 62%;
     }
 
     .socket--russian-segment,
     .socket--international-labs {
-      width: 16%;
-      height: 17%;
       border-radius: 10px;
-    }
-
-    .socket--russian-segment {
-      top: 56%;
-      left: 34%;
-    }
-
-    .socket--international-labs {
-      top: 38%;
-      left: 55%;
     }
 
     @keyframes module-lock {
@@ -1076,21 +1037,21 @@
 
     @media (max-width: 1040px) {
       .layout {
-        grid-template-columns: 210px minmax(440px, 1fr);
+        grid-template-columns: 190px minmax(0, 1fr) 235px;
+        gap: 10px;
+        padding: 10px;
       }
 
       .mission {
-        position: absolute;
-        top: 92px;
-        right: 26px;
-        z-index: 20;
-        width: 260px;
-        max-height: calc(100% - 118px);
-        background: rgba(9, 25, 42, 0.97);
+        position: relative;
+        top: auto;
+        right: auto;
+        width: auto;
+        max-height: none;
       }
 
       .workspace {
-        padding-right: 220px;
+        padding-right: 0;
       }
     }
 
@@ -1157,7 +1118,8 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
-        overflow: visible;
+        max-height: 330px;
+        overflow-y: auto;
       }
 
       .parts li + li {
@@ -1166,10 +1128,6 @@
 
       .part-card {
         grid-template-columns: 52px minmax(0, 1fr);
-      }
-
-      .assembly-board {
-        width: 96%;
       }
 
       .workspace__mode {
@@ -1191,7 +1149,211 @@
         transition-duration: 1ms !important;
       }
     }
+
+    /* v0.78: Bright orbital workshop palette for primary pupils. */
+    .game {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(255,212,90,.42), transparent 28%),
+        radial-gradient(circle at 86% 72%, rgba(155,125,227,.24), transparent 31%),
+        linear-gradient(145deg, #dff5ff, #f5fcff 56%, #fff5c9);
+    }
+
+    .game::before {
+      opacity: .16;
+      background-image:
+        radial-gradient(circle, rgba(35,136,209,.5) 0 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(155,125,227,.42) 0 1px, transparent 1.5px);
+    }
+
+    .topbar {
+      border-bottom-color: var(--line);
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 10px 28px rgba(41,103,142,.12);
+    }
+
+    .brand__eyebrow,
+    .panel__kicker {
+      color: #087b87;
+    }
+
+    .telemetry__item,
+    .panel {
+      border-color: var(--line);
+      color: var(--ink);
+      background: var(--panel);
+      box-shadow: 0 14px 34px rgba(41,103,142,.13);
+    }
+
+    .panel__header {
+      border-bottom-color: var(--line);
+      background: rgba(241,250,255,.76);
+    }
+
+    .parts {
+      scrollbar-color: #6fc5e8 #e3f2f8;
+    }
+
+    .parts::-webkit-scrollbar-track {
+      background: #e3f2f8;
+    }
+
+    .parts::-webkit-scrollbar-thumb {
+      border-color: #e3f2f8;
+      background: #6fc5e8;
+    }
+
+    .part-card {
+      border-color: rgba(35,136,209,.2);
+      color: var(--ink);
+      background: #f3fbff;
+      box-shadow: 0 7px 18px rgba(41,103,142,.08);
+    }
+
+    .parts li:nth-child(3n + 2) .part-card { background: #fff8d8; }
+    .parts li:nth-child(3n + 3) .part-card { background: #f4efff; }
+
+    .part-card:hover,
+    .part-card.is-selected {
+      border-color: #2388d1;
+      background: #dff5ff;
+    }
+
+    .part-card.is-used {
+      border-color: rgba(52,177,126,.3);
+      color: #6b7c88;
+      background: #e8f8ee;
+    }
+
+    .workspace {
+      background:
+        linear-gradient(rgba(35,136,209,.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35,136,209,.09) 1px, transparent 1px),
+        radial-gradient(circle at 50% 45%, rgba(53,201,195,.18), transparent 43%),
+        #eaf8ff;
+      background-size: 36px 36px, 36px 36px, auto, auto;
+    }
+
+    .workspace::before {
+      border-color: rgba(35,136,209,.18);
+      background: radial-gradient(circle, rgba(255,212,90,.13), transparent 62%);
+      box-shadow: inset 0 0 60px rgba(35,136,209,.06);
+    }
+
+    .workspace__mode,
+    .workspace__control-button {
+      border-color: rgba(35,136,209,.22);
+      color: #47647b;
+      background: rgba(255,255,255,.9);
+    }
+
+    .workspace__control-button {
+      color: #087b87;
+    }
+
+    .workspace__control-button[aria-pressed="false"] {
+      color: #6c8293;
+      background: #eef6fa;
+    }
+
+    .approach-preview,
+    .drag-proxy {
+      border-color: rgba(35,136,209,.3);
+      color: var(--ink);
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 28px rgba(41,103,142,.18);
+    }
+
+    .status-line {
+      border-color: rgba(35,136,209,.22);
+      color: #294b64;
+      background: rgba(255,255,255,.94);
+    }
+
+    .status-line[data-tone="success"] {
+      border-color: rgba(52,177,126,.38);
+      color: #176b46;
+      background: #e5f8ec;
+    }
+
+    .status-line[data-tone="error"] {
+      border-color: rgba(194,60,82,.38);
+      color: #9e2940;
+      background: #ffedf0;
+    }
+
+    .progress__track {
+      background: #dbeaf2;
+    }
+
+    .progress__fill {
+      background: linear-gradient(90deg, #2388d1, #35c9c3, #ffd45a);
+      box-shadow: none;
+    }
+
+    .briefing {
+      border-color: var(--line);
+      background: #fff8d8;
+    }
+
+    .briefing p,
+    .reference-note span,
+    .mission__note {
+      color: #536b82;
+    }
+
+    .checklist li {
+      color: #536b82;
+      background: #f2f9fd;
+    }
+
+    .checklist li.is-done {
+      color: #176b46;
+      background: #e5f8ec;
+    }
+
+    .reference-note {
+      background: #fff4ce;
+    }
+
+    .reference-note strong {
+      color: #a65b11;
+    }
+
+    .action-button {
+      border-color: rgba(35,136,209,.28);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .action-button:hover {
+      border-color: #2388d1;
+      background: #e5f6ff;
+    }
+
+    .action-button--primary {
+      border-color: #197fb8;
+      color: #fff;
+      background: linear-gradient(135deg, #2388d1, #18a5a2);
+    }
+
+    .completion {
+      border-color: rgba(52,177,126,.38);
+      color: var(--ink);
+      background: rgba(255,255,255,.98);
+      box-shadow: 0 24px 70px rgba(41,103,142,.24);
+    }
+
+    .completion__mark {
+      color: #fff;
+      background: #34b17e;
+      box-shadow: 0 10px 26px rgba(52,177,126,.28);
+    }
+
+    .completion__score {
+      color: #087b87;
+    }
   </style>
+  <link rel="stylesheet" href="../../assets/css/ui-system.css?v=86" />
 </head>
 <body>
   <main class="game" aria-labelledby="game-title">
@@ -1277,8 +1439,9 @@
       <section class="panel workspace" aria-label="Orbital assembly workspace">
         <div class="workspace__label">Docking guidance online · Drag map to move</div>
         <div class="workspace__controls">
-          <div class="workspace__mode">Fixed orbital perspective</div>
-          <button id="guide-button" class="workspace__guide" type="button" aria-pressed="true">Guide: on</button>
+          <div class="workspace__mode">Drag map to inspect</div>
+          <button id="map-reset-button" class="workspace__control-button" type="button">Reset map</button>
+          <button id="guide-button" class="workspace__control-button" type="button" aria-pressed="true">Guide: on</button>
         </div>
         <div id="approach-preview" class="approach-preview" hidden>
           <img id="approach-image" class="part-image" src="assets/components/central_core.webp" alt="" draggable="false" />
@@ -1406,28 +1569,45 @@
           name: "Port Truss and Solar Arrays",
           asset: "assets/components/port_truss.webp",
           text: "The port-side truss carries large solar arrays, radiators, logistics equipment and power-distribution hardware.",
-          hint: "Attach the port truss to the broad socket on the left side of the central core."
+          hint: "Attach the port truss to the large lower-right solar-array target in this camera view."
         },
         starboard_truss: {
           name: "Starboard Truss and Solar Arrays",
           asset: "assets/components/starboard_truss.webp",
           text: "The starboard-side truss completes the station's power-generating backbone with matching arrays and external payloads.",
-          hint: "Attach the starboard truss to the broad socket on the right side of the central core."
+          hint: "Attach the starboard truss to the large upper-left solar-array target in this camera view."
         },
         russian_segment: {
           name: "Russian Orbital Segment",
           asset: "assets/components/russian_segment.webp",
           text: "Zarya, Zvezda and their docking modules provide propulsion, life support, guidance and living space.",
-          hint: "Dock the Russian segment into the lower-left socket extending from the central core."
+          hint: "Dock the Russian segment into the horizontal target immediately right of the central core."
         },
         international_labs: {
           name: "International Laboratory Segment",
           asset: "assets/components/international_labs.webp",
           text: "Harmony, Columbus and Kibo expand the station with laboratories, logistics volume and external experiment platforms.",
-          hint: "Dock the international laboratories into the upper-right socket beside the central core."
+          hint: "Dock the international laboratories into the target directly below the central core."
         }
       };
+      // Percentages are measured from the non-transparent pixels in the final
+      // 1600 × 1000 ISS render layers. Keeping this geometry in one place
+      // prevents the sockets and guide lines from drifting away from the
+      // components they represent.
+      var TARGET_GEOMETRY = {
+        central_core: { left: 41.31, top: 36.90, width: 15.25, height: 27.10 },
+        port_truss: { left: 47.00, top: 27.00, width: 30.63, height: 67.50 },
+        starboard_truss: { left: 22.25, top: 5.40, width: 38.00, height: 67.20 },
+        russian_segment: { left: 52.75, top: 39.30, width: 11.81, height: 16.90 },
+        international_labs: { left: 41.69, top: 51.40, width: 12.69, height: 13.40 }
+      };
       var i18n = window.AeroAssemblyI18n.create("iss");
+
+      function requestNarration(clipId) {
+        if (window.parent !== window && document.documentElement.lang !== "zh-Hant") {
+          window.parent.postMessage({ type: "aero-narration-request", clipId: clipId }, "*");
+        }
+      }
 
       var selectedPart = null;
       var placed = {};
@@ -1461,6 +1641,7 @@
       var hintButton = document.getElementById("hint-button");
       var resetButton = document.getElementById("reset-button");
       var guideButton = document.getElementById("guide-button");
+      var mapResetButton = document.getElementById("map-reset-button");
       var approachPreview = document.getElementById("approach-preview");
       var approachImage = document.getElementById("approach-image");
       var approachName = document.getElementById("approach-name");
@@ -1471,29 +1652,64 @@
       }
 
       function clampBoardPan() {
-        var horizontalLimit = Math.max(0, workspace.clientWidth / 2 - 72);
-        var verticalLimit = Math.max(0, workspace.clientHeight / 2 - 72);
+        var horizontalLimit = Math.max(54, (assemblyBoard.offsetWidth - workspace.clientWidth) / 2 + 72);
+        var verticalLimit = Math.max(54, (assemblyBoard.offsetHeight - workspace.clientHeight) / 2 + 72);
         boardPanX = Math.max(-horizontalLimit, Math.min(horizontalLimit, boardPanX));
         boardPanY = Math.max(-verticalLimit, Math.min(verticalLimit, boardPanY));
       }
 
-      function resetBoardPan() {
+      function resetBoardPan(announce) {
         boardPanX = 0;
         boardPanY = 0;
         boardPanState = null;
         assemblyBoard.classList.remove("is-panning");
         renderBoardPan();
+        if (announce) setStatus("Assembly map centered.", "neutral");
       }
 
       function sizeAssemblyBoard() {
-        var availableWidth = Math.max(1, workspace.clientWidth * 0.96);
-        var availableHeight = Math.max(1, workspace.clientHeight - 92);
-        var width = Math.min(800, availableWidth, availableHeight * 1.6);
+        var availableWidth = Math.max(1, workspace.clientWidth - 36);
+        var availableHeight = Math.max(1, workspace.clientHeight - 106);
+        // Render the map larger than the viewport so panning reveals detail.
+        var width = Math.max(760, availableWidth * 1.28, availableHeight * 1.6);
+        width = Math.min(1120, width);
         var height = width / 1.6;
         assemblyBoard.style.width = Math.round(width) + "px";
         assemblyBoard.style.height = Math.round(height) + "px";
         clampBoardPan();
         renderBoardPan();
+      }
+
+      function applyTargetGeometry() {
+        var core = TARGET_GEOMETRY.central_core;
+        var coreX = core.left + core.width / 2;
+        var coreY = core.top + core.height / 2;
+        Object.keys(TARGET_GEOMETRY).forEach(function (partId) {
+          var geometry = TARGET_GEOMETRY[partId];
+          var socket = getSocket(partId);
+          if (socket) {
+            socket.style.left = geometry.left + "%";
+            socket.style.top = geometry.top + "%";
+            socket.style.width = geometry.width + "%";
+            socket.style.height = geometry.height + "%";
+          }
+          if (partId === "central_core") return;
+          var connector = document.querySelector(".connector--" + partId.replace("_", "-"));
+          if (!connector) return;
+          var targetX = geometry.left + geometry.width / 2;
+          var targetY = geometry.top + geometry.height / 2;
+          var deltaX = targetX - coreX;
+          var deltaY = targetY - coreY;
+          connector.style.left = coreX + "%";
+          connector.style.top = coreY + "%";
+          connector.style.width = Math.sqrt(deltaX * deltaX + deltaY * deltaY) + "%";
+          connector.style.transform = "rotate(" + Math.atan2(deltaY, deltaX) * 180 / Math.PI + "deg)";
+        });
+        var node = document.querySelector(".assembly-node");
+        if (node) {
+          node.style.left = coreX + "%";
+          node.style.top = coreY + "%";
+        }
       }
 
       function getPartButton(partId) {
@@ -1597,6 +1813,7 @@
         showPartInfo(partId);
         showApproachPreview(partId);
         if (guideEnabled) getSocket(partId).classList.add("is-target");
+        requestNarration("ASM-002");
         if (partId !== "central_core" && !placed.central_core) {
           setStatus(i18n.message("core_before", {
             part: i18n.part(partId, "name", PARTS[partId].name)
@@ -1610,6 +1827,7 @@
         mistakes += 1;
         updateProgress();
         setStatus(message, "error");
+        requestNarration("REWARD-001");
       }
 
       function unlockSecondarySockets() {
@@ -1651,6 +1869,7 @@
             }
           }, "*");
         }
+        requestNarration("ASM-004");
         playAgainButton.focus();
       }
 
@@ -1786,7 +2005,7 @@
         completedAt = null;
         completion.hidden = true;
         assemblyBoard.classList.remove("has-placement", "is-complete");
-        resetBoardPan();
+        resetBoardPan(false);
 
         var index;
         for (index = 0; index < partButtons.length; index += 1) {
@@ -1868,18 +2087,15 @@
         partButtons[index].addEventListener("pointerdown", function (event) {
           if (event.currentTarget.disabled) return;
           var partId = event.currentTarget.getAttribute("data-part");
-          selectPart(partId);
           dragState = {
             partId: partId,
             pointerId: event.pointerId,
             startX: event.clientX,
             startY: event.clientY,
             moved: false,
+            direction: null,
             proxy: null
           };
-          if (event.currentTarget.setPointerCapture) {
-            event.currentTarget.setPointerCapture(event.pointerId);
-          }
         });
       }
 
@@ -1931,13 +2147,17 @@
 
       assemblyBoard.addEventListener("pointerup", stopBoardPan);
       assemblyBoard.addEventListener("pointercancel", stopBoardPan);
+      assemblyBoard.addEventListener("lostpointercapture", function () {
+        boardPanState = null;
+        assemblyBoard.classList.remove("is-panning");
+      });
       assemblyBoard.addEventListener("keydown", function (event) {
         var movement = event.shiftKey ? 64 : 24;
         if (event.key === "ArrowLeft") boardPanX -= movement;
         else if (event.key === "ArrowRight") boardPanX += movement;
         else if (event.key === "ArrowUp") boardPanY -= movement;
         else if (event.key === "ArrowDown") boardPanY += movement;
-        else if (event.key === "Home" || event.key === "0") resetBoardPan();
+        else if (event.key === "Home" || event.key === "0") resetBoardPan(false);
         else return;
 
         clampBoardPan();
@@ -1947,17 +2167,25 @@
 
       window.addEventListener("pointermove", function (event) {
         if (!dragState || event.pointerId !== dragState.pointerId) return;
-        var distance = Math.sqrt(
-          Math.pow(event.clientX - dragState.startX, 2) +
-          Math.pow(event.clientY - dragState.startY, 2)
-        );
-        if (!dragState.moved && distance > 8) {
+        var deltaX = event.clientX - dragState.startX;
+        var deltaY = event.clientY - dragState.startY;
+        var distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        if (!dragState.direction && distance > 10) {
+          // Preserve native vertical scrolling. A deliberate horizontal pull
+          // toward the workspace becomes a component drag.
+          dragState.direction = Math.abs(deltaY) > Math.abs(deltaX) * 1.15 ? "scroll" : "drag";
+        }
+        if (dragState.direction === "scroll") return;
+        if (!dragState.moved && dragState.direction === "drag") {
           dragState.moved = true;
+          selectPart(dragState.partId);
           dragState.proxy = createDragProxy(dragState.partId, event.clientX, event.clientY);
+          event.preventDefault();
         }
         if (dragState.proxy) {
           dragState.proxy.style.left = event.clientX + "px";
           dragState.proxy.style.top = event.clientY + "px";
+          event.preventDefault();
         }
       });
 
@@ -1968,6 +2196,11 @@
       playAgainButton.addEventListener("click", resetGame);
       guideButton.addEventListener("click", function () {
         setGuideEnabled(!guideEnabled, true);
+        requestNarration("ASM-003");
+      });
+      mapResetButton.addEventListener("click", function () {
+        resetBoardPan(true);
+        assemblyBoard.focus();
       });
       window.addEventListener("resize", sizeAssemblyBoard);
       window.setInterval(updateTimer, 1000);
@@ -1984,6 +2217,7 @@
         updateProgress();
       });
       i18n.apply();
+      applyTargetGeometry();
       sizeAssemblyBoard();
       setGuideEnabled(true, false);
       resetGame();
