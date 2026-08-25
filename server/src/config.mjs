@@ -45,7 +45,7 @@ export function getConfig() {
   return {
     databaseUrl,
     host: process.env.AERO_SERVER_HOST ?? "127.0.0.1",
-    port: positiveInteger("AERO_SERVER_PORT", 8787),
+    port: positiveInteger("AERO_SERVER_PORT", process.env.PORT ?? 8787),
     accessTokenMinutes: positiveInteger("AERO_ACCESS_TOKEN_MINUTES", 15),
     refreshTokenDays: positiveInteger("AERO_REFRESH_TOKEN_DAYS", 30)
   };
