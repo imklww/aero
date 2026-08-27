@@ -6,6 +6,9 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
+private const val AUTH_CONNECT_TIMEOUT_MS = 15_000
+private const val LOGIN_READ_TIMEOUT_MS = 75_000
+
 data class AuthenticatedAccount(
     val id: String,
     val username: String,
@@ -55,8 +58,8 @@ class AuthApi(baseUrl: String) {
                 (URL("$baseUrl/v1/auth/login").openConnection() as HttpURLConnection)
                     .apply {
                         requestMethod = "POST"
-                        connectTimeout = 10_000
-                        readTimeout = 15_000
+                        connectTimeout = AUTH_CONNECT_TIMEOUT_MS
+                        readTimeout = LOGIN_READ_TIMEOUT_MS
                         doOutput = true
                         setRequestProperty("Content-Type", "application/json")
                         setRequestProperty("Accept", "application/json")

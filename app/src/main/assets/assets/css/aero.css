@@ -1206,6 +1206,1329 @@ html[lang="zh-Hant"] .home-title-overlay__word {
   }
 }
 
+/* v0.93 final cascade guards: legacy navigation-arrow rules appear above this
+   point in the historical stylesheet, so the route-led control state wins. */
+.home-page-arrow--up,
+.app[data-home-page="1"] .home-page-arrow--down,
+.app[data-home-page="2"] .home-page-arrow--down {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer {
+  width: auto;
+  border-radius: 18px;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__content {
+  display: flex;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__handle {
+  display: none;
+}
+
+/* v0.94: Board-safe Settings scrolling. A real constrained scrollport is
+   required for touch scrolling on older Android System WebView builds. */
+.accessibility-panel,
+.app[data-button-layout="drawers"] .accessibility-panel,
+.app[data-button-layout="fixed"] .accessibility-panel {
+  max-height: calc(100vh - 32px) !important;
+  max-height: calc(100dvh - 32px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app[data-button-layout="drawers"] .accessibility-panel {
+  max-height: calc(100vh - 90px) !important;
+}
+
+.app[data-button-layout="fixed"] .accessibility-panel {
+  max-height: 90vh !important;
+}
+
+/* v0.100: tools belong to the experience, not the opening title. Drawers
+ * appear expanded after entry, then JavaScript folds them after ten idle
+ * seconds while leaving their home-bar handles available. */
+.app[data-home-intro="waiting"] .edge-drawer,
+.app[data-home-intro="fading"] .edge-drawer {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.scenario-audio-button svg {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scenario-audio-button.is-playing {
+  border-color: #ffd45a !important;
+  color: #fff7c2 !important;
+  background: rgba(151, 97, 15, 0.72) !important;
+}
+
+/* Keep satellite facts available, but make each entry a quick scan rather
+ * than a second full lesson inside the planet card. */
+.solar-detail .satellite-learning {
+  margin-top: 9px;
+  padding: 9px;
+}
+
+.solar-detail .satellite-learning__list {
+  gap: 6px;
+}
+
+.solar-detail .satellite-card {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 7px;
+  padding: 7px;
+}
+
+.solar-detail .satellite-card__visual {
+  width: 36px;
+  height: 36px;
+}
+
+.solar-detail .satellite-card__content p {
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.solar-detail .satellite-card__content a {
+  display: none;
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .scenario-audio-button span {
+    display: none;
+  }
+}
+
+/* v0.97 final cascade: the return arrow is intentionally only visible on the
+ * timeline page, and the Earth-page Moon dialog remains above the live scene. */
+.app[data-home-page="2"] .home-page-arrow--up {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.app[data-home-page="0"] .home-page-arrow--up,
+.app[data-home-page="1"] .home-page-arrow--up {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.app .earth-moon-detail {
+  z-index: 76 !important;
+}
+
+/* v0.99: Unified planet teaching dialog based on the approved reference:
+ * large world visual at lower-left, white scrolling information surface at
+ * right, and a fixed red close control at the bottom-centre. The outer shell
+ * stays transparent so it does not cover the Solar System map in grey. */
+.app[data-screen][data-button-layout] .solar-detail {
+  position: fixed !important;
+  top: 5vh !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 15vw !important;
+  z-index: 100 !important;
+  display: block !important;
+  width: 70vw !important;
+  height: 90vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: clamp(28px, 4vw, 58px) !important;
+  padding: 0 !important;
+  color: #183153 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  isolation: isolate !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app[data-legacy-webview="true"][data-screen][data-button-layout] .solar-detail {
+  position: absolute !important;
+  top: 5% !important;
+  left: 15% !important;
+  width: 70% !important;
+  height: 90% !important;
+}
+
+.app[data-screen][data-button-layout] .solar-detail[hidden] {
+  display: none !important;
+}
+
+.app[data-screen] .solar-detail .solar-detail__pointer {
+  display: none !important;
+}
+
+.app[data-screen] .solar-detail .solar-detail__visual {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 2.5%;
+  z-index: 1;
+  display: grid;
+  width: 36%;
+  align-items: end;
+  justify-items: center;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.solar-detail__planet-image {
+  display: block;
+  width: min(28vw, 34vh);
+  height: min(28vw, 34vh);
+  border: 2px solid rgba(237, 244, 250, 0.72);
+  border-radius: 50%;
+  background-color: #c5ced8;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    0 18px 48px rgba(2, 8, 23, 0.45),
+    inset -16px -10px 28px rgba(2, 8, 23, 0.26);
+}
+
+.solar-detail__planet-image.solar-planet--sun {
+  width: min(31vw, 39vh);
+  height: min(31vw, 39vh);
+}
+
+.solar-detail__planet-image.solar-planet--moon,
+.solar-detail__planet-image.solar-planet--mercury {
+  width: min(21vw, 27vh);
+  height: min(21vw, 27vh);
+}
+
+.solar-detail__planet-image.solar-planet--saturn {
+  border-radius: 38%;
+  background-size: contain !important;
+}
+
+.app[data-screen] .solar-detail .solar-detail__scroll {
+  position: absolute !important;
+  top: 4% !important;
+  right: 2% !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 60% !important;
+  height: 82% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  border-radius: clamp(24px, 3.2vw, 48px) !important;
+  padding: clamp(18px, 2vw, 30px) !important;
+  color: #183153 !important;
+  background: #fff !important;
+  box-shadow: 0 12px 34px rgba(42, 55, 68, 0.2) !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app[data-screen][data-button-layout] .solar-detail .solar-detail__close {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: 3.5% !important;
+  left: 50% !important;
+  z-index: 8 !important;
+  display: grid !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  place-items: center !important;
+  border: 3px solid #545a60 !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  color: #fff !important;
+  background: #f01818 !important;
+  box-shadow: 0 8px 20px rgba(51, 16, 18, 0.34) !important;
+  font-size: 24px !important;
+  font-weight: 950 !important;
+  line-height: 1 !important;
+  transform: translateX(-50%) !important;
+}
+
+@media (max-width: 1050px), (max-height: 620px) {
+  .app[data-screen][data-button-layout] .solar-detail {
+    left: 9vw !important;
+    width: 82vw !important;
+  }
+
+  .app[data-legacy-webview="true"][data-screen][data-button-layout] .solar-detail {
+    left: 9% !important;
+    width: 82% !important;
+  }
+
+  .app[data-screen] .solar-detail .solar-detail__visual { width: 32%; }
+  .app[data-screen] .solar-detail .solar-detail__scroll { width: 64% !important; }
+  .app[data-screen][data-button-layout] .solar-detail .solar-detail__close { left: 50% !important; }
+}
+
+/* Planet names are a deliberate reveal: the first tap identifies the world;
+ * a second tap on the disc or its label opens the destination. */
+.app[data-home-page="1"] .solar-destination .solar-destination__label {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(-50%, 7px) !important;
+  transition:
+    opacity 320ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 320ms !important;
+}
+
+.app[data-home-page="1"] .solar-destination.is-label-visible .solar-destination__label {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, 0) !important;
+  transition-delay: 0s !important;
+}
+
+.app[data-home-page="1"] .solar-destination.is-label-visible::before,
+.app[data-home-page="1"] .solar-destination.is-label-visible::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* v0.96: Android System WebView 83 paints the text inside a fixed child but
+ * can drop the child's background when an ancestor creates a clipping or
+ * isolated stacking context. The board-only fallback keeps the dialog in the
+ * app's absolute coordinate space, removes those clipping contexts, and uses
+ * solid colours instead of backdrop-filter/radial compositing. Modern builds
+ * retain the anchored fixed dialog above. */
+.app[data-legacy-webview="true"][data-solar-detail="open"],
+.app[data-legacy-webview="true"][data-solar-detail="open"] .home-page--solar-system,
+.app[data-legacy-webview="true"][data-solar-detail="open"] .solar-map {
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  isolation: auto !important;
+  contain: none !important;
+  transform: none !important;
+  backface-visibility: visible !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail {
+  position: absolute !important;
+  top: 5% !important;
+  right: 2.5% !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 100 !important;
+  display: block !important;
+  width: 50% !important;
+  height: 90% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  border: 2px solid #2388d1 !important;
+  border-radius: 20px !important;
+  padding: 0 !important;
+  background: #f8fcff !important;
+  box-shadow: 0 18px 50px rgba(5, 34, 61, 0.48) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail[hidden] {
+  display: none !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail[data-anchor-side="left"] {
+  right: 2.5% !important;
+  left: auto !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail[data-anchor-side="right"] {
+  right: auto !important;
+  left: 2.5% !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail__scroll {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  border-radius: inherit !important;
+  padding: 20px 22px 70px !important;
+  background: #f8fcff !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail__pointer {
+  z-index: 2 !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-color: #2388d1 !important;
+  background: #f8fcff !important;
+  box-shadow: 0 4px 10px rgba(5, 34, 61, 0.12) !important;
+}
+
+.app[data-legacy-webview="true"] .solar-detail__close {
+  z-index: 8 !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  bottom: 10px !important;
+  border-width: 2px !important;
+  font-size: 20px !important;
+}
+
+/* v0.97: Bring the timeline's return arrow back for the Earth companion
+ * page. The Solar System page still uses the persistent lower-left Back. */
+.app[data-home-page="2"] .home-page-arrow--up {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.app[data-home-page="0"] .home-page-arrow--up,
+.app[data-home-page="1"] .home-page-arrow--up {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Earth-page Moon destination. Keep the live Earth/video unobstructed while
+ * giving the small companion world its own generous touch target. */
+.earth-moon-hotspot {
+  position: absolute;
+  right: clamp(58px, 8vw, 136px);
+  bottom: clamp(68px, 10vh, 126px);
+  z-index: 8;
+  display: grid;
+  width: clamp(110px, 12vw, 164px);
+  min-height: 112px;
+  place-items: center;
+  border: 0;
+  padding: 0 0 30px;
+  color: #f8fcff;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.earth-moon-hotspot__orb {
+  display: block;
+  width: clamp(48px, 5.4vw, 76px);
+  height: clamp(48px, 5.4vw, 76px);
+  border: 2px solid rgba(224, 242, 254, 0.88);
+  border-radius: 50%;
+  background:
+    url("https://images-assets.nasa.gov/image/PIA00405/PIA00405~orig.jpg") center / cover no-repeat,
+    radial-gradient(circle at 34% 28%, #f1f5f9 0 14%, #aab4c0 54%, #596675 100%);
+  box-shadow:
+    0 0 0 8px rgba(186, 230, 253, 0.1),
+    0 10px 30px rgba(2, 8, 23, 0.54),
+    inset -10px -8px 16px rgba(15, 23, 42, 0.45);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.earth-moon-hotspot__label {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: grid;
+  min-width: max-content;
+  gap: 2px;
+  border: 1px solid rgba(186, 230, 253, 0.48);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: rgba(3, 12, 35, 0.82);
+  box-shadow: 0 10px 26px rgba(2, 8, 23, 0.34);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.earth-moon-hotspot__label strong { font-size: 14px; }
+.earth-moon-hotspot__label small { color: rgba(224, 242, 254, 0.82); font-size: 9px; }
+
+.earth-moon-hotspot:hover .earth-moon-hotspot__orb,
+.earth-moon-hotspot:focus-visible .earth-moon-hotspot__orb {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 10px rgba(56, 189, 248, 0.16), 0 12px 34px rgba(2, 8, 23, 0.6);
+  transform: scale(1.08);
+}
+
+.earth-moon-hotspot:focus-visible { outline: none; }
+
+.app[data-home-hotspots="hidden"] .earth-moon-hotspot,
+.app[data-home-page="1"] .earth-moon-hotspot,
+.app[data-home-page="2"] .earth-moon-hotspot,
+.app[data-screen="detail"] .earth-moon-hotspot,
+.app[data-earth-moon-detail="open"] .earth-moon-hotspot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.earth-moon-detail {
+  left: 2.5vw !important;
+  right: auto !important;
+  z-index: 76 !important;
+}
+
+.earth-moon-detail[data-anchor-side="right"] {
+  left: 2.5vw !important;
+  right: auto !important;
+}
+
+.earth-moon-detail[data-anchor-side="left"] {
+  right: 2.5vw !important;
+  left: auto !important;
+}
+
+.app[data-earth-moon-detail="open"] .earth-info-hotspot {
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+.solar-detail,
+.app[data-button-layout="drawers"] .solar-detail,
+.app[data-button-layout="fixed"] .solar-detail {
+  z-index: 70 !important;
+}
+
+.solar-planet--jupiter {
+  background-position: 60% center !important;
+  background-size: auto 175% !important;
+}
+
+.accessibility-panel > :last-child {
+  margin-bottom: 8px;
+}
+
+/* Use a path icon so the Back arrow is optically centred instead of relying
+   on the font's uneven arrow baseline. */
+.global-back-button__icon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  line-height: 0;
+}
+
+.global-back-button__icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Remove the artificial terminator that obscured half of Jupiter and the
+   other NASA planet images. Their source photography supplies the lighting. */
+.solar-planet {
+  background-position: center !important;
+  background-size: cover !important;
+  box-shadow: 0 calc(var(--planet-size) * 0.1) calc(var(--planet-size) * 0.22) rgba(2, 8, 23, 0.38) !important;
+}
+
+.solar-planet::before,
+.solar-planet::after {
+  display: none !important;
+}
+
+.solar-planet--sun {
+  box-shadow:
+    0 0 0 8px rgba(255, 205, 68, 0.13),
+    0 0 48px 15px rgba(255, 172, 39, 0.4) !important;
+}
+
+.solar-destination--sun { --planet-size: clamp(126px, 13vw, 184px); top: 65%; left: 8%; }
+.solar-destination--mercury { --planet-size: clamp(34px, 3vw, 46px); top: 36%; left: 23%; }
+.solar-destination--venus { --planet-size: clamp(58px, 5.6vw, 78px); top: 68%; left: 33%; }
+.solar-destination--earth { --planet-size: clamp(62px, 6vw, 84px); top: 37%; left: 43%; }
+.solar-destination--mars { --planet-size: clamp(42px, 4.2vw, 58px); top: 69%; left: 53%; }
+.solar-destination--jupiter { --planet-size: clamp(118px, 12vw, 170px); top: 40%; left: 64%; }
+.solar-destination--saturn { --planet-size: clamp(92px, 9vw, 126px); top: 69%; left: 78%; }
+.solar-destination--uranus { --planet-size: clamp(64px, 6.2vw, 86px); top: 29%; left: 81%; }
+.solar-destination--neptune { --planet-size: clamp(62px, 6vw, 84px); top: 44%; left: 92%; }
+.solar-destination--earth { z-index: 4; }
+.solar-destination--moon {
+  --planet-size: clamp(30px, 3.2vw, 46px);
+  top: 53% !important;
+  left: 43% !important;
+  z-index: 2;
+}
+.solar-planet--moon {
+  background:
+    url("https://images-assets.nasa.gov/image/PIA00405/PIA00405~orig.jpg") center / cover no-repeat,
+    radial-gradient(circle at 34% 28%, #f1f5f9 0 14%, #aab4c0 54%, #596675 100%) !important;
+}
+
+/* Planet teaching dialog: half the horizontal display, 5% vertical breathing
+   room, and an arrow on the side nearest the selected planet. */
+.solar-detail,
+.app[data-button-layout="drawers"] .solar-detail,
+.app[data-button-layout="fixed"] .solar-detail {
+  position: fixed !important;
+  top: 5vh !important;
+  bottom: auto !important;
+  display: block;
+  width: 50vw !important;
+  height: 90vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  border-radius: 24px !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.solar-detail[hidden],
+.app[data-button-layout="drawers"] .solar-detail[hidden],
+.app[data-button-layout="fixed"] .solar-detail[hidden] {
+  display: none !important;
+}
+
+.solar-detail[data-anchor-side="left"] {
+  right: 2.5vw !important;
+  left: auto !important;
+}
+
+.solar-detail[data-anchor-side="right"] {
+  right: auto !important;
+  left: 2.5vw !important;
+}
+
+.solar-detail__scroll {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1fr;
+  grid-auto-rows: max-content;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  padding: 24px 26px 78px;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.solar-detail__pointer {
+  position: absolute;
+  top: var(--planet-pointer-y, 50%);
+  z-index: -1;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(35, 136, 209, 0.32);
+  background: rgba(255, 255, 255, 0.98);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.solar-detail[data-anchor-side="left"] .solar-detail__pointer {
+  left: -15px;
+  border-top: 0;
+  border-right: 0;
+}
+
+.solar-detail[data-anchor-side="right"] .solar-detail__pointer {
+  right: -15px;
+  border-bottom: 0;
+  border-left: 0;
+}
+
+.solar-detail__header,
+.solar-detail__summary,
+.solar-detail__learning,
+.solar-detail__stats,
+.solar-detail__fact,
+.solar-detail__mission,
+.satellite-learning {
+  grid-column: 1 !important;
+  grid-row: auto !important;
+}
+
+.solar-detail__header {
+  position: static !important;
+}
+
+.solar-detail__summary {
+  margin-right: 0;
+}
+
+.solar-detail__learning {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.solar-detail__stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.solar-detail__close,
+.app[data-button-layout="drawers"] .solar-detail__close,
+.app[data-button-layout="fixed"] .solar-detail__close {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: 12px !important;
+  left: 50% !important;
+  z-index: 5;
+  display: grid;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px;
+  min-height: 36px;
+  place-items: center;
+  border: 2px solid #9f1717 !important;
+  border-radius: 50%;
+  padding: 0;
+  color: #fff !important;
+  background: #d92d2d !important;
+  box-shadow: 0 8px 20px rgba(79, 13, 18, 0.3);
+  font-size: 23px !important;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateX(-50%) !important;
+}
+
+.satellite-learning {
+  margin-top: 14px;
+  border: 1px solid rgba(35, 136, 209, 0.18);
+  border-radius: 16px;
+  padding: 13px;
+  background: rgba(235, 247, 255, 0.86);
+}
+
+.satellite-learning > header {
+  margin-bottom: 9px;
+}
+
+.satellite-learning__eyebrow {
+  margin: 0 0 2px;
+  color: #087b87;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.satellite-learning h3 {
+  margin: 0;
+  color: #183153;
+  font-size: 18px;
+}
+
+.satellite-learning__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.satellite-learning__empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #536b82;
+  font-size: 13px;
+}
+
+.satellite-card {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  border: 1px solid rgba(35, 136, 209, 0.17);
+  border-radius: 13px;
+  padding: 10px;
+  background: #fff;
+}
+
+.satellite-card__visual {
+  display: block;
+  width: 54px;
+  height: 54px;
+  align-self: start;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 28%, rgba(255,255,255,.7), transparent 14%),
+    radial-gradient(circle at 65% 58%, #59636d 0 9%, transparent 10%),
+    radial-gradient(circle at 38% 67%, #424a52 0 7%, transparent 8%),
+    radial-gradient(circle at 42% 40%, #b6bcc0, #6e777e 67%, #3c444c);
+  box-shadow: inset -10px -4px 13px rgba(5, 12, 22, .4), 0 5px 12px rgba(18, 45, 66, .2);
+}
+
+.satellite-card[data-satellite-id="io"] .satellite-card__visual {
+  background: radial-gradient(circle at 62% 36%, #42220f 0 7%, transparent 8%), radial-gradient(circle at 40% 42%, #fff1a6, #e3bb45 62%, #9b651e);
+}
+.satellite-card[data-satellite-id="europa"] .satellite-card__visual {
+  background: repeating-linear-gradient(155deg, transparent 0 8px, rgba(111,70,44,.55) 9px 10px), radial-gradient(circle at 35% 30%, #fff8df, #c9b88d 70%, #81735f);
+}
+.satellite-card[data-satellite-id="titan"] .satellite-card__visual {
+  background: radial-gradient(circle at 34% 28%, #ffe6a0, #cf8f2f 66%, #7f501f);
+}
+.satellite-card[data-satellite-id="enceladus"] .satellite-card__visual {
+  background: repeating-linear-gradient(160deg, transparent 0 8px, rgba(83,150,189,.35) 9px 10px), radial-gradient(circle at 34% 28%, #fff, #cce9f4 72%, #89aab9);
+}
+.satellite-card[data-satellite-id="triton"] .satellite-card__visual {
+  background: radial-gradient(circle at 32% 28%, #fff1ee, #c9a7a6 58%, #777b8a);
+}
+
+.satellite-card__content strong {
+  color: #183153;
+  font-size: 14px;
+}
+
+.satellite-card__content p {
+  margin: 3px 0 7px;
+  color: #536b82;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
+.satellite-card__content dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+
+.satellite-card__content dt {
+  color: #6b8193;
+  font-size: 8px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.satellite-card__content dd {
+  margin: 1px 0 0;
+  color: #264563;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.satellite-card__content a {
+  display: inline-block;
+  margin-top: 7px;
+  color: #0c72aa;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.satellite-learning--earth {
+  color: #183153;
+  background: rgba(242, 250, 255, 0.96);
+}
+
+.earth-info-panel .satellite-learning__list {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .solar-detail,
+  .app[data-button-layout="drawers"] .solar-detail,
+  .app[data-button-layout="fixed"] .solar-detail {
+    width: 50vw !important;
+    height: 90vh !important;
+  }
+
+  .solar-detail__scroll {
+    padding: 18px 18px 68px;
+  }
+
+  .solar-detail__learning,
+  .satellite-learning__list {
+    grid-template-columns: 1fr !important;
+  }
+
+  .satellite-card {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .satellite-card__visual {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Open side drawers must not cover the Solar System introduction. */
+.app[data-button-layout="drawers"] .solar-map__header {
+  left: max(230px, calc(env(safe-area-inset-left) + 230px));
+}
+
+.app[data-button-layout="fixed"] .solar-map__header {
+  left: max(126px, calc(env(safe-area-inset-left) + 126px));
+}
+
+@media (max-width: 1100px), (max-height: 620px) {
+  .app[data-button-layout="drawers"] .solar-map__header {
+    left: max(82px, calc(env(safe-area-inset-left) + 82px));
+  }
+
+
+  .app[data-button-layout="fixed"] .solar-map__header {
+    left: max(76px, calc(env(safe-area-inset-left) + 76px));
+  }
+}
+
+/* v0.93: Route-led controls, two selectable button layouts, and a visual pass
+ * for the Solar System navigator. */
+.home-title-overlay__shade::before,
+.solar-map::before,
+.solar-map__asteroids {
+  display: none;
+}
+
+/* Keep the original packaged rotating-Earth video visible on the Earth page. */
+.space-background-overlay {
+  background:
+    radial-gradient(circle at 52% 44%, transparent 18%, rgba(3, 12, 35, 0.24) 60%, rgba(2, 8, 24, 0.68) 100%),
+    linear-gradient(135deg, rgba(29, 78, 216, 0.09), transparent 48%, rgba(14, 116, 144, 0.09));
+}
+
+.home-page--solar-system {
+  background:
+    linear-gradient(135deg, rgba(2, 8, 24, 0.84), rgba(5, 17, 40, 0.56) 46%, rgba(18, 6, 34, 0.84)),
+    url("https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2026/04/STScI-01KM5VPG2R1WX1SY7ASDJ9JEV5.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1936&w=2000") center / cover no-repeat,
+    linear-gradient(145deg, #071326 0%, #0b1b3d 46%, #151334 72%, #090f24 100%);
+}
+
+.solar-planet {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-color: #17243d;
+}
+
+.solar-planet--sun {
+  background-image: url("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09321/PIA09321.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1080&w=1920");
+}
+
+.solar-planet--mercury {
+  background-image: url("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/1/PIA19449-1.jpg");
+}
+
+.solar-planet--venus {
+  background-image: url("https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg");
+}
+
+.solar-planet--earth {
+  background-image: url("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00076/PIA00076.jpg?crop=faces%2Cfocalpoint&fit=clip&h=800&w=800");
+}
+
+.solar-planet--mars {
+  background-image: url("https://science.nasa.gov/wp-content/uploads/2023/04/hs-2016-15-a-full_tif-jpg.webp");
+}
+
+.solar-planet--jupiter {
+  background-image: url("https://science.nasa.gov/wp-content/uploads/2023/05/jupiter-marble-pia22946-1920x640-1.jpg");
+}
+
+.solar-planet--saturn {
+  background-image: url("https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/03/saturn-farewell-pia21345.jpg");
+}
+
+.solar-planet--saturn .solar-planet__rings { opacity: 0.3; }
+
+.solar-planet--uranus {
+  background-image: url("https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg");
+}
+
+.solar-planet--neptune {
+  background-image: url("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg");
+}
+
+/* Tap sizes stay generous while the visible discs follow a classroom-friendly
+ * approximation of their relative scale and avoid label/rail collisions. */
+.solar-destination--sun { --planet-size: clamp(118px, 12.8vw, 178px); top: 65%; left: 8%; }
+.solar-destination--mercury { --planet-size: clamp(36px, 3.4vw, 48px); top: 36%; left: 23%; }
+.solar-destination--venus { --planet-size: clamp(54px, 5.4vw, 74px); top: 68%; left: 33%; }
+.solar-destination--earth { --planet-size: clamp(60px, 6vw, 84px); top: 37%; left: 43%; }
+.solar-destination--mars { --planet-size: clamp(44px, 4.5vw, 60px); top: 69%; left: 53%; }
+.solar-destination--jupiter { --planet-size: clamp(92px, 9.8vw, 132px); top: 40%; left: 64%; }
+.solar-destination--saturn { --planet-size: clamp(76px, 7.8vw, 106px); top: 69%; left: 78%; }
+.solar-destination--uranus { --planet-size: clamp(54px, 5.4vw, 74px); top: 29%; left: 80%; }
+.solar-destination--neptune { --planet-size: clamp(56px, 5.8vw, 78px); top: 44%; left: 91%; }
+
+.global-back-button {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 82;
+  display: inline-flex;
+  min-width: 112px;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid rgba(186, 230, 253, 0.72);
+  border-radius: 999px;
+  padding: 10px 17px;
+  color: #f8fcff;
+  background: linear-gradient(135deg, rgba(12, 74, 110, 0.94), rgba(37, 99, 235, 0.92));
+  box-shadow: 0 12px 34px rgba(2, 8, 23, 0.42);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: opacity 220ms ease, transform 160ms ease;
+}
+
+.global-back-button > span:first-child { font-size: 22px; }
+
+.global-back-button:hover,
+.global-back-button:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 3px;
+  transform: translateY(-2px);
+}
+
+.app[data-home-intro="waiting"] .global-back-button,
+.app[data-home-intro="fading"] .global-back-button {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The timeline is launched from Earth; the only reverse action is now the
+ * persistent lower-left Back button. */
+.home-page-arrow--up,
+.app[data-home-page="1"] .home-page-arrow--down,
+.app[data-home-page="2"] .home-page-arrow--down {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.button-layout-setting {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  border: 1px solid rgba(35, 136, 209, 0.2);
+  border-radius: 13px;
+  padding: 12px;
+  background: #f1faff;
+}
+
+.button-layout-setting > strong {
+  color: #183153;
+  font-size: 14px;
+}
+
+.button-layout-setting > span {
+  color: #536b82;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.button-layout-setting__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.button-layout-setting__options button {
+  display: grid;
+  min-height: 64px;
+  gap: 3px;
+  border: 1px solid rgba(35, 136, 209, 0.22);
+  border-radius: 11px;
+  padding: 9px 10px;
+  color: #183153;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-layout-setting__options button span {
+  color: #536b82;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.button-layout-setting__options button[aria-checked="true"] {
+  border: 2px solid #2388d1;
+  background: #fff4b8;
+  box-shadow: 0 6px 16px rgba(35, 136, 209, 0.16);
+}
+
+.solar-detail__learning {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.solar-detail__learning-card {
+  min-height: 84px;
+  border: 1px solid rgba(35, 136, 209, 0.16);
+  border-radius: 13px;
+  padding: 10px 11px;
+  background: #f1faff;
+}
+
+.solar-detail__learning-card--colour { background: #fff8d8; }
+.solar-detail__learning-card--surface { background: #e7faf7; }
+.solar-detail__learning-card--rings { background: #f4efff; }
+
+.solar-detail__learning-card strong {
+  display: block;
+  color: #087b87;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.solar-detail__learning-card p {
+  margin: 4px 0 0;
+  color: #405f77;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+/* Default option: compact, draggable controls and a compact scrolling card. */
+.app[data-button-layout="drawers"] .solar-detail {
+  right: 50%;
+  bottom: clamp(66px, 9vh, 96px);
+  width: min(700px, calc(100% - 150px));
+  max-height: min(58vh, 500px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: max-content;
+  padding: 18px 20px 62px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.app[data-button-layout="drawers"] .solar-detail__header,
+.app[data-button-layout="drawers"] .solar-detail__summary,
+.app[data-button-layout="drawers"] .solar-detail__stats,
+.app[data-button-layout="drawers"] .solar-detail__fact,
+.app[data-button-layout="drawers"] .solar-detail__mission {
+  grid-column: 1;
+}
+
+.app[data-button-layout="drawers"] .solar-detail__stats {
+  grid-row: auto;
+  margin-top: 12px;
+}
+
+.app[data-button-layout="drawers"] .solar-detail__header {
+  position: static;
+}
+
+.app[data-button-layout="drawers"] .solar-detail__header button {
+  position: absolute;
+  right: auto;
+  bottom: 12px;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  border: 2px solid #a61b1b;
+  color: #fff;
+  background: #d92d2d;
+  font-size: 27px;
+  font-weight: 900;
+  transform: translateX(-50%);
+}
+
+.info-panel-close { display: none; }
+
+/* Fixed option: controls mirror the second attachment and dialogs use more
+ * screen area with a red close cross at the upper-left. */
+.app[data-button-layout="fixed"] .edge-drawer {
+  top: max(14px, env(safe-area-inset-top)) !important;
+  bottom: auto !important;
+  width: auto;
+  padding: 6px;
+  border-radius: 999px;
+}
+
+.app[data-button-layout="fixed"] .viewer-toolbar.edge-drawer {
+  right: auto !important;
+  left: max(14px, env(safe-area-inset-left)) !important;
+}
+
+.app[data-button-layout="fixed"] .app-utility-rail.edge-drawer {
+  right: max(14px, env(safe-area-inset-right)) !important;
+  left: auto !important;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__handle { display: none; }
+
+.app[data-button-layout="fixed"] .edge-drawer__content {
+  display: grid !important;
+  width: auto;
+  grid-auto-columns: 52px;
+  grid-auto-flow: column;
+  grid-template-rows: 52px;
+  gap: 8px;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__content > button,
+.app[data-button-layout="fixed"] .viewer-toolbar .edge-drawer__content > .accessibility-button {
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  padding: 8px;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__content > button span:not(.ui-button__icon),
+.app[data-button-layout="fixed"] .viewer-toolbar .accessibility-button span,
+.app[data-button-layout="fixed"] .viewer-spacecraft-title {
+  display: none;
+}
+
+.app[data-button-layout="fixed"] .solar-detail,
+.app[data-button-layout="fixed"] .earth-info-panel,
+.app[data-button-layout="fixed"] .accessibility-panel,
+.app[data-button-layout="fixed"] .info-panel {
+  position: fixed;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: min(1040px, calc(100vw - 120px));
+  height: auto;
+  max-height: min(82vh, 700px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgba(35, 136, 209, 0.38);
+  border-radius: 26px;
+  padding: 76px 30px 28px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 30px 90px rgba(2, 13, 28, 0.46);
+}
+
+.app[data-button-layout="fixed"] .solar-detail {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(280px, 1.3fr);
+}
+
+.app[data-button-layout="fixed"] .solar-detail[hidden],
+.app[data-button-layout="fixed"] .earth-info-panel[hidden],
+.app[data-button-layout="fixed"] .accessibility-panel[hidden] {
+  display: none;
+}
+
+.app[data-button-layout="fixed"] .solar-detail__header button,
+.app[data-button-layout="fixed"] .earth-info-panel__header button,
+.app[data-button-layout="fixed"] .accessibility-panel header button,
+.app[data-button-layout="fixed"] .credit-panel__header button {
+  position: absolute;
+  top: 18px;
+  right: auto;
+  left: 18px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #a61b1b;
+  border-radius: 50%;
+  color: #fff;
+  background: #d92d2d;
+  font-size: 28px;
+  font-weight: 900;
+  transform: none;
+}
+
+.app[data-button-layout="fixed"] .info-panel-close {
+  position: fixed;
+  top: calc(9vh + 18px);
+  left: calc(50% - min(520px, calc((100vw - 120px) / 2)) + 18px);
+  z-index: 9;
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #a61b1b;
+  border-radius: 50%;
+  color: #fff;
+  background: #d92d2d;
+  font-size: 28px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.app[data-button-layout="fixed"][data-screen="detail"][data-panel="open"] .info-panel-close {
+  display: grid;
+  place-items: center;
+}
+
+.app[data-button-layout="fixed"][data-screen="detail"][data-panel="open"] .info-panel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.app[data-button-layout="fixed"] .panel-toggle-button {
+  display: none !important;
+}
+
+.app[data-button-layout="fixed"] .accessibility-panel header,
+.app[data-button-layout="fixed"] .earth-info-panel__header {
+  justify-content: flex-start;
+}
+
+.app[data-button-layout="fixed"] .accessibility-panel header h2,
+.app[data-button-layout="fixed"] .earth-info-panel__header > div {
+  margin-left: 0;
+}
+
+.app[data-button-layout="fixed"] .solar-detail__learning {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app[data-button-layout="fixed"] .assembly-back-button { display: none; }
+
+@media (max-width: 900px), (max-height: 620px) {
+  .global-back-button {
+    min-width: 52px;
+    width: 52px;
+    padding: 8px;
+  }
+
+  .global-back-button > span:last-child { display: none; }
+
+  .button-layout-setting__options { grid-template-columns: 1fr; }
+
+  .solar-detail__learning { grid-template-columns: 1fr; }
+
+  .app[data-button-layout="fixed"] .solar-detail,
+  .app[data-button-layout="fixed"] .earth-info-panel,
+  .app[data-button-layout="fixed"] .accessibility-panel,
+  .app[data-button-layout="fixed"] .info-panel {
+    width: calc(100vw - 72px);
+    max-height: calc(100vh - 92px);
+    padding: 64px 20px 22px;
+  }
+
+  .app[data-button-layout="fixed"] .solar-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
 .timeline-exhibit {
   --timeline-edge: 40px;
   --timeline-bottom: 30px;
@@ -4423,4 +5746,662 @@ body {
     padding: 7px 11px;
     font-size: 11px;
   }
+}
+
+/* v0.90: Board-safe navigation, a single settings surface, and vertical
+ * control rails keep touch targets clear of Android's screen edges. */
+.app-utility-rail {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  z-index: 45;
+  display: grid;
+  width: 154px;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.app-utility-rail > button {
+  pointer-events: auto;
+}
+
+.app[data-assembly="open"] .app-utility-rail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-utility-rail .accessibility-button {
+  position: static;
+  display: flex;
+  width: 100%;
+  height: 48px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.accessibility-button svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.accessibility-panel {
+  top: max(18px, env(safe-area-inset-top));
+  right: max(188px, calc(env(safe-area-inset-right) + 188px));
+  z-index: 72;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.accessibility-panel > .language-button {
+  position: static;
+  z-index: auto;
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 58px;
+  place-items: initial;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 11px;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.accessibility-panel > .language-button strong {
+  font-size: 14px;
+}
+
+.accessibility-panel > .language-button span {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.viewer-toolbar {
+  flex-flow: column nowrap;
+  align-items: stretch;
+  width: 148px;
+  max-width: none;
+}
+
+.viewer-toolbar .ui-button {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 9px 13px;
+  font-size: 13px;
+}
+
+.viewer-toolbar .ui-button svg,
+.viewer-toolbar .ui-button__icon {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+}
+
+.viewer-toolbar .ui-button__icon {
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.viewer-spacecraft-title {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+  width: max-content;
+  max-width: 42vw;
+}
+
+.home-page-arrow--down {
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 61;
+  width: 154px;
+  height: 68px;
+}
+
+.home-page-arrow--up {
+  top: max(14px, env(safe-area-inset-top));
+  z-index: 61;
+}
+
+/* Chrome/WebView 83 does not reliably restore hit testing on a child whose
+ * full-screen ancestor uses pointer-events:none. The arrow buttons therefore
+ * sit directly in the app stacking context instead of inside that wrapper. */
+.app[data-home-intro="waiting"] .home-page-arrow,
+.app[data-home-intro="fading"] .home-page-arrow {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app[data-screen="detail"] .home-page-arrow {
+  display: none;
+}
+
+.app[data-solar-detail="open"] .home-page-arrow {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Older WebViews can drop -webkit-text-stroke when text fill is transparent. */
+.home-title-overlay__word {
+  color: #f0f9ff;
+  -webkit-text-fill-color: #f0f9ff;
+}
+
+.home-page-arrow--down::before {
+  right: auto;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--page-arrow-color);
+  border-radius: 50%;
+}
+
+.home-page-arrow--down:hover::before,
+.home-page-arrow--down:focus::before {
+  height: 64px;
+}
+
+.home-page-arrow--down .home-page-arrow__icon,
+.home-page-arrow--down:hover .home-page-arrow__icon,
+.home-page-arrow--down:focus .home-page-arrow__icon {
+  top: 22px;
+  left: 25px;
+}
+
+.home-page-arrow__label {
+  position: absolute;
+  top: 22px;
+  left: 74px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  text-transform: uppercase;
+}
+
+.solar-detail__fact {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  border-left: 4px solid #26aaa4;
+  border-radius: 0 10px 10px 0;
+  padding: 8px 11px;
+  background: #e7faf7;
+}
+
+.solar-detail__mission {
+  gap: 0;
+}
+
+.solar-detail__mission p {
+  margin-left: 10px;
+}
+
+.solar-detail__fact strong {
+  color: #087b87;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.solar-detail__fact p {
+  margin: 0;
+  color: #40536c;
+  font-size: 12px;
+  font-weight: 680;
+  line-height: 1.4;
+}
+
+.solar-detail__fact a {
+  color: #176fa5;
+  font-size: 10px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.solar-detail__stats > div:nth-child(5) {
+  grid-column: 1 / -1;
+  min-height: 48px;
+  background: #eaf8ff;
+}
+
+.solar-destination[data-solar-state="information"] {
+  cursor: pointer;
+}
+
+.solar-destination[data-solar-state="information"]::after {
+  border-color: rgba(255, 225, 118, 0.52);
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .app-utility-rail {
+    width: 52px;
+  }
+
+  .app-utility-rail .accessibility-button {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .app-utility-rail .accessibility-button span {
+    display: none;
+  }
+
+  .accessibility-panel {
+    right: max(82px, calc(env(safe-area-inset-right) + 82px));
+    max-height: none;
+  }
+
+  .viewer-toolbar {
+    width: 52px;
+  }
+
+  .viewer-toolbar .ui-button {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  .viewer-toolbar .ui-button span:not(.ui-button__icon) {
+    display: none;
+  }
+
+  .solar-detail__fact {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .solar-detail__fact a {
+    grid-column: 2;
+  }
+}
+
+/* v0.91: Edge-snapping tool drawers use a familiar mobile home-bar handle.
+ * Their buttons share one geometry so icons and labels remain evenly centred. */
+.edge-drawer {
+  --edge-drawer-control-width: 154px;
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  z-index: 64;
+  display: grid;
+  width: auto;
+  max-width: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid rgba(166, 222, 255, 0.35);
+  border-radius: 22px;
+  background: rgba(11, 31, 54, 0.82);
+  box-shadow: 0 15px 38px rgba(2, 13, 28, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: opacity 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.edge-drawer[data-drawer-edge="left"] {
+  grid-template-areas: "handle content";
+  grid-template-columns: 28px auto;
+}
+
+.edge-drawer[data-drawer-edge="right"] {
+  grid-template-areas: "content handle";
+  grid-template-columns: auto 28px;
+}
+
+.edge-drawer[data-drawer-edge="top"] {
+  grid-template-areas: "handle" "content";
+  grid-template-rows: 22px auto;
+}
+
+.edge-drawer[data-drawer-edge="bottom"] {
+  grid-template-areas: "content" "handle";
+  grid-template-rows: auto 22px;
+}
+
+.edge-drawer[data-drawer-dragging="true"] {
+  background: rgba(17, 49, 82, 0.94);
+  box-shadow: 0 19px 50px rgba(2, 13, 28, 0.52);
+  transition: none;
+}
+
+.edge-drawer__handle {
+  grid-area: handle;
+  display: grid;
+  width: 28px;
+  min-width: 28px;
+  height: 76px;
+  min-height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  color: #d9f3ff;
+  background: rgba(114, 197, 236, 0.14);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.edge-drawer__handle:active {
+  cursor: grabbing;
+}
+
+.edge-drawer__handle:focus-visible {
+  outline: 3px solid #ffe36f;
+  outline-offset: 2px;
+}
+
+.edge-drawer__homebar {
+  display: block;
+  width: 5px;
+  height: 46px;
+  border-radius: 999px;
+  background: currentColor;
+  box-shadow: 0 0 12px rgba(134, 220, 255, 0.42);
+  opacity: 0.92;
+}
+
+.edge-drawer__content {
+  grid-area: content;
+  display: grid;
+  width: var(--edge-drawer-control-width);
+  gap: 8px;
+}
+
+.edge-drawer__content > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 12px;
+  text-align: center;
+}
+
+.edge-drawer[data-drawer-edge="top"] .edge-drawer__content,
+.edge-drawer[data-drawer-edge="bottom"] .edge-drawer__content {
+  width: auto;
+  grid-auto-columns: var(--edge-drawer-control-width);
+  grid-auto-flow: column;
+  grid-template-rows: 52px;
+}
+
+.edge-drawer[data-drawer-edge="top"] .edge-drawer__handle,
+.edge-drawer[data-drawer-edge="bottom"] .edge-drawer__handle {
+  width: 76px;
+  min-width: 44px;
+  height: 22px;
+  min-height: 22px;
+  justify-self: center;
+}
+
+.edge-drawer[data-drawer-edge="top"] .edge-drawer__homebar,
+.edge-drawer[data-drawer-edge="bottom"] .edge-drawer__homebar {
+  width: 46px;
+  height: 5px;
+}
+
+.edge-drawer[data-drawer-state="collapsed"] {
+  grid-template-areas: "handle";
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.edge-drawer[data-drawer-state="collapsed"] .edge-drawer__content,
+.edge-drawer[data-drawer-state="collapsed"] .viewer-spacecraft-title {
+  display: none;
+}
+
+.app-utility-rail.edge-drawer,
+.viewer-toolbar.edge-drawer {
+  width: auto;
+}
+
+.app-utility-rail .edge-drawer__content > button,
+.viewer-toolbar .edge-drawer__content > button {
+  justify-content: center;
+}
+
+.viewer-toolbar .edge-drawer__content > .accessibility-button {
+  position: static;
+  display: flex;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  justify-content: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.app[data-screen="home"] .viewer-toolbar #home-button,
+.app[data-screen="home"] .viewer-toolbar #reset-camera-button,
+.app[data-screen="home"] .viewer-toolbar .viewer-spacecraft-title {
+  display: none;
+}
+
+.app[data-screen="home"] .viewer-toolbar.edge-drawer {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.accessibility-panel {
+  right: auto;
+  left: max(188px, calc(env(safe-area-inset-left) + 188px));
+}
+
+.viewer-toolbar.edge-drawer {
+  --edge-drawer-control-width: 148px;
+  flex-flow: initial;
+}
+
+.viewer-toolbar.edge-drawer .viewer-spacecraft-title {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 10px);
+}
+
+.viewer-toolbar.edge-drawer[data-drawer-edge="right"] .viewer-spacecraft-title {
+  right: calc(100% + 10px);
+  left: auto;
+}
+
+.viewer-toolbar.edge-drawer[data-drawer-edge="top"] .viewer-spacecraft-title {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.viewer-toolbar.edge-drawer[data-drawer-edge="bottom"] .viewer-spacecraft-title {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .edge-drawer {
+    --edge-drawer-control-width: 52px;
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .viewer-toolbar.edge-drawer {
+    --edge-drawer-control-width: 52px;
+  }
+
+  .edge-drawer__content {
+    gap: 8px;
+  }
+
+  .edge-drawer__content > button {
+    width: 52px;
+    min-width: 52px;
+    padding: 8px;
+  }
+
+  .viewer-toolbar .edge-drawer__content > .accessibility-button {
+    width: 52px;
+    min-width: 52px;
+    padding: 8px;
+  }
+
+  .viewer-toolbar .edge-drawer__content > .accessibility-button span {
+    display: none;
+  }
+
+  .accessibility-panel {
+    left: max(70px, calc(env(safe-area-inset-left) + 70px));
+    right: auto;
+  }
+}
+
+/* v0.93 final cascade guards */
+.home-page-arrow--up,
+.app[data-home-page="1"] .home-page-arrow--down,
+.app[data-home-page="2"] .home-page-arrow--down {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer {
+  width: auto;
+  border-radius: 18px;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__content {
+  display: flex;
+}
+
+.app[data-button-layout="fixed"] .edge-drawer__handle {
+  display: none;
+}
+
+/* v0.94 final cascade guards */
+.earth-info-panel {
+  z-index: 70 !important;
+}
+
+.solar-detail,
+.app[data-button-layout="drawers"] .solar-detail,
+.app[data-button-layout="fixed"] .solar-detail {
+  z-index: 70 !important;
+}
+
+.solar-planet--jupiter {
+  background-position: 60% center !important;
+  background-size: auto 175% !important;
+}
+
+.accessibility-panel,
+.app[data-button-layout="drawers"] .accessibility-panel,
+.app[data-button-layout="fixed"] .accessibility-panel {
+  max-height: calc(100vh - 32px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.solar-planet {
+  box-shadow: 0 calc(var(--planet-size) * 0.1) calc(var(--planet-size) * 0.22) rgba(2, 8, 23, 0.38) !important;
+}
+
+.solar-planet::before,
+.solar-planet::after {
+  display: none !important;
+}
+
+.solar-destination--sun { --planet-size: clamp(126px, 13vw, 184px) !important; top: 65%; left: 8%; }
+.solar-destination--mercury { --planet-size: clamp(34px, 3vw, 46px) !important; top: 36%; left: 23%; }
+.solar-destination--venus { --planet-size: clamp(58px, 5.6vw, 78px) !important; top: 68%; left: 33%; }
+.solar-destination--earth { --planet-size: clamp(62px, 6vw, 84px) !important; top: 37%; left: 43%; }
+.solar-destination--mars { --planet-size: clamp(42px, 4.2vw, 58px) !important; top: 69%; left: 53%; }
+.solar-destination--jupiter { --planet-size: clamp(118px, 12vw, 170px) !important; top: 40%; left: 64%; }
+.solar-destination--saturn { --planet-size: clamp(92px, 9vw, 126px) !important; top: 69%; left: 78%; }
+.solar-destination--uranus { --planet-size: clamp(64px, 6.2vw, 86px) !important; top: 29%; left: 81%; }
+.solar-destination--neptune { --planet-size: clamp(62px, 6vw, 84px) !important; top: 44%; left: 92%; }
+
+.solar-detail,
+.app[data-button-layout="drawers"] .solar-detail,
+.app[data-button-layout="fixed"] .solar-detail {
+  position: fixed !important;
+  top: 5vh !important;
+  bottom: auto !important;
+  display: block !important;
+  width: 50vw !important;
+  height: 90vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.solar-detail[hidden],
+.app[data-button-layout="drawers"] .solar-detail[hidden],
+.app[data-button-layout="fixed"] .solar-detail[hidden] {
+  display: none !important;
+}
+
+.solar-detail[data-anchor-side="left"] { right: max(118px, 2.5vw) !important; left: auto !important; }
+.solar-detail[data-anchor-side="right"] { right: auto !important; left: max(118px, 2.5vw) !important; }
+
+.solar-detail__scroll {
+  height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.solar-detail__close,
+.app[data-button-layout="drawers"] .solar-detail__close,
+.app[data-button-layout="fixed"] .solar-detail__close {
+  position: absolute !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: 12px !important;
+  left: 50% !important;
+  width: 36px !important;
+  height: 36px !important;
+  transform: translateX(-50%) !important;
+}
+
+.app[data-button-layout="drawers"] .accessibility-panel {
+  max-height: calc(100vh - 90px) !important;
+}
+
+.app[data-button-layout="fixed"] .accessibility-panel {
+  max-height: 90vh !important;
 }

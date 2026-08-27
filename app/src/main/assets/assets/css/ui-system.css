@@ -452,12 +452,6 @@ body > .game .action-button {
 }
 
 @media (max-height: 720px) and (orientation: landscape) {
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
-
   body > .game {
     height: 100%;
     min-height: 0;

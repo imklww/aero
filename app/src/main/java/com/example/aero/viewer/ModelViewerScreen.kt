@@ -1,8 +1,10 @@
 package com.example.aero.viewer
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import android.graphics.Bitmap
 import android.util.Log
 import android.view.InputDevice
 import android.view.MotionEvent
@@ -15,14 +17,26 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.aero.auth.AuthApi
 import com.example.aero.auth.AuthenticatedSession
@@ -30,8 +44,10 @@ import com.example.aero.auth.AuthenticatedTokenStore
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
-private const val LOCAL_WEB_ORIGIN = "https://aero.local"
-private const val LOCAL_WEB_ENTRY = "$LOCAL_WEB_ORIGIN/index.html"
+// The UI shell is intentionally packaged in the APK; authenticated API and
+// protected media requests still use the deployed apiBaseUrl passed below.
+private const val PACKAGED_WEB_ORIGIN = "https://aero.local"
+private const val LOCAL_WEB_ENTRY = "$PACKAGED_WEB_ORIGIN/index.html?v=100"
 private const val PROTECTED_ASSET_PREFIX = "/protected-assets/"
 private const val TAG = "TiangongWebView"
 
@@ -42,6 +58,7 @@ fun ModelViewerScreen(
     apiBaseUrl: String
 ) {
     val context = LocalContext.current
+    var externalPageUrl by remember { mutableStateOf<String?>(null) }
     val tokenStore = remember(session.account.id, session.accessToken) {
         AuthenticatedTokenStore(session)
     }
@@ -62,7 +79,8 @@ fun ModelViewerScreen(
             tokenStore = tokenStore,
             isAdministrator = session.account.roles.any {
                 it.equals("admin", ignoreCase = true)
-            }
+            },
+            onExternalNavigationChanged = { url -> externalPageUrl = url }
         )
     }
 
@@ -74,12 +92,36 @@ fun ModelViewerScreen(
         }
     }
 
-    AndroidView(
-        factory = { webView },
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color(0xFF0B1020))
-    )
+    BackHandler(enabled = true) {
+        webView.handleAndroidBack {
+            (context as? Activity)?.finish()
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        AndroidView(
+            factory = { webView },
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color(0xFF0B1020))
+        )
+
+        if (externalPageUrl != null) {
+            Button(
+                onClick = { webView.returnToExplorer() },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(18.dp),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF1E6CC9),
+                    contentColor = Color.White
+                )
+            ) {
+                Text("←  Back to Explorer")
+            }
+        }
+    }
 }
 
 /**
@@ -89,6 +131,33 @@ fun ModelViewerScreen(
  */
 private class AeroWebView(context: Context) : WebView(context) {
     var learningProgressBridge: LearningProgressBridge? = null
+    var isShowingExternalPage: Boolean = false
+
+    fun handleAndroidBack(onUnhandled: () -> Unit) {
+        if (isShowingExternalPage) {
+            returnToExplorer()
+            return
+        }
+
+        evaluateJavascript(
+            "(function(){return !!(window.aeroNavigateBack&&window.aeroNavigateBack());})()"
+        ) { value ->
+            if (value == "true") return@evaluateJavascript
+            if (canGoBack()) goBack() else onUnhandled()
+        }
+    }
+
+    fun returnToExplorer() {
+        val history = copyBackForwardList()
+        for (index in history.currentIndex downTo 0) {
+            val item = history.getItemAtIndex(index)
+            if (item.url?.startsWith(PACKAGED_WEB_ORIGIN) == true) {
+                goBackOrForward(index - history.currentIndex)
+                return
+            }
+        }
+        loadUrl(LOCAL_WEB_ENTRY)
+    }
 
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
@@ -134,7 +203,8 @@ private fun createTiangongWebView(
     protectedAssets: ProtectedAssetRepository,
     authApi: AuthApi,
     tokenStore: AuthenticatedTokenStore,
-    isAdministrator: Boolean
+    isAdministrator: Boolean,
+    onExternalNavigationChanged: (String?) -> Unit
 ): AeroWebView {
     // v0.11: Make debug APKs inspectable on boards whose older WebView does not
     // automatically enable chrome://inspect for debuggable applications.
@@ -201,15 +271,27 @@ private fun createTiangongWebView(
                 return true
             }
         }
-        webViewClient = LocalAssetWebViewClient(context, protectedAssets)
+        webViewClient = LocalAssetWebViewClient(
+            context = context,
+            protectedAssets = protectedAssets,
+            onExternalNavigationChanged = onExternalNavigationChanged
+        )
         loadUrl(LOCAL_WEB_ENTRY)
     }
 }
 
 private class LocalAssetWebViewClient(
     private val context: Context,
-    private val protectedAssets: ProtectedAssetRepository
+    private val protectedAssets: ProtectedAssetRepository,
+    private val onExternalNavigationChanged: (String?) -> Unit
 ) : WebViewClient() {
+    override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
+        super.onPageStarted(view, url, favicon)
+        val isExternal = url != null && !url.startsWith(PACKAGED_WEB_ORIGIN)
+        (view as? AeroWebView)?.isShowingExternalPage = isExternal
+        onExternalNavigationChanged(url?.takeIf { isExternal })
+    }
+
     override fun shouldInterceptRequest(
         view: WebView,
         request: WebResourceRequest
@@ -232,7 +314,7 @@ private class LocalAssetWebViewClient(
                     200,
                     "OK",
                     mapOf(
-                        "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+                        "Access-Control-Allow-Origin" to PACKAGED_WEB_ORIGIN,
                         "Cache-Control" to "private, max-age=0, must-revalidate",
                         "Content-Length" to asset.byteSize.toString(),
                         "X-Asset-SHA256" to asset.sha256,
@@ -272,7 +354,7 @@ private class LocalAssetWebViewClient(
                 200,
                 "OK",
                 mapOf(
-                    "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+                    "Access-Control-Allow-Origin" to PACKAGED_WEB_ORIGIN,
                     "Cache-Control" to "public, max-age=86400"
                 ),
                 inputStream
@@ -292,7 +374,7 @@ private class LocalAssetWebViewClient(
             status.coerceIn(400, 599),
             "Protected asset error",
             mapOf(
-                "Access-Control-Allow-Origin" to LOCAL_WEB_ORIGIN,
+            "Access-Control-Allow-Origin" to PACKAGED_WEB_ORIGIN,
                 "Cache-Control" to "no-store",
                 "Content-Length" to body.size.toString(),
                 "X-Content-Type-Options" to "nosniff"

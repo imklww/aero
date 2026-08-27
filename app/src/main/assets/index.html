@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  space-explorer web UI v0.88
+  Explorer web UI v0.100
   Conversation-driven changes are recorded in WEB_CHANGELOG.md.
   v0.11 adds legacy Android WebView layout fallbacks for digital boards that
   show the Earth video but collapse the home hotspot layer.
@@ -12,11 +12,11 @@
     name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
-  <title>space-explorer</title>
+  <title>Explorer</title>
 
-  <link rel="stylesheet" href="./assets/css/ui-system.css?v=88" />
-  <link rel="stylesheet" href="./assets/css/aero.css?v=88" />
-  <link rel="stylesheet" href="./assets/css/primary-learning.css?v=88" />
+  <link rel="stylesheet" href="./assets/css/ui-system.css?v=100" />
+  <link rel="stylesheet" href="./assets/css/aero.css?v=100" />
+  <link rel="stylesheet" href="./assets/css/primary-learning.css?v=100" />
 
   <script>
     (function () {
@@ -63,8 +63,8 @@
     })();
   </script>
 
-  <script type="module" src="./assets/js/primary-learning.js?v=88"></script>
-  <script type="module" src="./assets/js/aero.js?v=88"></script>
+  <script type="module" src="./assets/js/primary-learning.js?v=100"></script>
+  <script type="module" src="./assets/js/aero.js?v=100"></script>
 </head>
 
 <body>
@@ -319,8 +319,9 @@
     data-credit-panel="closed"
     data-model="idle"
     data-resolution-preset="hd"
-    data-home-page="0"
+    data-home-page="1"
     data-earth-info="closed"
+    data-earth-moon-detail="closed"
     data-assembly="closed"
     data-home-intro="waiting"
     data-home-orbit="hidden"
@@ -328,6 +329,7 @@
     data-motion="full"
     data-contrast="standard"
     data-text-scale="normal"
+    data-button-layout="drawers"
     data-primary-overlay="closed">
     <video
       id="earth-background-video"
@@ -342,54 +344,67 @@
 
     <div class="space-background-overlay" aria-hidden="true"></div>
 
-    <button
-      id="language-button"
-      class="language-button"
-      type="button"
-      aria-label="切換至繁體中文"
-      title="繁體中文 / English"
-      data-pause-background-video>
-      <span id="language-button-text" aria-hidden="true">EN</span>
-    </button>
+    <nav
+      class="app-utility-rail edge-drawer"
+      aria-label="App tools"
+      data-i18n-aria="app_tools"
+      data-edge-drawer
+      data-drawer-id="app-tools"
+      data-drawer-edge="right"
+      data-drawer-state="open">
+      <button
+        class="edge-drawer__handle"
+        type="button"
+        aria-expanded="true"
+        aria-label="Collapse tools"
+        title="Drag to move tools">
+        <span class="edge-drawer__homebar" aria-hidden="true"></span>
+      </button>
+      <div class="edge-drawer__content">
+      <button
+        id="accessibility-button"
+        class="accessibility-button"
+        type="button"
+        aria-label="Open settings"
+        aria-controls="accessibility-panel"
+        aria-expanded="false"
+        data-pause-background-video>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="3.25"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.86 2.86-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.86-2.86.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06L7.06 3.8l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.86 2.86-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4h-.1A1.7 1.7 0 0 0 19.4 15Z"></path>
+        </svg>
+        <span data-i18n="settings">Settings</span>
+      </button>
 
-    <button
-      id="accessibility-button"
-      class="accessibility-button"
-      type="button"
-      aria-label="Accessibility settings"
-      aria-controls="accessibility-panel"
-      aria-expanded="false"
-      data-pause-background-video>
-      <span aria-hidden="true">Aa</span>
-    </button>
+      <button
+        id="primary-profile-button"
+        class="primary-profile-button"
+        type="button"
+        aria-label="Open Explorer Passport"
+        aria-controls="primary-learning-overlay"
+        aria-expanded="false"
+        data-pause-background-video>
+        <span id="primary-profile-avatar" class="primary-profile-button__avatar" aria-hidden="true">🧑‍🚀</span>
+        <span class="primary-profile-button__copy">
+          <strong id="primary-profile-name">Nova</strong>
+          <small id="primary-profile-level">Level 1</small>
+        </span>
+      </button>
 
-    <button
-      id="primary-profile-button"
-      class="primary-profile-button"
-      type="button"
-      aria-label="Open Explorer Passport"
-      aria-controls="primary-learning-overlay"
-      aria-expanded="false"
-      data-pause-background-video>
-      <span id="primary-profile-avatar" class="primary-profile-button__avatar" aria-hidden="true">🧑‍🚀</span>
-      <span class="primary-profile-button__copy">
-        <strong id="primary-profile-name">Nova</strong>
-        <small id="primary-profile-level">Level 1</small>
-      </span>
-    </button>
-
-    <button
-      id="primary-classroom-button"
-      class="primary-classroom-button"
-      type="button"
-      aria-label="Open Teacher Mission Control"
-      aria-controls="primary-learning-overlay"
-      aria-expanded="false"
-      hidden
-      data-pause-background-video>
-      <span aria-hidden="true">⌂</span>
-      <span data-primary-label="classroom_short">Class</span>
-    </button>
+      <button
+        id="primary-classroom-button"
+        class="primary-classroom-button"
+        type="button"
+        aria-label="Open Teacher Mission Control"
+        aria-controls="primary-learning-overlay"
+        aria-expanded="false"
+        hidden
+        data-pause-background-video>
+        <span aria-hidden="true">⌂</span>
+        <span data-primary-label="classroom_short">Class</span>
+      </button>
+      </div>
+    </nav>
 
     <section
       id="accessibility-panel"
@@ -400,9 +415,18 @@
       hidden
       data-pause-background-video>
       <header>
-        <h2 id="accessibility-title" data-i18n="accessibility">Accessibility</h2>
-        <button id="accessibility-close" type="button" aria-label="Close accessibility settings">×</button>
+        <h2 id="accessibility-title" data-i18n="settings">Settings</h2>
+        <button id="accessibility-close" type="button" aria-label="Close settings">×</button>
       </header>
+      <button
+        id="language-button"
+        class="language-button"
+        type="button"
+        aria-label="切換至繁體中文"
+        title="繁體中文 / English">
+        <strong data-i18n="language">Language</strong>
+        <span id="language-button-text">English</span>
+      </button>
       <button id="reduce-motion-button" type="button" aria-pressed="false">
         <strong data-i18n="reduce_motion">Reduce motion</strong>
         <span data-i18n="reduce_motion_description">Pause decorative movement and automatic rotation.</span>
@@ -415,16 +439,57 @@
         <strong data-i18n="high_contrast">High contrast</strong>
         <span data-i18n="high_contrast_description">Strengthen text, borders, and control contrast.</span>
       </button>
+      <div class="button-layout-setting">
+        <strong data-i18n="buttons_layout">Buttons layout</strong>
+        <span data-i18n="buttons_layout_description">Choose movable drawers or fixed controls with larger panels.</span>
+        <div
+          class="button-layout-setting__options"
+          role="radiogroup"
+          aria-label="Buttons layout"
+          data-i18n-aria="buttons_layout">
+          <button
+            type="button"
+            data-button-layout-choice="drawers"
+            role="radio"
+            aria-checked="true">
+            <strong data-i18n="layout_drawers">Movable drawers</strong>
+            <span data-i18n="layout_drawers_description">Compact panels and draggable side controls.</span>
+          </button>
+          <button
+            type="button"
+            data-button-layout-choice="fixed"
+            role="radio"
+            aria-checked="false">
+            <strong data-i18n="layout_fixed">Fixed controls</strong>
+            <span data-i18n="layout_fixed_description">Top controls and larger dialog panels.</span>
+          </button>
+        </div>
+      </div>
       <button id="read-aloud-button" type="button" aria-pressed="false">
         <strong data-i18n="read_aloud">Read visible text aloud</strong>
         <span data-i18n="read_aloud_description">Use the device voice for the current Earth, timeline, spacecraft or activity text.</span>
       </button>
     </section>
 
+    <button
+      id="home-button"
+      class="global-back-button"
+      type="button"
+      aria-label="Back"
+      data-i18n-aria="back"
+      data-pause-background-video>
+      <span class="global-back-button__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span data-i18n="back">Back</span>
+    </button>
+
     <section
       id="home-screen"
       class="home-screen"
-      aria-label="space-explorer home screen"
+      aria-label="Explorer home screen"
       data-i18n-aria="home_screen">
       <button
         id="home-title-overlay"
@@ -443,16 +508,6 @@
           class="home-page home-page--orbit"
           aria-label="Spacecraft selection"
           data-i18n-aria="spacecraft_selection">
-          <button
-            id="earth-solar-exit"
-            class="earth-solar-exit"
-            type="button"
-            aria-label="Exit to Solar System"
-            data-i18n-aria="exit_to_solar_system"
-            data-pause-background-video>
-            <span class="earth-solar-exit__icon" aria-hidden="true">←</span>
-            <span data-i18n="exit_to_solar_system">Exit to Solar System</span>
-          </button>
           <div
             class="home-static-orbit home-static-orbit--tiangong"
             data-orbit-for="tiangong"
@@ -562,7 +617,89 @@
             <p class="earth-info-panel__observe" data-i18n="earth_observe">
               Look closely: blue regions are oceans, white swirls are clouds, and the thin glowing edge is Earth's atmosphere.
             </p>
+
+            <section class="satellite-learning satellite-learning--earth" aria-labelledby="earth-satellites-title">
+              <header>
+                <p class="satellite-learning__eyebrow" data-i18n="natural_satellites">Natural satellites</p>
+                <h3 id="earth-satellites-title" data-i18n="featured_satellites">Featured moons</h3>
+              </header>
+              <div id="earth-satellite-list" class="satellite-learning__list"></div>
+            </section>
           </section>
+
+          <button
+            id="earth-moon-hotspot"
+            class="earth-moon-hotspot"
+            type="button"
+            aria-label="Explore the Moon"
+            aria-controls="earth-moon-detail"
+            aria-expanded="false"
+            data-i18n-aria="open_moon_info"
+            data-pause-background-video>
+            <span class="earth-moon-hotspot__orb" aria-hidden="true"></span>
+            <span class="earth-moon-hotspot__label">
+              <strong data-i18n="moon">Moon</strong>
+              <small data-i18n="moon_hotspot_hint">Earth's natural satellite</small>
+            </span>
+          </button>
+
+          <aside
+            id="earth-moon-detail"
+            class="solar-detail earth-moon-detail"
+            role="dialog"
+            aria-modal="false"
+            aria-labelledby="earth-moon-detail-title"
+            aria-live="polite"
+            hidden>
+            <div class="solar-detail__pointer" aria-hidden="true"></div>
+            <div class="solar-detail__visual" aria-hidden="true">
+              <span class="solar-detail__planet-image solar-planet--moon"></span>
+            </div>
+            <div class="solar-detail__scroll">
+              <header class="solar-detail__header">
+                <div>
+                  <p id="earth-moon-detail-type" class="solar-detail__type">Natural satellite</p>
+                  <h2 id="earth-moon-detail-title">Moon</h2>
+                </div>
+              </header>
+              <p id="earth-moon-detail-summary" class="solar-detail__summary"></p>
+              <div class="solar-detail__learning" aria-label="Planet learning prompts" data-i18n-aria="planet_learning_prompts">
+                <div class="solar-detail__learning-card solar-detail__learning-card--colour">
+                  <strong data-i18n="why_color">Why this colour?</strong>
+                  <p id="earth-moon-detail-color"></p>
+                </div>
+                <div class="solar-detail__learning-card solar-detail__learning-card--surface">
+                  <strong data-i18n="what_is_there">What is there?</strong>
+                  <p id="earth-moon-detail-surface"></p>
+                </div>
+                <div class="solar-detail__learning-card solar-detail__learning-card--rings">
+                  <strong data-i18n="why_rings">What about rings?</strong>
+                  <p id="earth-moon-detail-rings"></p>
+                </div>
+              </div>
+              <dl class="solar-detail__stats">
+                <div><dt data-i18n="diameter">Diameter</dt><dd id="earth-moon-detail-diameter"></dd></div>
+                <div><dt data-i18n="rotation_period">One rotation</dt><dd id="earth-moon-detail-rotation"></dd></div>
+                <div><dt data-i18n="orbital_period">One orbit</dt><dd id="earth-moon-detail-orbit"></dd></div>
+                <div><dt data-i18n="distance_from_earth">Distance from Earth</dt><dd id="earth-moon-detail-distance"></dd></div>
+              </dl>
+              <div class="solar-detail__fact">
+                <strong data-i18n="amazing_fact">Amazing fact</strong>
+                <p id="earth-moon-detail-fact"></p>
+                <a id="earth-moon-detail-source" href="#" target="_blank" rel="noopener" data-i18n="source_nasa">Source: NASA</a>
+              </div>
+              <div class="solar-detail__mission">
+                <strong data-i18n="science_mission_prompt">Science mission</strong>
+                <p id="earth-moon-detail-question"></p>
+              </div>
+            </div>
+            <button
+              id="earth-moon-detail-close"
+              class="solar-detail__close"
+              type="button"
+              aria-label="Close Moon information"
+              data-i18n-aria="close_moon_info">×</button>
+          </aside>
         </section>
 
         <section
@@ -698,50 +835,92 @@
             <aside
               id="solar-detail"
               class="solar-detail"
+              role="dialog"
+              aria-modal="false"
               aria-labelledby="solar-detail-title"
               aria-live="polite"
               hidden>
-              <header class="solar-detail__header">
-                <div>
-                  <p id="solar-detail-type" class="solar-detail__type">Rocky planet</p>
-                  <h2 id="solar-detail-title">Earth</h2>
-                </div>
-                <button
-                  id="solar-detail-close"
-                  type="button"
-                  aria-label="Close planet information"
-                  data-i18n-aria="close_planet_info">×</button>
-              </header>
-              <p id="solar-detail-summary" class="solar-detail__summary"></p>
-              <dl class="solar-detail__stats">
-                <div>
-                  <dt data-i18n="diameter">Diameter</dt>
-                  <dd id="solar-detail-diameter"></dd>
-                </div>
-                <div>
-                  <dt data-i18n="rotation_period">One rotation</dt>
-                  <dd id="solar-detail-rotation"></dd>
-                </div>
-                <div>
-                  <dt data-i18n="orbital_period">One orbit</dt>
-                  <dd id="solar-detail-orbit"></dd>
-                </div>
-                <div>
-                  <dt data-i18n="distance_from_sun">Distance from Sun</dt>
-                  <dd id="solar-detail-distance"></dd>
-                </div>
-              </dl>
-              <div class="solar-detail__mission">
-                <strong data-i18n="science_mission_prompt">Science mission</strong>
-                <p id="solar-detail-question"></p>
+              <div class="solar-detail__pointer" aria-hidden="true"></div>
+              <div class="solar-detail__visual" aria-hidden="true">
+                <span id="solar-detail-planet-image" class="solar-detail__planet-image"></span>
               </div>
+              <div class="solar-detail__scroll">
+                <header class="solar-detail__header">
+                  <div>
+                    <p id="solar-detail-type" class="solar-detail__type">Rocky planet</p>
+                    <h2 id="solar-detail-title">Earth</h2>
+                  </div>
+                </header>
+                <p id="solar-detail-summary" class="solar-detail__summary"></p>
+                <div
+                  class="solar-detail__learning"
+                  aria-label="Planet learning prompts"
+                  data-i18n-aria="planet_learning_prompts">
+                  <div class="solar-detail__learning-card solar-detail__learning-card--colour">
+                    <strong data-i18n="why_color">Why this colour?</strong>
+                    <p id="solar-detail-color"></p>
+                  </div>
+                  <div class="solar-detail__learning-card solar-detail__learning-card--surface">
+                    <strong data-i18n="what_is_there">What is there?</strong>
+                    <p id="solar-detail-surface"></p>
+                  </div>
+                  <div class="solar-detail__learning-card solar-detail__learning-card--rings">
+                    <strong data-i18n="why_rings">What about rings?</strong>
+                    <p id="solar-detail-rings"></p>
+                  </div>
+                </div>
+                <dl class="solar-detail__stats">
+                  <div>
+                    <dt data-i18n="diameter">Diameter</dt>
+                    <dd id="solar-detail-diameter"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="rotation_period">One rotation</dt>
+                    <dd id="solar-detail-rotation"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="orbital_period">One orbit</dt>
+                    <dd id="solar-detail-orbit"></dd>
+                  </div>
+                  <div>
+                    <dt id="solar-detail-distance-label" data-i18n="distance_from_sun">Distance from Sun</dt>
+                    <dd id="solar-detail-distance"></dd>
+                  </div>
+                  <div>
+                    <dt data-i18n="moon_family">Moon family</dt>
+                    <dd id="solar-detail-moons"></dd>
+                  </div>
+                </dl>
+                <section class="satellite-learning" aria-labelledby="solar-detail-satellites-title">
+                  <header>
+                    <p class="satellite-learning__eyebrow" data-i18n="natural_satellites">Natural satellites</p>
+                    <h3 id="solar-detail-satellites-title" data-i18n="featured_satellites">Featured moons</h3>
+                  </header>
+                  <div id="solar-detail-satellites" class="satellite-learning__list"></div>
+                </section>
+                <div class="solar-detail__fact">
+                  <strong data-i18n="amazing_fact">Amazing fact</strong>
+                  <p id="solar-detail-fact"></p>
+                  <a id="solar-detail-source" href="#" target="_blank" rel="noopener" data-i18n="source_nasa">Source: NASA</a>
+                </div>
+                <div class="solar-detail__mission">
+                  <strong data-i18n="science_mission_prompt">Science mission</strong>
+                  <p id="solar-detail-question"></p>
+                </div>
+              </div>
+              <button
+                id="solar-detail-close"
+                class="solar-detail__close"
+                type="button"
+                aria-label="Close planet information"
+                data-i18n-aria="close_planet_info">×</button>
             </aside>
           </div>
         </section>
 
         <section
           class="home-page home-page--secondary"
-          aria-label="Additional space-explorer content"
+            aria-label="Additional Explorer content"
           data-i18n-aria="additional_content">
           <div class="timeline-exhibit">
             <article class="timeline-event-card" aria-live="polite">
@@ -865,10 +1044,6 @@
       role="tooltip"
       hidden></div>
 
-    <nav
-      class="home-page-navigation"
-      aria-label="Home page navigation"
-      data-i18n-aria="home_navigation">
       <button
         id="home-page-down"
         class="home-page-arrow home-page-arrow--down"
@@ -876,6 +1051,7 @@
         aria-label="Show next page"
         data-i18n-aria="show_next_page">
         <span class="home-page-arrow__icon" aria-hidden="true"></span>
+        <span class="home-page-arrow__label" data-i18n="timeline_short">Timeline</span>
       </button>
 
       <button
@@ -886,7 +1062,6 @@
         data-i18n-aria="return_spacecraft_page">
         <span class="home-page-arrow__icon" aria-hidden="true"></span>
       </button>
-    </nav>
 
     <section
       class="viewer-section"
@@ -930,21 +1105,39 @@
       </div>
 
       <div
-        class="viewer-toolbar"
+        class="viewer-toolbar edge-drawer"
         aria-label="Viewer controls"
-        data-i18n-aria="viewer_controls">
-        <!-- v0.8: Return to Earth and release the currently loaded GLB. -->
+        data-i18n-aria="viewer_controls"
+        data-edge-drawer
+        data-drawer-id="viewer-tools"
+        data-drawer-edge="left"
+        data-drawer-state="open">
         <button
-          id="home-button"
-          class="ui-button"
+          class="edge-drawer__handle"
           type="button"
-          data-i18n="home"
+          aria-expanded="true"
+          aria-label="Collapse tools"
+          title="Drag to move tools">
+          <span class="edge-drawer__homebar" aria-hidden="true"></span>
+        </button>
+        <div class="edge-drawer__content">
+        <button
+          id="scenario-audio-button"
+          class="ui-button scenario-audio-button"
+          type="button"
+          aria-label="Replay this scene's audio"
+          aria-pressed="false"
+          title="Replay this scene's audio"
           data-pause-background-video>
-          Home
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 9v6h4l5 4V5L9 9H5Z" />
+            <path d="M17 8.2a5 5 0 0 1 0 7.6M19.5 5.8a8 8 0 0 1 0 12.4" />
+          </svg>
+          <span data-i18n="replay_audio">Replay audio</span>
         </button>
         <button
           id="game-button"
-          class="ui-button ui-button--accent ui-button--icon"
+          class="ui-button ui-button--accent"
           type="button"
           aria-label="Open spacecraft activities"
           aria-controls="info-panel"
@@ -960,10 +1153,11 @@
           id="reset-camera-button"
           class="ui-button"
           type="button"
-          data-i18n="reset_view"
           data-pause-background-video>
-          Reset View
+          <span class="ui-button__icon" aria-hidden="true">↻</span>
+          <span data-i18n="reset_view">Reset View</span>
         </button>
+        </div>
         <span id="viewer-spacecraft-title" class="viewer-spacecraft-title"></span>
       </div>
     </section>
@@ -979,6 +1173,13 @@
       hidden>
       <span id="panel-toggle-icon" aria-hidden="true">‹</span>
     </button>
+
+    <button
+      id="info-panel-close"
+      class="info-panel-close"
+      type="button"
+      aria-label="Close information panel"
+      data-i18n-aria="close_information_panel">×</button>
 
     <aside
       id="info-panel"

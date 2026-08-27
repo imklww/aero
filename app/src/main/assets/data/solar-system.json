@@ -5,13 +5,32 @@
       "name": { "en": "Sun", "zh-Hant": "太陽" },
       "type": { "en": "Star", "zh-Hant": "恆星" },
       "summary": {
-        "en": "The Sun is the star at the centre of our solar system. Its light and heat power almost every environment on Earth.",
-        "zh-Hant": "太陽是太陽系中心的恆星。它的光和熱為地球上幾乎所有環境提供能量。"
+        "en": "The Sun is our star. Its gravity keeps the planets in orbit, and its light and heat make life on Earth possible.",
+        "zh-Hant": "太陽是我們的恆星。它的引力令行星沿軌道運行，光和熱亦令地球上的生命得以生存。"
+      },
+      "color": {
+        "en": "The Sun shines because its core joins hydrogen atoms and releases energy. From space its light looks white; from Earth our air can make it look yellow or orange.",
+        "zh-Hant": "太陽核心把氫原子結合並釋放能量，所以會發光。從太空看陽光是白色；地球大氣有時令它看起來呈黃色或橙色。"
+      },
+      "surface": {
+        "en": "There is no solid ground. The visible layer is hot, bubbling plasma called the photosphere.",
+        "zh-Hant": "太陽沒有固體地面。我們看到的是名為光球層、熾熱翻滾的電漿。"
+      },
+      "rings": {
+        "en": "The Sun has no rings. Planets, asteroids and comets travel around it instead.",
+        "zh-Hant": "太陽沒有行星環；行星、小行星和彗星會繞着它運行。"
       },
       "diameter": "1,392,700 km",
       "rotation": { "en": "About 27 Earth days", "zh-Hant": "約 27 個地球日" },
       "orbit": { "en": "Centre of our system", "zh-Hant": "位於太陽系中心" },
       "distance": { "en": "0 km", "zh-Hant": "0 公里" },
+      "moons": { "en": "Not applicable — the planets orbit the Sun", "zh-Hant": "不適用——行星繞太陽運行" },
+      "satellites": [],
+      "amazingFact": {
+        "en": "The Sun holds about 99.8% of the solar system’s mass, so its gravity guides the planets’ paths.",
+        "zh-Hant": "太陽佔太陽系約 99.8% 的質量，因此它的引力主導行星的運行路徑。"
+      },
+      "source": { "url": "https://science.nasa.gov/sun/facts/" },
       "question": {
         "en": "Observe: which side of every planet is brightest, and what does that tell you about the light source?",
         "zh-Hant": "觀察：每顆行星哪一面最明亮？這告訴你光源在哪裏？"
@@ -22,13 +41,32 @@
       "name": { "en": "Mercury", "zh-Hant": "水星" },
       "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
       "summary": {
-        "en": "Mercury is the smallest planet and the closest to the Sun. Its airless, cratered surface changes from extremely hot to extremely cold.",
-        "zh-Hant": "水星是最小、最接近太陽的行星。它幾乎沒有大氣，滿布隕石坑，地表溫差極大。"
+        "en": "Mercury is the smallest planet and the closest to the Sun. With almost no atmosphere, its days are very hot and its nights are extremely cold.",
+        "zh-Hant": "水星是最小、最接近太陽的行星。它幾乎沒有大氣，所以日間非常熱，夜間則極度寒冷。"
+      },
+      "color": {
+        "en": "Mercury looks grey because its surface is dark rock and impact dust, much like the Moon.",
+        "zh-Hant": "水星表面由深色岩石和撞擊塵土組成，像月球一樣呈灰色。"
+      },
+      "surface": {
+        "en": "It has solid rock, many impact craters, long cliffs and dusty plains.",
+        "zh-Hant": "它有固體岩石、許多隕石坑、長長的懸崖和塵土平原。"
+      },
+      "rings": {
+        "en": "Mercury has no rings and no moons.",
+        "zh-Hant": "水星沒有行星環，也沒有衛星。"
       },
       "diameter": "4,879 km",
       "rotation": { "en": "59 Earth days", "zh-Hant": "59 個地球日" },
       "orbit": { "en": "88 Earth days", "zh-Hant": "88 個地球日" },
       "distance": { "en": "57.9 million km", "zh-Hant": "5,790 萬公里" },
+      "moons": { "en": "None", "zh-Hant": "沒有" },
+      "satellites": [],
+      "amazingFact": {
+        "en": "Mercury races around the Sun faster than any other planet, completing a year in only 88 Earth days.",
+        "zh-Hant": "水星繞太陽運行得比任何行星都快，只需 88 個地球日便完成一年。"
+      },
+      "source": { "url": "https://science.nasa.gov/mercury/facts/" },
       "question": {
         "en": "Predict: why does Mercury complete a year much faster than Earth?",
         "zh-Hant": "預測：為甚麼水星的一年比地球短得多？"
@@ -39,13 +77,32 @@
       "name": { "en": "Venus", "zh-Hant": "金星" },
       "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
       "summary": {
-        "en": "Venus is wrapped in thick carbon-dioxide clouds. Its powerful greenhouse effect makes it the hottest planet, even hotter than Mercury.",
-        "zh-Hant": "金星被濃厚的二氧化碳雲層包圍。強烈的溫室效應令它成為最熱的行星，甚至比水星更熱。"
+        "en": "Venus is hidden beneath thick clouds. Its carbon-dioxide atmosphere traps heat, making it the hottest planet.",
+        "zh-Hant": "金星藏在厚厚的雲層下。二氧化碳大氣困住熱力，令它成為最熱的行星。"
+      },
+      "color": {
+        "en": "Its clouds reflect sunlight and look creamy white or pale yellow. The clouds contain droplets of sulfuric acid.",
+        "zh-Hant": "雲層反射陽光，呈奶白或淡黃色；雲內含有硫酸小液滴。"
+      },
+      "surface": {
+        "en": "Below the clouds is hot solid rock with volcanoes, mountains and wide plains.",
+        "zh-Hant": "雲層下是熾熱的固體岩石，有火山、山脈和廣闊平原。"
+      },
+      "rings": {
+        "en": "Venus has no rings and no moons.",
+        "zh-Hant": "金星沒有行星環，也沒有衛星。"
       },
       "diameter": "12,104 km",
       "rotation": { "en": "243 Earth days, backwards", "zh-Hant": "243 個地球日，方向相反" },
       "orbit": { "en": "225 Earth days", "zh-Hant": "225 個地球日" },
       "distance": { "en": "108.2 million km", "zh-Hant": "1.082 億公里" },
+      "moons": { "en": "None", "zh-Hant": "沒有" },
+      "satellites": [],
+      "amazingFact": {
+        "en": "Venus spins so slowly that one rotation takes longer than one trip around the Sun.",
+        "zh-Hant": "金星自轉非常慢，自轉一周所需的時間比繞太陽公轉一周更長。"
+      },
+      "source": { "url": "https://science.nasa.gov/venus/venus-facts/" },
       "question": {
         "en": "Explain: why is Venus hotter than the planet that is closest to the Sun?",
         "zh-Hant": "解釋：為甚麼金星比最接近太陽的水星更熱？"
@@ -56,16 +113,83 @@
       "name": { "en": "Earth", "zh-Hant": "地球" },
       "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
       "summary": {
-        "en": "Earth has liquid surface water, a protective atmosphere and the only life we currently know. Its Moon helps stabilise Earth’s tilt.",
-        "zh-Hant": "地球擁有液態地表水和保護性大氣，也是目前唯一已知有生命的世界。月球有助穩定地球的傾斜角度。"
+        "en": "Earth is our home and the only world known to have life. Liquid water, air and a magnetic field help protect living things.",
+        "zh-Hant": "地球是我們的家，也是目前唯一已知有生命的世界。液態水、空氣和磁場有助保護生物。"
+      },
+      "color": {
+        "en": "Oceans make Earth look blue, land adds green and brown, and clouds look white because they scatter sunlight.",
+        "zh-Hant": "海洋令地球呈藍色，陸地帶來綠色和棕色；雲散射陽光，所以看起來是白色。"
+      },
+      "surface": {
+        "en": "Earth has solid land, liquid oceans, ice, air, clouds and many kinds of living things.",
+        "zh-Hant": "地球有固體陸地、液態海洋、冰、空氣、雲，以及很多不同的生物。"
+      },
+      "rings": {
+        "en": "Earth has no rings. It has one natural moon.",
+        "zh-Hant": "地球沒有行星環，只有一個天然衛星——月球。"
       },
       "diameter": "12,742 km",
       "rotation": { "en": "23 hours 56 minutes", "zh-Hant": "23 小時 56 分鐘" },
       "orbit": { "en": "365.25 days", "zh-Hant": "365.25 日" },
       "distance": { "en": "149.6 million km", "zh-Hant": "1.496 億公里" },
+      "moons": { "en": "1 — the Moon", "zh-Hant": "1 個——月球" },
+      "satellites": [
+        {
+          "id": "moon",
+          "name": { "en": "Moon", "zh-Hant": "月球" },
+          "diameter": "3,475 km",
+          "orbit": { "en": "27.3 Earth days", "zh-Hant": "27.3 個地球日" },
+          "fact": {
+            "en": "Earth's only natural satellite is a grey, rocky world covered with impact craters. Its gravity helps create ocean tides, and we usually see the same side because it rotates once per orbit.",
+            "zh-Hant": "月球是地球唯一的天然衛星，是佈滿隕石坑的灰色岩石世界。它的引力有助形成海洋潮汐；由於每公轉一周也自轉一周，我們通常只看到同一面。"
+          },
+          "source": { "url": "https://science.nasa.gov/moon/facts/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Earth is the only planet currently known to have stable liquid water on its surface.",
+        "zh-Hant": "地球是目前唯一已知在地表擁有穩定液態水的行星。"
+      },
+      "source": { "url": "https://science.nasa.gov/earth/facts/" },
       "question": {
         "en": "Observe: identify the oceans, land, clouds and thin atmosphere on Earth’s model.",
         "zh-Hant": "觀察：在地球模型上找出海洋、陸地、雲層和薄薄的大氣。"
+      }
+    },
+    {
+      "id": "moon",
+      "name": { "en": "Moon", "zh-Hant": "月球" },
+      "type": { "en": "Natural satellite", "zh-Hant": "天然衛星" },
+      "summary": {
+        "en": "The Moon is Earth's nearby rocky companion. It travels around Earth and helps make the ocean tides rise and fall.",
+        "zh-Hant": "月球是地球附近的岩石伙伴。它繞着地球運行，並有助令海洋潮汐升降。"
+      },
+      "color": {
+        "en": "The Moon looks grey because its surface is made of dark and light rock dust. Sunlight makes the dusty ground shine.",
+        "zh-Hant": "月球表面由深淺不一的岩石塵土組成，所以看起來呈灰色。陽光照到塵土時會令它發亮。"
+      },
+      "surface": {
+        "en": "The Moon is solid rock with dusty plains, mountains and many round impact craters made by space rocks.",
+        "zh-Hant": "月球是固體岩石世界，有塵土平原、山脈和許多由太空岩石撞擊形成的圓形隕石坑。"
+      },
+      "rings": {
+        "en": "The Moon has no rings. It is Earth's natural satellite, not a planet.",
+        "zh-Hant": "月球沒有行星環。它是地球的天然衛星，而不是行星。"
+      },
+      "diameter": "3,475 km",
+      "rotation": { "en": "27.3 Earth days", "zh-Hant": "27.3 個地球日" },
+      "orbit": { "en": "27.3 Earth days around Earth", "zh-Hant": "繞地球一周需 27.3 個地球日" },
+      "distance": { "en": "384,400 km from Earth", "zh-Hant": "距離地球約 384,400 公里" },
+      "moons": { "en": "None — the Moon orbits Earth", "zh-Hant": "沒有——月球繞地球運行" },
+      "satellites": [],
+      "amazingFact": {
+        "en": "We usually see the same side of the Moon because it rotates once in the same time it takes to orbit Earth.",
+        "zh-Hant": "我們通常看到月球的同一面，因為它自轉一周的時間，剛好等於繞地球一周的時間。"
+      },
+      "source": { "url": "https://science.nasa.gov/moon/facts/" },
+      "question": {
+        "en": "Observe: can you spot craters, bright highlands and darker plains on the Moon image?",
+        "zh-Hant": "觀察：你能在月球影像上找到隕石坑、明亮高地和較暗的平原嗎？"
       }
     },
     {
@@ -73,13 +197,55 @@
       "name": { "en": "Mars", "zh-Hant": "火星" },
       "type": { "en": "Rocky planet", "zh-Hant": "岩石行星" },
       "summary": {
-        "en": "Iron minerals give Mars its rusty colour. It has polar ice, giant volcanoes and evidence that liquid water flowed there long ago.",
-        "zh-Hant": "含鐵礦物令火星呈鐵鏽紅色。它有極地冰冠、巨大火山，也有證據顯示很久以前曾有液態水流動。"
+        "en": "Mars is a cold desert world with polar ice, enormous volcanoes and signs that rivers once flowed there.",
+        "zh-Hant": "火星是一個寒冷的沙漠世界，有極地冰冠、巨大火山，以及昔日河流留下的痕跡。"
+      },
+      "color": {
+        "en": "Iron in Martian rock and dust reacted with oxygen and rusted, making the planet look red-orange.",
+        "zh-Hant": "火星岩石和塵土中的鐵跟氧氣反應並生鏽，令行星呈紅橙色。"
+      },
+      "surface": {
+        "en": "It has solid rock, dusty plains, deep canyons, volcanoes and frozen water at its poles.",
+        "zh-Hant": "它有固體岩石、塵土平原、深峽谷、火山，以及兩極的冰凍水。"
+      },
+      "rings": {
+        "en": "Mars has no rings. Two small moons, Phobos and Deimos, orbit it.",
+        "zh-Hant": "火星沒有行星環；火衛一和火衛二兩顆小衛星繞着它運行。"
       },
       "diameter": "6,779 km",
       "rotation": { "en": "24 hours 37 minutes", "zh-Hant": "24 小時 37 分鐘" },
       "orbit": { "en": "687 Earth days", "zh-Hant": "687 個地球日" },
       "distance": { "en": "227.9 million km", "zh-Hant": "2.279 億公里" },
+      "moons": { "en": "2 — Phobos and Deimos", "zh-Hant": "2 個——火衛一和火衛二" },
+      "satellites": [
+        {
+          "id": "phobos",
+          "name": { "en": "Phobos", "zh-Hant": "火衛一" },
+          "diameter": { "en": "About 22 km", "zh-Hant": "約 22 公里" },
+          "orbit": { "en": "7 hours 39 minutes", "zh-Hant": "7 小時 39 分鐘" },
+          "fact": {
+            "en": "Phobos is the larger, inner moon. It is lumpy and heavily cratered, circles Mars about three times a day, and is slowly moving closer to the planet.",
+            "zh-Hant": "火衛一是較大、較內側的衛星。它形狀不規則、佈滿隕石坑，每日繞火星約三周，並正慢慢靠近火星。"
+          },
+          "source": { "url": "https://science.nasa.gov/mars/moons/facts/" }
+        },
+        {
+          "id": "deimos",
+          "name": { "en": "Deimos", "zh-Hant": "火衛二" },
+          "diameter": { "en": "About 12 km", "zh-Hant": "約 12 公里" },
+          "orbit": { "en": "About 30 hours", "zh-Hant": "約 30 小時" },
+          "fact": {
+            "en": "Deimos is smaller and farther away. Dust partly smooths its craters, making it look less rough than Phobos.",
+            "zh-Hant": "火衛二較小而且離火星較遠；塵土填平部分隕石坑，所以看起來比火衛一平滑。"
+          },
+          "source": { "url": "https://science.nasa.gov/mars/moons/facts/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Olympus Mons on Mars is the largest known volcano in the solar system.",
+        "zh-Hant": "火星上的奧林帕斯山是太陽系中已知最大的火山。"
+      },
+      "source": { "url": "https://science.nasa.gov/mars/facts/" },
       "question": {
         "en": "Compare: how is a day on Mars similar to a day on Earth?",
         "zh-Hant": "比較：火星的一日和地球的一日有甚麼相似？"
@@ -90,13 +256,77 @@
       "name": { "en": "Jupiter", "zh-Hant": "木星" },
       "type": { "en": "Gas giant", "zh-Hant": "氣態巨行星" },
       "summary": {
-        "en": "Jupiter is the largest planet. Its colourful bands are fast-moving clouds, and the Great Red Spot is a storm wider than Earth.",
-        "zh-Hant": "木星是最大的行星。彩色條紋是高速移動的雲層，大紅斑則是一個比地球更寬的風暴。"
+        "en": "Jupiter is the largest planet. Its stripes are fast-moving clouds, and the Great Red Spot is a giant storm.",
+        "zh-Hant": "木星是最大的行星。它的條紋是高速移動的雲層，大紅斑則是一場巨大風暴。"
+      },
+      "color": {
+        "en": "Clouds at different heights form white, tan, orange and brown bands. Chemicals rising from warmer layers help colour them.",
+        "zh-Hant": "不同高度的雲形成白色、黃褐、橙色和棕色條紋；從較暖深層升起的化學物質亦為它們添上顏色。"
+      },
+      "surface": {
+        "en": "Jupiter has no solid surface to stand on. Gas becomes denser and hotter deeper inside the planet.",
+        "zh-Hant": "木星沒有可站立的固體表面；越深入行星，氣體就越密集和越熱。"
+      },
+      "rings": {
+        "en": "Jupiter has faint rings made mainly from dust knocked off its small inner moons.",
+        "zh-Hant": "木星有暗淡的行星環，主要由小型內衛星被撞擊時揚起的塵土組成。"
       },
       "diameter": "139,820 km",
       "rotation": { "en": "9 hours 56 minutes", "zh-Hant": "9 小時 56 分鐘" },
       "orbit": { "en": "11.86 Earth years", "zh-Hant": "11.86 個地球年" },
       "distance": { "en": "778.5 million km", "zh-Hant": "7.785 億公里" },
+      "moons": { "en": "Many, including Io, Europa, Ganymede and Callisto", "zh-Hant": "很多，包括木衛一、木衛二、木衛三和木衛四" },
+      "satellites": [
+        {
+          "id": "io",
+          "name": { "en": "Io", "zh-Hant": "木衛一" },
+          "diameter": "3,643 km",
+          "orbit": { "en": "1.8 Earth days", "zh-Hant": "1.8 個地球日" },
+          "fact": {
+            "en": "Io is the most volcanically active world known. Jupiter's gravity and pulls from nearby moons repeatedly stretch and heat its interior.",
+            "zh-Hant": "木衛一是已知火山活動最旺盛的世界。木星引力和鄰近衛星的拉力不斷拉扯並加熱它的內部。"
+          },
+          "source": { "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/" }
+        },
+        {
+          "id": "europa",
+          "name": { "en": "Europa", "zh-Hant": "木衛二" },
+          "diameter": "3,122 km",
+          "orbit": { "en": "3.6 Earth days", "zh-Hant": "3.6 個地球日" },
+          "fact": {
+            "en": "Europa has a bright cracked ice shell. Evidence suggests a salty liquid-water ocean lies beneath it.",
+            "zh-Hant": "木衛二有明亮而帶裂紋的冰殼；證據顯示冰層下可能有鹹水海洋。"
+          },
+          "source": { "url": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }
+        },
+        {
+          "id": "ganymede",
+          "name": { "en": "Ganymede", "zh-Hant": "木衛三" },
+          "diameter": "5,260 km",
+          "orbit": { "en": "7.2 Earth days", "zh-Hant": "7.2 個地球日" },
+          "fact": {
+            "en": "Ganymede is the solar system's largest moon—larger than Mercury—and the only moon known to make its own magnetic field.",
+            "zh-Hant": "木衛三是太陽系最大的衛星，比水星還大，也是唯一已知擁有自身磁場的衛星。"
+          },
+          "source": { "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/" }
+        },
+        {
+          "id": "callisto",
+          "name": { "en": "Callisto", "zh-Hant": "木衛四" },
+          "diameter": "4,821 km",
+          "orbit": { "en": "16.7 Earth days", "zh-Hant": "16.7 個地球日" },
+          "fact": {
+            "en": "Callisto is an ancient ice-and-rock world covered with impact craters. Evidence suggests a salty ocean may hide deep below.",
+            "zh-Hant": "木衛四是一個古老的冰岩世界，表面佈滿隕石坑；證據顯示深處可能藏有鹹水海洋。"
+          },
+          "source": { "url": "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Jupiter has the shortest day of all the planets, rotating once in about 10 hours.",
+        "zh-Hant": "木星的一日是所有行星中最短的，大約 10 小時便自轉一周。"
+      },
+      "source": { "url": "https://science.nasa.gov/jupiter/jupiter-facts/" },
       "question": {
         "en": "Infer: what do Jupiter’s stretched cloud bands suggest about its winds?",
         "zh-Hant": "推斷：木星拉長的雲帶反映它的風有甚麼特點？"
@@ -107,13 +337,55 @@
       "name": { "en": "Saturn", "zh-Hant": "土星" },
       "type": { "en": "Gas giant", "zh-Hant": "氣態巨行星" },
       "summary": {
-        "en": "Saturn’s broad rings are made of countless pieces of ice and rock. The planet itself is mostly hydrogen and helium.",
-        "zh-Hant": "土星寬闊的環由無數冰塊和岩石碎片組成。行星本身主要由氫和氦構成。"
+        "en": "Saturn is a gas giant famous for its bright rings. The planet is mostly hydrogen and helium.",
+        "zh-Hant": "土星是一顆以明亮行星環聞名的氣態巨行星，主要由氫和氦組成。"
+      },
+      "color": {
+        "en": "Its upper clouds look pale gold because of ammonia crystals and a yellow-brown haze.",
+        "zh-Hant": "土星上層雲中的氨晶體和黃棕色薄霧，令它看起來呈淡金色。"
+      },
+      "surface": {
+        "en": "Saturn has no solid ground. It is made of gas and liquid surrounding a dense centre.",
+        "zh-Hant": "土星沒有固體地面；它由氣體和液體組成，圍繞着密集的中心。"
+      },
+      "rings": {
+        "en": "Countless pieces of water ice and rock orbit Saturn together. Gaps form where moons and gravity move the pieces into different paths.",
+        "zh-Hant": "無數水冰和岩石碎片一起繞土星運行；衛星和引力把碎片帶到不同軌道，形成環中的空隙。"
       },
       "diameter": "116,460 km",
       "rotation": { "en": "About 10.7 hours", "zh-Hant": "約 10.7 小時" },
       "orbit": { "en": "29.45 Earth years", "zh-Hant": "29.45 個地球年" },
       "distance": { "en": "1.43 billion km", "zh-Hant": "14.3 億公里" },
+      "moons": { "en": "Many, including Titan and Enceladus", "zh-Hant": "很多，包括土衛六和土衛二" },
+      "satellites": [
+        {
+          "id": "titan",
+          "name": { "en": "Titan", "zh-Hant": "土衛六" },
+          "diameter": "5,150 km",
+          "orbit": { "en": "15 days 22 hours", "zh-Hant": "15 日 22 小時" },
+          "fact": {
+            "en": "Titan has a thick nitrogen atmosphere and rivers, lakes and seas of liquid methane and ethane beneath its golden haze.",
+            "zh-Hant": "土衛六有濃厚的氮氣大氣；金色霧層下有液態甲烷和乙烷形成的河流、湖泊和海洋。"
+          },
+          "source": { "url": "https://science.nasa.gov/saturn/moons/titan/facts/" }
+        },
+        {
+          "id": "enceladus",
+          "name": { "en": "Enceladus", "zh-Hant": "土衛二" },
+          "diameter": { "en": "About 500 km", "zh-Hant": "約 500 公里" },
+          "orbit": { "en": "32.9 hours", "zh-Hant": "32.9 小時" },
+          "fact": {
+            "en": "Enceladus is a bright icy moon. Jets spray water vapour and ice from an ocean hidden beneath its frozen shell.",
+            "zh-Hant": "土衛二是一顆明亮冰衛星；噴流把冰殼下隱藏海洋的水蒸氣和冰粒射入太空。"
+          },
+          "source": { "url": "https://science.nasa.gov/saturn/moons/enceladus/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Saturn is the least dense planet — its average density is lower than water.",
+        "zh-Hant": "土星是密度最低的行星——它的平均密度甚至比水低。"
+      },
+      "source": { "url": "https://science.nasa.gov/saturn/facts/" },
       "question": {
         "en": "Model: if each ring particle orbited Saturn, would the rings be one solid sheet?",
         "zh-Hant": "建模：如果每顆環粒子都繞土星運行，行星環會是一整塊固體嗎？"
@@ -124,13 +396,66 @@
       "name": { "en": "Uranus", "zh-Hant": "天王星" },
       "type": { "en": "Ice giant", "zh-Hant": "冰巨行星" },
       "summary": {
-        "en": "Uranus is an ice giant that rotates on its side. Methane in its atmosphere absorbs red light and helps give the planet its blue-green colour.",
-        "zh-Hant": "天王星是一顆側身自轉的冰巨行星。大氣中的甲烷吸收紅光，令行星呈現藍綠色。"
+        "en": "Uranus is a cold ice giant that spins almost on its side, giving it very unusual seasons.",
+        "zh-Hant": "天王星是一顆寒冷的冰巨行星，幾乎側身自轉，因此有非常特別的季節。"
+      },
+      "color": {
+        "en": "Methane gas absorbs red light, so more blue-green light is reflected back to our eyes.",
+        "zh-Hant": "甲烷氣體吸收紅光，因此有較多藍綠光反射到我們眼中。"
+      },
+      "surface": {
+        "en": "There is no solid landing surface. Beneath the atmosphere is a deep, hot mixture of water, methane and ammonia.",
+        "zh-Hant": "它沒有可供降落的固體表面；大氣下是水、甲烷和氨組成的深厚熾熱混合物。"
+      },
+      "rings": {
+        "en": "Uranus has narrow, dark rings made from pieces of ice and rock.",
+        "zh-Hant": "天王星有由冰和岩石碎片組成的狹窄深色行星環。"
       },
       "diameter": "50,724 km",
       "rotation": { "en": "17 hours 14 minutes, backwards", "zh-Hant": "17 小時 14 分鐘，方向相反" },
       "orbit": { "en": "84 Earth years", "zh-Hant": "84 個地球年" },
       "distance": { "en": "2.87 billion km", "zh-Hant": "28.7 億公里" },
+      "moons": { "en": "Many, including Titania, Oberon and Miranda", "zh-Hant": "很多，包括天衛三、天衛四和天衛五" },
+      "satellites": [
+        {
+          "id": "titania",
+          "name": { "en": "Titania", "zh-Hant": "天衛三" },
+          "diameter": "1,578 km",
+          "orbit": { "en": "8.7 Earth days", "zh-Hant": "8.7 個地球日" },
+          "fact": {
+            "en": "Titania is Uranus's largest moon. Huge faults and canyons show that its icy crust changed after it formed.",
+            "zh-Hant": "天衛三是天王星最大的衛星；巨型斷層和峽谷顯示它的冰殼在形成後曾經改變。"
+          },
+          "source": { "url": "https://science.nasa.gov/uranus/moons/titania/" }
+        },
+        {
+          "id": "miranda",
+          "name": { "en": "Miranda", "zh-Hant": "天衛五" },
+          "diameter": { "en": "About 500 km", "zh-Hant": "約 500 公里" },
+          "orbit": { "en": "1.4 Earth days", "zh-Hant": "1.4 個地球日" },
+          "fact": {
+            "en": "Miranda has a patchwork surface with ridges, valleys and enormous fault canyons—some about 12 times deeper than the Grand Canyon.",
+            "zh-Hant": "天衛五的表面像拼布，有山脊、山谷和巨大斷層峽谷；部分深度約為大峽谷的 12 倍。"
+          },
+          "source": { "url": "https://science.nasa.gov/uranus/moons/miranda/" }
+        },
+        {
+          "id": "oberon",
+          "name": { "en": "Oberon", "zh-Hant": "天衛四" },
+          "diameter": "1,523 km",
+          "orbit": { "en": "13.5 Earth days", "zh-Hant": "13.5 個地球日" },
+          "fact": {
+            "en": "Oberon is Uranus's second-largest moon, an old world made of roughly equal parts ice and rock and covered with craters.",
+            "zh-Hant": "天衛四是天王星第二大的衛星，是由約一半冰、一半岩石組成並佈滿隕石坑的古老世界。"
+          },
+          "source": { "url": "https://science.nasa.gov/uranus/moons/oberon/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Uranus is tilted about 98 degrees, so it appears to roll around the Sun on its side.",
+        "zh-Hant": "天王星傾斜約 98 度，看起來就像側身滾動着繞太陽運行。"
+      },
+      "source": { "url": "https://science.nasa.gov/uranus/facts/" },
       "question": {
         "en": "Imagine: how might seasons differ on a planet that rolls around the Sun on its side?",
         "zh-Hant": "想像：一顆側身繞太陽滾動的行星，季節會有甚麼不同？"
@@ -141,13 +466,44 @@
       "name": { "en": "Neptune", "zh-Hant": "海王星" },
       "type": { "en": "Ice giant", "zh-Hant": "冰巨行星" },
       "summary": {
-        "en": "Neptune is the farthest major planet from the Sun. It is a cold, blue ice giant with the fastest winds measured in the solar system.",
-        "zh-Hant": "海王星是距離太陽最遠的主要行星。它是一顆寒冷的藍色冰巨行星，擁有太陽系中量得最快的風。"
+        "en": "Neptune is the farthest planet from the Sun. It is a cold ice giant with extremely fast winds and huge storms.",
+        "zh-Hant": "海王星是距離太陽最遠的行星，是一顆有極高速強風和巨大風暴的寒冷冰巨行星。"
+      },
+      "color": {
+        "en": "Methane absorbs red light and makes Neptune look blue. Haze and clouds create lighter and darker patches.",
+        "zh-Hant": "甲烷吸收紅光，令海王星呈藍色；薄霧和雲形成深淺不同的斑紋。"
+      },
+      "surface": {
+        "en": "There is no solid floor. Its atmosphere becomes a deep, hot fluid around a dense centre.",
+        "zh-Hant": "它沒有固體地面；大氣逐漸變成包圍密集中心的深厚熾熱流體。"
+      },
+      "rings": {
+        "en": "Neptune has faint, dusty rings. Some parts are brighter clumps called ring arcs.",
+        "zh-Hant": "海王星有暗淡、充滿塵土的行星環；部分較明亮的聚集區稱為環弧。"
       },
       "diameter": "49,244 km",
       "rotation": { "en": "16 hours 6 minutes", "zh-Hant": "16 小時 6 分鐘" },
       "orbit": { "en": "164.8 Earth years", "zh-Hant": "164.8 個地球年" },
       "distance": { "en": "4.50 billion km", "zh-Hant": "45.0 億公里" },
+      "moons": { "en": "Many, including Triton", "zh-Hant": "很多，包括海衛一" },
+      "satellites": [
+        {
+          "id": "triton",
+          "name": { "en": "Triton", "zh-Hant": "海衛一" },
+          "diameter": "2,707 km",
+          "orbit": { "en": "5.9 Earth days, backwards", "zh-Hant": "5.9 個地球日，方向相反" },
+          "fact": {
+            "en": "Triton is the only large moon that orbits opposite its planet's rotation. Voyager 2 saw active geysers on its extremely cold surface.",
+            "zh-Hant": "海衛一是唯一以相反方向繞行星運行的大型衛星；航海家 2 號在它極寒的表面看到活躍噴泉。"
+          },
+          "source": { "url": "https://science.nasa.gov/neptune/moons/triton/" }
+        }
+      ],
+      "amazingFact": {
+        "en": "Neptune’s winds can blow faster than 2,000 kilometres per hour — the fastest measured in the solar system.",
+        "zh-Hant": "海王星的風速可超過每小時 2,000 公里，是太陽系中量得最快的風。"
+      },
+      "source": { "url": "https://science.nasa.gov/neptune/neptune-facts/" },
       "question": {
         "en": "Reason: why does Neptune take much longer than Earth to complete one orbit?",
         "zh-Hant": "推理：為甚麼海王星繞太陽一周所需的時間比地球長得多？"

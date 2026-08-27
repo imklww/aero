@@ -901,6 +901,124 @@ button.primary-mission-card:focus-visible {
   }
 }
 
+/* Keep the alternate fixed-controls presentation authoritative after the
+   legacy compact-board rules below the main component definitions. */
+.app[data-button-layout="fixed"] .primary-learning-overlay {
+  padding: clamp(28px, 6vh, 68px) clamp(42px, 8vw, 132px);
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell {
+  width: min(1180px, 100%);
+  max-height: 100%;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__header {
+  padding-left: 76px;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__close {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 3;
+  border-color: rgba(255, 108, 118, 0.82);
+  background: #e63e50;
+  color: #fff;
+}
+
+/* v0.93: The fixed-controls layout uses icon-sized top actions and a larger
+ * modal with the close cross on the upper-left, matching the reference sketch. */
+.app[data-button-layout="fixed"] .app-utility-rail .primary-profile-button,
+.app[data-button-layout="fixed"] .app-utility-rail .primary-classroom-button {
+  position: static;
+  width: 52px;
+  min-width: 52px;
+  height: 52px;
+  min-height: 52px;
+  justify-content: center;
+  padding: 7px;
+}
+
+.app[data-button-layout="fixed"] .primary-profile-button__copy,
+.app[data-button-layout="fixed"] .primary-classroom-button span:last-child {
+  display: none;
+}
+
+.app[data-button-layout="fixed"] .primary-profile-button__avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-overlay {
+  padding: 34px;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell {
+  width: min(1280px, 100%);
+  height: min(820px, 100%);
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__header {
+  position: relative;
+  justify-content: flex-start;
+  min-height: 82px;
+  padding-left: 84px;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__close {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #a61b1b;
+  color: #fff;
+  background: #d92d2d;
+  font-size: 28px;
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .app[data-button-layout="fixed"] .primary-learning-overlay { padding: 20px; }
+  .app[data-button-layout="fixed"] .primary-learning-shell__header {
+    min-height: 68px;
+    padding-left: 72px;
+  }
+  .app[data-button-layout="fixed"] .primary-learning-shell__close {
+    top: 12px;
+    left: 14px;
+  }
+}
+
+/* v0.90: Passport and teacher tools join the vertical app utility rail. */
+.app-utility-rail .primary-profile-button,
+.app-utility-rail .primary-classroom-button {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.app-utility-rail .primary-classroom-button {
+  justify-content: flex-start;
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .app-utility-rail .primary-profile-button,
+  .app-utility-rail .primary-classroom-button {
+    width: 52px;
+    min-width: 52px;
+  }
+
+  .app-utility-rail .primary-profile-button {
+    padding: 0 8px;
+  }
+
+  .app-utility-rail .primary-classroom-button {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
 @media (max-width: 700px) {
   .primary-passport-grid,
   .primary-dashboard-grid,
@@ -936,6 +1054,28 @@ button.primary-mission-card:focus-visible {
   .primary-stat-grid,
   .primary-notebook-entry__body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* v0.91: Passport and classroom actions inherit the centred drawer rhythm. */
+.app-utility-rail .edge-drawer__content > .primary-profile-button,
+.app-utility-rail .edge-drawer__content > .primary-classroom-button {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  justify-content: center;
+  margin: 0;
+  padding: 8px 12px;
+}
+
+@media (max-width: 900px), (max-height: 620px) {
+  .app-utility-rail .edge-drawer__content > .primary-profile-button,
+  .app-utility-rail .edge-drawer__content > .primary-classroom-button {
+    width: 52px;
+    min-width: 52px;
+    padding: 8px;
   }
 }
 
@@ -1396,4 +1536,28 @@ button.primary-mission-card:focus-visible {
     justify-content: center;
     padding: 0;
   }
+}
+
+/* v0.93 final fixed-layout cascade guards */
+.app[data-button-layout="fixed"] .primary-learning-overlay {
+  padding: clamp(28px, 6vh, 68px) clamp(42px, 8vw, 132px);
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell {
+  width: min(1180px, 100%);
+  max-height: 100%;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__header {
+  padding-left: 76px;
+}
+
+.app[data-button-layout="fixed"] .primary-learning-shell__close {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 3;
+  border-color: rgba(255, 108, 118, 0.82);
+  background: #e63e50;
+  color: #fff;
 }

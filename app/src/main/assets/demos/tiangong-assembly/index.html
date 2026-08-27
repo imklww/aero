@@ -1389,8 +1389,76 @@
     .completion__score {
       color: #087b87;
     }
+    /* v0.100: high-clarity docking slots for touch boards and young pupils. */
+    .socket:not(.is-placed) {
+      border: 3px dashed #1679b1;
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,.78) 0 8px, rgba(201,238,255,.78) 8px 16px);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.72), 0 5px 16px rgba(20,92,137,.22);
+    }
+
+    .socket:not(.is-placed)::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      z-index: 4;
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      color: #fff;
+      background: #1679b1;
+      box-shadow: 0 4px 12px rgba(20,67,100,.3);
+      font-size: 11px;
+      font-weight: 950;
+    }
+
+    .socket:not(.is-placed) .socket__name,
+    .workspace.is-guide-off .socket:not(.is-placed):not(.is-hinted) .socket__name {
+      max-width: 94%;
+      overflow: visible;
+      border: 2px solid #1679b1;
+      border-radius: 8px;
+      padding: 4px 6px;
+      color: #12314f;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 3px 10px rgba(20,67,100,.18);
+      font-size: 11px;
+      line-height: 1.12;
+      text-overflow: clip;
+      white-space: normal;
+      opacity: 1;
+    }
+
+    .socket.is-locked:not(.is-placed) {
+      opacity: .7;
+    }
+
+    .socket.is-target:not(.is-placed),
+    .socket.is-hinted:not(.is-placed) {
+      z-index: 8;
+      border-color: #e78900;
+      border-style: solid;
+      background: rgba(255, 225, 92, .76);
+      box-shadow: 0 0 0 5px rgba(255,255,255,.88), 0 0 34px rgba(255,180,0,.78);
+    }
+
+    .socket.is-target:not(.is-placed)::before,
+    .socket.is-hinted:not(.is-placed)::before {
+      background: #e78900;
+    }
+
+    .socket.is-target:not(.is-placed) .socket__name,
+    .socket.is-hinted:not(.is-placed) .socket__name {
+      border-color: #a45b00;
+      color: #6a3900;
+      background: #fff7c8;
+    }
   </style>
-  <link rel="stylesheet" href="../../assets/css/ui-system.css?v=86" />
+  <link rel="stylesheet" href="../../assets/css/ui-system.css?v=100" />
 </head>
 <body>
   <main class="game" aria-labelledby="game-title">
@@ -1508,19 +1576,19 @@
           <span class="connector connector--tianzhou" aria-hidden="true"></span>
           <span class="assembly-node" aria-hidden="true"></span>
 
-          <button class="socket socket--tianhe" type="button" data-socket="tianhe">
+          <button class="socket socket--tianhe" type="button" data-socket="tianhe" data-step="1">
             <span class="socket__name">Tianhe core</span>
           </button>
-          <button class="socket socket--wentian is-locked" type="button" data-socket="wentian">
+          <button class="socket socket--wentian is-locked" type="button" data-socket="wentian" data-step="2+">
             <span class="socket__name">Wentian port</span>
           </button>
-          <button class="socket socket--mengtian is-locked" type="button" data-socket="mengtian">
+          <button class="socket socket--mengtian is-locked" type="button" data-socket="mengtian" data-step="2+">
             <span class="socket__name">Mengtian port</span>
           </button>
-          <button class="socket socket--shenzhou is-locked" type="button" data-socket="shenzhou">
+          <button class="socket socket--shenzhou is-locked" type="button" data-socket="shenzhou" data-step="2+">
             <span class="socket__name">Crew port</span>
           </button>
-          <button class="socket socket--tianzhou is-locked" type="button" data-socket="tianzhou">
+          <button class="socket socket--tianzhou is-locked" type="button" data-socket="tianzhou" data-step="2+">
             <span class="socket__name">Cargo port</span>
           </button>
         </div>

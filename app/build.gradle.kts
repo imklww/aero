@@ -13,7 +13,9 @@ val debugApiBaseUrl = providers
     .gradleProperty("AERO_DEBUG_API_BASE_URL")
     .orElse(providers.environmentVariable("AERO_DEBUG_API_BASE_URL"))
     .orElse(releaseApiBaseUrl)
-    .orElse("http://10.0.2.2:8787")
+    // Default debug builds to the deployed Render API so a sideloaded APK
+    // never silently depends on a developer laptop or emulator loopback.
+    .orElse("https://aero-7z1j.onrender.com")
 
 android {
     namespace = "com.example.aero"

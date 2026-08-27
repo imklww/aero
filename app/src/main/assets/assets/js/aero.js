@@ -1,5 +1,5 @@
 /**
- * space-explorer web viewer v0.88.
+ * Explorer web viewer v0.100.
  * Conversation-driven changes are summarized in ../../WEB_CHANGELOG.md.
  */
 console.log('AERO_JS_LOADED');
@@ -10,11 +10,11 @@ const NARRATION_URL = './data/narration.json';
 const NARRATION_SESSION_KEY = 'aero-narration-played-v1';
 const ZH_HANT_URL = './data/locales/zh-Hant.json';
 const ASSEMBLY_URLS = {
-  tiangong: './demos/tiangong-assembly/index.html?v=46',
-  iss: './demos/iss-assembly/index.html?v=5'
+  tiangong: './demos/tiangong-assembly/index.html?v=100',
+  iss: './demos/iss-assembly/index.html?v=100'
 };
 const PLANTING_URL = './demos/planting/index.html?v=10';
-const SCIENCE_MISSIONS_URL = './demos/science-missions/index.html?v=4';
+const SCIENCE_MISSIONS_URL = './demos/science-missions/index.html?v=5';
 const FOCUS_HOLD_DELAY = 8500;
 const PANEL_SWIPE_THRESHOLD = 70;
 const EARTH_LAYOUT_REFERENCE_WIDTH = 1280;
@@ -33,6 +33,13 @@ const ORBIT_REFERENCE_RADII = {
 const viewer = document.getElementById('viewer');
 const viewerSection = document.querySelector('.viewer-section');
 const app = document.querySelector('.app');
+// Android System WebView 83 (the legacy board image) supports the app's
+// interactions but has incomplete fixed-position, clipping, and compositing
+// behavior. Mark it once so the final CSS cascade can use a conservative,
+// opaque dialog layout without affecting modern Chrome/WebView builds.
+const chromeMajor = Number(window.AERO_ENV?.chromeMajor || 0);
+const isLegacyWebView = chromeMajor > 0 && chromeMajor < 90;
+if (isLegacyWebView && app) app.dataset.legacyWebview = 'true';
 const homeTitleOverlay = document.getElementById('home-title-overlay');
 const earthBackgroundVideo = document.getElementById('earth-background-video');
 const earthBackgroundSource = earthBackgroundVideo?.querySelector('source');
@@ -41,22 +48,48 @@ const homeOrbitRings = document.querySelectorAll('[data-orbit-for]');
 const earthInfoHotspot = document.getElementById('earth-info-hotspot');
 const earthInfoPanel = document.getElementById('earth-info-panel');
 const earthInfoCloseButton = document.getElementById('earth-info-close');
-const earthSolarExitButton = document.getElementById('earth-solar-exit');
+const earthSatelliteList = document.getElementById('earth-satellite-list');
+const earthMoonHotspot = document.getElementById('earth-moon-hotspot');
+const earthMoonDetail = document.getElementById('earth-moon-detail');
+const earthMoonDetailCloseButton = document.getElementById('earth-moon-detail-close');
+const earthMoonDetailType = document.getElementById('earth-moon-detail-type');
+const earthMoonDetailTitle = document.getElementById('earth-moon-detail-title');
+const earthMoonDetailSummary = document.getElementById('earth-moon-detail-summary');
+const earthMoonDetailColor = document.getElementById('earth-moon-detail-color');
+const earthMoonDetailSurface = document.getElementById('earth-moon-detail-surface');
+const earthMoonDetailRings = document.getElementById('earth-moon-detail-rings');
+const earthMoonDetailDiameter = document.getElementById('earth-moon-detail-diameter');
+const earthMoonDetailRotation = document.getElementById('earth-moon-detail-rotation');
+const earthMoonDetailOrbit = document.getElementById('earth-moon-detail-orbit');
+const earthMoonDetailDistance = document.getElementById('earth-moon-detail-distance');
+const earthMoonDetailFact = document.getElementById('earth-moon-detail-fact');
+const earthMoonDetailSource = document.getElementById('earth-moon-detail-source');
+const earthMoonDetailQuestion = document.getElementById('earth-moon-detail-question');
 const homePageDownButton = document.getElementById('home-page-down');
 const homePageUpButton = document.getElementById('home-page-up');
 const homePageTargetButtons = document.querySelectorAll('[data-home-page-target]');
 const solarMap = document.querySelector('.solar-map');
 const solarDestinations = document.querySelectorAll('[data-solar-body]');
 const solarDetail = document.getElementById('solar-detail');
+const solarDetailScroll = solarDetail?.querySelector('.solar-detail__scroll');
+const solarDetailPlanetImage = document.getElementById('solar-detail-planet-image');
 const solarDetailCloseButton = document.getElementById('solar-detail-close');
 const solarDetailTitle = document.getElementById('solar-detail-title');
 const solarDetailType = document.getElementById('solar-detail-type');
 const solarDetailSummary = document.getElementById('solar-detail-summary');
+const solarDetailColor = document.getElementById('solar-detail-color');
+const solarDetailSurface = document.getElementById('solar-detail-surface');
+const solarDetailRings = document.getElementById('solar-detail-rings');
 const solarDetailDiameter = document.getElementById('solar-detail-diameter');
 const solarDetailRotation = document.getElementById('solar-detail-rotation');
 const solarDetailOrbit = document.getElementById('solar-detail-orbit');
 const solarDetailDistance = document.getElementById('solar-detail-distance');
+const solarDetailDistanceLabel = document.getElementById('solar-detail-distance-label');
+const solarDetailMoons = document.getElementById('solar-detail-moons');
+const solarDetailFact = document.getElementById('solar-detail-fact');
+const solarDetailSource = document.getElementById('solar-detail-source');
 const solarDetailQuestion = document.getElementById('solar-detail-question');
+const solarDetailSatellites = document.getElementById('solar-detail-satellites');
 const timelineSlider = document.getElementById('timeline-slider');
 const timelineTicks = document.getElementById('timeline-ticks');
 const timelineEventYear = document.getElementById('timeline-event-year');
@@ -106,13 +139,19 @@ const assemblyLanguageButtonText = document.getElementById('assembly-language-bu
 const languageButton = document.getElementById('language-button');
 const languageButtonText = document.getElementById('language-button-text');
 const accessibilityButton = document.getElementById('accessibility-button');
+const edgeDrawers = Array.from(document.querySelectorAll('[data-edge-drawer]'));
+const appUtilityRail = document.querySelector('.app-utility-rail');
+const viewerToolbar = document.querySelector('.viewer-toolbar');
 const accessibilityPanel = document.getElementById('accessibility-panel');
 const accessibilityCloseButton = document.getElementById('accessibility-close');
+const buttonLayoutChoices = Array.from(document.querySelectorAll('[data-button-layout-choice]'));
 const reduceMotionButton = document.getElementById('reduce-motion-button');
 const textSizeButton = document.getElementById('text-size-button');
 const textSizeValue = document.getElementById('text-size-value');
 const contrastButton = document.getElementById('contrast-button');
 const readAloudButton = document.getElementById('read-aloud-button');
+const scenarioAudioButton = document.getElementById('scenario-audio-button');
+const infoPanelCloseButton = document.getElementById('info-panel-close');
 let resetSpacecraftPhotoView = () => {};
 let closeSpacecraftPhotoFullscreen = () => {};
 let refreshTimelineLocalization = () => {};
@@ -123,14 +162,17 @@ let homeIntroIdleTimer = null;
 let homeIntroLastActivityAt = Date.now();
 let homeIntroSequenceTimers = [];
 let lastPointerActivityAt = 0;
+let activeSolarLabelBodyId = '';
+let solarLabelHideTimer = null;
+const SOLAR_LABEL_IDLE_MS = 10 * 1000;
 
 const ENGLISH_UI = {
-  app_title: 'space-explorer',
-  home_screen: 'space-explorer home screen',
+  app_title: 'Explorer',
+  home_screen: 'Explorer home screen',
   explorer: 'Explorer',
   enter_explorer: 'Enter Explorer',
   spacecraft_selection: 'Spacecraft selection',
-  additional_content: 'Additional space-explorer content',
+  additional_content: 'Additional Explorer content',
   solar_system_map: 'Interactive Solar System destination map',
   destination_map: 'Destination map',
   explore_solar_system: 'Explore the Solar System',
@@ -144,16 +186,36 @@ const ENGLISH_UI = {
   giant_planets: 'Giant planets',
   solar_not_to_scale: 'Learning map · Planet sizes and distances are not to scale',
   close_planet_info: 'Close planet information',
+  planet_learning_prompts: 'Planet learning prompts',
+  why_color: 'Why this colour?',
+  what_is_there: 'What is there?',
+  why_rings: 'What about rings?',
   diameter: 'Diameter',
   rotation_period: 'One rotation',
   orbital_period: 'One orbit',
   distance_from_sun: 'Distance from Sun',
+  distance_from_earth: 'Distance from Earth',
   science_mission_prompt: 'Science mission',
+  moon_family: 'Moon family',
+  natural_satellites: 'Natural satellites',
+  featured_satellites: 'Featured moons',
+  no_natural_satellites: 'This world has no natural satellites.',
+  satellite_diameter: 'Diameter',
+  satellite_orbit: 'Orbit',
+  satellite_source: 'NASA facts',
+  amazing_fact: 'Amazing fact',
+  source_nasa: 'Source: NASA',
   explore_body: 'Explore {name}',
   open_spinning_earth: 'Open the spinning Earth',
+  open_moon_info: 'Explore the Moon',
+  close_moon_info: 'Close Moon information',
+  moon: 'Moon',
+  moon_hotspot_hint: 'Earth\'s natural satellite',
+  earth_moon_pair: 'Earth & Moon',
   body_coming_soon: '{name} mission coming soon',
   show_solar_system: 'Show Solar System map',
   show_timeline: 'Show aerospace timeline',
+  return_earth: 'Return to Earth',
   return_solar_system: 'Return to Solar System map',
   exit_to_solar_system: 'Exit to Solar System',
   expanded_image_controls: 'Expanded image controls',
@@ -213,6 +275,7 @@ const ENGLISH_UI = {
   inspect_prompt: 'Select a hotspot on the model to inspect a module or visiting spacecraft.',
   spacecraft_details: 'Spacecraft details',
   spacecraft_activities: 'Spacecraft activities',
+  all_missions: 'All missions',
   choose_activity: 'Choose an activity',
   activity_summary_quiz: 'Investigate science, build {name}, grow a space crop, or test your knowledge.',
   activity_summary_assembly: 'Assemble the five major sections of {name}.',
@@ -278,9 +341,17 @@ const ENGLISH_UI = {
   voice_listening: 'Listening…',
   voice_unavailable: 'Voice input is unavailable here. You can type your explanation.',
   transcript: 'Transcript',
+  settings: 'Settings',
+  app_tools: 'App tools',
+  expand_drawer: 'Expand tools',
+  collapse_drawer: 'Collapse tools',
+  move_drawer: 'Drag to move tools',
+  language: 'Language',
+  language_english: 'English',
+  language_cantonese: '繁體中文',
   accessibility: 'Accessibility',
-  open_accessibility: 'Open accessibility settings',
-  close_accessibility: 'Close accessibility settings',
+  open_accessibility: 'Open settings',
+  close_accessibility: 'Close settings',
   reduce_motion: 'Reduce motion',
   reduce_motion_description: 'Pause decorative movement and automatic rotation.',
   text_size: 'Text size',
@@ -289,8 +360,17 @@ const ENGLISH_UI = {
   text_larger: 'Larger',
   high_contrast: 'High contrast',
   high_contrast_description: 'Strengthen text, borders, and control contrast.',
+  buttons_layout: 'Buttons layout',
+  buttons_layout_description: 'Choose movable drawers or fixed controls with larger panels.',
+  layout_drawers: 'Movable drawers',
+  layout_drawers_description: 'Compact panels and draggable side controls.',
+  layout_fixed: 'Fixed controls',
+  layout_fixed_description: 'Top controls and larger dialog panels.',
+  close_information_panel: 'Close information panel',
   read_aloud: 'Read visible text aloud',
   read_aloud_description: 'Use the device voice for the current Earth, timeline, spacecraft or activity text.',
+  replay_audio: 'Replay audio',
+  replay_scene_audio: "Replay this scene's audio",
   stop_reading: 'Stop reading',
   read_aloud_unavailable: 'Read aloud is unavailable on this device.',
   narration_played_once: 'The welcome narration plays only once per app session.',
@@ -371,6 +451,7 @@ function playHomeIntro(reason = 'idle') {
 
   clearHomeIntroIdleTimer();
   clearHomeIntroSequenceTimers();
+  clearEdgeDrawerIdleTimer();
   app.dataset.homeIntro = 'waiting';
   app.dataset.homeOrbit = 'hidden';
   app.dataset.homeHotspots = 'hidden';
@@ -378,8 +459,17 @@ function playHomeIntro(reason = 'idle') {
   homeTitleOverlay.disabled = false;
 
   if (reason !== 'initial') {
+    if (app.dataset.assembly === 'open') closeAssemblyGame(false);
+    if (app.dataset.primaryOverlay === 'open') {
+      document.getElementById('primary-learning-close')?.click();
+    }
+    setAccessibilityPanelOpen(false);
     returnToHome();
   }
+
+  // The title belongs before the Solar System navigator. Keep the navigator
+  // underneath the title tint so entering and backing out use the same route.
+  setHomePage(1);
 
   setHomeOrbitRunning(false);
   console.log('HOME_INTRO_WAITING', reason);
@@ -402,6 +492,7 @@ function enterHomeIntro() {
     app.dataset.homeIntro = 'complete';
     homeTitleOverlay.hidden = true;
     homeIntroLastActivityAt = Date.now();
+    openEdgeDrawersForScene();
     scheduleHomeIntroReturn();
     console.log('HOME_INTRO_COMPLETE');
   }, HOME_INTRO_COMPLETE_DELAY_MS));
@@ -572,8 +663,102 @@ function localizedSolarValue(value) {
   return value[activeLocale] || value.en || '';
 }
 
+// Planet cards are designed for a quick primary-school read. Source data stays
+// complete, while the dialog presents one short idea per section.
+function compactSolarValue(value, maxLength = 96) {
+  const fullText = String(localizedSolarValue(value) || '').trim();
+  if (!fullText) return '';
+  const sentenceMatch = fullText.match(/^.*?[.!?。！？](?=\s|$|[^A-Za-z])/);
+  const firstIdea = sentenceMatch?.[0]?.trim() || fullText;
+  if (firstIdea.length <= maxLength) return firstIdea;
+  const clipped = firstIdea.slice(0, maxLength + 1);
+  const lastBreak = Math.max(clipped.lastIndexOf(' '), clipped.lastIndexOf('，'));
+  return `${clipped.slice(0, lastBreak > maxLength * 0.62 ? lastBreak : maxLength).trim()}…`;
+}
+
 function solarBodyById(bodyId) {
   return solarSystemData?.bodies?.find((body) => body.id === bodyId) || null;
+}
+
+function renderSatelliteCards(satellites, container) {
+  if (!container) return;
+  // Android System WebView 83 (used by the older digital-board emulator)
+  // does not implement Element.replaceChildren(). Keep this path ES2015-safe
+  // because it runs during the authenticated page bootstrap; a missing
+  // compatibility method otherwise aborts init() and leaves the user on the
+  // generic "Loading Error" panel immediately after sign-in.
+  while (container.firstChild) {
+    container.removeChild(container.firstChild);
+  }
+  const featured = Array.isArray(satellites) ? satellites : [];
+  if (!featured.length) {
+    const empty = document.createElement('p');
+    empty.className = 'satellite-learning__empty';
+    empty.textContent = uiText('no_natural_satellites');
+    container.appendChild(empty);
+    return;
+  }
+
+  featured.forEach((satellite) => {
+    const article = document.createElement('article');
+    article.className = 'satellite-card';
+    article.dataset.satelliteId = satellite.id || '';
+
+    const visual = document.createElement('span');
+    visual.className = 'satellite-card__visual';
+    visual.setAttribute('aria-hidden', 'true');
+
+    const content = document.createElement('div');
+    content.className = 'satellite-card__content';
+    const name = document.createElement('strong');
+    name.textContent = localizedSolarValue(satellite.name);
+    const fact = document.createElement('p');
+    fact.textContent = compactSolarValue(satellite.fact, 82);
+    const stats = document.createElement('dl');
+    stats.innerHTML = `
+      <div><dt>${uiText('satellite_diameter')}</dt><dd></dd></div>
+      <div><dt>${uiText('satellite_orbit')}</dt><dd></dd></div>
+    `;
+    const values = stats.querySelectorAll('dd');
+    if (values[0]) values[0].textContent = localizedSolarValue(satellite.diameter);
+    if (values[1]) values[1].textContent = localizedSolarValue(satellite.orbit);
+    content.append(name, fact, stats);
+
+    if (satellite.source?.url) {
+      const source = document.createElement('a');
+      source.href = satellite.source.url;
+      source.target = '_blank';
+      source.rel = 'noopener';
+      source.textContent = uiText('satellite_source');
+      content.appendChild(source);
+    }
+    article.append(visual, content);
+    container.appendChild(article);
+  });
+}
+
+function positionSolarDetail(bodyId) {
+  if (!solarDetail) return;
+  const destination = document.querySelector(`[data-solar-body="${bodyId}"]`);
+  if (!destination) return;
+  const bounds = destination.getBoundingClientRect();
+  const planetX = bounds.left + bounds.width / 2;
+  const planetY = bounds.top + bounds.height / 2;
+  const dialogTop = window.innerHeight * 0.05;
+  const pointerY = Math.max(54, Math.min(window.innerHeight * 0.9 - 54, planetY - dialogTop));
+  solarDetail.dataset.anchorSide = planetX < window.innerWidth / 2 ? 'left' : 'right';
+  solarDetail.style.setProperty('--planet-pointer-y', `${Math.round(pointerY)}px`);
+}
+
+function positionEarthMoonDetail() {
+  if (!earthMoonDetail || !earthMoonHotspot) return;
+  const bounds = earthMoonHotspot.getBoundingClientRect();
+  const moonX = bounds.left + bounds.width / 2;
+  const moonY = bounds.top + bounds.height / 2;
+  const dialogTop = window.innerHeight * 0.05;
+  const pointerY = Math.max(54, Math.min(window.innerHeight * 0.9 - 54, moonY - dialogTop));
+  earthMoonDetail.dataset.anchorSide = moonX < window.innerWidth / 2 ? 'left' : 'right';
+  earthMoonDetail.style.setProperty('--planet-pointer-y', `${Math.round(pointerY)}px`);
 }
 
 function localizedDifficulty(difficulty) {
@@ -671,9 +856,39 @@ function updateHomePageControls() {
     homePageDownButton.setAttribute('aria-label', uiText('show_timeline'));
   }
   if (homePageUpButton) {
-    const previousLabelKey = pageIndex === 2 ? 'return_solar_system' : 'return_spacecraft_page';
+    const previousLabelKey = pageIndex === 2 ? 'return_earth' : 'return_spacecraft_page';
     homePageUpButton.setAttribute('aria-label', uiText(previousLabelKey));
   }
+}
+
+function clearSolarLabelTimer() {
+  if (solarLabelHideTimer) window.clearTimeout(solarLabelHideTimer);
+  solarLabelHideTimer = null;
+}
+
+function hideSolarDestinationLabels() {
+  clearSolarLabelTimer();
+  activeSolarLabelBodyId = '';
+  solarDestinations.forEach((button) => {
+    button.classList.remove('is-label-visible');
+  });
+}
+
+function scheduleSolarLabelHide() {
+  clearSolarLabelTimer();
+  if (!activeSolarLabelBodyId) return;
+  solarLabelHideTimer = window.setTimeout(() => {
+    hideSolarDestinationLabels();
+    console.log('SOLAR_LABEL_IDLE_HIDE');
+  }, SOLAR_LABEL_IDLE_MS);
+}
+
+function revealSolarDestinationLabel(bodyId) {
+  activeSolarLabelBodyId = bodyId;
+  solarDestinations.forEach((button) => {
+    button.classList.toggle('is-label-visible', button.dataset.solarBody === bodyId);
+  });
+  scheduleSolarLabelHide();
 }
 
 function renderSolarBody(bodyId) {
@@ -681,15 +896,31 @@ function renderSolarBody(bodyId) {
   if (!body || !solarDetail) return;
 
   activeSolarBodyId = bodyId;
+  app.dataset.solarDetail = 'open';
   const name = localizedSolarValue(body.name);
   if (solarDetailTitle) solarDetailTitle.textContent = name;
   if (solarDetailType) solarDetailType.textContent = localizedSolarValue(body.type);
-  if (solarDetailSummary) solarDetailSummary.textContent = localizedSolarValue(body.summary);
+  if (solarDetailSummary) solarDetailSummary.textContent = compactSolarValue(body.summary, 108);
+  if (solarDetailColor) solarDetailColor.textContent = compactSolarValue(body.color, 82);
+  if (solarDetailSurface) solarDetailSurface.textContent = compactSolarValue(body.surface, 82);
+  if (solarDetailRings) solarDetailRings.textContent = compactSolarValue(body.rings, 82);
   if (solarDetailDiameter) solarDetailDiameter.textContent = localizedSolarValue(body.diameter);
   if (solarDetailRotation) solarDetailRotation.textContent = localizedSolarValue(body.rotation);
   if (solarDetailOrbit) solarDetailOrbit.textContent = localizedSolarValue(body.orbit);
   if (solarDetailDistance) solarDetailDistance.textContent = localizedSolarValue(body.distance);
-  if (solarDetailQuestion) solarDetailQuestion.textContent = localizedSolarValue(body.question);
+  if (solarDetailDistanceLabel) {
+    solarDetailDistanceLabel.textContent = uiText(bodyId === 'moon' ? 'distance_from_earth' : 'distance_from_sun');
+  }
+  if (solarDetailMoons) solarDetailMoons.textContent = localizedSolarValue(body.moons);
+  if (solarDetailFact) solarDetailFact.textContent = compactSolarValue(body.amazingFact, 90);
+  if (solarDetailSource) {
+    solarDetailSource.href = body.source?.url || 'https://science.nasa.gov/solar-system/planets/';
+  }
+  if (solarDetailQuestion) solarDetailQuestion.textContent = compactSolarValue(body.question, 78);
+  if (solarDetailPlanetImage) {
+    solarDetailPlanetImage.className = `solar-detail__planet-image solar-planet--${bodyId}`;
+  }
+  renderSatelliteCards(body.satellites, solarDetailSatellites);
 
   solarDestinations.forEach((button) => {
     const selected = button.dataset.solarBody === bodyId;
@@ -697,13 +928,60 @@ function renderSolarBody(bodyId) {
     button.setAttribute('aria-expanded', String(selected));
   });
   solarDetail.hidden = false;
-  solarDetail.scrollTop = 0;
+  if (solarDetailScroll) solarDetailScroll.scrollTop = 0;
+  positionSolarDetail(bodyId);
   if (solarMap) solarMap.scrollTop = 0;
+}
+
+function renderEarthMoonDetail() {
+  const body = solarBodyById('moon');
+  if (!body || !earthMoonDetail) return;
+  if (earthMoonDetailType) earthMoonDetailType.textContent = localizedSolarValue(body.type);
+  if (earthMoonDetailTitle) earthMoonDetailTitle.textContent = localizedSolarValue(body.name);
+  if (earthMoonDetailSummary) earthMoonDetailSummary.textContent = compactSolarValue(body.summary, 108);
+  if (earthMoonDetailColor) earthMoonDetailColor.textContent = compactSolarValue(body.color, 82);
+  if (earthMoonDetailSurface) earthMoonDetailSurface.textContent = compactSolarValue(body.surface, 82);
+  if (earthMoonDetailRings) earthMoonDetailRings.textContent = compactSolarValue(body.rings, 82);
+  if (earthMoonDetailDiameter) earthMoonDetailDiameter.textContent = localizedSolarValue(body.diameter);
+  if (earthMoonDetailRotation) earthMoonDetailRotation.textContent = localizedSolarValue(body.rotation);
+  if (earthMoonDetailOrbit) earthMoonDetailOrbit.textContent = localizedSolarValue(body.orbit);
+  if (earthMoonDetailDistance) earthMoonDetailDistance.textContent = localizedSolarValue(body.distance);
+  if (earthMoonDetailFact) earthMoonDetailFact.textContent = compactSolarValue(body.amazingFact, 90);
+  if (earthMoonDetailSource) {
+    earthMoonDetailSource.href = body.source?.url || 'https://science.nasa.gov/moon/facts/';
+  }
+  if (earthMoonDetailQuestion) earthMoonDetailQuestion.textContent = compactSolarValue(body.question, 78);
+}
+
+function setEarthMoonDetailOpen(open) {
+  if (!earthMoonHotspot || !earthMoonDetail) return;
+  const shouldOpen = Boolean(open)
+    && app.dataset.screen === 'home'
+    && app.dataset.homePage === '0'
+    && app.dataset.homeIntro === 'complete';
+  app.dataset.earthMoonDetail = shouldOpen ? 'open' : 'closed';
+  earthMoonDetail.hidden = !shouldOpen;
+  earthMoonHotspot.setAttribute('aria-expanded', String(shouldOpen));
+  if (shouldOpen) {
+    renderEarthMoonDetail();
+    positionEarthMoonDetail();
+    setHomeOrbitRunning(false);
+    pauseBackgroundVideo();
+  } else if (
+    app.dataset.screen === 'home'
+    && app.dataset.homePage === '0'
+    && app.dataset.homeIntro === 'complete'
+    && app.dataset.earthInfo !== 'open'
+  ) {
+    setHomeOrbitRunning(true);
+    resumeBackgroundVideoOnHome();
+  }
 }
 
 function closeSolarDetail(restoreFocus = true) {
   const previousBodyId = activeSolarBodyId;
   activeSolarBodyId = '';
+  app.dataset.solarDetail = 'closed';
   if (solarDetail) solarDetail.hidden = true;
   solarDestinations.forEach((button) => {
     button.classList.remove('is-selected');
@@ -724,16 +1002,19 @@ function updateSolarSystemLocalization() {
   solarDestinations.forEach((button) => {
     const body = solarBodyById(button.dataset.solarBody);
     if (!body) return;
-    const name = localizedSolarValue(body.name);
+    const name = button.dataset.solarBody === 'earth'
+      ? uiText('earth_moon_pair')
+      : localizedSolarValue(body.name);
     const label = button.querySelector('[data-solar-name]');
     if (label) label.textContent = name;
-    const isEarth = button.dataset.solarBody === 'earth';
     button.setAttribute(
       'aria-label',
-      uiText(isEarth ? 'open_spinning_earth' : 'body_coming_soon', { name })
+      uiText(button.dataset.solarBody === 'earth' ? 'open_spinning_earth' : 'explore_body', { name })
     );
   });
+  renderSatelliteCards(solarBodyById('earth')?.satellites, earthSatelliteList);
   if (activeSolarBodyId) renderSolarBody(activeSolarBodyId);
+  if (app.dataset.earthMoonDetail === 'open') renderEarthMoonDetail();
 }
 
 function openSpinningEarth() {
@@ -748,13 +1029,35 @@ function openSpinningEarth() {
 
 function setupSolarSystem(data) {
   solarSystemData = data;
+  app.dataset.solarDetail = 'closed';
+  // Dialogs must be direct app children. Keeping them inside translated,
+  // clipped page layers causes older WebView compositors to paint their text
+  // while dropping the shell/background entirely.
+  if (solarDetail && solarDetail.parentElement !== app) app.appendChild(solarDetail);
+  if (earthMoonDetail && earthMoonDetail.parentElement !== app) app.appendChild(earthMoonDetail);
+  renderEarthMoonDetail();
   solarDestinations.forEach((button) => {
     const isEarth = button.dataset.solarBody === 'earth';
-    button.dataset.solarState = isEarth ? 'available' : 'unavailable';
-    button.setAttribute('aria-disabled', String(!isEarth));
-    button.removeAttribute('aria-controls');
-    button.removeAttribute('aria-expanded');
-    if (isEarth) button.addEventListener('click', openSpinningEarth);
+    button.dataset.solarState = isEarth ? 'available' : 'information';
+    button.removeAttribute('aria-disabled');
+    button.setAttribute('aria-controls', isEarth ? 'home-screen' : 'solar-detail');
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      const bodyId = button.dataset.solarBody;
+      if (activeSolarLabelBodyId !== bodyId) {
+        revealSolarDestinationLabel(bodyId);
+        return;
+      }
+      scheduleSolarLabelHide();
+      if (isEarth) openSpinningEarth();
+      else renderSolarBody(bodyId);
+    });
+  });
+  solarMap?.addEventListener('pointerdown', () => {
+    if (activeSolarLabelBodyId) scheduleSolarLabelHide();
+  }, { passive: true });
+  solarMap?.addEventListener('keydown', () => {
+    if (activeSolarLabelBodyId) scheduleSolarLabelHide();
   });
   solarDetailCloseButton?.addEventListener('click', () => closeSolarDetail(true));
   document.addEventListener('keydown', (event) => {
@@ -762,7 +1065,24 @@ function setupSolarSystem(data) {
     event.preventDefault();
     closeSolarDetail(true);
   });
+  window.addEventListener('resize', () => {
+    if (activeSolarBodyId) positionSolarDetail(activeSolarBodyId);
+    if (app.dataset.earthMoonDetail === 'open') positionEarthMoonDetail();
+  }, { passive: true });
   updateSolarSystemLocalization();
+}
+
+function setupExternalLinkNavigation() {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.target !== '_blank') return;
+    const destination = new URL(link.href, window.location.href);
+    if (!['http:', 'https:'].includes(destination.protocol)) return;
+    event.preventDefault();
+    // Keep third-party pages in the host WebView. Android places a persistent
+    // “Back to Explorer” control above the page until the local app returns.
+    window.location.assign(destination.href);
+  });
 }
 
 function setEarthInfoOpen(open) {
@@ -772,6 +1092,8 @@ function setEarthInfoOpen(open) {
     && app.dataset.screen === 'home'
     && app.dataset.homePage === '0'
     && app.dataset.homeIntro === 'complete';
+
+  if (shouldOpen && app.dataset.earthMoonDetail === 'open') setEarthMoonDetailOpen(false);
 
   app.dataset.earthInfo = shouldOpen ? 'open' : 'closed';
   earthInfoPanel.hidden = !shouldOpen;
@@ -803,7 +1125,23 @@ function setupEarthInfo() {
     earthInfoHotspot.focus();
   });
 
+  earthMoonHotspot?.addEventListener('click', () => {
+    setEarthInfoOpen(false);
+    setEarthMoonDetailOpen(app.dataset.earthMoonDetail !== 'open');
+  });
+
+  earthMoonDetailCloseButton?.addEventListener('click', () => {
+    setEarthMoonDetailOpen(false);
+    earthMoonHotspot?.focus();
+  });
+
   document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && app.dataset.earthMoonDetail === 'open') {
+      event.preventDefault();
+      setEarthMoonDetailOpen(false);
+      earthMoonHotspot?.focus();
+      return;
+    }
     if (event.key !== 'Escape' || app.dataset.earthInfo !== 'open') return;
     event.preventDefault();
     setEarthInfoOpen(false);
@@ -865,7 +1203,9 @@ function applyLocalization() {
     languageButton.setAttribute('aria-label', uiText('switch_language'));
     languageButton.setAttribute('aria-pressed', String(activeLocale === 'zh-Hant'));
     if (languageButtonText) {
-      languageButtonText.textContent = activeLocale === 'zh-Hant' ? '中' : 'EN';
+      languageButtonText.textContent = uiText(
+        activeLocale === 'zh-Hant' ? 'language_cantonese' : 'language_english'
+      );
     }
   }
   if (assemblyLanguageButton) {
@@ -882,6 +1222,7 @@ function applyLocalization() {
   assemblyBackButton?.setAttribute('aria-label', uiText('return_to_inspection'));
   accessibilityButton?.setAttribute('aria-label', uiText('open_accessibility'));
   accessibilityCloseButton?.setAttribute('aria-label', uiText('close_accessibility'));
+  updateEdgeDrawerLabels();
   if (textSizeValue) {
     textSizeValue.textContent = uiText(`text_${app.dataset.textScale || 'normal'}`);
   }
@@ -1453,14 +1794,28 @@ function updateReadAloudControl(statusMessage = '') {
       || (readAloudActive && recordedTitle ? recordedTitle : uiText('read_aloud_description'));
   }
   readAloudButton?.setAttribute('aria-pressed', String(readAloudActive));
+  const replayBlocked = narrationReplayBlocked(currentNarrationClipId());
   if (readAloudButton) {
-    const replayBlocked = narrationReplayBlocked(currentNarrationClipId());
     readAloudButton.disabled = !readAloudActive && replayBlocked;
     if (replayBlocked) {
       readAloudButton.setAttribute('title', uiText('narration_played_once'));
     } else {
       readAloudButton.removeAttribute('title');
     }
+  }
+  if (scenarioAudioButton) {
+    const buttonLabel = uiText(readAloudActive ? 'stop_reading' : 'replay_audio');
+    const visibleLabel = scenarioAudioButton.querySelector('span');
+    if (visibleLabel) visibleLabel.textContent = buttonLabel;
+    scenarioAudioButton.setAttribute('aria-label', uiText(
+      readAloudActive ? 'stop_reading' : 'replay_scene_audio'
+    ));
+    scenarioAudioButton.setAttribute('aria-pressed', String(readAloudActive));
+    scenarioAudioButton.disabled = !readAloudActive && replayBlocked;
+    scenarioAudioButton.classList.toggle('is-playing', readAloudActive);
+    scenarioAudioButton.title = replayBlocked
+      ? uiText('narration_played_once')
+      : uiText(readAloudActive ? 'stop_reading' : 'replay_scene_audio');
   }
 }
 
@@ -1578,14 +1933,335 @@ function toggleReadAloud() {
   speakVisibleText();
 }
 
+const edgeDrawerState = new WeakMap();
+const EDGE_DRAWER_MARGIN = 12;
+const EDGE_DRAWER_IDLE_MS = 10 * 1000;
+const EDGE_DRAWER_STORAGE_PREFIX = 'aero-edge-drawer-v1-';
+const BUTTON_LAYOUT_STORAGE_KEY = 'aero-button-layout-v1';
+let edgeDrawerIdleTimer = null;
+
+function clearEdgeDrawerIdleTimer() {
+  if (edgeDrawerIdleTimer !== null) window.clearTimeout(edgeDrawerIdleTimer);
+  edgeDrawerIdleTimer = null;
+}
+
+function scheduleEdgeDrawerCollapse() {
+  clearEdgeDrawerIdleTimer();
+  if (
+    app.dataset.buttonLayout !== 'drawers' ||
+    app.dataset.homeIntro !== 'complete' ||
+    !edgeDrawers.some((drawer) => drawer.dataset.drawerState !== 'collapsed')
+  ) return;
+  edgeDrawerIdleTimer = window.setTimeout(() => {
+    edgeDrawers.forEach((drawer) => setEdgeDrawerExpanded(drawer, false));
+    edgeDrawerIdleTimer = null;
+    console.log('EDGE_DRAWERS_IDLE_COLLAPSE');
+  }, EDGE_DRAWER_IDLE_MS);
+}
+
+function openEdgeDrawersForScene() {
+  if (app.dataset.buttonLayout !== 'drawers' || app.dataset.homeIntro !== 'complete') return;
+  edgeDrawers.forEach((drawer) => setEdgeDrawerExpanded(drawer, true));
+  scheduleEdgeDrawerCollapse();
+}
+
+function registerEdgeDrawerActivity() {
+  if (edgeDrawers.some((drawer) => drawer.dataset.drawerState !== 'collapsed')) {
+    scheduleEdgeDrawerCollapse();
+  }
+}
+
+function isBackRestrictedDrawer(drawer) {
+  return drawer?.dataset.drawerId === 'viewer-tools';
+}
+
+function restrictedDrawerAvailableY(drawerHeight) {
+  const backBounds = homeButton?.getBoundingClientRect();
+  const reservedTop = backBounds && backBounds.height > 0
+    ? backBounds.top
+    : window.innerHeight - 82;
+  return Math.max(0, reservedTop - drawerHeight - EDGE_DRAWER_MARGIN * 2);
+}
+
+function normalizedDrawerEdge(value, fallback = 'right') {
+  return ['top', 'right', 'bottom', 'left'].includes(value) ? value : fallback;
+}
+
+function drawerStoredPosition(drawer) {
+  const fallbackEdge = normalizedDrawerEdge(drawer.dataset.drawerEdge);
+  const fallback = { edge: fallbackEdge, ratio: 0 };
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(
+      `${EDGE_DRAWER_STORAGE_PREFIX}${drawer.dataset.drawerId || 'tools'}`
+    ));
+    if (!saved) return fallback;
+    const ratio = Number(saved.ratio);
+    return {
+      edge: normalizedDrawerEdge(saved.edge, fallbackEdge),
+      ratio: Number.isFinite(ratio) ? Math.min(1, Math.max(0, ratio)) : 0
+    };
+  } catch (_error) {
+    return fallback;
+  }
+}
+
+function saveDrawerPosition(drawer, state) {
+  try {
+    window.localStorage.setItem(
+      `${EDGE_DRAWER_STORAGE_PREFIX}${drawer.dataset.drawerId || 'tools'}`,
+      JSON.stringify({ edge: state.edge, ratio: state.ratio })
+    );
+  } catch (_error) {
+    // Keep the in-memory position when storage is unavailable.
+  }
+}
+
+function updateEdgeDrawerLabels() {
+  edgeDrawers.forEach((drawer) => {
+    const handle = drawer.querySelector('.edge-drawer__handle');
+    if (!handle) return;
+    const isOpen = drawer.dataset.drawerState !== 'collapsed';
+    handle.setAttribute('aria-expanded', String(isOpen));
+    handle.setAttribute('aria-label', uiText(isOpen ? 'collapse_drawer' : 'expand_drawer'));
+    handle.setAttribute('title', uiText('move_drawer'));
+  });
+}
+
+function positionEdgeDrawer(drawer, edge, ratio) {
+  const state = edgeDrawerState.get(drawer);
+  const selectedEdge = isBackRestrictedDrawer(drawer)
+    ? 'left'
+    : normalizedDrawerEdge(edge, state?.edge || 'right');
+  const selectedRatio = Math.min(1, Math.max(0, Number(ratio) || 0));
+  drawer.dataset.drawerEdge = selectedEdge;
+  drawer.style.right = 'auto';
+  drawer.style.bottom = 'auto';
+  drawer.style.left = '0px';
+  drawer.style.top = '0px';
+
+  const rect = drawer.getBoundingClientRect();
+  const availableX = Math.max(0, window.innerWidth - rect.width - EDGE_DRAWER_MARGIN * 2);
+  const availableY = isBackRestrictedDrawer(drawer)
+    ? restrictedDrawerAvailableY(rect.height)
+    : Math.max(0, window.innerHeight - rect.height - EDGE_DRAWER_MARGIN * 2);
+  let left = EDGE_DRAWER_MARGIN;
+  let top = EDGE_DRAWER_MARGIN;
+
+  if (selectedEdge === 'right') {
+    left = window.innerWidth - rect.width - EDGE_DRAWER_MARGIN;
+    top += availableY * selectedRatio;
+  } else if (selectedEdge === 'left') {
+    top += availableY * selectedRatio;
+  } else if (selectedEdge === 'bottom') {
+    left += availableX * selectedRatio;
+    top = window.innerHeight - rect.height - EDGE_DRAWER_MARGIN;
+  } else {
+    left += availableX * selectedRatio;
+  }
+
+  drawer.style.left = `${Math.round(Math.max(0, left))}px`;
+  drawer.style.top = `${Math.round(Math.max(0, top))}px`;
+  if (state) {
+    state.edge = selectedEdge;
+    state.ratio = selectedRatio;
+  }
+}
+
+function setEdgeDrawerExpanded(drawer, expanded) {
+  drawer.dataset.drawerState = expanded ? 'open' : 'collapsed';
+  updateEdgeDrawerLabels();
+  const state = edgeDrawerState.get(drawer);
+  if (state) {
+    window.requestAnimationFrame(() => positionEdgeDrawer(drawer, state.edge, state.ratio));
+  }
+  if (expanded) scheduleEdgeDrawerCollapse();
+}
+
+function applyButtonLayout(layout, persist = true) {
+  const selected = layout === 'fixed' ? 'fixed' : 'drawers';
+  app.dataset.buttonLayout = selected;
+  buttonLayoutChoices.forEach((button) => {
+    const checked = button.dataset.buttonLayoutChoice === selected;
+    button.setAttribute('aria-checked', String(checked));
+    button.classList.toggle('is-selected', checked);
+  });
+
+  if (selected === 'drawers') {
+    edgeDrawers.forEach((drawer) => {
+      setEdgeDrawerExpanded(drawer, true);
+      const state = edgeDrawerState.get(drawer);
+      if (state) {
+        window.requestAnimationFrame(() => positionEdgeDrawer(drawer, state.edge, state.ratio));
+      }
+    });
+    scheduleEdgeDrawerCollapse();
+  } else {
+    clearEdgeDrawerIdleTimer();
+    edgeDrawers.forEach((drawer) => {
+      drawer.dataset.drawerState = 'open';
+    });
+    updateEdgeDrawerLabels();
+  }
+
+  if (persist) {
+    try {
+      window.localStorage.setItem(BUTTON_LAYOUT_STORAGE_KEY, selected);
+    } catch (_error) {
+      // Use the in-memory layout when storage is unavailable.
+    }
+  }
+  synchronizeModelViewerSurface('button-layout');
+}
+
+function setupEdgeDrawers() {
+  // Keep ownership clear: inspection navigation/settings live on the left;
+  // activities and learner/admin tools live on the right.
+  const rightContent = appUtilityRail?.querySelector('.edge-drawer__content');
+  const leftContent = viewerToolbar?.querySelector('.edge-drawer__content');
+  const profileButton = document.getElementById('primary-profile-button');
+  if (rightContent && gameButton) {
+    rightContent.insertBefore(gameButton, profileButton || rightContent.firstChild);
+  }
+  if (leftContent && accessibilityButton) leftContent.appendChild(accessibilityButton);
+  if (viewerToolbar && viewerToolbar.parentElement !== app) {
+    app?.appendChild(viewerToolbar);
+  }
+
+  edgeDrawers.forEach((drawer) => {
+    const handle = drawer.querySelector('.edge-drawer__handle');
+    if (!handle) return;
+    const saved = drawerStoredPosition(drawer);
+    if (isBackRestrictedDrawer(drawer)) saved.edge = 'left';
+    const state = {
+      edge: saved.edge,
+      ratio: saved.ratio,
+      pointerId: null,
+      startX: 0,
+      startY: 0,
+      offsetX: 0,
+      offsetY: 0,
+      moved: false,
+      ignoreNextClick: false
+    };
+    edgeDrawerState.set(drawer, state);
+    setEdgeDrawerExpanded(drawer, true);
+
+    handle.addEventListener('pointerdown', (event) => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const rect = drawer.getBoundingClientRect();
+      state.pointerId = event.pointerId;
+      state.startX = event.clientX;
+      state.startY = event.clientY;
+      state.offsetX = event.clientX - rect.left;
+      state.offsetY = event.clientY - rect.top;
+      state.moved = false;
+      drawer.dataset.drawerDragging = 'true';
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch (_error) {
+        // The drag still works when pointer capture is unavailable.
+      }
+      event.preventDefault();
+    });
+
+    handle.addEventListener('pointermove', (event) => {
+      if (state.pointerId !== event.pointerId) return;
+      if (Math.hypot(event.clientX - state.startX, event.clientY - state.startY) > 6) {
+        state.moved = true;
+      }
+      if (!state.moved) return;
+      const rect = drawer.getBoundingClientRect();
+      const restrictedToLeft = isBackRestrictedDrawer(drawer);
+      const left = restrictedToLeft
+        ? EDGE_DRAWER_MARGIN
+        : Math.min(
+          Math.max(EDGE_DRAWER_MARGIN, event.clientX - state.offsetX),
+          Math.max(EDGE_DRAWER_MARGIN, window.innerWidth - rect.width - EDGE_DRAWER_MARGIN)
+        );
+      const top = Math.min(
+        Math.max(EDGE_DRAWER_MARGIN, event.clientY - state.offsetY),
+        restrictedToLeft
+          ? EDGE_DRAWER_MARGIN + restrictedDrawerAvailableY(rect.height)
+          : Math.max(EDGE_DRAWER_MARGIN, window.innerHeight - rect.height - EDGE_DRAWER_MARGIN)
+      );
+      drawer.style.left = `${Math.round(left)}px`;
+      drawer.style.top = `${Math.round(top)}px`;
+      event.preventDefault();
+    });
+
+    const finishDrag = (event) => {
+      if (state.pointerId !== event.pointerId) return;
+      state.pointerId = null;
+      drawer.dataset.drawerDragging = 'false';
+      if (!state.moved) return;
+      state.ignoreNextClick = true;
+      const rect = drawer.getBoundingClientRect();
+      if (isBackRestrictedDrawer(drawer)) {
+        const verticalSpace = Math.max(1, restrictedDrawerAvailableY(rect.height));
+        const ratio = (rect.top - EDGE_DRAWER_MARGIN) / verticalSpace;
+        positionEdgeDrawer(drawer, 'left', ratio);
+        saveDrawerPosition(drawer, state);
+        return;
+      }
+      const distances = {
+        left: rect.left,
+        right: window.innerWidth - rect.right,
+        top: rect.top,
+        bottom: window.innerHeight - rect.bottom
+      };
+      const edge = Object.keys(distances).reduce((closest, candidate) => (
+        distances[candidate] < distances[closest] ? candidate : closest
+      ), 'left');
+      const horizontalSpace = Math.max(1, window.innerWidth - rect.width - EDGE_DRAWER_MARGIN * 2);
+      const verticalSpace = Math.max(1, window.innerHeight - rect.height - EDGE_DRAWER_MARGIN * 2);
+      const ratio = edge === 'left' || edge === 'right'
+        ? (rect.top - EDGE_DRAWER_MARGIN) / verticalSpace
+        : (rect.left - EDGE_DRAWER_MARGIN) / horizontalSpace;
+      positionEdgeDrawer(drawer, edge, ratio);
+      saveDrawerPosition(drawer, state);
+    };
+    handle.addEventListener('pointerup', finishDrag);
+    handle.addEventListener('pointercancel', finishDrag);
+
+    handle.addEventListener('click', () => {
+      if (state.ignoreNextClick) {
+        state.ignoreNextClick = false;
+        return;
+      }
+      setEdgeDrawerExpanded(drawer, drawer.dataset.drawerState === 'collapsed');
+    });
+  });
+
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((eventName) => {
+    document.addEventListener(eventName, registerEdgeDrawerActivity, {
+      capture: true,
+      passive: true
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    edgeDrawers.forEach((drawer) => {
+      const state = edgeDrawerState.get(drawer);
+      if (state) positionEdgeDrawer(drawer, state.edge, state.ratio);
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    edgeDrawers.forEach((drawer) => setEdgeDrawerExpanded(drawer, false));
+  });
+}
+
 function setupAccessibility() {
   let storedMotion = null;
   let storedTextSize = 'normal';
   let storedContrast = false;
+  let storedButtonLayout = 'drawers';
   try {
     storedMotion = window.localStorage.getItem('aero-reduce-motion');
     storedTextSize = window.localStorage.getItem('aero-text-size') || 'normal';
     storedContrast = window.localStorage.getItem('aero-high-contrast') === 'true';
+    storedButtonLayout = window.localStorage.getItem(BUTTON_LAYOUT_STORAGE_KEY) || 'drawers';
   } catch (_error) {
     // Use platform and document defaults when storage is unavailable.
   }
@@ -1594,6 +2270,7 @@ function setupAccessibility() {
   applyMotionPreference(storedMotion === null ? Boolean(prefersReduced) : storedMotion === 'true', false);
   applyTextSize(storedTextSize, false);
   applyContrastPreference(storedContrast, false);
+  applyButtonLayout(storedButtonLayout, false);
   updateReadAloudControl();
   setAccessibilityPanelOpen(false);
 
@@ -1615,7 +2292,13 @@ function setupAccessibility() {
   contrastButton?.addEventListener('click', () => {
     applyContrastPreference(app.dataset.contrast !== 'high');
   });
+  buttonLayoutChoices.forEach((button) => {
+    button.addEventListener('click', () => {
+      applyButtonLayout(button.dataset.buttonLayoutChoice);
+    });
+  });
   readAloudButton?.addEventListener('click', toggleReadAloud);
+  scenarioAudioButton?.addEventListener('click', toggleReadAloud);
   window.addEventListener('aero-locale-change', stopReadAloud);
   window.addEventListener('aero-narration-request', (event) => {
     const clipId = event.detail?.clipId;
@@ -2182,7 +2865,7 @@ function renderActivityEntrance() {
         <span aria-hidden="true">←</span> ${uiText('spacecraft_details')}
       </button>
       <p class="panel-kicker">${uiText('spacecraft_activities')}</p>
-      <h2>${uiText('choose_activity')}</h2>
+      <h2>${uiText('all_missions')}</h2>
       <p>${activitySummary}</p>
       <div class="activity-choice-grid">
         <button class="activity-choice-button" type="button" data-activity="science">
@@ -2889,6 +3572,11 @@ function returnToHome() {
 function setHomePage(pageIndex, forceRefresh = false) {
   const safePageIndex = Math.max(0, Math.min(2, pageIndex));
   const previousPageIndex = Number(app.dataset.homePage || 0);
+  if (safePageIndex !== 1 && activeSolarBodyId) closeSolarDetail(false);
+  if (safePageIndex !== 1) hideSolarDestinationLabels();
+  if (safePageIndex !== 0 && app.dataset.earthMoonDetail === 'open') {
+    setEarthMoonDetailOpen(false);
+  }
   if (safePageIndex !== 0) setEarthInfoOpen(false);
   if (safePageIndex !== previousPageIndex) closeSpacecraftPhotoFullscreen();
   app.dataset.homePage = String(safePageIndex);
@@ -2928,19 +3616,89 @@ function navigateHomePage(pageIndex) {
 
 function setupHomePageNavigation() {
   homePageDownButton?.addEventListener('click', () => {
-    const currentPage = Number(app.dataset.homePage || 0);
-    // The Earth screen is an inspection destination, so its down arrow goes
-    // directly to the timeline. Solar System has its own explicit exit button.
-    navigateHomePage(currentPage === 0 ? 2 : currentPage + 1);
+    // v0.90: This control is a direct timeline route. Avoid deriving its
+    // destination from a stale WebView dataset during page transitions.
+    navigateHomePage(2);
   });
   homePageUpButton?.addEventListener('click', () => {
+    // The timeline is an Earth companion view; its single back route returns
+    // to the rotating Earth scene instead of stepping through the map.
+    if (Number(app.dataset.homePage || 0) === 2) {
+      navigateHomePage(0);
+      return;
+    }
     navigateHomePage(Number(app.dataset.homePage || 0) - 1);
   });
   homePageTargetButtons.forEach((button) => {
     button.addEventListener('click', () => navigateHomePage(Number(button.dataset.homePageTarget)));
   });
-  earthSolarExitButton?.addEventListener('click', () => navigateHomePage(1));
 }
+
+function handleGlobalBack() {
+  if (app.dataset.homeIntro !== 'complete') return false;
+
+  if (app.dataset.primaryOverlay === 'open') {
+    document.getElementById('primary-learning-close')?.click();
+    return true;
+  }
+  if (accessibilityPanel?.hidden === false) {
+    setAccessibilityPanelOpen(false);
+    accessibilityButton?.focus();
+    return true;
+  }
+  if (app.dataset.creditPanel === 'open') {
+    setCreditPanelOpen(false);
+    return true;
+  }
+  if (app.dataset.photoFullscreen === 'true') {
+    closeSpacecraftPhotoFullscreen();
+    return true;
+  }
+  if (app.dataset.solarDetail === 'open') {
+    closeSolarDetail(true);
+    return true;
+  }
+  if (app.dataset.earthMoonDetail === 'open') {
+    setEarthMoonDetailOpen(false);
+    return true;
+  }
+  if (app.dataset.earthInfo === 'open') {
+    setEarthInfoOpen(false);
+    return true;
+  }
+  if (app.dataset.assembly === 'open') {
+    closeAssemblyGame(false);
+    openActivityEntrance();
+    return true;
+  }
+  if (app.dataset.screen === 'detail' && app.dataset.panel === 'open') {
+    if (['difficulty', 'question', 'answer', 'summary'].includes(activePanelView?.type)) {
+      renderActivityEntrance();
+    } else {
+      clearPanel();
+      clearActiveHotspots();
+      activeCameraPartId = null;
+      setCamera(cameraConfig?.default_camera);
+    }
+    return true;
+  }
+  if (app.dataset.screen === 'detail') {
+    returnToHome();
+    return true;
+  }
+
+  const pageIndex = Number(app.dataset.homePage || 1);
+  if (pageIndex === 2) {
+    navigateHomePage(0);
+  } else if (pageIndex === 0) {
+    navigateHomePage(1);
+  } else {
+    playHomeIntro('manual');
+  }
+  return true;
+}
+
+window.aeroNavigateBack = handleGlobalBack;
 
 function setupSpacecraftPhotoViewer() {
   if (!spacecraftPhotoViewport || !spacecraftPhoto) return;
@@ -3809,7 +4567,9 @@ async function fetchText(url) {
 
 async function init() {
   setupLanguageToggle();
+  setupExternalLinkNavigation();
   setupAccessibility();
+  setupEdgeDrawers();
   setupHomeIntro();
   setupHomePageNavigation();
   setupEarthInfo();
@@ -3858,13 +4618,14 @@ async function init() {
   setupTimeline(timelineData);
   setupSpacecraftPhotoViewer();
 
-  homeButton.addEventListener('click', returnToHome);
+  homeButton.addEventListener('click', handleGlobalBack);
   gameButton.addEventListener('click', openActivityEntrance);
   gameButton.hidden = true;
-  assemblyBackButton?.addEventListener('click', () => closeAssemblyGame());
+  infoPanelCloseButton?.addEventListener('click', () => setPanelOpen(false));
+  assemblyBackButton?.addEventListener('click', handleGlobalBack);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && app.dataset.assembly === 'open') {
-      closeAssemblyGame();
+      handleGlobalBack();
     }
   });
   resetCameraButton.addEventListener('click', resetCamera);

@@ -125,6 +125,7 @@ fun AeroLoginScreen(
                         }
                     },
                     onPreviewExhibit = onPreviewExhibit,
+                    contentScrollable = true,
                     modifier = Modifier
                         .width(430.dp)
                         .fillMaxHeight()
@@ -161,6 +162,7 @@ fun AeroLoginScreen(
                         }
                     },
                     onPreviewExhibit = onPreviewExhibit,
+                    contentScrollable = false,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -182,7 +184,7 @@ private fun BrandPanel(modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                text = "space-explorer",
+                text = "Explorer",
                 color = AeroCyan,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -222,8 +224,20 @@ private fun LoginPanel(
     onTogglePassword: () -> Unit,
     onSubmit: () -> Unit,
     onPreviewExhibit: (() -> Unit)?,
+    contentScrollable: Boolean,
     modifier: Modifier = Modifier
 ) {
+    val panelScrollState = rememberScrollState()
+    val panelContentModifier = Modifier
+        .padding(horizontal = 34.dp, vertical = 24.dp)
+        .let { baseModifier ->
+            if (contentScrollable) {
+                baseModifier.verticalScroll(panelScrollState)
+            } else {
+                baseModifier
+            }
+        }
+
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center
@@ -241,9 +255,7 @@ private fun LoginPanel(
                 )
         ) {
             Column(
-                modifier = Modifier
-                    .padding(horizontal = 34.dp, vertical = 24.dp)
-                    .verticalScroll(rememberScrollState()),
+                modifier = panelContentModifier,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
@@ -255,7 +267,7 @@ private fun LoginPanel(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Sign in to space-explorer",
+                    text = "Sign in to Explorer",
                     color = AeroInk,
                     fontSize = 27.sp,
                     fontWeight = FontWeight.SemiBold

@@ -2,6 +2,144 @@
 
 This file records conversation-requested changes. Future changes should add a short entry here and a nearby version comment when the behavior is not self-explanatory.
 
+## 2026-08-27
+
+### v0.100 — Compact planets, clearer assembly, and narrated drawers
+
+- Removed the separate Moon destination from the Solar System map while
+  preserving the Moon hotspot and lesson inside Earth's page.
+- Reduced planet and natural-satellite copy to short, single-idea sections for
+  faster primary-school reading without removing the core facts and figures.
+- Made Tiangong and ISS assembly sockets clearer with numbered sequence badges,
+  high-contrast patterned targets, persistent labels, and a bright selected slot.
+- Added a scenario-aware speaker control to the left drawer. It replays the
+  relevant Earth, timeline, spacecraft, quiz, or activity clip while continuing
+  to respect narration marked as non-replayable.
+- Hidden both drawers on the title screen; they open when Explorer is entered
+  and automatically collapse after ten seconds without interaction.
+
+### v0.99 — Transparent planet dialogs and fixed close control
+
+- Removed the large grey background and border from planet-dialog shells while
+  preserving the planet visual and white scrollable information panel.
+- Centred the red close control at the bottom of the overall dialog and kept it
+  outside the scrolling information surface so it remains visible and usable.
+- Retained the discovery interaction: the first planet tap reveals its label,
+  and a second tap on that planet or label opens its page or information box.
+
+## 2026-08-26
+
+### v0.98 — Top-layer planet dialogs and discovery labels
+
+- Moved the Solar System and Earth-page Moon dialogs to the app's direct top
+  layer, removing transformed/clipped page ancestors that could leave dialog
+  text visible while dropping the dialog shell on older WebView builds.
+- Unified planet dialogs around the approved visual: rounded grey shell,
+  selected-world image at lower-left, white scrolling information surface at
+  right, and a fixed red close button beneath the information surface.
+- Hidden Solar System labels by default. A first tap fades in one label; a
+  second tap on the planet or label opens it, and ten seconds without map input
+  fades the label out again.
+- Locked the left tools drawer to its vertical left-edge axis and clamped its
+  lowest position above the persistent Back button.
+
+### v0.97 — Moon destinations and timeline return arrow
+
+- Expanded teaching dialogs to a consistent 90% viewport height with 5% room
+  above and below, including the Earth-page Moon dialog.
+- Added a Moon destination below Earth on the Solar System map and renamed the
+  map label to “Earth & Moon”.
+- Added a separate bottom-right Moon hotspot on the live Earth page with a
+  scrollable, bilingual NASA-fact dialog and child-friendly observations.
+- Restored the timeline up arrow so it returns directly to the Earth scene;
+  the existing Back control remains available for the Solar System map.
+
+### v0.96 — Explorer title and legacy planet-dialog rendering
+
+- Renamed the document, Android app label, native sign-in heading, and
+  accessibility title to **Explorer** in English and Traditional Chinese;
+  internal package/data identifiers remain compatible.
+- Added a WebView capability marker for the Android 30 board (Chrome/WebView
+  83). Its planet teaching dialog now uses an opaque, absolute-positioned,
+  unclipped half-screen panel with a visible pointer, avoiding the older
+  renderer's missing fixed-layer/background behavior.
+
+### v0.95 — Older WebView bootstrap compatibility
+
+- Replaced the unsupported `Element.replaceChildren()` call in the authenticated
+  satellite-card renderer with an ES2015-compatible child-removal loop. This
+  prevents Android System WebView 83 on the older board from aborting page
+  initialization with `TypeError: container.replaceChildren is not a function`
+  immediately after login.
+
+### v0.94 — Anchored planet dialogs, moon families, and unified Back
+
+- Constrained Settings to a real touch-scrollable viewport on both movable and
+  fixed control layouts, including older Android System WebView boards.
+- Replaced the centred planet card with a half-screen, 90%-height teaching
+  dialog anchored toward the selected planet, with its smaller red close
+  control pinned at the bottom centre while the content scrolls.
+- Removed artificial image shading that obscured Jupiter and other NASA planet
+  textures, and rebalanced the visible sizes of the rocky and giant planets.
+- Added bilingual featured natural-satellite cards for Earth, Mars, Jupiter,
+  Saturn, Uranus, and Neptune, including Moon, Galilean moon, ocean-world, and
+  major ice-giant satellite information sourced from NASA.
+- Connected Android hardware Back to the same web navigation stack and added a
+  persistent native Back-to-Explorer control above external web pages.
+- Replaced the global Back button's text glyph with a centred SVG arrow.
+
+### v0.93 — Route-led exploration and selectable controls
+
+- Restored the packaged rotating-Earth video as the Earth destination and made
+  the learning route unwind consistently through title, Solar System, Earth,
+  timeline or models, the shared mission menu, and model-specific activities.
+- Moved Back out of the draggable drawer into an always-visible bottom-left
+  control on every screen except the opening title.
+- Added a persistent Buttons layout setting: draggable edge drawers remain the
+  default, while Fixed controls uses compact top actions and larger dialogs
+  whose red close button sits at the upper-left.
+- Rebalanced the Solar System planet sizes and positions, removed decorative
+  dotted fields, introduced realistic NASA imagery with local visual fallbacks,
+  and rewrote every bilingual planet card for younger learners with colour,
+  surface, and ring explanations.
+
+### v0.91 — Draggable edge drawers and centred controls
+
+- Converted the app-tools and spacecraft-viewer button rails into collapsible
+  drawers with mobile-style grab handles.
+- Assigned the left drawer to Back, Settings, and viewer reset, and the right
+  drawer to Activities, Passport, and admin classroom tools.
+- Added drag-and-snap positioning along all four screen boundaries, with each
+  drawer remembering its last edge and relative position on the device.
+- Made outside taps collapse open drawers while leaving the handle available,
+  and added bilingual accessible labels for moving, expanding, and collapsing.
+- Standardized every drawer action to the same 52 px height, 8 px spacing, and
+  centred icon-and-label alignment in both full and compact landscape layouts.
+- Made the deployed Render API the debug build fallback as well, so a manually
+  installed APK uses the online service unless a developer explicitly overrides it.
+
+### v0.90 — Planet learning cards, settings, and board-safe controls
+
+- Made the down-arrow a direct timeline action, enlarged its touch target, and
+  moved it clear of Android's bottom gesture edge for physical boards.
+- Enabled offline bilingual information cards for the Sun and seven
+  non-animated planets, adding moon-family and NASA-reviewed fact content with
+  optional NASA source links. Earth remains the animated destination.
+- Merged language and accessibility controls into one gear-based Settings panel.
+- Reflowed the Settings, Passport, classroom, Back, Activities, and Reset
+  actions into vertical rails with compact fallbacks for smaller landscape boards.
+
+## 2026-08-25
+
+### v0.89 — Science mission scrolling on landscape boards
+
+- Scoped the compact-landscape overflow lock to assembly-game layouts instead
+  of applying it to every embedded activity at 720 CSS pixels tall.
+- Restored native vertical scrolling on the Science Mission hub and its mission
+  detail pages while preserving their button, slider, and note interactions.
+- Bumped the embedded viewer asset versions so an updated APK cannot reuse the
+  board WebView's cached pre-fix mission styles.
+
 ## 2026-08-24
 
 ### v0.88 — Earth exit and direct timeline navigation
